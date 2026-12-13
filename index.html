@@ -61,7 +61,7 @@ details[open] summary::after{content:"−"}
 .btn:disabled{opacity:.45}
 .err{color:var(--err);font-size:14px;min-height:20px;margin-top:10px}
 nav.tabs{background:var(--panel);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
-nav.tabs>div{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr)}
+nav.tabs>div{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr)}
 nav.tabs button{background:none;border:0;color:var(--mute);min-height:64px;font-weight:600;font-size:15px;cursor:pointer;position:relative}
 nav.tabs button[aria-selected=true]{color:var(--sky)}
 nav.tabs button[aria-selected=true]::before{content:"";position:absolute;top:0;left:25%;right:25%;height:3px;border-radius:0 0 3px 3px;background:var(--sky)}
@@ -77,7 +77,7 @@ li>button:focus-visible{outline:2px solid var(--sky)}
 .tag{display:inline-block;font-size:11px;font-weight:600;border:1px solid currentColor;border-radius:6px;padding:0 5px;margin-left:6px;vertical-align:2px}
 .tag.ok{color:var(--mute)}.tag.wait{color:var(--amber)}
 .k{display:inline-block;font-size:11px;font-weight:700;color:#141414;border-radius:5px;padding:0 5px;margin-right:6px;vertical-align:2px}
-.k.tr{background:var(--sky)}.k.pay{background:var(--mute)}
+.k.tr{background:var(--sky)}.k.pay{background:var(--mute)}.k.ot{background:var(--amber)}
 .empty{color:var(--dim);padding:28px 0;text-align:center}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:12px}
 .card p{margin:0 0 8px}
@@ -104,6 +104,7 @@ li>button:focus-visible{outline:2px solid var(--sky)}
 .bud .meter{height:6px;border-radius:3px;background:var(--bg);margin-top:6px;overflow:hidden}
 .bud .meter i{display:block;height:100%;background:var(--sky);border-radius:3px}
 .bud .over i{background:var(--err)}.bud .over .left{color:var(--err)}
+.neg{color:var(--err)!important}
 .bud .left{color:var(--amber);font-style:italic;font-size:13px;margin-top:3px}
 .bud .row span:last-child{color:var(--mute);font-style:italic}
 .stats{background:var(--tot)!important}
@@ -129,9 +130,10 @@ input,select{background:var(--deep)!important}
     <button type="button" data-k="exp" aria-pressed="true">Expense</button>
     <button type="button" data-k="tr" aria-pressed="false">Transfer</button>
     <button type="button" data-k="pay" aria-pressed="false">Pay</button>
+    <button type="button" data-k="ot" aria-pressed="false">OT</button>
   </div>
   <form id="f" autocomplete="off" novalidate>
-    <div class="amt"><span>₱</span><input id="amt" inputmode="decimal" placeholder="0.00" aria-label="Amount"></div>
+    <div class="amt" id="amtBox"><span>₱</span><input id="amt" inputmode="decimal" placeholder="0.00" aria-label="Amount"></div>
 
     <div id="fExp">
       <div id="favBox" hidden><div class="lbl"><span id="favLbl">Favourites</span><button type="button" id="favEdit">Edit</button></div><div class="chips" id="cFav"></div></div>
@@ -166,6 +168,16 @@ input,select{background:var(--deep)!important}
       <div class="two"><div class="chips" id="cDep"></div><input id="dep" type="date" aria-label="Arrived on"></div>
     </div>
 
+    <div id="fOt" hidden>
+      <div class="lbl"><span>Day type</span></div>
+      <div class="chips" id="cDay"></div>
+      <div class="lbl"><span>Time in</span><span>Time out</span></div>
+      <div class="two"><input id="tin" type="time" aria-label="Time in"><input id="tout" type="time" aria-label="Time out"></div>
+      <p class="note" id="otHrs" style="margin:8px 0 0"></p>
+      <div class="lbl"><span>Paid on (pay date)</span></div>
+      <div class="two"><div class="chips" id="cOtPay"></div><input id="otpay" type="date" aria-label="Pay date"></div>
+    </div>
+
     <div id="dateRow">
       <div class="lbl"><span>Date</span></div>
       <div class="two"><div class="chips" id="cDate"></div><input id="date" type="date" aria-label="Date"></div>
@@ -191,10 +203,18 @@ input,select{background:var(--deep)!important}
     <button type="button" data-f="exp" aria-pressed="false">Expenses</button>
     <button type="button" data-f="tr" aria-pressed="false">Transfers</button>
     <button type="button" data-f="pay" aria-pressed="false">Pay</button>
+    <button type="button" data-f="ot" aria-pressed="false">OT</button>
   </div>
   <div class="card stats"><div><span class="note">Spent this month</span><div class="big" id="tMonth">₱0.00</div></div><div style="text-align:right"><span class="note">Entries</span><div class="big" id="tCount">0</div></div></div>
   <div class="card" id="budCard" hidden><h3 id="budT">Budget this month</h3><ul class="bud" id="bud"></ul><p class="note" id="budNote" style="margin:10px 0 0"></p></div>
   <div id="list"></div>
+</section>
+
+<section id="pAcc" hidden>
+  <div class="card stats"><div><span class="note">In your accounts</span><div class="big" id="accTot">₱0.00</div></div><div style="text-align:right"><span class="note">Debt left</span><div class="big" id="debtTot">₱0.00</div></div></div>
+  <div class="card" id="accCard"><h3>Accounts</h3><ul class="bud" id="accList"></ul></div>
+  <div class="card" id="debtCard"><h3>Cards and loans</h3><ul class="bud" id="debtList"></ul></div>
+  <p class="note" id="accNote" style="margin:12px 4px 0"></p>
 </section>
 
 <section id="pExp" hidden>
@@ -235,6 +255,7 @@ input,select{background:var(--deep)!important}
 <nav class="tabs" role="tablist"><div>
   <button role="tab" id="tAdd" aria-selected="true">Add</button>
   <button role="tab" id="tHist" aria-selected="false">History</button>
+  <button role="tab" id="tAcc" aria-selected="false">Accounts</button>
   <button role="tab" id="tExp" aria-selected="false">Export<span class="badge" id="nb" hidden>0</span></button>
 </div></nav><div class="toast" id="toast" role="status"></div></footer>
 
@@ -366,14 +387,39 @@ const XL = (() => {
     return { budgets, cats: column('A'), subs: column('D'), needs: column('F'), pays: column('H', 5, 12), people: column('M'), parties: column('K'), purposes: column('AG', 5, 20), sources: column('Q'), presets };
   }
 
+  async function readSheetGrid(book, name) { if (!book.sheets[name] || !book.zip.file(book.sheets[name])) return null; return readGrid(await book.zip.file(book.sheets[name]).async('string')); }
+  async function readDayTypes(book) {
+    const g = await readSheetGrid(book, 'Settings'); if (!g) return [];
+    const out = []; for (let r = 29; r <= 35; r++) { const v = cellValue((g[r] || {}).B, book.ss); if (v != null && String(v).trim()) out.push(String(v).trim()); }
+    return out;
+  }
+  // Everything the Accounts sheet's balance formulas read, as plain data, so the app can recount balances any day.
+  async function readAccounts(book) {
+    const A = await readSheetGrid(book, 'Accounts'), S = await readSheetGrid(book, 'Settings'), Li = await readSheetGrid(book, 'Lists');
+    if (!A || !Li) return null;
+    const v = (g, col, r) => { const x = cellValue(((g || {})[r] || {})[col], book.ss); return typeof x === 'string' ? x.trim() : x; };
+    const iso = x => typeof x === 'number' ? serialToISO(x) : null;
+    const start = iso(v(A, 'D', 4)); if (!start) return null;
+    const accounts = [], debts = [];
+    for (let r = 16; r <= 25; r++) { const n = v(A, 'B', r); if (n) accounts.push({ name: String(n), opening: Number(v(A, 'C', r)) || 0, row: r }); }
+    for (let r = 31; r <= 34; r++) { const n = v(A, 'B', r); if (!n) continue; const s = r + 11; debts.push({ name: String(n), opening: Number(v(A, 'C', s)) || 0, chargesFrom: iso(v(A, 'D', s)), paymentsFrom: iso(v(A, 'E', s)) || start, monthly: Number(v(A, 'F', r)) || 0, due: iso(v(A, 'E', r)) }); }
+    const payMap = {}; for (let r = 5; r <= 16; r++) { const m = v(Li, 'H', r), a = v(Li, 'I', r); if (m && a && a !== '-') payMap[String(m)] = String(a); }
+    const payAcct = S ? String(v(S, 'C', 44) || '') : '';
+    const L = await readTable(book, 'Ledger'), T = await readTable(book, 'Transfers'), I = await readTable(book, 'Income');
+    const ledger = L.rows.filter(o => o.date && typeof o.H === 'number').map(o => ({ d: o.date, a: payMap[o.G] || (typeof o.L === 'string' ? o.L : ''), x: o.H })).filter(o => o.a);
+    const transfers = T.rows.filter(o => o.date && typeof o.E === 'number').map(o => ({ d: o.date, f: o.C || '', t: o.D || '', x: o.E }));
+    const income = I.rows.filter(o => typeof o.F === 'number' && typeof o.G === 'number').map(o => ({ d: serialToISO(o.F), x: o.G }));
+    return { start, accounts, debts, payMap, payAcct, ledger, transfers, income };
+  }
   const blank = v => v == null || (typeof v === 'string' && v.trim() === '');
   // Data rows = rows with a typed (non-formula, non-blank) value in an input column. end = last row with a B formula.
-  function tableRows(grid, ss, input) {
+  function tableRows(grid, ss, input, endCol) {
+    endCol = endCol || 'B';
     const rows = Object.keys(grid).map(Number).filter(r => r >= 5).sort((a, b) => a - b);
     let last = 4, end = 4;
     for (const r of rows) {
       const c = grid[r];
-      if (c.B && c.B.f !== undefined) end = r;
+      if (c[endCol] && c[endCol].f !== undefined) end = r;
       if (input.some(k => isConst(c[k]) && !blank(cellValue(c[k], ss)))) last = r;
     }
     return { last, end };
@@ -381,13 +427,14 @@ const XL = (() => {
   const SHEETS = {
     Ledger: { input: ['A', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'N'], cols: 'ABCDEFGHIJKLMNO'.split(''), aboveDate: true },
     Transfers: { input: ['A', 'C', 'D', 'E', 'F', 'G'], cols: 'ABCDEFG'.split('') },
+    'OT Log': { input: ['A', 'B', 'C', 'D', 'E'], cols: 'ABCDEFGHIJKLMN'.split(''), endCol: 'F' },
     Income: { input: ['A', 'C', 'D', 'F', 'G', 'J', 'K', 'N', 'O', 'P', 'Q', 'R', 'S', 'T', 'U', 'W', 'X'], cols: 'ABCDEFGHIJKLMNOPQRSTUVWX'.split('') },
   };
   async function readTable(book, name) {
     const cfg = SHEETS[name];
     const xml = await book.zip.file(book.sheets[name]).async('string');
     const g = readGrid(xml), ss = book.ss;
-    const { last, end } = tableRows(g, ss, cfg.input);
+    const { last, end } = tableRows(g, ss, cfg.input, cfg.endCol);
     const rows = []; let prev = null;
     for (let r = 5; r <= last; r++) {
       const c = g[r] || {}, o = { row: r };
@@ -448,7 +495,7 @@ const XL = (() => {
     const cfg = SHEETS[name], path = book.sheets[name], ss = book.ss;
     let xml = unshare(await book.zip.file(path).async('string'));
     const g = readGrid(xml);
-    const { last, end } = tableRows(g, ss, cfg.input);
+    const { last, end } = tableRows(g, ss, cfg.input, cfg.endCol);
     const tmplRow = last + 1, tmpl = g[tmplRow] || {}, lastData = g[last] || {};
     if (last + adds.length > end) throw new Error(`${name} has room for ${end - last} more rows, but ${adds.length} are being added.`);
     const out = {};
@@ -495,7 +542,7 @@ const XL = (() => {
         out[row] = cfg.cols.map(col => {
           const s = tmpl[col] ? tmpl[col].s : undefined, fs = fsrc(col);
           let v = vals[col];
-          if (v && typeof v === 'object' && 'v' in v) { if (v.soft && fs) v = undefined; else v = v.v; }
+          if (v && typeof v === 'object' && 'v' in v) { if (v.soft && fs && !blank(v.v)) { const fx = moveCell(fs[0], row, row - fs[1], s); return typeof v.v === 'number' ? fx.replace('</f></c>', `</f><v>${v.v}</v></c>`) : fx.replace(/^<c ([^>]*?)>/, '<c $1 t="str">').replace('</f></c>', `</f><v>${esc(v.v)}</v></c>`); } v = v.v; }
           if (v && typeof v === 'object' && v.date) v = isoToSerial(v.date);
           if (!blank(v)) return valCell(col, row, s, v);
           if (fs) return moveCell(fs[0], row, row - fs[1], s);
@@ -525,6 +572,7 @@ const XL = (() => {
   }
 
   const k2 = n => Math.round(Number(n) * 100);
+  const hm = t => { const [h, m] = String(t || '').split(':').map(Number); return isNaN(h) ? -1 : h * 60 + (m || 0); };
   const low = s => String(s || '').trim().toLowerCase();
   // Plan an export: which entries are new, which are already in the file, and what gets written where.
   async function plan(book, entries, lists) {
@@ -532,13 +580,20 @@ const XL = (() => {
     const bag = {}, take = k => { if (bag[k]) { bag[k]--; return true; } return false; };
     for (const o of L.rows) if (o.date && !blank(o.F)) { const k = `x|${o.date}|${low(o.F)}|${k2(o.H)}`; bag[k] = (bag[k] || 0) + 1; }
     for (const o of T.rows) { const k = `t|${o.date || ''}|${low(o.C)}|${low(o.D)}|${k2(o.E)}`; bag[k] = (bag[k] || 0) + 1; }
-    const res = { exp: [], tr: [], payAdd: [], payUpd: [], already: [], info: { Ledger: L, Transfers: T, Income: I } };
+    const O = book.sheets['OT Log'] ? await readTable(book, 'OT Log') : null;
+    const mins = x => typeof x === 'number' ? Math.round((x % 1) * 1440) : -1;
+    if (O) for (const o of O.rows) if (o.date) { const k = `o|${o.date}|${mins(o.C)}|${mins(o.D)}`; bag[k] = (bag[k] || 0) + 1; }
+    const res = { exp: [], tr: [], payAdd: [], payUpd: [], ot: [], noOt: [], already: [], info: { Ledger: L, Transfers: T, Income: I, 'OT Log': O } };
     const usedInc = new Set();
     const sorted = [...entries].sort((a, b) => a.date < b.date ? -1 : a.date > b.date ? 1 : (a.created || 0) - (b.created || 0));
     for (const e of sorted) {
       const kind = e.kind || 'exp';
       if (kind === 'exp') { if (take(`x|${e.date}|${low(e.desc)}|${k2(e.total)}`)) res.already.push(e); else res.exp.push(e); }
       else if (kind === 'tr') { if (take(`t|${e.date}|${low(e.from)}|${low(e.to)}|${k2(e.total)}`)) res.already.push(e); else res.tr.push(e); }
+      else if (kind === 'ot') {
+        if (!O) { res.noOt.push(e); continue; }
+        if (take(`o|${e.date}|${hm(e.tin)}|${hm(e.tout)}`)) res.already.push(e); else res.ot.push(e);
+      }
       else if (kind === 'pay') {
         const same = I.rows.filter(o => !usedInc.has(o.row) && o.date === e.date && low(o.C) === low(e.source));
         const done = same.find(o => typeof o.G === 'number' && k2(o.G) === k2(e.total));
@@ -562,20 +617,21 @@ const XL = (() => {
     if (p.payAdd.length || p.payUpd.length) out.Income = await writeTable(book, 'Income',
       p.payAdd.map(e => ({ date: e.date, vals: { C: e.source, D: 'Received', F: { date: e.deposited || e.date }, G: Number(e.total), X: e.notes || null } })),
       p.payUpd.map(u => ({ row: u.row, vals: Object.assign({ D: 'Received', F: { date: u.e.deposited || u.e.date }, G: Number(u.e.total) }, u.e.notes && blank(u.was.X) ? { X: u.e.notes } : {}) })));
+    if (p.ot && p.ot.length) out['OT Log'] = await writeTable(book, 'OT Log', p.ot.map(e => ({ date: e.date, vals: { B: e.dayType, C: hm(e.tin) / 1440, D: hm(e.tout) / 1440, E: { date: e.payday } } })), []);
     await finish(book);
     return out;
   }
 
   async function save(book) { return book.zip.generateAsync({ type: 'blob', compression: 'DEFLATE', mimeType: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }); }
 
-  return { open, readLists, readLedger, readTable, plan, exportAll, save, shiftFormula, serialToISO, isoToSerial };
+  return { readDayTypes, readAccounts, open, readLists, readLedger, readTable, plan, exportAll, save, shiftFormula, serialToISO, isoToSerial };
 })();
 
 
 </script>
 <script>
 {
-const DEFAULT_LISTS = {"cats": [], "subs": [], "needs": ["Need", "Want"], "pays": [], "people": [], "parties": [], "purposes": [], "sources": [], "presets": [], "catSubs": {}};
+const DEFAULT_LISTS = {"cats": [], "subs": [], "needs": ["Need", "Want"], "dayTypes": [], "pays": [], "people": [], "parties": [], "purposes": [], "sources": [], "presets": [], "catSubs": {}};
 const $ = id => document.getElementById(id);
 const peso = n => '₱' + Number(n || 0).toLocaleString('en-PH', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const pad = n => String(n).padStart(2, '0');
@@ -598,11 +654,16 @@ let cache = LS.get('xlog.v2.cache', null);
 let outbox = LS.get('xlog.v2.outbox', []);
 let favs = LS.get('xlog.favs', []);
 let snap = LS.get('xlog.snap', null);
+let acc = LS.get('xlog.acc', null);
 if (!cache) cache = {};
 const entries = () => Object.values(cache);
 
 let kind = 'exp', editing = null, filter = 'all';
-const st = { pay: '', need: '', date: today(), purpose: '', src: '', payday: '', dep: today(), catOpen: true };
+const st = { pay: '', need: '', date: today(), purpose: '', src: '', payday: '', dep: today(), catOpen: true, dayType: '', otPay: '' };
+const dayTypes = () => lists.dayTypes && lists.dayTypes.length ? lists.dayTypes : ['Workday OT'];
+// OT worked on the 1st-15th is paid on the 28th; 16th to month end on the 13th of next month
+const otAutoPay = iso => { const d = dt(iso); return d.getDate() <= 15 ? isoOf(new Date(d.getFullYear(), d.getMonth(), 28)) : isoOf(new Date(d.getFullYear(), d.getMonth() + 1, 13)); };
+const otHours = (a, b) => { if (!a || !b) return null; const m = t => { const [h, mi] = t.split(':').map(Number); return h * 60 + mi; }; let x = m(b) - m(a); if (x <= 0) x += 1440; return Math.round(x / 60 * 100) / 100; };
 let book = null, bookName = '', srcBuf = null, pl = null;
 
 function toast(t, undo) {
@@ -628,11 +689,11 @@ const nearestPayday = () => { const t = dt(today()); const c = []; for (let k = 
 function setKind(k) {
   kind = k;
   for (const b of $('kinds').children) b.setAttribute('aria-pressed', b.dataset.k === k ? 'true' : 'false');
-  $('fExp').hidden = k !== 'exp'; $('fTr').hidden = k !== 'tr'; $('fPay').hidden = k !== 'pay';
+  $('fExp').hidden = k !== 'exp'; $('fTr').hidden = k !== 'tr'; $('fPay').hidden = k !== 'pay'; $('fOt').hidden = k !== 'ot'; $('amtBox').hidden = k === 'ot'; $('more').hidden = k === 'ot';
   $('dateRow').hidden = k === 'pay'; $('splitBox').hidden = k !== 'exp';
   $('moreLbl').textContent = k === 'exp' ? 'Split or add a remark' : 'Add a note';
   $('remLbl').textContent = k === 'exp' ? 'Remarks' : 'Notes';
-  $('save').textContent = { exp: 'Save expense', tr: 'Save transfer', pay: 'Save pay' }[k];
+  $('save').textContent = { exp: 'Save expense', tr: 'Save transfer', pay: 'Save pay', ot: 'Save OT' }[k];
   $('err').textContent = '';
   render();
 }
@@ -677,6 +738,14 @@ function renderChips() {
   $('payday').value = st.payday;
   $('cDep').replaceChildren(...[[t, 'Today'], [shift(t, -1), 'Yesterday']].map(([iso, l]) => chip(l, iso === st.dep, () => { st.dep = iso; renderChips(); })));
   $('dep').value = st.dep;
+  if (!dayTypes().includes(st.dayType)) st.dayType = dayTypes()[0];
+  $('cDay').replaceChildren(...dayTypes().map(d => chip(d, d === st.dayType, () => { st.dayType = d; renderChips(); })));
+  const auto = otAutoPay(st.date || t), ad = dt(auto), nextPay = isoOf(ad.getDate() === 13 ? new Date(ad.getFullYear(), ad.getMonth(), 28) : new Date(ad.getFullYear(), ad.getMonth() + 1, 13));
+  const op = st.otPay || auto;
+  $('cOtPay').replaceChildren(...[auto, nextPay].map(iso => chip(short(iso), iso === op, () => { st.otPay = iso === auto ? '' : iso; renderChips(); })));
+  $('otpay').value = op;
+  const h = otHours($('tin').value, $('tout').value);
+  $('otHrs').textContent = h == null ? 'Type both times. Hours and pay are worked out in your workbook.' : `${h.toFixed(2)} hours${h > 12 ? ' (check the times)' : ''}`;
 }
 let favEditing = false;
 function renderFavs() {
@@ -726,12 +795,22 @@ function clearForm(keepCtx) {
   editing = null; $('f').reset();
   st.need = ''; st.purpose = ''; st.catOpen = true;
   if (!keepCtx) { st.pay = ''; st.date = today(); st.src = ''; st.payday = nearestPayday(); st.dep = today(); }
+  st.dayType = dayTypes()[0]; st.otPay = '';
   $('more').open = false; $('err').textContent = '';
   $('newActs').hidden = false; $('editActs').hidden = true;
   for (const b of $('kinds').children) b.disabled = false;
   render();
 }
 function readForm() {
+  if (kind === 'ot') {
+    const date = $('date').value || st.date, tin = $('tin').value, tout = $('tout').value;
+    const e = { kind, date, dayType: st.dayType, tin, tout, payday: $('otpay').value || otAutoPay(date), total: otHours(tin, tout) };
+    if (!e.dayType) return [null, 'Tap the day type.'];
+    if (!tin || !tout) return [null, 'Type the time in and time out.'];
+    if (!e.date) return [null, 'Pick a date.'];
+    if (!e.payday) return [null, 'Pick the pay date.'];
+    return [e, ''];
+  }
   const total = num($('amt').value), rem = $('rem').value.trim();
   if (!total || total <= 0) return [null, 'Type the amount.'];
   if (kind === 'exp') {
@@ -769,19 +848,20 @@ function loadForm(e) {
     $('split').value = e.split || ''; $('share').value = e.share || ''; st.catOpen = false;
     $('more').open = !!(e.split || e.share || e.remarks);
   } else if (kind === 'tr') { st.date = e.date; $('from').value = e.from; $('to').value = e.to; st.purpose = e.purpose || ''; $('more').open = !!e.notes; }
+  else if (kind === 'ot') { st.date = e.date; st.dayType = e.dayType; $('tin').value = e.tin; $('tout').value = e.tout; st.otPay = e.payday === otAutoPay(e.date) ? '' : e.payday; }
   else { st.src = e.source; st.payday = e.date; st.dep = e.deposited; $('more').open = !!e.notes; }
   editing = e.id;
   for (const b of $('kinds').children) b.disabled = true;
   $('newActs').hidden = true; $('editActs').hidden = false; renderChips(); renderCatSum();
   tab('add'); $('scroll').scrollTop = 0;
 }
-const FIELDS = ['kind', 'date', 'desc', 'total', 'pay', 'cat', 'sub', 'need', 'split', 'share', 'remarks', 'from', 'to', 'purpose', 'notes', 'source', 'deposited'];
+const FIELDS = ['kind', 'date', 'desc', 'total', 'pay', 'cat', 'sub', 'need', 'split', 'share', 'remarks', 'from', 'to', 'purpose', 'notes', 'source', 'deposited', 'dayType', 'tin', 'tout', 'payday'];
 function submit() {
   const [e, msg] = readForm(); $('err').textContent = msg; if (!e) return;
   const old = editing ? cache[editing] : null;
   const same = old && FIELDS.every(k => (old[k] ?? '') === (e[k] ?? ''));
   const rec = old ? { ...old, ...e, updated: Date.now(), exported: same ? old.exported || null : null } : { ...e, id: 'e' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), created: Date.now(), exported: null };
-  put(rec); toast(old ? 'Updated' : 'Saved ' + peso(rec.total)); clearForm(!old);
+  put(rec); toast(old ? 'Updated' : 'Saved ' + (kindOf(rec) === 'ot' ? `OT ${rec.total.toFixed(2)} hrs` : peso(rec.total))); clearForm(!old);
 }
 $('save').onclick = submit; $('upd').onclick = submit;
 $('f').onsubmit = ev => { ev.preventDefault(); submit(); };
@@ -799,6 +879,8 @@ $('catEdit').onclick = () => { st.catOpen = true; renderCatSum(); };
 $('date').addEventListener('change', () => { st.date = $('date').value || today(); renderChips(); });
 $('payday').addEventListener('change', () => { st.payday = $('payday').value; renderChips(); });
 $('dep').addEventListener('change', () => { st.dep = $('dep').value; renderChips(); });
+$('tin').addEventListener('input', renderChips); $('tout').addEventListener('input', renderChips);
+$('otpay').addEventListener('change', () => { const v = $('otpay').value; st.otPay = v && v !== otAutoPay(st.date) ? v : ''; renderChips(); });
 $('from').addEventListener('change', renderChips); $('to').addEventListener('change', renderChips);
 $('swap').onclick = () => { const a = $('from').value; $('from').value = $('to').value; $('to').value = a; renderChips(); };
 $('half').onclick = () => { const t = num($('amt').value); if (t) $('share').value = (Math.round(t * 50) / 100).toFixed(2); if (!$('split').value && lists.people[0]) $('split').value = lists.people[0]; };
@@ -827,6 +909,44 @@ function renderBudget(mon, bud) {
     return li;
   }));
   $('budNote').textContent = bud.fromBook ? `Includes ${snap.file} as loaded on ${short(isoOf(new Date(snap.at)))}, plus entries not yet in it. Budgets come from its Lists sheet.` : 'Only entries on this phone so far. Load your workbook on the Export tab to include rows you typed in Excel and your budgets.';
+}
+// ---------- accounts: recounted the same way as the Accounts sheet, from workbook rows + entries not yet in it ----------
+function renderAcc() {
+  if (!acc) { $('accCard').hidden = $('debtCard').hidden = true; $('accTot').textContent = $('debtTot').textContent = '—'; $('accNote').textContent = 'Load your workbook on the Export tab once. After that, balances update here every time you log something.'; return; }
+  const t = today(), inR = (d, from) => d && d >= from && d <= t, r2 = n => Math.round(n * 100) / 100;
+  const app = entries().filter(e => !e.exported);
+  const led = [...acc.ledger.map(x => ({ ...x, app: 0 })), ...app.filter(e => kindOf(e) === 'exp').map(e => ({ d: e.date, a: acc.payMap[e.pay] || '', x: e.total, app: 1 }))];
+  const trs = [...acc.transfers.map(x => ({ ...x, app: 0 })), ...app.filter(e => kindOf(e) === 'tr').map(e => ({ d: e.date, f: e.from, t: e.to, x: e.total, app: 1 }))];
+  const inc = [...acc.income.map(x => ({ ...x, app: 0 })), ...app.filter(e => kindOf(e) === 'pay').map(e => ({ d: e.deposited, x: e.total, app: 1 }))];
+  const sum = (arr, f) => arr.reduce((s, x) => f(x) ? [s[0] + x.x, s[1] + (x.app ? x.x : 0)] : s, [0, 0]);
+  let tot = 0;
+  $('accList').replaceChildren(...acc.accounts.map(a => {
+    const tin = sum(trs, x => x.t === a.name && inR(x.d, acc.start)), tout = sum(trs, x => x.f === a.name && inR(x.d, acc.start));
+    const pin = a.name === acc.payAcct ? sum(inc, x => inR(x.d, acc.start)) : [0, 0], sp = sum(led, x => x.a === a.name && inR(x.d, acc.start));
+    const bal = r2(a.opening + tin[0] + pin[0] - tout[0] - sp[0]), delta = r2(tin[1] + pin[1] - tout[1] - sp[1]); tot += bal;
+    const li = el('li'), row = el('div', 'row'), v = el('span', bal < 0 ? 'neg' : '', peso(bal)); row.append(el('span', '', a.name), v); li.append(row);
+    if (delta) li.append(el('div', 'left', `${delta > 0 ? '+' : '−'}${peso(Math.abs(delta))} from entries not yet in the workbook`));
+    return li;
+  }));
+  let dtot = 0;
+  $('debtList').replaceChildren(...acc.debts.map(dbt => {
+    const ch = dbt.chargesFrom ? sum(led, x => x.a === dbt.name && inR(x.d, dbt.chargesFrom)) : [0, 0];
+    const out = sum(trs, x => x.f === dbt.name && inR(x.d, dbt.paymentsFrom)), paid = sum(trs, x => x.t === dbt.name && inR(x.d, dbt.paymentsFrom));
+    const rem = r2(Math.max(dbt.opening + ch[0] + out[0] - paid[0], 0)), delta = r2(ch[1] + out[1] - paid[1]); dtot += rem;
+    const li = el('li'), row = el('div', 'row'); row.append(el('span', '', dbt.name), el('span', '', rem > 0 ? peso(rem) : 'Paid ✓')); li.append(row);
+    const bits = []; if (delta) bits.push(`${delta > 0 ? '+' : '−'}${peso(Math.abs(delta))} from entries not yet in the workbook`);
+    if (rem > 0 && dbt.due && dbt.due >= t) bits.push('due ' + short(dbt.due));
+    if (bits.length) li.append(el('div', 'left', bits.join(' · ')));
+    return li;
+  }));
+  $('accCard').hidden = !acc.accounts.length; $('debtCard').hidden = !acc.debts.length;
+  $('accTot').textContent = peso(r2(tot)); $('debtTot').textContent = peso(r2(dtot));
+  const n = app.filter(e => kindOf(e) !== 'ot').length;
+  $('accNote').textContent = `Counted like your Accounts sheet: from ${short(acc.start)}, up to today. Uses ${acc.file} (loaded ${short(isoOf(new Date(acc.at)))})${n ? ` plus ${n} ${n === 1 ? 'entry' : 'entries'} not yet in it` : ''}. Entries dated in the future count on their date.`;
+}
+async function takeAcc(b) {
+  try { const a = await XL.readAccounts(b); acc = a ? { ...a, file: bookName, at: Date.now() } : null; } catch (er) { acc = null; }
+  LS.set('xlog.acc', acc);
 }
 function takeSnap(led) {
   const months = {};
@@ -857,13 +977,13 @@ function renderHist() {
       const k = kindOf(e), li = el('li'), btn = el('button');
       btn.type = 'button';
       const top = el('span', 'd');
-      if (k !== 'exp') top.append(el('span', 'k ' + k, k === 'tr' ? 'Transfer' : 'Pay'));
-      top.append(document.createTextNode(k === 'exp' ? e.desc : k === 'tr' ? `${e.from} → ${e.to}` : e.source));
+      if (k !== 'exp') top.append(el('span', 'k ' + k, k === 'tr' ? 'Transfer' : k === 'ot' ? 'OT' : 'Pay'));
+      top.append(document.createTextNode(k === 'exp' ? e.desc : k === 'tr' ? `${e.from} → ${e.to}` : k === 'ot' ? e.dayType : e.source));
       if (waiting.has(e.id)) top.append(el('span', 'tag wait', 'not synced'));
       else if (e.exported) top.append(el('span', 'tag ok', 'in workbook'));
       const meta = k === 'exp' ? [e.cat, e.pay, e.split ? (e.pay === e.split ? 'paid by ' : 'split with ') + e.split : '', e.remarks]
-        : k === 'tr' ? [e.purpose, e.notes] : ['arrived ' + short(e.deposited), e.notes];
-      const am = el('span', 'a' + (k === 'pay' ? ' in' : k === 'tr' ? ' mv' : ''), (k === 'pay' ? '+' : '') + peso(e.total));
+        : k === 'tr' ? [e.purpose, e.notes] : k === 'ot' ? [`${e.tin}–${e.tout}`, 'paid ' + short(e.payday)] : ['arrived ' + short(e.deposited), e.notes];
+      const am = el('span', 'a' + (k === 'pay' ? ' in' : k === 'tr' || k === 'ot' ? ' mv' : ''), k === 'ot' ? `${Number(e.total).toFixed(2)} hrs` : (k === 'pay' ? '+' : '') + peso(e.total));
       btn.append(top, am, el('span', 'm', meta.filter(Boolean).join(' · ') || ' '));
       btn.onclick = () => loadForm(e); li.append(btn); ul.append(li);
     }
@@ -872,16 +992,18 @@ function renderHist() {
   const pend = all.filter(e => !e.exported).length;
   $('pend').textContent = pend + (pend === 1 ? ' entry' : ' entries');
   $('nb').textContent = pend; $('nb').hidden = !pend;
+  renderAcc();
 }
 for (const b of $('filt').children) b.onclick = () => { filter = b.dataset.f; for (const x of $('filt').children) x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); renderHist(); };
 
 function tab(w) {
-  for (const [id, k] of [['tAdd', 'add'], ['tHist', 'hist'], ['tExp', 'exp']]) $(id).setAttribute('aria-selected', w === k ? 'true' : 'false');
-  $('pAdd').hidden = w !== 'add'; $('pHist').hidden = w !== 'hist'; $('pExp').hidden = w !== 'exp'; $('bar').hidden = w !== 'add';
+  for (const [id, k] of [['tAdd', 'add'], ['tHist', 'hist'], ['tAcc', 'acc'], ['tExp', 'exp']]) $(id).setAttribute('aria-selected', w === k ? 'true' : 'false');
+  $('pAdd').hidden = w !== 'add'; $('pHist').hidden = w !== 'hist'; $('pAcc').hidden = w !== 'acc'; $('pExp').hidden = w !== 'exp';
+  if (w === 'acc') renderAcc(); $('bar').hidden = w !== 'add';
   if (w === 'exp' && book) planExport();
   $('scroll').scrollTop = 0;
 }
-$('tAdd').onclick = () => tab('add'); $('tHist').onclick = () => tab('hist'); $('tExp').onclick = () => tab('exp');
+$('tAdd').onclick = () => tab('add'); $('tHist').onclick = () => tab('hist'); $('tExp').onclick = () => tab('exp'); $('tAcc').onclick = () => tab('acc');
 
 // ---------- storage: everything stays on this phone ----------
 let lsOK = true;
@@ -917,7 +1039,7 @@ $('file').onchange = async () => {
     const nh = {}, cs = {};
     for (const it of led.items) if (it.desc && it.cat) { nh[it.desc] = { cat: it.cat, sub: it.sub, need: it.need, pay: it.pay }; if (it.sub) { cs[it.cat] = cs[it.cat] || {}; cs[it.cat][it.sub] = (cs[it.cat][it.sub] || 0) + 1; } }
     nl.catSubs = Object.fromEntries(Object.entries(cs).map(([c, o]) => [c, Object.keys(o).sort((a, b) => o[b] - o[a])]));
-    lists = Object.assign({}, DEFAULT_LISTS, nl); hist = nh; takeSnap(led); renderHist(); LS.set('xlog.lists', lists); LS.set('xlog.hist', hist);
+    nl.dayTypes = await XL.readDayTypes(book); lists = Object.assign({}, DEFAULT_LISTS, nl); hist = nh; takeSnap(led); await takeAcc(book); renderHist(); LS.set('xlog.lists', lists); LS.set('xlog.hist', hist);
         if (!editing) render(); setStatus();
     $('fileInfo').textContent = `${f.name} is ready. Latest Ledger entry: ${led.lastDate ? dayLbl(led.lastDate) : 'none'}. Your dropdowns now match its Lists sheet.`;
     await planExport();
@@ -935,13 +1057,16 @@ async function planExport() {
   sec('Transfers: ' + rows(pl.tr.length), pl.tr.map(e => line(`${short(e.date)} · ${e.from} → ${e.to}`, peso(e.total))));
   sec('Income', [...pl.payUpd.map(u => line(`Fills row ${u.row}: ${short(u.e.date)} ${u.e.source} (now ${u.was.D || 'blank'}) → Received, arrived ${short(u.e.deposited)}`, peso(u.e.total))),
     ...pl.payAdd.map(e => line(`New row: ${short(e.date)} ${e.source}, Received, arrived ${short(e.deposited)}`, peso(e.total)))]);
-  const n = pl.exp.length + pl.tr.length + pl.payAdd.length + pl.payUpd.length;
+  sec('OT Log: ' + rows(pl.ot.length), pl.ot.map(e => line(`${short(e.date)} · ${e.dayType} · ${e.tin}–${e.tout}, paid ${short(e.payday)}`, `${Number(e.total).toFixed(2)} hrs`)));
+  const n = pl.exp.length + pl.tr.length + pl.payAdd.length + pl.payUpd.length + pl.ot.length;
+  const lastO = pl.info['OT Log'] ? pl.info['OT Log'].lastDate : '';
   const lastL = pl.info.Ledger.lastDate, lastT = pl.info.Transfers.lastDate, lastI = pl.info.Income.lastDate;
-  const early = pl.exp.filter(e => lastL && e.date < lastL).length + pl.tr.filter(e => lastT && e.date < lastT).length + pl.payAdd.filter(e => lastI && e.date < lastI).length;
+  const early = pl.exp.filter(e => lastL && e.date < lastL).length + pl.tr.filter(e => lastT && e.date < lastT).length + pl.payAdd.filter(e => lastI && e.date < lastI).length + pl.ot.filter(e => lastO && e.date < lastO).length;
   const notes = [];
   if (!n) notes.push(pl.already.length ? `Everything logged here is already in ${bookName}.` : 'Nothing logged yet.');
   if (n && pl.already.length) notes.push(`${pl.already.length} already in this file, skipped.`);
   if (early) notes.push(`${early === 1 ? '1 row is' : early + ' rows are'} dated before the newest row, so ${early === 1 ? 'it goes' : 'they go'} in date order and later rows move down.`);
+  if (pl.noOt.length) notes.push(`${pl.noOt.length} OT ${pl.noOt.length === 1 ? 'entry' : 'entries'} can't go in: this file has no OT Log sheet.`);
   if (notes.length) box.append(el('p', 'note', notes.join(' ')));
   $('exp').disabled = !n; $('step2').hidden = false;
 }
@@ -964,13 +1089,14 @@ async function doExport(share) {
       try { await navigator.share({ files: [new File([blob], bookName, { type: XLSX_TYPE })], title: bookName }); }
       catch (er) { if (er && er.name === 'AbortError') { $('expInfo').textContent = 'Share cancelled. Nothing changed.'; $('exp').disabled = $('expShare').disabled = false; return; } throw er; }
     } else download(blob, bookName);
-    for (const e of [...p.exp, ...p.tr, ...p.payAdd, ...p.payUpd.map(u => u.e)]) if (cache[e.id]) put({ ...cache[e.id], exported: bookName });
+    for (const e of [...p.exp, ...p.tr, ...p.payAdd, ...p.ot, ...p.payUpd.map(u => u.e)]) if (cache[e.id]) put({ ...cache[e.id], exported: bookName });
     const parts = [];
     if (res.Ledger) parts.push(`Ledger ${res.Ledger.added.length === 1 ? 'row' : 'rows'} ${res.Ledger.added.join(', ')}`);
     if (res.Transfers) parts.push(`Transfers ${res.Transfers.added.length === 1 ? 'row' : 'rows'} ${res.Transfers.added.join(', ')}`);
+    if (res['OT Log']) parts.push(`OT Log ${res['OT Log'].added.length === 1 ? 'row' : 'rows'} ${res['OT Log'].added.join(', ')}`);
     if (res.Income) parts.push('Income ' + [res.Income.added.length ? (res.Income.added.length === 1 ? 'new row ' : 'new rows ') + res.Income.added.join(', ') : '', p.payUpd.length ? 'filled the expected pay' : ''].filter(Boolean).join(' and '));
     $('expInfo').textContent = `${share ? 'Shared' : 'Saved to Downloads:'} ${bookName}: ${parts.join('; ')}. Put it in your EXPENSES folder in place of the old copy. Excel updates every total when it opens it.`;
-    srcBuf = await blob.arrayBuffer(); book = await XL.open(JSZip, srcBuf.slice(0)); takeSnap(await XL.readLedger(book)); renderHist(); await planExport();
+    srcBuf = await blob.arrayBuffer(); book = await XL.open(JSZip, srcBuf.slice(0)); takeSnap(await XL.readLedger(book)); await takeAcc(book); renderHist(); await planExport();
   } catch (er) {
     $('expInfo').textContent = 'Could not save. ' + (er && (er.message || er.name) || '');
     $('exp').disabled = $('expShare').disabled = false;
