@@ -1323,7 +1323,8 @@ async function planExport() {
   if (early) notes.push(`${early === 1 ? '1 row is' : early + ' rows are'} dated before the newest row, so ${early === 1 ? 'it goes' : 'they go'} in date order and later rows move down.`);
   if (pl.noOt.length) notes.push(`${pl.noOt.length} OT ${pl.noOt.length === 1 ? 'entry' : 'entries'} can't go in: this file has no OT Log sheet.`);
   if (notes.length) box.append(el('p', 'note', notes.join(' ')));
-  $('exp').disabled = !n; $('step2').hidden = false;
+  $('exp').disabled = $('expShare').disabled = !n; $('step2').hidden = false;
+  if (prepared && prepared.sig !== exportSig()) { prepared = null; resetShare(); }
 }
 function download(blob, name) {
   const url = URL.createObjectURL(blob), a = document.createElement('a');
@@ -1332,30 +1333,56 @@ function download(blob, name) {
 }
 const XLSX_TYPE = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
 const canShareFiles = () => { try { return !!(navigator.canShare && navigator.canShare({ files: [new File(['x'], 'x.xlsx', { type: XLSX_TYPE })] })); } catch (e) { return false; } };
+// Build the updated workbook. Sharing must start right after a tap (Chrome refuses it once a few seconds have passed),
+// so Share builds first, then asks for one more tap that shares the ready file at once.
+let prepared = null;
+async function buildExport() {
+  const fresh = await XL.open(JSZip, srcBuf.slice(0));
+  const p = await XL.plan(fresh, entries(), lists);
+  const groups = {}; for (const c of Object.values(cells)) (groups[c.sheet] = groups[c.sheet] || []).push({ ref: c.ref, v: c.v });
+  for (const [sh, eds] of Object.entries(groups)) await XL.setCells(fresh, sh, eds);
+  const res = await XL.exportAll(fresh, p, lists);
+  const blob = await XL.save(fresh);
+  return { p, res, groups, blob, sig: exportSig() };
+}
+const exportSig = () => bookName + '|' + entries().filter(e => !e.exported).map(e => e.id + (e.updated || '')).join(',') + '|' + JSON.stringify(cells);
+async function finishExport(b, how) {
+  const { p, res, groups, blob } = b; prepared = null; resetShare();
+  for (const e of [...p.exp, ...p.tr, ...p.payAdd, ...p.ot, ...p.payUpd.map(u => u.e)]) if (cache[e.id]) put({ ...cache[e.id], exported: bookName });
+  const nCells = Object.keys(groups).reduce((t, k) => t + groups[k].length, 0); cells = {}; LS.set('xlog.cells', cells);
+  const parts = [];
+  if (res.Ledger) parts.push(`Ledger ${res.Ledger.added.length === 1 ? 'row' : 'rows'} ${res.Ledger.added.join(', ')}`);
+  if (res.Transfers) parts.push(`Transfers ${res.Transfers.added.length === 1 ? 'row' : 'rows'} ${res.Transfers.added.join(', ')}`);
+  if (nCells) parts.push(`${nCells} other ${nCells === 1 ? 'cell' : 'cells'} updated`);
+  if (res['OT Log']) parts.push(`OT Log ${res['OT Log'].added.length === 1 ? 'row' : 'rows'} ${res['OT Log'].added.join(', ')}`);
+  if (res.Income) parts.push('Income ' + [res.Income.added.length ? (res.Income.added.length === 1 ? 'new row ' : 'new rows ') + res.Income.added.join(', ') : '', p.payUpd.length ? 'filled the expected pay' : ''].filter(Boolean).join(' and '));
+  const where = how === 'share' ? `Shared ${bookName}` : how === 'fallback' ? `Chrome wouldn't share the file, so ${bookName} was saved to Downloads instead. To put it in OneDrive: open the OneDrive app, go to your EXPENSES folder, tap + then Upload, and pick it from Downloads` : `Saved ${bookName} to Downloads`;
+  $('expInfo').textContent = `${where}. ${parts.join('; ')}.${how === 'share' ? ' If you picked OneDrive, save it in your EXPENSES folder in place of the old copy.' : how === 'download' ? ' Put it in your EXPENSES folder in place of the old copy.' : ''} Excel updates every total when it opens it.`;
+  srcBuf = await blob.arrayBuffer(); book = await XL.open(JSZip, srcBuf.slice(0)); takeSnap(await XL.readLedger(book)); await takeAcc(book); await takeForms(book); renderHist(); await planExport();
+}
+function resetShare() { $('expShare').textContent = 'Share to OneDrive or another app'; $('expShare').classList.add('alt'); }
 async function doExport(share) {
   if (!book || !pl) return;
+  // second tap on Share: the file is ready, share it straight away
+  if (share && prepared && prepared.sig === exportSig()) {
+    const b = prepared;
+    try { await navigator.share({ files: [new File([b.blob], bookName, { type: XLSX_TYPE })], title: bookName }); await finishExport(b, 'share'); }
+    catch (er) {
+      if (er && er.name === 'AbortError') { $('expInfo').textContent = 'Share cancelled. Nothing changed. Tap Share now to try again.'; return; }
+      download(b.blob, bookName); await finishExport(b, 'fallback');
+    }
+    return;
+  }
   $('exp').disabled = $('expShare').disabled = true; $('expInfo').textContent = 'Building the workbook…';
   try {
-    const fresh = await XL.open(JSZip, srcBuf.slice(0));
-    const p = await XL.plan(fresh, entries(), lists);
-    const groups = {}; for (const c of Object.values(cells)) (groups[c.sheet] = groups[c.sheet] || []).push({ ref: c.ref, v: c.v });
-    for (const [sh, eds] of Object.entries(groups)) await XL.setCells(fresh, sh, eds);
-    const res = await XL.exportAll(fresh, p, lists);
-    const blob = await XL.save(fresh);
+    const b = await buildExport();
     if (share) {
-      try { await navigator.share({ files: [new File([blob], bookName, { type: XLSX_TYPE })], title: bookName }); }
-      catch (er) { if (er && er.name === 'AbortError') { $('expInfo').textContent = 'Share cancelled. Nothing changed.'; $('exp').disabled = $('expShare').disabled = false; return; } throw er; }
-    } else download(blob, bookName);
-    for (const e of [...p.exp, ...p.tr, ...p.payAdd, ...p.ot, ...p.payUpd.map(u => u.e)]) if (cache[e.id]) put({ ...cache[e.id], exported: bookName });
-    const nCells = Object.keys(groups).reduce((t, k) => t + groups[k].length, 0); cells = {}; LS.set('xlog.cells', cells);
-    const parts = [];
-    if (res.Ledger) parts.push(`Ledger ${res.Ledger.added.length === 1 ? 'row' : 'rows'} ${res.Ledger.added.join(', ')}`);
-    if (res.Transfers) parts.push(`Transfers ${res.Transfers.added.length === 1 ? 'row' : 'rows'} ${res.Transfers.added.join(', ')}`);
-    if (nCells) parts.push(`${nCells} other ${nCells === 1 ? 'cell' : 'cells'} updated`);
-    if (res['OT Log']) parts.push(`OT Log ${res['OT Log'].added.length === 1 ? 'row' : 'rows'} ${res['OT Log'].added.join(', ')}`);
-    if (res.Income) parts.push('Income ' + [res.Income.added.length ? (res.Income.added.length === 1 ? 'new row ' : 'new rows ') + res.Income.added.join(', ') : '', p.payUpd.length ? 'filled the expected pay' : ''].filter(Boolean).join(' and '));
-    $('expInfo').textContent = `${share ? 'Shared' : 'Saved to Downloads:'} ${bookName}: ${parts.join('; ')}. Put it in your EXPENSES folder in place of the old copy. Excel updates every total when it opens it.`;
-    srcBuf = await blob.arrayBuffer(); book = await XL.open(JSZip, srcBuf.slice(0)); takeSnap(await XL.readLedger(book)); await takeAcc(book); await takeForms(book); renderHist(); await planExport();
+      prepared = b; $('exp').disabled = $('expShare').disabled = false;
+      $('expShare').textContent = 'Share now'; $('expShare').classList.remove('alt');
+      $('expInfo').textContent = 'The updated workbook is ready. Tap Share now, then pick OneDrive.';
+      return;
+    }
+    download(b.blob, bookName); await finishExport(b, 'download');
   } catch (er) {
     $('expInfo').textContent = 'Could not save. ' + (er && (er.message || er.name) || '');
     $('exp').disabled = $('expShare').disabled = false;
