@@ -61,7 +61,8 @@ details[open] summary::after{content:"−"}
 .btn:disabled{opacity:.45}
 .err{color:var(--err);font-size:14px;min-height:20px;margin-top:10px}
 nav.tabs{background:var(--panel);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
-nav.tabs>div{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr)}
+nav.tabs>div{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr)}
+nav.tabs button{font-size:14px!important;padding:0 2px}
 nav.tabs button{background:none;border:0;color:var(--mute);min-height:64px;font-weight:600;font-size:15px;cursor:pointer;position:relative}
 nav.tabs button[aria-selected=true]{color:var(--sky)}
 nav.tabs button[aria-selected=true]::before{content:"";position:absolute;top:0;left:25%;right:25%;height:3px;border-radius:0 0 3px 3px;background:var(--sky)}
@@ -105,6 +106,18 @@ li>button:focus-visible{outline:2px solid var(--sky)}
 .bud .meter i{display:block;height:100%;background:var(--sky);border-radius:3px}
 .bud .over i{background:var(--err)}.bud .over .left{color:var(--err)}
 .neg{color:var(--err)!important}
+.ed summary{min-height:auto;padding:10px 0;display:block;color:var(--ink);font-weight:400}
+.ed summary::after{content:none}
+.ed{margin:0;border-top:0;border-bottom:1px solid var(--line)}
+.ed .row{display:flex;justify-content:space-between;gap:10px}
+.ed .row span:last-child{flex:none;font-variant-numeric:tabular-nums}
+.ed .sub{color:var(--mute);font-style:italic;font-size:13px}
+.ed .body{padding:4px 0 14px;display:grid;gap:8px}
+.ed .body label{font-size:13px;color:var(--mute);display:grid;gap:4px}
+.ed .acts{display:grid;grid-template-columns:2fr 1fr;gap:8px}
+.ed .btn{min-height:44px;font-size:15px}
+.pend{color:var(--amber);font-style:italic;font-size:12px;margin-left:6px}
+.add{background:none;border:1px dashed var(--line);color:var(--sky);border-radius:12px;min-height:44px;width:100%;margin-top:10px;font-weight:600;cursor:pointer}
 .bud .left{color:var(--amber);font-style:italic;font-size:13px;margin-top:3px}
 .bud .row span:last-child{color:var(--mute);font-style:italic}
 .stats{background:var(--tot)!important}
@@ -214,7 +227,17 @@ input,select{background:var(--deep)!important}
   <div class="card stats"><div><span class="note">In your accounts</span><div class="big" id="accTot">₱0.00</div></div><div style="text-align:right"><span class="note">Debt left</span><div class="big" id="debtTot">₱0.00</div></div></div>
   <div class="card" id="accCard"><h3>Accounts</h3><ul class="bud" id="accList"></ul></div>
   <div class="card" id="debtCard"><h3>Cards and loans</h3><ul class="bud" id="debtList"></ul></div>
+  <div class="card" id="bankCard" hidden><h3>Check against your bank</h3><p class="note">Type what your bank or e-wallet app shows. The difference updates as you log.</p><div id="bankList"></div></div>
+  <div class="card" id="stmtCard" hidden><h3>Card statement check</h3><p class="note">Type the statement date and ending balance from each card or loan statement.</p><div id="stmtList"></div></div>
   <p class="note" id="accNote" style="margin:12px 4px 0"></p>
+</section>
+
+<section id="pPlan" hidden>
+  <div class="card" id="noForms"><p class="note" style="margin:0">Load your workbook on the Export tab to see your bills, payoff plan and checks here.</p></div>
+  <div class="card" id="billCard" hidden><h3>Bills</h3><div id="billList"></div><button class="add" type="button" id="billAdd">+ Add a bill</button></div>
+  <div class="card" id="dueCard" hidden><h3>Card and loan due dates</h3><div id="dueList"></div></div>
+  <div class="card" id="planCard" hidden><h3>Payoff plan</h3><div id="planList"></div><button class="add" type="button" id="planAdd">+ Add a plan item</button></div>
+  <div class="card" id="chkCard" hidden><h3>Checks to review</h3><p class="note" id="chkNote"></p><div id="chkList"></div></div>
 </section>
 
 <section id="pExp" hidden>
@@ -256,6 +279,7 @@ input,select{background:var(--deep)!important}
   <button role="tab" id="tAdd" aria-selected="true">Add</button>
   <button role="tab" id="tHist" aria-selected="false">History</button>
   <button role="tab" id="tAcc" aria-selected="false">Accounts</button>
+  <button role="tab" id="tPlan" aria-selected="false">Plan</button>
   <button role="tab" id="tExp" aria-selected="false">Export<span class="badge" id="nb" hidden>0</span></button>
 </div></nav><div class="toast" id="toast" role="status"></div></footer>
 
@@ -410,6 +434,67 @@ const XL = (() => {
     const transfers = T.rows.filter(o => o.date && typeof o.E === 'number').map(o => ({ d: o.date, f: o.C || '', t: o.D || '', x: o.E }));
     const income = I.rows.filter(o => typeof o.F === 'number' && typeof o.G === 'number').map(o => ({ d: serialToISO(o.F), x: o.G }));
     return { start, accounts, debts, payMap, payAcct, ledger, transfers, income };
+  }
+  // Set typed (non-formula) cells in place, keeping each cell's style. Refuses to overwrite a formula.
+  // edits: [{ref:'H17', v: number | string | {date:'YYYY-MM-DD'} | null}]
+  async function setCells(book, sheet, edits) {
+    const path = book.sheets[sheet]; if (!path) throw new Error(`This file has no ${sheet} sheet.`);
+    let xml = await book.zip.file(path).async('string');
+    const CELL = /<c r="([A-Z]+)(\d+)"((?:\s+[\w:]+="[^"]*")*)\s*(?:\/>|>([\s\S]*?)<\/c>)/g;
+    const byRow = {};
+    for (const e of edits) { const m = /^([A-Z]+)(\d+)$/.exec(e.ref); if (!m) throw new Error('Bad cell ' + e.ref); (byRow[+m[2]] = byRow[+m[2]] || []).push({ col: m[1], v: e.v }); }
+    const styleAbove = (col, r) => {
+      for (let k = r - 1; k >= Math.max(1, r - 30); k--) {
+        const rm = new RegExp(`<row r="${k}"[^>]*?>([\\s\\S]*?)</row>`).exec(xml); if (!rm) continue;
+        const cm = new RegExp(`<c r="${col}${k}"((?:\\s+[\\w:]+="[^"]*")*)`).exec(rm[1]); if (cm) { const s = / s="(\d+)"/.exec(cm[1]); if (s) return s[1]; }
+      }
+      return undefined;
+    };
+    for (const [r, list] of Object.entries(byRow)) {
+      const rm = new RegExp(`<row r="${r}"([^>]*?)(/>|>([\\s\\S]*?)</row>)`).exec(xml);
+      if (!rm) throw new Error(`${sheet} row ${r} isn't in this file.`);
+      const cells = [...(rm[3] || '').matchAll(CELL)].map(m => ({ col: m[1], xml: m[0], attrs: m[3], inner: m[4] || '' }));
+      for (const e of list) {
+        const i = cells.findIndex(c => c.col === e.col), cur = cells[i];
+        if (cur && /<f[ >\/]/.test(cur.inner)) throw new Error(`${sheet} ${e.col}${r} has a formula, so the app won't overwrite it.`);
+        const s = cur ? (/ s="(\d+)"/.exec(cur.attrs) || [])[1] : styleAbove(e.col, +r);
+        let v = e.v; if (v && typeof v === 'object' && v.date) v = isoToSerial(v.date);
+        const x = blank(v) ? cellXml(e.col, r, s) : valCell(e.col, r, s, v);
+        if (cur) cells[i] = { col: e.col, xml: x }; else cells.push({ col: e.col, xml: x });
+      }
+      cells.sort((a, b) => colNum(a.col) - colNum(b.col));
+      const attrs = rm[1].replace(/\s+spans="[^"]*"/, '');
+      xml = xml.replace(rm[0], `<row r="${r}"${attrs}>${cells.map(c => c.xml).join('')}</row>`);
+    }
+    book.zip.file(path, xml);
+  }
+  // The typed cells on Accounts, Checks, Bills and Payoff plan that the app can show and change.
+  async function readForms(book) {
+    const g = {}; for (const n of ['Accounts', 'Checks', 'Bills', 'Payoff plan']) g[n] = await readSheetGrid(book, n);
+    const cell = (n, col, r) => ((g[n] || {})[r] || {})[col];
+    const val = (n, col, r) => { const x = cellValue(cell(n, col, r), book.ss); return typeof x === 'string' ? x.trim() : x; };
+    const isF = (n, col, r) => { const c = cell(n, col, r); return !!(c && c.f !== undefined); };
+    const iso = x => typeof x === 'number' ? serialToISO(x) : null;
+    const out = { bank: [], debts: [], stmt: [], bills: [], plan: [], checks: [] };
+    if (g.Accounts) {
+      for (let r = 16; r <= 25; r++) { const n = val('Accounts', 'B', r); if (n) out.bank.push({ row: r, name: String(n), h: typeof val('Accounts', 'H', r) === 'number' ? val('Accounts', 'H', r) : null }); }
+      for (let r = 31; r <= 34; r++) { const n = val('Accounts', 'B', r); if (n) out.debts.push({ row: r, name: String(n), due: iso(val('Accounts', 'E', r)), monthly: val('Accounts', 'F', r), rate: val('Accounts', 'G', r), notes: val('Accounts', 'J', r) || '' }); }
+    }
+    if (g.Checks) {
+      for (let r = 32; r <= 35; r++) { const n = val('Checks', 'A', r); if (n) out.stmt.push({ row: r, name: String(n), date: iso(val('Checks', 'B', r)), bal: typeof val('Checks', 'C', r) === 'number' ? val('Checks', 'C', r) : null }); }
+      for (let r = 5; r <= 27; r++) { const a = val('Checks', 'A', r), b = val('Checks', 'B', r); if (a && isF('Checks', 'B', r)) out.checks.push({ row: r, label: String(a), count: typeof b === 'number' ? b : null, status: String(val('Checks', 'D', r) || ''), reviewed: typeof val('Checks', 'E', r) === 'number' ? val('Checks', 'E', r) : (val('Checks', 'E', r) ? Number(val('Checks', 'E', r)) || null : null) }); }
+    }
+    if (g.Bills) for (let r = 17; r <= 31; r++) {
+      const o = { row: r }; for (const c of 'BCDEFL') { o[c] = val('Bills', c, r); o['f' + c] = isF('Bills', c, r); }
+      o.status = val('Bills', 'J', r) || ''; o.next = iso(val('Bills', 'K', r)); out.bills.push(o);
+    }
+    if (g['Payoff plan']) for (let r = 5; r <= 300; r++) {
+      const o = { row: r }; let any = false; for (const c of 'ABCDE') { o[c] = val('Payoff plan', c, r); o['f' + c] = isF('Payoff plan', c, r); if (!blank(o[c]) || o['f' + c]) any = true; }
+      if (typeof o.D === 'number') o.D = serialToISO(o.D);
+      if (any) out.plan.push(o);
+    }
+    out.hasPlan = !!g['Payoff plan']; out.hasBills = !!g.Bills; out.hasChecks = !!g.Checks;
+    return out;
   }
   const blank = v => v == null || (typeof v === 'string' && v.trim() === '');
   // Data rows = rows with a typed (non-formula, non-blank) value in an input column. end = last row with a B formula.
@@ -624,7 +709,7 @@ const XL = (() => {
 
   async function save(book) { return book.zip.generateAsync({ type: 'blob', compression: 'DEFLATE', mimeType: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }); }
 
-  return { readDayTypes, readAccounts, open, readLists, readLedger, readTable, plan, exportAll, save, shiftFormula, serialToISO, isoToSerial };
+  return { setCells, readForms, readDayTypes, readAccounts, open, readLists, readLedger, readTable, plan, exportAll, save, shiftFormula, serialToISO, isoToSerial };
 })();
 
 
@@ -647,6 +732,7 @@ const kindOf = e => e.kind || 'exp';
 const mine = e => kindOf(e) === 'exp' ? e.total - (e.share || 0) : 0;
 const el = (tag, cls, text) => { const x = document.createElement(tag); if (cls) x.className = cls; if (text != null) x.textContent = text; return x; };
 const idOf = o => o.e ? o.e.id : o.id;
+const blank = v => v == null || (typeof v === 'string' && v.trim() === '');
 
 let lists = Object.assign({}, DEFAULT_LISTS, LS.get('xlog.lists', {}));
 let hist = LS.get('xlog.hist', {});
@@ -655,6 +741,8 @@ let outbox = LS.get('xlog.v2.outbox', []);
 let favs = LS.get('xlog.favs', []);
 let snap = LS.get('xlog.snap', null);
 let acc = LS.get('xlog.acc', null);
+let forms = LS.get('xlog.forms', null);
+let cells = LS.get('xlog.cells', {});
 if (!cache) cache = {};
 const entries = () => Object.values(cache);
 
@@ -919,11 +1007,11 @@ function renderAcc() {
   const trs = [...acc.transfers.map(x => ({ ...x, app: 0 })), ...app.filter(e => kindOf(e) === 'tr').map(e => ({ d: e.date, f: e.from, t: e.to, x: e.total, app: 1 }))];
   const inc = [...acc.income.map(x => ({ ...x, app: 0 })), ...app.filter(e => kindOf(e) === 'pay').map(e => ({ d: e.deposited, x: e.total, app: 1 }))];
   const sum = (arr, f) => arr.reduce((s, x) => f(x) ? [s[0] + x.x, s[1] + (x.app ? x.x : 0)] : s, [0, 0]);
-  let tot = 0;
+  let tot = 0; const balOf = {};
   $('accList').replaceChildren(...acc.accounts.map(a => {
     const tin = sum(trs, x => x.t === a.name && inR(x.d, acc.start)), tout = sum(trs, x => x.f === a.name && inR(x.d, acc.start));
     const pin = a.name === acc.payAcct ? sum(inc, x => inR(x.d, acc.start)) : [0, 0], sp = sum(led, x => x.a === a.name && inR(x.d, acc.start));
-    const bal = r2(a.opening + tin[0] + pin[0] - tout[0] - sp[0]), delta = r2(tin[1] + pin[1] - tout[1] - sp[1]); tot += bal;
+    const bal = r2(a.opening + tin[0] + pin[0] - tout[0] - sp[0]), delta = r2(tin[1] + pin[1] - tout[1] - sp[1]); tot += bal; balOf[a.name] = bal;
     const li = el('li'), row = el('div', 'row'), v = el('span', bal < 0 ? 'neg' : '', peso(bal)); row.append(el('span', '', a.name), v); li.append(row);
     if (delta) li.append(el('div', 'left', `${delta > 0 ? '+' : '−'}${peso(Math.abs(delta))} from entries not yet in the workbook`));
     return li;
@@ -940,9 +1028,158 @@ function renderAcc() {
     return li;
   }));
   $('accCard').hidden = !acc.accounts.length; $('debtCard').hidden = !acc.debts.length;
+  renderBank(balOf); renderStmt(led, trs);
   $('accTot').textContent = peso(r2(tot)); $('debtTot').textContent = peso(r2(dtot));
   const n = app.filter(e => kindOf(e) !== 'ot').length;
   $('accNote').textContent = `Counted like your Accounts sheet: from ${short(acc.start)}, up to today. Uses ${acc.file} (loaded ${short(isoOf(new Date(acc.at)))})${n ? ` plus ${n} ${n === 1 ? 'entry' : 'entries'} not yet in it` : ''}. Entries dated in the future count on their date.`;
+}
+// ---------- typed cells on Accounts / Checks / Bills / Payoff plan: saved here, written on export ----------
+const cellKey = (sheet, ref) => sheet + '!' + ref;
+function cv(sheet, ref, wbv) { const k = cellKey(sheet, ref); return k in cells ? cells[k].v : wbv; }
+const isPend = (sheet, ref) => cellKey(sheet, ref) in cells;
+function setCell(sheet, ref, v, label, wbv) {
+  const k = cellKey(sheet, ref), same = (a, b) => (a && a.date ? a.date : a ?? '') === (b && b.date ? b.date : b ?? '');
+  if (same(v, wbv)) delete cells[k]; else cells[k] = { sheet, ref, v, label, at: Date.now() };
+  LS.set('xlog.cells', cells); refresh();
+}
+const showV = (v, label) => v == null || v === '' ? 'blank' : v.date ? short(v.date) : typeof v === 'number' ? (/amount|balance|payment/i.test(label || '') ? peso(v) : String(v)) : String(v);
+function field(label, input) { const l = el('label'); l.append(document.createTextNode(label), input); return l; }
+function inp(type, value, ph) { const x = el('input'); x.type = type; if (type === 'number') { x.inputMode = 'decimal'; x.step = 'any'; } x.value = value ?? ''; if (ph) x.placeholder = ph; return x; }
+function sel(options, value) { const x = el('select'); opts(x, [{ items: options.map(o => Array.isArray(o) ? o : [o, o]) }]); x.value = value ?? ''; if (x.selectedIndex < 0 && value) { const o = document.createElement('option'); o.value = o.textContent = value; x.append(o); x.value = value; } return x; }
+function editor(top, sub, pending, build, onSave, onRemove) {
+  const d = el('details', 'ed'), sm = el('summary'), row = el('div', 'row');
+  const t = el('span', '', top[0]); if (pending) t.append(el('span', 'pend', 'not in workbook yet'));
+  row.append(t, el('span', '', top[1] || '')); sm.append(row); if (sub) sm.append(el('div', 'sub', sub));
+  const body = el('div', 'body'), get = build(body), acts = el('div', 'acts'), sv = el('button', 'btn', 'Save'); sv.type = 'button';
+  sv.onclick = () => { const msg = onSave(get()); if (msg) { toast(msg); return; } d.open = false; toast('Saved. It goes into the workbook on your next export.'); };
+  acts.append(sv);
+  if (onRemove) { const rm = el('button', 'btn alt', 'Remove'); rm.type = 'button'; rm.onclick = () => { if (rm.dataset.sure !== '1') { rm.dataset.sure = '1'; rm.textContent = 'Sure?'; setTimeout(() => { rm.dataset.sure = ''; rm.textContent = 'Remove'; }, 3000); return; } onRemove(); d.open = false; }; acts.append(rm); }
+  body.append(acts); d.append(sm, body); return d;
+}
+const numOrNull = v => { const n = num(v); return n == null ? null : n; };
+function renderBank(balOf) {
+  const rows = forms && forms.bank || [];
+  $('bankCard').hidden = !rows.length || !acc; if (!rows.length || !acc) return;
+  $('bankList').replaceChildren(...rows.map(b => {
+    const ref = 'H' + b.row, h = cv('Accounts', ref, b.h), app = balOf[b.name];
+    const diff = h == null || app == null ? null : Math.round((h - app) * 100) / 100;
+    const sub = h == null ? 'Not checked yet' : diff === 0 ? 'Matches the sheet ✓' : `Bank ${diff > 0 ? 'has ' + peso(diff) + ' more' : 'has ' + peso(-diff) + ' less'} than the sheet: something is missing or extra`;
+    return editor([b.name, h == null ? '' : peso(h)], sub, isPend('Accounts', ref), body => { const x = inp('number', h ?? '', 'Balance in your bank app'); body.append(field('Bank / app balance', x)); return () => x.value; },
+      v => { const n = v.trim() === '' ? null : numOrNull(v); if (v.trim() !== '' && n == null) return 'Type a number.'; setCell('Accounts', ref, n, `${b.name} bank balance (Accounts ${ref})`, b.h); });
+  }));
+}
+function renderStmt(led, trs) {
+  const rows = forms && forms.stmt || [];
+  $('stmtCard').hidden = !rows.length || !acc; if (!rows.length || !acc) return;
+  $('stmtList').replaceChildren(...rows.map(s => {
+    const d = cv('Checks', 'B' + s.row, s.date ? { date: s.date } : null), b = cv('Checks', 'C' + s.row, s.bal), date = d && d.date;
+    const dbt = acc.debts.find(x => x.name === s.name);
+    let sub = 'No statement typed';
+    if (date && dbt) {
+      const inR = (x, from) => x && x >= from && x <= date, sm = (arr, f) => arr.reduce((t, x) => f(x) ? t + x.x : t, 0);
+      const sheet = Math.round((dbt.opening + (dbt.chargesFrom ? sm(led, x => x.a === s.name && inR(x.d, dbt.chargesFrom)) : 0) + sm(trs, x => x.f === s.name && inR(x.d, dbt.paymentsFrom)) - sm(trs, x => x.t === s.name && inR(x.d, dbt.paymentsFrom))) * 100) / 100;
+      const diff = b == null ? null : Math.round((sheet - b) * 100) / 100;
+      sub = `Sheet on ${short(date)}: ${peso(sheet)}` + (diff == null ? '' : diff === 0 ? ' · matches ✓' : ` · differs by ${peso(Math.abs(diff))}: check charges not yet posted or missing entries`);
+    }
+    const pend = isPend('Checks', 'B' + s.row) || isPend('Checks', 'C' + s.row);
+    return editor([s.name, b == null ? '' : peso(b)], sub, pend, body => { const x = inp('date', date || ''), y = inp('number', b ?? '', 'Ending balance'); body.append(field('Statement date', x), field('Statement balance', y)); return () => [x.value, y.value]; },
+      ([dv, bv]) => { const n = bv.trim() === '' ? null : numOrNull(bv); if (bv.trim() !== '' && n == null) return 'Type a number.';
+        setCell('Checks', 'B' + s.row, dv ? { date: dv } : null, `${s.name} statement date (Checks B${s.row})`, s.date ? { date: s.date } : null);
+        setCell('Checks', 'C' + s.row, n, `${s.name} statement balance (Checks C${s.row})`, s.bal); });
+  }));
+}
+function renderPlan() {
+  const f = forms; $('noForms').hidden = !!f; $('billCard').hidden = !(f && f.hasBills); $('planCard').hidden = !(f && f.hasPlan); $('dueCard').hidden = !(f && f.debts.length); $('chkCard').hidden = !(f && f.checks.length);
+  if (!f) return;
+  const parties = lists.parties.length ? lists.parties : [];
+  // bills
+  const bv = (b, c) => cv('Bills', c + b.row, b[c]);
+  const used = f.bills.filter(b => !blank(bv(b, 'B')));
+  $('billList').replaceChildren(...used.map(b => {
+    const pend = [...'BCDEFL'].some(c => isPend('Bills', c + b.row)), amt = bv(b, 'C');
+    const sub = [`due day ${bv(b, 'D') ?? '?'}`, bv(b, 'E') ? 'from ' + bv(b, 'E') : '', b.status && !pend ? b.status : ''].filter(Boolean).join(' · ');
+    return editor([String(bv(b, 'B')), typeof amt === 'number' ? peso(amt) : ''], sub, pend, body => billForm(body, b, bv, parties),
+      v => saveBill(b, v), () => { for (const c of 'BCDEFL') if (!b['f' + c]) setCell('Bills', c + b.row, null, `Bills ${c}${b.row} cleared`, b[c]); toast('Removed. It clears from the workbook on your next export.'); });
+  }));
+  $('billAdd').hidden = !f.bills.some(b => blank(bv(b, 'B')));
+  // due dates
+  $('dueList').replaceChildren(...f.debts.map(d => {
+    const due = cv('Accounts', 'E' + d.row, d.due ? { date: d.due } : null), mo = cv('Accounts', 'F' + d.row, d.monthly);
+    const pend = isPend('Accounts', 'E' + d.row) || isPend('Accounts', 'F' + d.row);
+    return editor([d.name, typeof mo === 'number' && mo ? peso(mo) + '/mo' : ''], due && due.date ? 'next due ' + short(due.date) : 'no due date', pend,
+      body => { const x = inp('date', due && due.date || ''), y = inp('number', mo ?? '', 'Monthly payment'); body.append(field('Next due date', x), field('Monthly payment', y)); return () => [x.value, y.value]; },
+      ([dv, mv]) => { const n = mv.trim() === '' ? null : numOrNull(mv); if (mv.trim() !== '' && n == null) return 'Type a number.';
+        setCell('Accounts', 'E' + d.row, dv ? { date: dv } : null, `${d.name} due date (Accounts E${d.row})`, d.due ? { date: d.due } : null);
+        setCell('Accounts', 'F' + d.row, n, `${d.name} monthly payment (Accounts F${d.row})`, d.monthly); });
+  }));
+  // payoff plan
+  const pv = (o, c) => { const w = o[c]; return cv('Payoff plan', c + o.row, c === 'D' && w ? { date: w } : w); };
+  const eff = (o, c) => { const v = pv(o, c); return v && typeof v === 'object' ? v.date : v; };
+  const extra = Object.values(cells).filter(c => c.sheet === 'Payoff plan' && !blank(c.v)).map(c => +c.ref.replace(/^[A-Z]+/, '')).filter(r => !f.plan.some(o => o.row === r));
+  const items = [...f.plan, ...[...new Set(extra)].map(r => ({ row: r, A: null, B: null, C: null, D: null, E: null }))].sort((a, b) => a.row - b.row).filter(o => [...'ABCDE'].some(c => !blank(eff(o, c))));
+  $('planList').replaceChildren(...items.map(o => {
+    const pend = [...'ABCDE'].some(c => isPend('Payoff plan', c + o.row)), d = pv(o, 'D'), amt = pv(o, 'C');
+    return editor([String(pv(o, 'A') || '(no name)'), typeof amt === 'number' ? (pv(o, 'B') === 'Money in' ? '+' : '−') + peso(amt) : ''], [d && d.date ? short(d.date) : 'no date', pv(o, 'E') ? 'toward ' + pv(o, 'E') : ''].filter(Boolean).join(' · '), pend,
+      body => planForm(body, o, pv), v => savePlan(o, v), () => { for (const c of 'ABCDE') if (!o['f' + c]) setCell('Payoff plan', c + o.row, null, `Payoff plan ${c}${o.row} cleared`, o[c] && c === 'D' ? { date: o[c] } : o[c]); toast('Removed. It clears from the workbook on your next export.'); });
+  }));
+  // checks
+  $('chkNote').textContent = `Counts are as of ${forms.file} when it was last saved in Excel. Mark a flag as reviewed once you've looked at it.`;
+  $('chkList').replaceChildren(...f.checks.filter(c => c.count).map(c => {
+    const rv = cv('Checks', 'E' + c.row, c.reviewed), ok = rv != null && rv === c.count;
+    return editor([c.label, String(c.count)], ok ? '✓ Reviewed' : c.status, isPend('Checks', 'E' + c.row),
+      body => { const x = inp('number', rv ?? c.count, 'Count you checked'); body.append(field('Reviewed count', x)); return () => x.value; },
+      v => { const n = v.trim() === '' ? null : numOrNull(v); if (v.trim() !== '' && n == null) return 'Type a number.'; setCell('Checks', 'E' + c.row, n, `Checks row ${c.row} reviewed count (E${c.row})`, c.reviewed); });
+  }));
+}
+function billForm(body, b, bv, parties) {
+  const name = inp('text', bv(b, 'B') ?? ''), amt = inp('number', typeof bv(b, 'C') === 'number' ? bv(b, 'C') : ''), day = inp('number', bv(b, 'D') ?? ''), from = sel([['—', ''], ...parties], bv(b, 'E') || ''), match = inp('text', bv(b, 'F') ?? '', 'Transfers To name or Ledger description'), note = inp('text', bv(b, 'L') ?? '');
+  if (b.fC) { amt.disabled = true; amt.value = typeof b.C === 'number' ? b.C : ''; } if (b.fD) { day.disabled = true; }
+  body.append(field('Bill', name), field(b.fC ? 'Amount (worked out in the workbook)' : 'Amount', amt), field(b.fD ? 'Due day (worked out in the workbook)' : 'Due day (1-31)', day), field('Pays from', from), field('Match', match), field('Notes', note));
+  return () => ({ B: name.value.trim(), C: amt.value, D: day.value, E: from.value, F: match.value.trim(), L: note.value.trim() });
+}
+function saveBill(b, v) {
+  if (!v.B) return 'Type the bill name.';
+  const c = b.fC ? null : (v.C.trim() === '' ? null : numOrNull(v.C)), d = b.fD ? null : (v.D.trim() === '' ? null : numOrNull(v.D));
+  if (!b.fC && v.C.trim() !== '' && c == null) return 'Type the amount as a number.';
+  if (!b.fD && d != null && (d < 1 || d > 31 || d % 1)) return 'Due day is a whole number from 1 to 31.';
+  const lbl = `Bills row ${b.row} (${v.B})`;
+  setCell('Bills', 'B' + b.row, v.B, lbl + ' name', b.B);
+  if (!b.fC) setCell('Bills', 'C' + b.row, c, lbl + ' amount', b.C);
+  if (!b.fD) setCell('Bills', 'D' + b.row, d, lbl + ' due day', b.D);
+  setCell('Bills', 'E' + b.row, v.E || null, lbl + ' pays from', b.E);
+  setCell('Bills', 'F' + b.row, v.F || null, lbl + ' match', b.F);
+  setCell('Bills', 'L' + b.row, v.L || null, lbl + ' notes', b.L);
+}
+function planForm(body, o, pv) {
+  const d = pv(o, 'D'), name = inp('text', pv(o, 'A') ?? ''), io = sel([['Money out', 'Money out'], ['Money in', 'Money in']], pv(o, 'B') || 'Money out'), amt = inp('number', typeof pv(o, 'C') === 'number' ? pv(o, 'C') : ''), date = inp('date', d && d.date || ''), to = sel([['—', ''], ...(acc ? acc.debts.map(x => x.name) : [])], pv(o, 'E') || '');
+  if (o.fC) amt.disabled = true;
+  body.append(field('Item', name), field('Money in or out', io), field(o.fC ? 'Amount (worked out in the workbook)' : 'Amount', amt), field('Expected date', date), field('Pay toward', to));
+  return () => ({ A: name.value.trim(), B: io.value, C: amt.value, D: date.value, E: to.value });
+}
+function savePlan(o, v) {
+  if (!v.A) return 'Type the item.';
+  const c = o.fC ? null : (v.C.trim() === '' ? null : numOrNull(v.C)); if (!o.fC && v.C.trim() !== '' && c == null) return 'Type the amount as a number.';
+  const lbl = `Payoff plan row ${o.row} (${v.A})`;
+  setCell('Payoff plan', 'A' + o.row, v.A, lbl + ' item', o.A); setCell('Payoff plan', 'B' + o.row, v.B, lbl + ' in/out', o.B);
+  if (!o.fC) setCell('Payoff plan', 'C' + o.row, c, lbl + ' amount', o.C);
+  setCell('Payoff plan', 'D' + o.row, v.D ? { date: v.D } : null, lbl + ' date', o.D ? { date: o.D } : null);
+  setCell('Payoff plan', 'E' + o.row, v.E || null, lbl + ' pay toward', o.E);
+}
+$('billAdd').onclick = () => {
+  const bv = (b, c) => cv('Bills', c + b.row, b[c]), b = forms.bills.find(x => blank(bv(x, 'B'))); if (!b) return;
+  const card = $('billList'), d = editor(['New bill', ''], 'Fill in and save', false, body => billForm(body, b, bv, lists.parties), v => saveBill(b, v)); d.open = true; card.append(d);
+};
+$('planAdd').onclick = () => {
+  const eff = (o, c) => { const v = cv('Payoff plan', c + o.row, o[c]); return v && typeof v === 'object' ? v.date : v; };
+  const usedRows = forms.plan.filter(o => [...'ABCDE'].some(c => !blank(eff(o, c)) || o['f' + c])).map(o => o.row);
+  for (const c of Object.values(cells)) if (c.sheet === 'Payoff plan' && !blank(c.v)) usedRows.push(+c.ref.replace(/^[A-Z]+/, ''));
+  const r = Math.max(4, ...usedRows) + 1; if (r > 300) { toast('The payoff plan is full (rows 5-300).'); return; }
+  const o = forms.plan.find(x => x.row === r) || { row: r, A: null, B: null, C: null, D: null, E: null };
+  const d = editor(['New plan item', ''], `Goes in row ${r}`, false, body => planForm(body, o, (x, c) => cv('Payoff plan', c + x.row, x[c])), v => savePlan(o, v)); d.open = true; $('planList').append(d);
+};
+async function takeForms(b) {
+  try { const fm = await XL.readForms(b); forms = { ...fm, file: bookName, at: Date.now() }; } catch (er) { forms = null; }
+  LS.set('xlog.forms', forms);
 }
 async function takeAcc(b) {
   try { const a = await XL.readAccounts(b); acc = a ? { ...a, file: bookName, at: Date.now() } : null; } catch (er) { acc = null; }
@@ -989,7 +1226,7 @@ function renderHist() {
     }
     box.append(h, ul);
   }
-  const pend = all.filter(e => !e.exported).length;
+  const pend = all.filter(e => !e.exported).length + Object.keys(cells).length;
   $('pend').textContent = pend + (pend === 1 ? ' entry' : ' entries');
   $('nb').textContent = pend; $('nb').hidden = !pend;
   renderAcc();
@@ -997,13 +1234,13 @@ function renderHist() {
 for (const b of $('filt').children) b.onclick = () => { filter = b.dataset.f; for (const x of $('filt').children) x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); renderHist(); };
 
 function tab(w) {
-  for (const [id, k] of [['tAdd', 'add'], ['tHist', 'hist'], ['tAcc', 'acc'], ['tExp', 'exp']]) $(id).setAttribute('aria-selected', w === k ? 'true' : 'false');
-  $('pAdd').hidden = w !== 'add'; $('pHist').hidden = w !== 'hist'; $('pAcc').hidden = w !== 'acc'; $('pExp').hidden = w !== 'exp';
-  if (w === 'acc') renderAcc(); $('bar').hidden = w !== 'add';
+  for (const [id, k] of [['tAdd', 'add'], ['tHist', 'hist'], ['tAcc', 'acc'], ['tPlan', 'plan'], ['tExp', 'exp']]) $(id).setAttribute('aria-selected', w === k ? 'true' : 'false');
+  $('pAdd').hidden = w !== 'add'; $('pHist').hidden = w !== 'hist'; $('pAcc').hidden = w !== 'acc'; $('pPlan').hidden = w !== 'plan'; $('pExp').hidden = w !== 'exp';
+  if (w === 'acc') renderAcc(); if (w === 'plan') renderPlan(); $('bar').hidden = w !== 'add';
   if (w === 'exp' && book) planExport();
   $('scroll').scrollTop = 0;
 }
-$('tAdd').onclick = () => tab('add'); $('tHist').onclick = () => tab('hist'); $('tExp').onclick = () => tab('exp'); $('tAcc').onclick = () => tab('acc');
+$('tAdd').onclick = () => tab('add'); $('tHist').onclick = () => tab('hist'); $('tExp').onclick = () => tab('exp'); $('tAcc').onclick = () => tab('acc'); $('tPlan').onclick = () => tab('plan');
 
 // ---------- storage: everything stays on this phone ----------
 let lsOK = true;
@@ -1011,7 +1248,7 @@ try { localStorage.setItem('xlog.t', '1'); localStorage.removeItem('xlog.t'); } 
 function persist() { LS.set('xlog.v2.cache', cache); }
 function put(e) { cache[e.id] = e; persist(); refresh(); }
 function drop(id) { delete cache[id]; persist(); refresh(); }
-function refresh() { renderHist(); if (!editing && !$('pAdd').hidden && !(document.activeElement && document.activeElement.closest && document.activeElement.closest('form'))) renderChips(); setStatus(); }
+function refresh() { renderHist(); if (!$('pPlan').hidden) renderPlan(); if (!editing && !$('pAdd').hidden && !(document.activeElement && document.activeElement.closest && document.activeElement.closest('form'))) renderChips(); setStatus(); }
 function setStatus() {
   const d = $('dot'), lb = LS.get('xlog.lastBackup', null);
   if (!lsOK) { d.className = 'dot wait'; $('sync').textContent = 'This browser isn’t keeping data. Install the app or turn off private browsing.'; return; }
@@ -1039,12 +1276,28 @@ $('file').onchange = async () => {
     const nh = {}, cs = {};
     for (const it of led.items) if (it.desc && it.cat) { nh[it.desc] = { cat: it.cat, sub: it.sub, need: it.need, pay: it.pay }; if (it.sub) { cs[it.cat] = cs[it.cat] || {}; cs[it.cat][it.sub] = (cs[it.cat][it.sub] || 0) + 1; } }
     nl.catSubs = Object.fromEntries(Object.entries(cs).map(([c, o]) => [c, Object.keys(o).sort((a, b) => o[b] - o[a])]));
-    nl.dayTypes = await XL.readDayTypes(book); lists = Object.assign({}, DEFAULT_LISTS, nl); hist = nh; takeSnap(led); await takeAcc(book); renderHist(); LS.set('xlog.lists', lists); LS.set('xlog.hist', hist);
+    nl.dayTypes = await XL.readDayTypes(book); lists = Object.assign({}, DEFAULT_LISTS, nl); hist = nh; takeSnap(led); await takeAcc(book); await takeForms(book); renderHist(); LS.set('xlog.lists', lists); LS.set('xlog.hist', hist);
         if (!editing) render(); setStatus();
     $('fileInfo').textContent = `${f.name} is ready. Latest Ledger entry: ${led.lastDate ? dayLbl(led.lastDate) : 'none'}. Your dropdowns now match its Lists sheet.`;
     await planExport();
   } catch (er) { book = null; $('fileInfo').textContent = 'That file could not be read. ' + (er && er.message || ''); }
 };
+// pending cell edits checked against the file: unchanged ones are dropped, the rest are listed with their current value
+function cellPlan() {
+  const todo = [], f = forms || {};
+  const wbOf = c => {
+    const m = /^([A-Z]+)(\d+)$/.exec(c.ref), col = m[1], r = +m[2];
+    if (c.sheet === 'Accounts' && col === 'H') return ((f.bank || []).find(x => x.row === r) || {}).h;
+    if (c.sheet === 'Accounts') { const d = (f.debts || []).find(x => x.row === r) || {}; return col === 'E' ? (d.due ? { date: d.due } : null) : d.monthly; }
+    if (c.sheet === 'Checks' && col === 'E') return ((f.checks || []).find(x => x.row === r) || {}).reviewed;
+    if (c.sheet === 'Checks') { const s = (f.stmt || []).find(x => x.row === r) || {}; return col === 'B' ? (s.date ? { date: s.date } : null) : s.bal; }
+    if (c.sheet === 'Bills') return ((f.bills || []).find(x => x.row === r) || {})[col];
+    if (c.sheet === 'Payoff plan') { const o = (f.plan || []).find(x => x.row === r) || {}; return col === 'D' && o.D ? { date: o.D } : o[col]; }
+    return undefined;
+  };
+  for (const c of Object.values(cells)) { const was = wbOf(c); todo.push({ ...c, was: was ?? null }); }
+  return { todo };
+}
 async function planExport() {
   if (!book) return;
   try { pl = await XL.plan(book, entries(), lists); } catch (er) { $('fileInfo').textContent = 'Could not check the file. ' + (er && er.message || ''); return; }
@@ -1058,7 +1311,9 @@ async function planExport() {
   sec('Income', [...pl.payUpd.map(u => line(`Fills row ${u.row}: ${short(u.e.date)} ${u.e.source} (now ${u.was.D || 'blank'}) → Received, arrived ${short(u.e.deposited)}`, peso(u.e.total))),
     ...pl.payAdd.map(e => line(`New row: ${short(e.date)} ${e.source}, Received, arrived ${short(e.deposited)}`, peso(e.total)))]);
   sec('OT Log: ' + rows(pl.ot.length), pl.ot.map(e => line(`${short(e.date)} · ${e.dayType} · ${e.tin}–${e.tout}, paid ${short(e.payday)}`, `${Number(e.total).toFixed(2)} hrs`)));
-  const n = pl.exp.length + pl.tr.length + pl.payAdd.length + pl.payUpd.length + pl.ot.length;
+  const cl = cellPlan();
+  sec('Other cells: ' + cl.todo.length, cl.todo.map(c => line(c.label, `${showV(c.was, c.label)} → ${showV(c.v, c.label)}`)));
+  const n = pl.exp.length + pl.tr.length + pl.payAdd.length + pl.payUpd.length + pl.ot.length + cl.todo.length;
   const lastO = pl.info['OT Log'] ? pl.info['OT Log'].lastDate : '';
   const lastL = pl.info.Ledger.lastDate, lastT = pl.info.Transfers.lastDate, lastI = pl.info.Income.lastDate;
   const early = pl.exp.filter(e => lastL && e.date < lastL).length + pl.tr.filter(e => lastT && e.date < lastT).length + pl.payAdd.filter(e => lastI && e.date < lastI).length + pl.ot.filter(e => lastO && e.date < lastO).length;
@@ -1083,6 +1338,8 @@ async function doExport(share) {
   try {
     const fresh = await XL.open(JSZip, srcBuf.slice(0));
     const p = await XL.plan(fresh, entries(), lists);
+    const groups = {}; for (const c of Object.values(cells)) (groups[c.sheet] = groups[c.sheet] || []).push({ ref: c.ref, v: c.v });
+    for (const [sh, eds] of Object.entries(groups)) await XL.setCells(fresh, sh, eds);
     const res = await XL.exportAll(fresh, p, lists);
     const blob = await XL.save(fresh);
     if (share) {
@@ -1090,13 +1347,15 @@ async function doExport(share) {
       catch (er) { if (er && er.name === 'AbortError') { $('expInfo').textContent = 'Share cancelled. Nothing changed.'; $('exp').disabled = $('expShare').disabled = false; return; } throw er; }
     } else download(blob, bookName);
     for (const e of [...p.exp, ...p.tr, ...p.payAdd, ...p.ot, ...p.payUpd.map(u => u.e)]) if (cache[e.id]) put({ ...cache[e.id], exported: bookName });
+    const nCells = Object.keys(groups).reduce((t, k) => t + groups[k].length, 0); cells = {}; LS.set('xlog.cells', cells);
     const parts = [];
     if (res.Ledger) parts.push(`Ledger ${res.Ledger.added.length === 1 ? 'row' : 'rows'} ${res.Ledger.added.join(', ')}`);
     if (res.Transfers) parts.push(`Transfers ${res.Transfers.added.length === 1 ? 'row' : 'rows'} ${res.Transfers.added.join(', ')}`);
+    if (nCells) parts.push(`${nCells} other ${nCells === 1 ? 'cell' : 'cells'} updated`);
     if (res['OT Log']) parts.push(`OT Log ${res['OT Log'].added.length === 1 ? 'row' : 'rows'} ${res['OT Log'].added.join(', ')}`);
     if (res.Income) parts.push('Income ' + [res.Income.added.length ? (res.Income.added.length === 1 ? 'new row ' : 'new rows ') + res.Income.added.join(', ') : '', p.payUpd.length ? 'filled the expected pay' : ''].filter(Boolean).join(' and '));
     $('expInfo').textContent = `${share ? 'Shared' : 'Saved to Downloads:'} ${bookName}: ${parts.join('; ')}. Put it in your EXPENSES folder in place of the old copy. Excel updates every total when it opens it.`;
-    srcBuf = await blob.arrayBuffer(); book = await XL.open(JSZip, srcBuf.slice(0)); takeSnap(await XL.readLedger(book)); await takeAcc(book); renderHist(); await planExport();
+    srcBuf = await blob.arrayBuffer(); book = await XL.open(JSZip, srcBuf.slice(0)); takeSnap(await XL.readLedger(book)); await takeAcc(book); await takeForms(book); renderHist(); await planExport();
   } catch (er) {
     $('expInfo').textContent = 'Could not save. ' + (er && (er.message || er.name) || '');
     $('exp').disabled = $('expShare').disabled = false;
@@ -1107,7 +1366,7 @@ $('expShare').onclick = () => doExport(true);
 $('expShare').hidden = !canShareFiles();
 $('goSetup').onclick = () => tab('exp');
 $('bak').onclick = () => {
-  const data = { app: 'expense-log', version: 1, saved: new Date().toISOString(), entries: entries(), lists, hist, favs };
+  const data = { app: 'expense-log', version: 1, saved: new Date().toISOString(), entries: entries(), lists, hist, favs, cells };
   download(new Blob([JSON.stringify(data)], { type: 'application/json' }), `expense-log-backup-${today()}.json`);
   LS.set('xlog.lastBackup', today()); LS.set('xlog.lastBackupAt', Date.now()); setStatus(); $('bakInfo').textContent = `Saved expense-log-backup-${today()}.json to Downloads (${entries().length} entries).`;
 };
@@ -1121,6 +1380,7 @@ $('restore').onchange = async () => {
     if (d.lists && d.lists.cats && d.lists.cats.length && !lists.cats.length) { lists = Object.assign({}, DEFAULT_LISTS, d.lists); LS.set('xlog.lists', lists); }
     if (d.hist && !Object.keys(hist).length) { hist = d.hist; LS.set('xlog.hist', hist); }
     if (Array.isArray(d.favs) && !favs.length) { favs = d.favs; LS.set('xlog.favs', favs); }
+    if (d.cells && typeof d.cells === 'object' && !Object.keys(cells).length) { cells = d.cells; LS.set('xlog.cells', cells); }
     persist(); render(); refresh();
     $('bakInfo').textContent = `Restored ${added} ${added === 1 ? 'entry' : 'entries'}${kept ? `; ${kept} were already here` : ''}.`;
   } catch (er) { $('bakInfo').textContent = 'Could not restore. ' + (er && er.message || ''); }
