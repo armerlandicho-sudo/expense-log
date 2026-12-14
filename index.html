@@ -393,6 +393,50 @@ nav.tabs button.alert .ic::after{content:"";position:absolute;top:1px;right:-5px
 .swdel{position:absolute;inset:0;display:flex;align-items:center;padding-left:var(--s5);background:#5A2326;color:#fff;font-weight:600;font-size:17px;opacity:0}
 #list li.sw .swdel{opacity:1}
 #list li.arm .swdel{background:var(--err)}
+/* search */
+.search{display:flex;align-items:center;gap:var(--s2);background:#2A2A2A;border-radius:10px;padding:0 var(--s3);margin:var(--s1) 0 var(--s3);min-height:40px}
+.search svg{flex:none;width:18px;height:18px;fill:none;stroke:var(--mute);stroke-width:2;stroke-linecap:round}
+.search input{border:0!important;background:none!important;min-height:40px;padding:0;font-size:17px}
+.search input:focus{outline:0}.search:focus-within{outline:2px solid var(--sky)}
+/* amount operators */
+.ops{display:flex;align-items:center;gap:var(--s2);margin-top:var(--s2)}
+.ops button{flex:none;width:52px;min-height:44px;border:0;border-radius:10px;background:#2A2A2A;color:var(--ink);font-size:22px;font-weight:500;cursor:pointer}
+.ops button:active{background:#3A3A3A}
+.ops span{margin-left:auto;font-size:17px;font-weight:600;color:var(--mute);font-variant-numeric:tabular-nums}
+/* swipe left = log again */
+.swdup{position:absolute;inset:0;display:flex;align-items:center;justify-content:flex-end;padding-right:var(--s5);background:#1C2C48;color:#fff;font-weight:600;font-size:17px;opacity:0}
+#list li.swl .swdup{opacity:1}#list li.swl .swdel{opacity:0}
+#list li.swr .swdup{opacity:0}
+#list li.swl.arm .swdup{background:var(--sky);color:#141414}
+/* where it went */
+.nw{display:flex;height:12px;border-radius:6px;overflow:hidden;gap:2px;margin-top:var(--s1)}
+.nw i{display:block;min-width:4px}.nw .n{background:var(--sky)}.nw .w{background:var(--amber)}.nw .u{background:#3A3A3A}
+.nwl{display:flex;flex-wrap:wrap;gap:var(--s1) var(--s4);margin:var(--s2) 0 var(--s3);font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}
+.nwl span::before{content:"";display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:6px;vertical-align:0}
+.nwl .n::before{background:var(--sky)}.nwl .w::before{background:var(--amber)}.nwl .u::before{background:#3A3A3A}
+.nwl b{color:var(--ink);font-weight:600}
+.brk li{padding:var(--s2) 0;border-top:.5px solid var(--line)}
+.brk .row{display:flex;justify-content:space-between;gap:var(--s3);font-size:15px}
+.brk .row span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.brk .v{flex:none;color:var(--mute);font-variant-numeric:tabular-nums}
+.brk .meter{height:4px;border-radius:2px;background:#141414;margin-top:6px;overflow:hidden}
+.brk .meter i{display:block;height:100%;border-radius:2px;background:var(--sky)}
+/* lock screen */
+.lock{position:fixed;inset:0;z-index:20;background:var(--bg);display:flex;flex-direction:column;justify-content:space-between;padding:calc(48px + env(safe-area-inset-top)) var(--s6) calc(var(--s6) + env(safe-area-inset-bottom))}
+.lk{text-align:center}
+.lk svg{width:36px;height:36px;fill:none;stroke:var(--sky);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.lk h2{display:block;margin:var(--s3) 0 var(--s1);font-size:22px;font-weight:600;color:var(--ink);text-transform:none;letter-spacing:0}
+.lk p{min-height:22px;margin:0 0 var(--s4);color:var(--err);font-size:15px}
+.pins{display:flex;justify-content:center;gap:18px}
+.pins i{width:14px;height:14px;border-radius:50%;border:1.5px solid var(--ink)}
+.pins i.on{background:var(--ink)}
+.pins.shake{animation:shake .35s}
+@keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.pad{display:grid;grid-template-columns:repeat(3,76px);justify-content:center;gap:16px 28px;margin-bottom:var(--s4)}
+.pad button{width:76px;height:76px;border-radius:50%;border:0;background:#2E2E2E;color:var(--ink);font-size:30px;font-weight:400;cursor:pointer}
+.pad button:active{background:#4A4A4A}
+.pad button.txt{background:none;font-size:17px;color:var(--sky)}
+.pad #lockDel{font-size:26px;color:var(--ink)}
 [hidden]{display:none!important}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -412,6 +456,7 @@ nav.tabs button.alert .ic::after{content:"";position:absolute;top:1px;right:-5px
   </div>
   <form id="f" autocomplete="off" novalidate>
     <div class="amt" id="amtBox"><span>₱</span><input id="amt" inputmode="decimal" placeholder="0.00" aria-label="Amount"></div>
+    <div class="ops" id="ops" hidden><button type="button" data-op="+">+</button><button type="button" data-op="-">−</button><button type="button" data-op="*">×</button><button type="button" data-op="/">÷</button><span id="amtEq"></span></div>
 
     <div id="fExp">
       <div id="favBox" hidden><div class="lbl"><span id="favLbl">Favourites</span><button type="button" id="favEdit">Edit</button></div><div class="chips" id="cFav"></div></div>
@@ -476,6 +521,7 @@ nav.tabs button.alert .ic::after{content:"";position:absolute;top:1px;right:-5px
 </section>
 
 <section id="pHist" hidden>
+  <label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input type="search" id="q" placeholder="Search description, category, amount" enterkeyhint="search" aria-label="Search entries" autocomplete="off"></label>
   <div class="chips mstrip" id="hStrip" role="group" aria-label="Month"></div>
   <div class="chips filt" id="filt" role="group" aria-label="Show">
     <button type="button" class="chip" data-f="all" aria-pressed="true">All</button>
@@ -495,6 +541,7 @@ nav.tabs button.alert .ic::after{content:"";position:absolute;top:1px;right:-5px
     </div>
   <div class="tiles three"><div class="tile"><span class="tl" id="s1L">Today</span><b class="tv" id="tToday">₱0.00</b></div><div class="tile"><span class="tl" id="s2L">This week</span><b class="tv" id="sWeek">₱0.00</b></div><div class="tile"><span class="tl">Per day</span><b class="tv" id="sAvg">₱0.00</b></div></div>
   <div class="card"><h3>Day by day</h3><div class="chart" id="chart" role="img"></div><div class="axis" id="axis"></div><p class="legend" id="legend"></p></div>
+  <div class="card" id="brkCard" hidden><h3>Where it went</h3><div class="nw" id="nwBar"></div><div class="nwl" id="nwLeg"></div><ul class="brk" id="brk"></ul></div>
   <div class="card dayc" id="dayCard" hidden><div class="dhead"><button type="button" class="step" id="dPrev" aria-label="Previous day">‹</button><div class="dmid"><b id="dLbl"></b><span id="dTot"></span></div><button type="button" class="step" id="dNext" aria-label="Next day">›</button></div><ul id="dItems"></ul></div>
   <div class="menu"><div class="mlist"><button type="button" class="mrow" data-go="bud"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v9l6.5 6"/></svg></span><span class="mt">Budget by category<small data-subt="bud"></small></span><span class="chev" aria-hidden="true">›</span></button></div></div><div class="card days"><h3>Each day</h3><div id="dayList"></div><p class="note" id="sumNote" style="margin:12px 0 0"></p></div><div class="card" id="budCard" data-sub="bud" hidden><h3 id="budT">Budget this month</h3><ul class="bud" id="bud"></ul><button class="more" type="button" id="budMore" hidden></button><p class="note" id="budNote" style="margin:10px 0 0"></p></div>
 </section>
@@ -533,7 +580,7 @@ nav.tabs button.alert .ic::after{content:"";position:absolute;top:1px;right:-5px
     <button class="btn alt" id="expShare" type="button" style="margin-top:8px" hidden>Share to OneDrive or another app</button>
     <p class="note" id="expInfo" style="margin:10px 0 0"></p>
   </div>
-  <div class="menu"><h4>Keep your data safe</h4><div class="mlist"><button type="button" class="mrow" data-go="bak"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></span><span class="mt">Backup and restore<small data-subt="bak"></small></span><span class="chev" aria-hidden="true">›</span></button><button type="button" class="mrow" data-go="tidy"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg></span><span class="mt">Tidy up<small data-subt="tidy"></small></span><span class="chev" aria-hidden="true">›</span></button></div></div>
+  <div class="menu"><h4>Keep your data safe</h4><div class="mlist"><button type="button" class="mrow" data-go="bak"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></span><span class="mt">Backup and restore<small data-subt="bak"></small></span><span class="chev" aria-hidden="true">›</span></button><button type="button" class="mrow" data-go="tidy"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg></span><span class="mt">Tidy up<small data-subt="tidy"></small></span><span class="chev" aria-hidden="true">›</span></button><button type="button" class="mrow" data-go="lock"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="mt">App lock<small data-subt="lock"></small></span><span class="chev" aria-hidden="true">›</span></button></div></div>
   <div class="card" id="bakCard" data-sub="bak">
     <h3>Backup</h3>
     <p class="note">Your entries live only on this phone. Save a backup now and then (it's a small .json file), for example into OneDrive.</p>
@@ -547,9 +594,20 @@ nav.tabs button.alert .ic::after{content:"";position:absolute;top:1px;right:-5px
     <button class="btn alt" id="clean" type="button">Clear exported entries</button>
     <p class="note" id="cleanInfo" style="margin:10px 0 0"></p>
   </div>
-  <p class="ver">Expense log v2.1.1 · works offline</p>
+  <div class="card" id="lockCard" data-sub="lock">
+    <h3>App lock</h3>
+    <p class="note" id="lockInfo"></p>
+    <button class="btn alt" type="button" id="lockSet">Set a PIN</button>
+    <button class="btn alt" type="button" id="lockOff" style="margin-top:8px" hidden>Turn off app lock</button>
+    <p class="note" style="margin:12px 0 0">The PIN keeps others from opening the app on your phone. It doesn't encrypt your entries. If you forget it, you'd have to clear this site's data in Chrome and restore your latest backup, so keep backups.</p>
+  </div>
+  <p class="ver">Expense log v2.2.0 · works offline</p>
 </section>
 </main></div>
+<div class="lock" id="lock" hidden role="dialog" aria-modal="true" aria-labelledby="lockT">
+  <div class="lk"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><h2 id="lockT">Enter your PIN</h2><p id="lockMsg"></p><div class="pins" id="pins"><i></i><i></i><i></i><i></i></div></div>
+  <div class="pad" id="pad"><button type="button">1</button><button type="button">2</button><button type="button">3</button><button type="button">4</button><button type="button">5</button><button type="button">6</button><button type="button">7</button><button type="button">8</button><button type="button">9</button><button type="button" id="lockCancel" class="txt">Cancel</button><button type="button">0</button><button type="button" id="lockDel" class="txt" aria-label="Delete">⌫</button></div>
+</div>
 
 <footer><div class="bar" id="bar">
   <div id="newActs"><button class="btn" id="save" type="button">Save expense</button></div>
@@ -1006,6 +1064,16 @@ const shift = (iso, k) => { const [y, m, d] = iso.split('-').map(Number); return
 const dt = iso => { const [y, m, d] = iso.split('-').map(Number); return new Date(y, m - 1, d); };
 const short = iso => iso ? dt(iso).toLocaleDateString('en-PH', { day: 'numeric', month: 'short' }) : '';
 const dayLbl = iso => { const t = today(); const w = iso === t ? 'Today' : iso === shift(t, -1) ? 'Yesterday' : iso === shift(t, 1) ? 'Tomorrow' : dt(iso).toLocaleDateString('en-PH', { weekday: 'short' }); return `${w} · ${short(iso)}`; };
+const amtVal = v => {
+  const t = String(v || '').replace(/,/g, '').replace(/×|x/gi, '*').replace(/÷/g, '/').replace(/−/g, '-').replace(/\s/g, '');
+  if (!/[-+*/]/.test(t.slice(1))) return num(t);
+  if (!/^[-+]?[0-9.]+([-+*/][0-9.]+)*$/.test(t)) return null;
+  const toks = t.match(/[-+]?[0-9.]+|[-+*/]/g); // left-to-right with × ÷ first
+  const nums = [], ops = []; let i = 0; nums.push(parseFloat(toks[i++]));
+  while (i < toks.length) { let op = toks[i], n; if (/^[-+][0-9.]/.test(op)) { n = parseFloat(op); op = '+'; i++; } else { n = parseFloat(toks[i + 1]); i += 2; }
+    if (isNaN(n)) return null; if (op === '*') nums.push(nums.pop() * n); else if (op === '/') { if (!n) return null; nums.push(nums.pop() / n); } else nums.push(op === '-' ? -n : n); }
+  const r = nums.reduce((a, b) => a + b, 0); return isFinite(r) ? Math.round(r * 100) / 100 : null;
+};
 const num = v => { const n = parseFloat(String(v).replace(/,/g, '').replace(/[^0-9.]/g, '')); return isNaN(n) ? null : Math.round(n * 100) / 100; };
 const LS = { get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
 const kindOf = e => e.kind || 'exp';
@@ -1034,6 +1102,7 @@ const otAutoPay = iso => { const d = dt(iso); return d.getDate() <= 15 ? isoOf(n
 const otHours = (a, b) => { if (!a || !b) return null; const m = t => { const [h, mi] = t.split(':').map(Number); return h * 60 + mi; }; let x = m(b) - m(a); if (x <= 0) x += 1440; return Math.round(x / 60 * 100) / 100; };
 let book = null, bookName = '', srcBuf = null, pl = null;
 
+const buzz = ms => { try { if (navigator.vibrate) navigator.vibrate(ms || 12); } catch (e) { } };
 function toast(t, undo) {
   const x = $('toast'); x.replaceChildren(document.createTextNode(t));
   if (undo) { const b = el('button', '', 'Undo'); b.type = 'button'; b.onclick = () => { x.classList.remove('on', 'act'); undo(); }; x.append(b); }
@@ -1126,7 +1195,7 @@ function favTap(f) {
   if (favEditing) { favs = favs.filter(x => x.id !== f.id); LS.set('xlog.favs', favs); renderFavs(); toast('Removed ' + f.desc); return; }
   if (editing) { toast('Finish editing first'); return; }
   const rec = { kind: 'exp', date: st.date || today(), desc: f.desc, total: f.total, pay: f.pay, cat: f.cat, sub: f.sub, need: f.need, split: f.split || '', share: f.share || null, remarks: '', id: 'e' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), created: Date.now(), exported: null };
-  put(rec); toast(`Saved ${f.desc} ${peso(f.total)}`, () => { drop(rec.id); toast('Removed'); });
+  put(rec); buzz(12); toast(`Saved ${f.desc} ${peso(f.total)}`, () => { drop(rec.id); toast('Removed'); });
 }
 $('favEdit').onclick = () => { favEditing = !favEditing; renderFavs(); };
 $('favAdd').onclick = () => {
@@ -1179,7 +1248,7 @@ function readForm() {
     if (!e.payday) return [null, 'Pick the pay date.'];
     return [e, ''];
   }
-  const total = num($('amt').value), rem = $('rem').value.trim();
+  const total = amtVal($('amt').value), rem = $('rem').value.trim();
   if (!total || total <= 0) return [null, 'Type the amount.'];
   if (kind === 'exp') {
     const share = num($('share').value);
@@ -1229,7 +1298,7 @@ function submit() {
   const old = editing ? cache[editing] : null;
   const same = old && FIELDS.every(k => (old[k] ?? '') === (e[k] ?? ''));
   const rec = old ? { ...old, ...e, updated: Date.now(), exported: same ? old.exported || null : null } : { ...e, id: 'e' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), created: Date.now(), exported: null };
-  put(rec); toast(old ? 'Updated' : 'Saved ' + (kindOf(rec) === 'ot' ? `OT ${rec.total.toFixed(2)} hrs` : peso(rec.total))); clearForm(!old);
+  put(rec); buzz(12); toast(old ? 'Updated' : 'Saved ' + (kindOf(rec) === 'ot' ? `OT ${rec.total.toFixed(2)} hrs` : peso(rec.total))); clearForm(!old);
   if (old) endEdit();
 }
 $('save').onclick = submit; $('upd').onclick = submit;
@@ -1237,7 +1306,7 @@ $('f').onsubmit = ev => { ev.preventDefault(); submit(); };
 $('del').onclick = () => {
   const b = $('del');
   if (b.dataset.sure !== '1') { b.dataset.sure = '1'; b.textContent = 'Sure?'; setTimeout(() => { b.dataset.sure = ''; b.textContent = 'Delete'; }, 3000); return; }
-  b.dataset.sure = ''; b.textContent = 'Delete'; const id = editing; clearForm(); drop(id); toast('Deleted'); endEdit();
+  b.dataset.sure = ''; b.textContent = 'Delete'; const id = editing; clearForm(); drop(id); buzz(15); toast('Deleted'); endEdit();
 };
 $('cancel').onclick = () => { clearForm(); endEdit(); };
 function endEdit() { closeTop('edit'); tab(editFrom); }
@@ -1253,7 +1322,7 @@ $('tin').addEventListener('input', renderChips); $('tout').addEventListener('inp
 $('otpay').addEventListener('change', () => { const v = $('otpay').value; st.otPay = v && v !== otAutoPay(st.date) ? v : ''; renderChips(); });
 $('from').addEventListener('change', renderChips); $('to').addEventListener('change', renderChips);
 $('swap').onclick = () => { const a = $('from').value; $('from').value = $('to').value; $('to').value = a; renderChips(); };
-$('half').onclick = () => { const t = num($('amt').value); if (t) $('share').value = (Math.round(t * 50) / 100).toFixed(2); if (!$('split').value && lists.people[0]) $('split').value = lists.people[0]; };
+$('half').onclick = () => { const t = amtVal($('amt').value); if (t) $('share').value = (Math.round(t * 50) / 100).toFixed(2); if (!$('split').value && lists.people[0]) $('split').value = lists.people[0]; };
 
 // ---------- history ----------
 // This month's spending per category: workbook rows (as of the last time it was loaded) + entries not yet in it.
@@ -1347,7 +1416,22 @@ function renderSum() {
   $('dayList').replaceChildren(...(rows.length ? rows : [el('p', 'empty', 'No days yet in this month.')]));
   $('sumNote').textContent = snap && snap.items ? `Includes ${snap.file} as loaded on ${short(isoOf(new Date(snap.at)))}, plus entries not yet in it. Amounts are your share.`
     : snap ? 'Load your workbook again on Export to see rows you typed in Excel here day by day.' : 'Only entries on this phone so far. Load your workbook on Export to include rows you typed in Excel.';
+  renderBreak(mon, days);
   renderBudget(mon, monthByCat(mon));
+}
+function renderBreak(mon, days) {
+  const sp = monthByCat(mon).spent, tot = Object.values(sp).reduce((a, b) => a + b, 0);
+  $('brkCard').hidden = !(tot > 0); if (!(tot > 0)) return;
+  const nw = { Need: 0, Want: 0, '': 0 };
+  if (snap && snap.items) for (const it of snap.items) if (it[0].slice(0, 7) === mon) { const k = /need/i.test(it[4] || '') ? 'Need' : /want/i.test(it[4] || '') ? 'Want' : ''; nw[k] += it[3]; }
+  for (const e of entries()) if (kindOf(e) === 'exp' && !e.exported && e.date && e.date.slice(0, 7) === mon) { const k = /need/i.test(e.need || '') ? 'Need' : /want/i.test(e.need || '') ? 'Want' : ''; nw[k] += mine(e); }
+  const nt = nw.Need + nw.Want + nw[''] || 1, pc = v => Math.round(v / nt * 100);
+  $('nwBar').replaceChildren(...[['Need', 'n'], ['Want', 'w'], ['', 'u']].filter(([k]) => nw[k] > 0).map(([k, c]) => { const i = el('i', c); i.style.flexGrow = nw[k]; return i; }));
+  $('nwLeg').replaceChildren(...[['Need', 'Needs', 'n'], ['Want', 'Wants', 'w'], ['', 'Not set', 'u']].filter(([k]) => nw[k] > 0).map(([k, l, c]) => { const x = el('span', c); x.append(el('b', '', l), document.createTextNode(` ${peso(nw[k])} · ${pc(nw[k])}%`)); return x; }));
+  const cats = Object.entries(sp).filter(([, v]) => v > 0).sort((a, b) => b[1] - a[1]), top = cats.slice(0, 5), rest = cats.slice(5).reduce((a, [, v]) => a + v, 0);
+  if (rest > 0) top.push([cats.length - 5 === 1 ? cats[5][0] : `${cats.length - 5} other categories`, rest]);
+  const max = top[0] ? top[0][1] : 1;
+  $('brk').replaceChildren(...top.map(([c, v]) => { const li = el('li'), r = el('div', 'row'); r.append(el('span', '', c), el('span', 'v', `${peso(v)} · ${Math.round(v / tot * 100)}%`)); const m = el('div', 'meter'), i = el('i'); i.style.width = (v / max * 100) + '%'; m.append(i); li.append(r, m); return li; }));
 }
 $('dPrev').onclick = () => { if (sumDay) { sumDay = shift(sumDay, -1); renderSum(); } };
 $('dNext').onclick = () => { if (sumDay) { sumDay = shift(sumDay, 1); renderSum(); } };
@@ -1591,25 +1675,37 @@ function takeSnap(led) {
     const mo = it.date.slice(0, 7), c = it.cat || 'No category', v = it.my != null ? it.my : it.total - (it.share || 0);
     months[mo] = months[mo] || {}; months[mo][c] = Math.round(((months[mo][c] || 0) + v) * 100) / 100;
   }
-  const items = led.items.filter(it => it.date && it.total != null).map(it => [it.date, it.desc || '', it.cat || '', Math.round((it.my != null ? it.my : it.total - (it.share || 0)) * 100) / 100]);
+  const items = led.items.filter(it => it.date && it.total != null).map(it => [it.date, it.desc || '', it.cat || '', Math.round((it.my != null ? it.my : it.total - (it.share || 0)) * 100) / 100, it.need || '']);
   snap = { at: Date.now(), file: bookName, months, items }; LS.set('xlog.snap', snap);
 }
 function swipe(li, btn, e) {
-  let x0 = 0, y0 = 0, dx = 0, mode = null, id = null, t0 = 0, lx = 0, lt = 0, vel = 0;
-  btn.addEventListener('pointerdown', ev => { if (ev.pointerType === 'mouse' && ev.button !== 0) return; x0 = lx = ev.clientX; y0 = ev.clientY; dx = 0; vel = 0; mode = null; id = ev.pointerId; t0 = lt = ev.timeStamp; });
+  let x0 = 0, y0 = 0, dx = 0, mode = null, id = null, lx = 0, lt = 0, vel = 0, armed = false;
+  const canDup = ['exp', 'tr'].includes(kindOf(e));
+  btn.addEventListener('pointerdown', ev => { if (ev.pointerType === 'mouse' && ev.button !== 0) return; x0 = lx = ev.clientX; y0 = ev.clientY; dx = 0; vel = 0; mode = null; armed = false; id = ev.pointerId; lt = ev.timeStamp; });
   btn.addEventListener('pointermove', ev => {
     if (ev.pointerId !== id) return; const mx = ev.clientX - x0, my = ev.clientY - y0;
-    if (mode === null) { if (Math.abs(mx) > 8 && Math.abs(mx) > Math.abs(my) * 1.2 && mx > 0) { mode = 'x'; btn.setPointerCapture(id); li.classList.add('sw'); } else if (Math.abs(my) > 10 || mx < -10) mode = 'y'; }
-    if (mode === 'x') { const dt2 = ev.timeStamp - lt; if (dt2 > 0) vel = 0.7 * vel + 0.3 * (ev.clientX - lx) / dt2; lx = ev.clientX; lt = ev.timeStamp; dx = Math.max(0, mx); btn.style.transform = `translateX(${dx}px)`; li.classList.toggle('arm', dx > li.clientWidth * 0.35); }
+    if (mode === null) { if (Math.abs(mx) > 8 && Math.abs(mx) > Math.abs(my) * 1.2 && (mx > 0 || canDup)) { mode = 'x'; btn.setPointerCapture(id); li.classList.add('sw'); } else if (Math.abs(my) > 10 || (mx < -10 && !canDup)) mode = 'y'; }
+    if (mode === 'x') {
+      const dt2 = ev.timeStamp - lt; if (dt2 > 0) vel = 0.7 * vel + 0.3 * (ev.clientX - lx) / dt2; lx = ev.clientX; lt = ev.timeStamp;
+      dx = canDup ? mx : Math.max(0, mx); btn.style.transform = `translateX(${dx}px)`;
+      li.classList.toggle('swr', dx > 0); li.classList.toggle('swl', dx < 0);
+      const a = Math.abs(dx) > li.clientWidth * 0.35; if (a !== armed) { armed = a; if (a) buzz(8); } li.classList.toggle('arm', a);
+    }
   });
+  const reset = () => { btn.style.transition = 'transform .2s ease-out'; btn.style.transform = ''; li.classList.remove('arm'); setTimeout(() => { btn.style.transition = ''; li.classList.remove('sw', 'swr', 'swl'); }, 220); };
   const end = () => {
     if (mode !== 'x') { id = null; return; }
-    btn.dataset.swiped = '1'; setTimeout(() => delete btn.dataset.swiped, 400); id = null;
-    if (dx > li.clientWidth * 0.35 || (dx > 60 && vel > 0.6)) {
-      btn.style.transition = 'transform .2s ease-out'; btn.style.transform = `translateX(${li.clientWidth}px)`;
+    btn.dataset.swiped = '1'; setTimeout(() => delete btn.dataset.swiped, 400); id = null; mode = null;
+    const far = Math.abs(dx) > li.clientWidth * 0.35 || (Math.abs(dx) > 60 && Math.abs(vel) > 0.6 && Math.sign(vel) === Math.sign(dx));
+    if (far && dx > 0) {
+      btn.style.transition = 'transform .2s ease-out'; btn.style.transform = `translateX(${li.clientWidth}px)`; buzz(15);
       setTimeout(() => { const rec = JSON.parse(JSON.stringify(cache[e.id] || e)); drop(e.id); toast('Deleted ' + (e.desc || e.source || e.dayType || 'entry'), () => { put(rec); toast('Restored'); }); }, 180);
-    } else { btn.style.transition = 'transform .2s ease-out'; btn.style.transform = ''; li.classList.remove('arm'); setTimeout(() => { btn.style.transition = ''; li.classList.remove('sw'); }, 220); }
-    mode = null;
+    } else if (far && dx < 0) {
+      reset(); buzz(15);
+      const src = cache[e.id] || e, rec = JSON.parse(JSON.stringify(src)); delete rec.updated;
+      Object.assign(rec, { id: 'e' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), date: today(), created: Date.now(), exported: null });
+      put(rec); toast(`Logged again today: ${rec.desc || (rec.from + ' → ' + rec.to)} ${peso(rec.total)}`, () => { drop(rec.id); toast('Removed'); });
+    } else reset();
   };
   btn.addEventListener('pointerup', end); btn.addEventListener('pointercancel', end);
 }
@@ -1621,10 +1717,12 @@ function renderHist() {
   stripOf($('hStrip'), [['all', 'All months'], ...monthsAvail().filter(k => all.some(e => e.date && e.date.slice(0, 7) === k)).reverse().map(k => [k, monChip(k)])], hMon, k => { hMon = k; renderHist(); });
   $('hStrip').hidden = $('hStrip').children.length <= 2 && hMon === 'all';
   if (hMon !== 'all') { const b2 = monthByCat(hMon); $('tMonth').textContent = peso(Object.values(b2.spent).reduce((s, v) => s + v, 0)); $('hMonL').textContent = 'Spent in ' + dt(hMon + '-01').toLocaleDateString('en-PH', { month: 'long' }); } else $('hMonL').textContent = 'Spent this month';
-  const shown = all.filter(e => (filter === 'all' || kindOf(e) === filter) && (hMon === 'all' || (e.date || '').slice(0, 7) === hMon));
+  const q = ($('q').value || '').trim().toLowerCase();
+  const hit = e => !q || [e.desc, e.cat, e.sub, e.pay, e.remarks, e.notes, e.from, e.to, e.purpose, e.source, e.dayType, e.split, String(e.total), peso(e.total)].some(v => v && String(v).toLowerCase().includes(q));
+  const shown = all.filter(e => (filter === 'all' || kindOf(e) === filter) && (hMon === 'all' || (e.date || '').slice(0, 7) === hMon) && hit(e));
   $('tCount').textContent = shown.length;
   const box = $('list'); box.replaceChildren();
-  if (!shown.length) box.append(el('p', 'empty', all.length ? 'Nothing of this kind yet.' : 'Nothing logged yet. Saved entries show here by day.'));
+  if (!shown.length) box.append(el('p', 'empty', q ? `No entries match “${$('q').value.trim()}”.` : all.length ? 'Nothing of this kind yet.' : 'Nothing logged yet. Saved entries show here by day.'));
   const waiting = new Set(outbox.map(idOf));
   const days = {}; for (const e of shown) (days[e.date] = days[e.date] || []).push(e);
   for (const d of Object.keys(days).sort().reverse()) {
@@ -1643,7 +1741,7 @@ function renderHist() {
         : k === 'tr' ? [e.purpose, e.notes] : k === 'ot' ? [`${e.tin}–${e.tout}`, 'paid ' + short(e.payday)] : ['arrived ' + short(e.deposited), e.notes];
       const am = el('span', 'a' + (k === 'pay' ? ' in' : k === 'tr' || k === 'ot' ? ' mv' : ''), k === 'ot' ? `${Number(e.total).toFixed(2)} hrs` : (k === 'pay' ? '+' : '') + peso(e.total));
       btn.append(top, am, el('span', 'm', meta.filter(Boolean).join(' · ') || ' '));
-      btn.onclick = () => { if (btn.dataset.swiped) { delete btn.dataset.swiped; return; } loadForm(e); }; li.append(el('span', 'swdel', 'Delete'), btn); swipe(li, btn, e); ul.append(li);
+      btn.onclick = () => { if (btn.dataset.swiped) { delete btn.dataset.swiped; return; } loadForm(e); }; li.append(el('span', 'swdel', 'Delete'), el('span', 'swdup', 'Log again today'), btn); swipe(li, btn, e); ul.append(li);
     }
     box.append(h, ul);
   }
@@ -1700,6 +1798,7 @@ function updateMenus() {
     chk: c => { const all = [...c.querySelectorAll('details.ed')], n = all.filter(d => !/Reviewed/.test(d.textContent)).length; return all.length ? (n ? `${n} to look at` : 'All reviewed ✓') : 'All clear'; },
     bak: () => { const lb = LS.get('xlog.lastBackup', null); return lb ? 'Last backup ' + short(lb) : 'No backup yet'; },
     tidy: () => { const n = entries().filter(e => e.exported).length; return n ? `${n} exported entries can be cleared` : 'Nothing to clear'; },
+    lock: () => lockCfg() ? 'On' : 'Off',
     bud: c => { const o = c.querySelectorAll('li.over').length; return o ? `${o} over budget` : 'All within budget'; }
   };
   for (const r of document.querySelectorAll('.mrow')) {
@@ -1915,9 +2014,65 @@ $('clean').onclick = () => {
   $('cleanInfo').textContent = `Cleared ${done.length} ${done.length === 1 ? 'entry' : 'entries'} from the app.`;
 };
 
+// ---------- amount: + − × ÷ ----------
+function amtPreview() {
+  const v = $('amt').value, isExpr = /[-+*/×÷x−]/i.test(v.replace(/^[-+]/, ''));
+  const r = isExpr ? amtVal(v) : null; $('amtEq').textContent = isExpr ? (r == null ? 'Finish the sum' : '= ' + peso(r)) : '';
+}
+$('amt').addEventListener('focus', () => { $('ops').hidden = false; amtPreview(); });
+$('amt').addEventListener('input', amtPreview);
+$('amt').addEventListener('blur', () => { const v = $('amt').value; if (/[-+*/×÷x−]/i.test(v.replace(/^[-+]/, ''))) { const r = amtVal(v); if (r != null) $('amt').value = r; } $('amtEq').textContent = ''; setTimeout(() => { if (document.activeElement !== $('amt')) $('ops').hidden = true; }, 150); });
+for (const b of $('ops').querySelectorAll('button')) { b.addEventListener('pointerdown', ev => ev.preventDefault()); b.onclick = () => { const a = $('amt'); a.value = a.value.replace(/[-+*/]$/, '') + b.dataset.op; a.focus(); amtPreview(); buzz(5); }; }
+// ---------- search ----------
+$('q').addEventListener('input', () => renderHist());
+// ---------- app lock (PIN) ----------
+const lockState = { mode: 'unlock', buf: '', first: '', fails: 0, until: 0, hiddenAt: 0 };
+async function pinHash(pin, salt) { const d = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(salt + ':' + pin)); return [...new Uint8Array(d)].map(b => b.toString(16).padStart(2, '0')).join(''); }
+const lockCfg = () => LS.get('xlog.lock', null);
+function showLock(mode) {
+  lockState.mode = mode; lockState.buf = ''; lockState.first = '';
+  $('lockT').textContent = mode === 'unlock' ? 'Enter your PIN' : mode === 'off' ? 'Enter your PIN to turn off' : 'Choose a 4-digit PIN';
+  $('lockMsg').textContent = ''; $('lockCancel').hidden = mode === 'unlock'; drawPins(); $('lock').hidden = false;
+}
+function drawPins() { [...$('pins').children].forEach((x, i) => x.classList.toggle('on', i < lockState.buf.length)); }
+function lockFail(msg) { $('lockMsg').textContent = msg; $('pins').classList.remove('shake'); void $('pins').offsetWidth; $('pins').classList.add('shake'); buzz(60); lockState.buf = ''; drawPins(); }
+async function lockDigit(d) {
+  if (Date.now() < lockState.until) { $('lockMsg').textContent = `Too many tries. Wait ${Math.ceil((lockState.until - Date.now()) / 1000)} s.`; return; }
+  if (lockState.buf.length >= 4) return; lockState.buf += d; drawPins(); buzz(5);
+  if (lockState.buf.length < 4) return;
+  const pin = lockState.buf, cfg = lockCfg();
+  if (lockState.mode === 'set') { lockState.first = pin; lockState.mode = 'confirm'; lockState.buf = ''; $('lockT').textContent = 'Type the same PIN again'; setTimeout(drawPins, 120); return; }
+  if (lockState.mode === 'confirm') {
+    if (pin !== lockState.first) { lockState.mode = 'set'; $('lockT').textContent = 'Choose a 4-digit PIN'; lockFail("Those didn't match. Start again."); return; }
+    const salt = Math.random().toString(36).slice(2); LS.set('xlog.lock', { salt, h: await pinHash(pin, salt) }); $('lock').hidden = true; renderLock(); toast('App lock is on'); return;
+  }
+  if (cfg && await pinHash(pin, cfg.salt) === cfg.h) {
+    lockState.fails = 0; $('lock').hidden = true;
+    if (lockState.mode === 'off') { LS.set('xlog.lock', null); renderLock(); toast('App lock is off'); }
+    return;
+  }
+  lockState.fails++; if (lockState.fails >= 5) { lockState.until = Date.now() + 30000; lockState.fails = 0; }
+  lockFail('Wrong PIN');
+}
+for (const b of $('pad').querySelectorAll('button')) if (!b.classList.contains('txt')) b.onclick = () => lockDigit(b.textContent);
+$('lockDel').onclick = () => { lockState.buf = lockState.buf.slice(0, -1); drawPins(); };
+$('lockCancel').onclick = () => { $('lock').hidden = true; };
+function renderLock() {
+  const on = !!lockCfg(); $('lockInfo').textContent = on ? 'On. The app asks for your PIN when it opens, and again after 1 minute away.' : 'Off. Anyone who opens the app on this phone can see your entries.';
+  $('lockSet').textContent = on ? 'Change PIN' : 'Set a PIN'; $('lockOff').hidden = !on;
+  const sm = document.querySelector('[data-subt="lock"]'); if (sm) sm.textContent = on ? 'On' : 'Off';
+}
+$('lockSet').onclick = () => showLock('set');
+$('lockOff').onclick = () => showLock('off');
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) lockState.hiddenAt = Date.now();
+  else if (lockCfg() && lockState.hiddenAt && Date.now() - lockState.hiddenAt > 60000 && $('lock').hidden) showLock('unlock');
+});
 // ---------- start ----------
 st.payday = nearestPayday();
-persist(); render(); renderHist(); setStatus();
+persist(); render(); renderHist(); setStatus(); renderLock();
+if (lockCfg()) showLock('unlock');
+{ const go = new URLSearchParams(location.search).get('go'); if (go) { history.replaceState(null, '', location.pathname); if (['hist', 'sum', 'acc', 'plan', 'exp'].includes(go)) goTab(go); } }
 if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) navigator.serviceWorker.register('sw.js').catch(() => {});
 }

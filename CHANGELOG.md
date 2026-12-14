@@ -4,6 +4,7 @@ Each version is a commit on `main`. To see or restore one, open the commit link.
 
 | Version | Date | Commit | What changed |
 |---|---|---|---|
+| 2.2.0 | 14 Dec 2026 | see next commit | Swipe left = log again today; History search; + − × ÷ in the amount box; Summary "Where it went" (categories, Needs vs Wants); home-screen shortcuts; light vibration; optional PIN lock |
 | 2.1.1 | 14 Dec 2026 | see next commit | Swipe to delete starts sooner, needs less distance (35%), and a quick flick also deletes |
 | 2.1.0 | 14 Dec 2026 | see next commit | Needs attention card (bills due/overdue, card due within 2 days, bank mismatch, below-zero account, over budget) with red marks only on those; month chips on Summary and History; tap a day for its items with ‹ › stepping; swipe right on an entry to delete with Undo; one corner-radius scale |
 | 2.0.0 | 14 Dec 2026 | d69e894 + this commit | Apple-style redesign; Summary tab with day-by-day spending; sub-pages with Back; headline numbers in tiles; Export button in the header |
