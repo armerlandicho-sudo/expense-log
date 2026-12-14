@@ -508,6 +508,7 @@ nav.tabs button.alert .ic::after{content:"";position:absolute;top:1px;right:-5px
 .safe .tl{display:block;font-size:13px;color:var(--mute)}
 .safe b{display:block;font-size:28px;line-height:34px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 .safe .r{text-align:right}.safe .r b{font-size:20px;color:var(--mute)}
+#carCard .safe{margin-bottom:var(--s3)}.kvh{margin:var(--s4) 0 var(--s1);font-size:13px;font-weight:400;text-transform:uppercase;letter-spacing:.02em;color:var(--mute)}.kv li.est{color:var(--amber);font-style:italic}.kv li small{display:block;font-size:13px;color:var(--mute)}.kv li.est small{color:var(--amber)}
 #safeCard{background:var(--tot);border-radius:10px;padding:var(--s3);margin-top:var(--s3)}
 .how{margin-top:var(--s3)}.how summary{font-size:14px;color:var(--sky);min-height:32px;display:flex;align-items:center}.how .note{font-size:13px;line-height:18px;margin:var(--s2) 0 0}
 .hero .dayc,.card .dayc{margin:var(--s3) calc(-1*var(--s3)) calc(-1*var(--s3));border-top:.5px solid var(--line);padding:var(--s3) var(--s3) 0}
@@ -634,11 +635,12 @@ nav.tabs button.alert .ic::after{content:"";position:absolute;top:1px;right:-5px
     <details class="how"><summary>How these are worked out</summary><p class="note" id="monN"></p><p class="note" id="safeN"></p></details></div>
   <div class="card"><h3>Day by day</h3><div class="cw"><div class="yax" id="yax"></div><div class="cplot"><div class="grid" id="grid"></div><div class="chart" id="chart" role="img"></div><div class="axis" id="axis"></div></div></div><p class="legend" id="legend"></p>
     <div class="dayc" id="dayCard" hidden><div class="dhead"><button type="button" class="step" id="dPrev" aria-label="Previous day">‹</button><div class="dmid"><b id="dLbl"></b><span id="dTot"></span></div><button type="button" class="step" id="dNext" aria-label="Next day">›</button></div><ul id="dItems"></ul></div></div>
-  <div class="menu" id="sumMenu"><h4 id="sumMenuT">This month</h4><div class="mlist"><button type="button" class="mrow" data-go="brk"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v9h9"/></svg></span><span class="mt">Where it went<small data-subt="brk"></small></span><span class="chev" aria-hidden="true">›</span></button><button type="button" class="mrow" data-go="days"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg></span><span class="mt">Each day<small data-subt="days"></small></span><span class="chev" aria-hidden="true">›</span></button><button type="button" class="mrow" data-go="bud"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v9l6.5 6"/></svg></span><span class="mt">Budget by category<small data-subt="bud"></small></span><span class="chev" aria-hidden="true">›</span></button></div></div>
+  <div class="menu" id="sumMenu"><h4 id="sumMenuT">This month</h4><div class="mlist"><button type="button" class="mrow" data-go="brk"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v9h9"/></svg></span><span class="mt">Where it went<small data-subt="brk"></small></span><span class="chev" aria-hidden="true">›</span></button><button type="button" class="mrow" data-go="days"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg></span><span class="mt">Each day<small data-subt="days"></small></span><span class="chev" aria-hidden="true">›</span></button><button type="button" class="mrow" data-go="car"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 16l1.5-5A2 2 0 0 1 8.4 9.5h7.2a2 2 0 0 1 1.9 1.5L19 16"/><rect x="3.5" y="15" width="17" height="4" rx="1.5"/><circle cx="7.5" cy="19.5" r="1.3"/><circle cx="16.5" cy="19.5" r="1.3"/></svg></span><span class="mt">Drove to work<small data-subt="car"></small></span><span class="chev" aria-hidden="true">›</span></button><button type="button" class="mrow" data-go="bud"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v9l6.5 6"/></svg></span><span class="mt">Budget by category<small data-subt="bud"></small></span><span class="chev" aria-hidden="true">›</span></button></div></div>
   <div class="menu"><h4>Year</h4><div class="mlist"><button type="button" class="mrow" data-go="yr"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V10M10 20V4M15 20v-8M20 20V7"/></svg></span><span class="mt">2026 so far<small data-subt="yr"></small></span><span class="chev" aria-hidden="true">›</span></button></div></div>
   <div class="card" id="brkCard" data-sub="brk" hidden><h3>Where it went</h3><div class="nw" id="nwBar"></div><div class="nwl" id="nwLeg"></div><ul class="brk" id="brk"></ul></div>
   <div class="card days" id="daysCard" data-sub="days"><h3>Each day</h3><div id="dayList"></div><p class="note" id="sumNote" style="margin:12px 0 0"></p></div>
   <div class="card" id="budCard" data-sub="bud" hidden><h3 id="budT">Budget this month</h3><ul class="bud" id="bud"></ul><button class="more" type="button" id="budMore" hidden></button><p class="note" id="budNote" style="margin:10px 0 0"></p></div>
+  <div class="card" id="carCard" data-sub="car" hidden><h3>Drove to work</h3><div class="safe"><div><span class="tl" id="carL">Days this month</span><b id="carN">0</b></div><div class="r"><span class="tl">Office parking</span><b id="carP">₱0.00</b></div></div><ul class="kv" id="carList"></ul><h4 class="kvh">By month</h4><ul class="kv" id="carYr"></ul><p class="note" id="carNote"></p></div>
   <div class="card" id="yrCard" data-sub="yr" hidden><h3 id="yrT">2026 so far</h3>
     <div class="mbars" id="mbars" role="img"></div><div class="mleg"><span class="p">Pay received</span><span class="s">Spent</span></div>
     <ul class="kv" id="yrList"></ul><p class="note" id="yrN"></p></div>
@@ -704,7 +706,7 @@ nav.tabs button.alert .ic::after{content:"";position:absolute;top:1px;right:-5px
     <button class="btn alt" type="button" id="lockOff" style="margin-top:8px" hidden>Turn off app lock</button>
     <p class="note" style="margin:12px 0 0">The PIN keeps others from opening the app on your phone. It doesn't encrypt your entries. If you forget it, you'd have to clear this site's data in Chrome and restore your latest backup, so keep backups.</p>
   </div>
-  <p class="ver">Expense log v2.3.1 · works offline</p>
+  <p class="ver">Expense log v2.4.0 · works offline</p>
 </section>
 </main></div>
 <div class="scrim" id="scrim" hidden></div>
@@ -1011,7 +1013,7 @@ const XL = (() => {
   }
   async function readLedger(book) {
     const t = await readTable(book, 'Ledger');
-    return { items: t.rows.map(o => ({ row: o.row, date: o.date, cat: o.C || '', sub: o.D || '', need: o.E || '', desc: o.F || '', pay: o.G || '', total: typeof o.H === 'number' ? o.H : null, share: typeof o.I === 'number' ? o.I : 0, my: typeof o.M === 'number' ? o.M : null })), lastRow: t.lastRow, lastDate: t.lastDate };
+    return { items: t.rows.map(o => ({ row: o.row, date: o.date, cat: o.C || '', sub: o.D || '', need: o.E || '', desc: o.F || '', pay: o.G || '', total: typeof o.H === 'number' ? o.H : null, share: typeof o.I === 'number' ? o.I : 0, my: typeof o.M === 'number' ? o.M : null, rem: o.N == null ? '' : String(o.N) })), lastRow: t.lastRow, lastDate: t.lastDate };
   }
 
   // Expand every shared formula into a plain one.
@@ -1568,7 +1570,37 @@ function renderSum() {
   $('sumNote').textContent = snap && snap.items ? `Includes ${snap.file} as loaded on ${short(isoOf(new Date(snap.at)))}, plus entries not yet in it. Amounts are your share.`
     : snap ? 'Load your workbook again on Export to see rows you typed in Excel here day by day.' : 'Only entries on this phone so far. Load your workbook on Export to include rows you typed in Excel.';
   renderBreak(mon, days);
+  renderCar(mon);
   renderBudget(mon, monthByCat(mon));
+}
+// days driven to work: office parking (LKG) in Description or Remarks; a plain "Parking" ₱200 with no place noted counts as likely
+function carDays() {
+  const out = {}, add = (d, desc, sub, rem, v, app) => {
+    if (!d || !(/parking/i.test(sub || '') || /^parking/i.test(desc || ''))) return;
+    const txt = `${desc} ${rem}`, lkg = /\blkg\b/i.test(txt);
+    const plain = !lkg && String(desc).trim().toLowerCase() === 'parking' && Math.round(v) === 200 && !String(rem).replace(/from old tracker\.?|old note:[^.]*\.?|paid by \w+\.?/gi, '').trim();
+    if (!lkg && !plain) return;
+    const known = plain && /from old tracker/i.test(rem); // armer confirmed the old-tracker plain Parking 200 rows (May) were office parking
+    const o = out[d] || (out[d] = { v: 0, sure: false, app: false }); o.v += v; o.sure = o.sure || lkg || known; o.app = o.app || app;
+  };
+  if (snap && snap.items) for (const it of snap.items) add(it[0], it[1], it[6], it[7], it[3], false);
+  for (const e of entries()) if (kindOf(e) === 'exp' && !e.exported) add(e.date, e.desc || '', e.sub || '', e.remarks || e.notes || '', mine(e), true);
+  return out;
+}
+function renderCar(mon) {
+  const cd = carDays(), old = snap && snap.items && snap.items.length && !snap.items.some(it => it.length > 6);
+  const ks = Object.keys(cd).sort(), inMon = ks.filter(d => d.slice(0, 7) === mon).reverse(), mname = dt(mon + '-01').toLocaleDateString('en-PH', { month: 'long' });
+  $('carCard').hidden = !ks.length && !old;
+  $('carL').textContent = `Days in ${mname}`; $('carN').textContent = String(inMon.length);
+  $('carP').textContent = peso(inMon.reduce((a, d) => a + cd[d].v, 0));
+  const likely = inMon.filter(d => !cd[d].sure).length;
+  $('carCard').dataset.st = `${inMon.length} day${inMon.length === 1 ? '' : 's'} in ${mname}` + (likely ? ` · ${likely} to confirm` : '');
+  $('carList').replaceChildren(...(inMon.length ? inMon.map(d => { const o = cd[d], li = el('li', o.sure ? '' : 'est'), a = el('span', '', dt(d).toLocaleDateString('en-PH', { weekday: 'short', day: 'numeric', month: 'short' })); a.append(el('small', '', o.sure ? 'Office parking (LKG)' : 'Parking ₱200, no place noted: likely office')); li.append(a, el('span', 'v', peso(o.v))); return li; }) : [el('li', 'mute', 'No drive-to-work days this month')]));
+  const by = {}; for (const d of ks) by[d.slice(0, 7)] = (by[d.slice(0, 7)] || 0) + 1;
+  const yr = mon.slice(0, 4), months = Object.keys(by).filter(k => k.slice(0, 4) === yr).sort();
+  $('carYr').replaceChildren(...months.map(k => kvRow(dt(k + '-01').toLocaleDateString('en-PH', { month: 'long' }), `${by[k]} day${by[k] === 1 ? '' : 's'}`)), kvRow(`${yr} so far`, `${months.reduce((a, k) => a + by[k], 0)} days`, 'tot'));
+  $('carNote').textContent = old ? 'Load your workbook once more on Export so the app can read Remarks (where LKG is noted) on your Excel rows.'
+    : 'A day counts when it has a Parking row with LKG in the Description or Remarks. Amber rows are plain "Parking" ₱200 with no place noted. To log one here, write LKG in Remarks.';
 }
 function renderBreak(mon, days) {
   const sp = {}; for (const its of Object.values(days)) for (const x of its) { const c = x.cat || 'No category'; sp[c] = Math.round(((sp[c] || 0) + x.v) * 100) / 100; }
@@ -1941,7 +1973,7 @@ function takeSnap(led) {
     const mo = it.date.slice(0, 7), c = it.cat || 'No category', v = it.my != null ? it.my : it.total - (it.share || 0);
     months[mo] = months[mo] || {}; months[mo][c] = Math.round(((months[mo][c] || 0) + v) * 100) / 100;
   }
-  const items = led.items.filter(it => it.date && it.total != null).map(it => [it.date, it.desc || '', it.cat || '', Math.round((it.my != null ? it.my : it.total - (it.share || 0)) * 100) / 100, it.need || '', it.pay || '']);
+  const items = led.items.filter(it => it.date && it.total != null).map(it => [it.date, it.desc || '', it.cat || '', Math.round((it.my != null ? it.my : it.total - (it.share || 0)) * 100) / 100, it.need || '', it.pay || '', it.sub || '', it.rem || '']);
   snap = { at: Date.now(), file: bookName, months, items }; LS.set('xlog.snap', snap);
 }
 function swipe(li, btn, e) {
@@ -2039,7 +2071,7 @@ function shut(d) { if (d.open) { closingByNav.add(d); d.open = false; } }
 // ---------- sub-pages: a section shows a menu; tapping a row opens one card as its own page (Back returns) ----------
 let sub = null;
 const TITLES = { add: 'Expense log', hist: 'History', sum: 'Summary', acc: 'Accounts', plan: 'Plan', exp: 'Export' };
-const SUBT = { bank: 'Bank check', stmt: 'Statement check', bills: 'Bills', due: 'Due dates', plan: 'Payoff plan', chk: 'Checks to review', bak: 'Backup and restore', tidy: 'Tidy up', bud: 'Budget', brk: 'Where it went', days: 'Each day', yr: 'Year so far', inc: 'Pay coming in', pos: 'Debt outlook' };
+const SUBT = { bank: 'Bank check', stmt: 'Statement check', bills: 'Bills', due: 'Due dates', plan: 'Payoff plan', chk: 'Checks to review', bak: 'Backup and restore', tidy: 'Tidy up', bud: 'Budget', brk: 'Where it went', days: 'Each day', yr: 'Year so far', car: 'Drove to work', inc: 'Pay coming in', pos: 'Debt outlook' };
 function secOf(k) { const c = document.querySelector(`[data-sub="${k}"]`); return c && c.closest('section'); }
 function showSub(k) {
   for (const x of document.querySelectorAll('section.insub')) x.classList.remove('insub');
@@ -2067,7 +2099,7 @@ function updateMenus() {
     bak: () => { const lb = LS.get('xlog.lastBackup', null); return lb ? 'Last backup ' + short(lb) : 'No backup yet'; },
     tidy: () => { const n = entries().filter(e => e.exported).length; return n ? `${n} exported entries can be cleared` : 'Nothing to clear'; },
     lock: () => lockCfg() ? 'On' : 'Off',
-    brk: c => c.dataset.st || '', days: c => c.dataset.st || '', yr: c => c.dataset.st || '', inc: c => c.dataset.st || '', pos: c => c.dataset.st || '',
+    car: c => c.dataset.st || '', brk: c => c.dataset.st || '', days: c => c.dataset.st || '', yr: c => c.dataset.st || '', inc: c => c.dataset.st || '', pos: c => c.dataset.st || '',
     bud: c => { const o = c.querySelectorAll('li.over').length; return o ? `${o} over budget` : 'All within budget'; }
   };
   for (const r of document.querySelectorAll('.mrow')) {
