@@ -246,6 +246,13 @@ input,select{font-size:17px;border-radius:10px;border-color:#2E2E2E}
 h2{font-size:13px;font-weight:400;letter-spacing:.02em;margin:var(--s6) var(--s4) 6px}
 h2 span:last-child{font-size:15px}
 #list>ul{border:0;border-radius:12px}
+#hSrc{margin-bottom:var(--s3)}
+.bset{margin-top:var(--s4);border-top:.5px solid var(--line);padding-top:var(--s3)}.tg{display:flex;gap:10px;align-items:center;font-size:15px;min-height:44px}.tg input{width:22px;height:22px;accent-color:var(--sky);flex:none}.chips.wrap{flex-wrap:wrap;overflow:visible}
+.goal{padding:var(--s3) 0;border-bottom:.5px solid var(--line)}.goal:last-child{border-bottom:0}.goal .row{display:flex;justify-content:space-between;gap:10px}.goal .of{font-size:13px;color:var(--mute);margin-top:4px}.goal .meter{height:6px;border-radius:3px;background:#141414;margin-top:8px;overflow:hidden}.goal .meter i{display:block;height:100%;background:var(--sky);border-radius:3px}
+.fx{margin-top:var(--s3)}
+.scan{display:grid;grid-template-columns:1fr 1fr;gap:var(--s2);margin-top:var(--s3)}.scan button{all:unset;box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:0 var(--s2);border-radius:10px;background:var(--panel);color:var(--sky);font-size:14px;cursor:pointer;text-align:center}.scan svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}.scan button:disabled{color:var(--dim)}
+.smsbox{margin-top:var(--s2)}.smsbox textarea{width:100%;box-sizing:border-box;background:var(--field,#141414);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px;font:inherit;font-size:15px;resize:vertical}.smsbox .two{margin-top:var(--s2)}
+.bk{padding-top:var(--s1);padding-bottom:var(--s1)}.bk h5{margin:var(--s3) 0 0;font-size:13px;font-weight:400;color:var(--mute);text-transform:uppercase;letter-spacing:.02em}.bk details.ed{border-bottom:.5px solid var(--line)}.bk details.ed:last-child{border-bottom:0}.bk .ro{font-size:13px;color:var(--mute);font-style:italic;margin:6px 0 0}
 #list li>button{min-height:60px;padding:10px var(--s4);border-bottom:0;position:relative}
 #list li+li>button::before{content:"";position:absolute;top:0;left:var(--s4);right:0;border-top:.5px solid var(--line)}
 .d{font-size:17px;line-height:22px;font-weight:400}
@@ -545,6 +552,8 @@ nav.tabs button.alert .ic::after{content:"";position:absolute;top:1px;right:-5px
     <button type="button" data-k="pay" aria-pressed="false">Pay</button>
     <button type="button" data-k="ot" aria-pressed="false">OT</button>
   </div>
+  <div class="scan" id="scanRow"><button type="button" id="scanPhoto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Scan a receipt</button><button type="button" id="scanSms"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg>Paste a message</button><input type="file" id="scanFile" accept="image/*" hidden></div>
+  <div class="card smsbox" id="smsBox" hidden><textarea id="smsTxt" rows="4" placeholder="Paste the bank, GCash or Maya message here"></textarea><div class="two"><button type="button" class="btn alt" id="smsCancel">Cancel</button><button type="button" class="btn" id="smsGo">Fill in</button></div></div>
   <form id="f" autocomplete="off" novalidate>
     <div class="amt" id="amtBox"><span>₱</span><input id="amt" inputmode="decimal" placeholder="0.00" aria-label="Amount"></div>
     <div class="ops" id="ops" hidden><button type="button" data-op="+">+</button><button type="button" data-op="-">−</button><button type="button" data-op="*">×</button><button type="button" data-op="/">÷</button><span id="amtEq"></span></div>
@@ -612,6 +621,7 @@ nav.tabs button.alert .ic::after{content:"";position:absolute;top:1px;right:-5px
 </section>
 
 <section id="pHist" hidden>
+  <div class="seg" id="hSrc" role="group" aria-label="Show entries from"><button type="button" data-s="phone" aria-pressed="true">On this phone</button><button type="button" data-s="book" aria-pressed="false">In workbook</button></div>
   <div class="srow"><label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input type="search" id="q" placeholder="Search description, category, amount" enterkeyhint="search" aria-label="Search entries" autocomplete="off"></label><button type="button" class="fbtn" id="hFbtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18l-7 8v6l-4 2v-8z"/></svg><span>Filter</span><b class="fcount" hidden></b></button></div><div class="fchips" id="hFchips"></div>
   <div class="chips mstrip" id="hStrip" role="group" aria-label="Month"></div>
   <div class="chips filt" id="filt" role="group" aria-label="Show">
@@ -637,9 +647,9 @@ nav.tabs button.alert .ic::after{content:"";position:absolute;top:1px;right:-5px
     <div class="dayc" id="dayCard" hidden><div class="dhead"><button type="button" class="step" id="dPrev" aria-label="Previous day">‹</button><div class="dmid"><b id="dLbl"></b><span id="dTot"></span></div><button type="button" class="step" id="dNext" aria-label="Next day">›</button></div><ul id="dItems"></ul></div></div>
   <div class="menu" id="sumMenu"><h4 id="sumMenuT">This month</h4><div class="mlist"><button type="button" class="mrow" data-go="brk"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v9h9"/></svg></span><span class="mt">Where it went<small data-subt="brk"></small></span><span class="chev" aria-hidden="true">›</span></button><button type="button" class="mrow" data-go="days"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg></span><span class="mt">Each day<small data-subt="days"></small></span><span class="chev" aria-hidden="true">›</span></button><button type="button" class="mrow" data-go="car"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 16l1.5-5A2 2 0 0 1 8.4 9.5h7.2a2 2 0 0 1 1.9 1.5L19 16"/><rect x="3.5" y="15" width="17" height="4" rx="1.5"/><circle cx="7.5" cy="19.5" r="1.3"/><circle cx="16.5" cy="19.5" r="1.3"/></svg></span><span class="mt">Drove to work<small data-subt="car"></small></span><span class="chev" aria-hidden="true">›</span></button><button type="button" class="mrow" data-go="bud"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v9l6.5 6"/></svg></span><span class="mt">Budget by category<small data-subt="bud"></small></span><span class="chev" aria-hidden="true">›</span></button></div></div>
   <div class="menu"><h4>Year</h4><div class="mlist"><button type="button" class="mrow" data-go="yr"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V10M10 20V4M15 20v-8M20 20V7"/></svg></span><span class="mt">2026 so far<small data-subt="yr"></small></span><span class="chev" aria-hidden="true">›</span></button></div></div>
-  <div class="card" id="brkCard" data-sub="brk" hidden><h3>Where it went</h3><div class="nw" id="nwBar"></div><div class="nwl" id="nwLeg"></div><ul class="brk" id="brk"></ul></div>
+  <div class="card" id="brkCard" data-sub="brk" hidden><h3>Where it went</h3><div class="nw" id="nwBar"></div><div class="nwl" id="nwLeg"></div><div class="fx" id="fxBox" hidden><div class="nw" id="fxBar"></div><div class="nwl" id="fxLeg"></div></div><ul class="brk" id="brk"></ul></div>
   <div class="card days" id="daysCard" data-sub="days"><h3>Each day</h3><div id="dayList"></div><p class="note" id="sumNote" style="margin:12px 0 0"></p></div>
-  <div class="card" id="budCard" data-sub="bud" hidden><h3 id="budT">Budget this month</h3><ul class="bud" id="bud"></ul><button class="more" type="button" id="budMore" hidden></button><p class="note" id="budNote" style="margin:10px 0 0"></p></div>
+  <div class="card" id="budCard" data-sub="bud" hidden><h3 id="budT">Budget this month</h3><ul class="bud" id="bud"></ul><button class="more" type="button" id="budMore" hidden></button><p class="note" id="budNote" style="margin:10px 0 0"></p><div class="bset" id="budSet"><label class="tg"><input type="checkbox" id="rollOn"><span>Carry over what’s left (or overspent) from last month</span></label><h4 class="kvh">Fixed costs</h4><p class="note" style="margin:0 0 6px">Tap the categories that cost about the same every month. Summary splits your spending into fixed and flexible.</p><div class="chips wrap" id="fixChips"></div></div></div>
   <div class="card" id="carCard" data-sub="car" hidden><h3>Drove to work</h3><div class="safe"><div><span class="tl" id="carL">Days this month</span><b id="carN">0</b></div><div class="r"><span class="tl">Office parking</span><b id="carP">₱0.00</b></div></div><ul class="kv" id="carList"></ul><h4 class="kvh">By month</h4><ul class="kv" id="carYr"></ul><p class="note" id="carNote"></p></div>
   <div class="card" id="yrCard" data-sub="yr" hidden><h3 id="yrT">2026 so far</h3>
     <div class="mbars" id="mbars" role="img"></div><div class="mleg"><span class="p">Pay received</span><span class="s">Spent</span></div>
@@ -663,6 +673,9 @@ nav.tabs button.alert .ic::after{content:"";position:absolute;top:1px;right:-5px
   <div class="card" id="noForms"><p class="note" style="margin:0">Load your workbook on the Export tab to see your bills, due dates and payoff plan here.</p></div>
   <div class="menu"><h4>Coming up</h4><div class="mlist"><button type="button" class="mrow" data-go="inc"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V6M6 12l6-6 6 6"/><path d="M4 21h16"/></svg></span><span class="mt">Pay coming in<small data-subt="inc"></small></span><span class="chev" aria-hidden="true">›</span></button><button type="button" class="mrow" data-go="bills"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg></span><span class="mt">Bills<small data-subt="bills"></small></span><span class="chev" aria-hidden="true">›</span></button><button type="button" class="mrow" data-go="due"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16" rx="2.5"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4M12 13v3l2 1"/></svg></span><span class="mt">Card and loan due dates<small data-subt="due"></small></span><span class="chev" aria-hidden="true">›</span></button></div></div>
   <div class="menu"><h4>Paying off debt</h4><div class="mlist"><button type="button" class="mrow" data-go="pos"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19l5-6 4 3 7-9"/><path d="M4 4v15h16"/></svg></span><span class="mt">Debt outlook<small data-subt="pos"></small></span><span class="chev" aria-hidden="true">›</span></button><button type="button" class="mrow" data-go="plan"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19l5-6 4 3 7-9"/><path d="M15 7h5v5"/></svg></span><span class="mt">Payoff plan<small data-subt="plan"></small></span><span class="chev" aria-hidden="true">›</span></button></div></div>
+  <div class="menu"><h4>Saving</h4><div class="mlist"><button type="button" class="mrow" data-go="goals"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg></span><span class="mt">Savings goals<small data-subt="goals"></small></span><span class="chev" aria-hidden="true">›</span></button><button type="button" class="mrow" data-go="nw"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16"/><path d="M6 16l4-5 3 3 5-7"/></svg></span><span class="mt">Net worth<small data-subt="nw"></small></span><span class="chev" aria-hidden="true">›</span></button></div></div>
+  <div class="card" id="goalCard" data-sub="goals"><h3>Savings goals</h3><div id="goalList"></div><button class="add" type="button" id="goalAdd">+ Add a goal</button><p class="note" style="margin:10px 0 0">A goal can follow an account’s balance (like Maya Savings) or an amount you type. Saved in backups.</p></div>
+  <div class="card" id="nwCard" data-sub="nw"><h3>Net worth</h3><div class="safe"><div><span class="tl">Now: accounts minus debt</span><b id="nwNow"></b></div><div class="r"><span class="tl">vs last month</span><b id="nwChg"></b></div></div><ul class="kv" id="nwList"></ul><p class="note" id="nwNote"></p></div>
   <div class="card" id="billCard" data-sub="bills" hidden><h3>Bills</h3><div id="billList"></div><button class="add" type="button" id="billAdd">+ Add a bill</button></div>
   <div class="card" id="dueCard" data-sub="due" hidden><h3>Card and loan due dates</h3><div id="dueList"></div></div>
   <div class="card" id="planCard" data-sub="plan" hidden><h3>Payoff plan</h3><div id="planList"></div><button class="add" type="button" id="planAdd">+ Add a plan item</button></div>
@@ -706,7 +719,7 @@ nav.tabs button.alert .ic::after{content:"";position:absolute;top:1px;right:-5px
     <button class="btn alt" type="button" id="lockOff" style="margin-top:8px" hidden>Turn off app lock</button>
     <p class="note" style="margin:12px 0 0">The PIN keeps others from opening the app on your phone. It doesn't encrypt your entries. If you forget it, you'd have to clear this site's data in Chrome and restore your latest backup, so keep backups.</p>
   </div>
-  <p class="ver">Expense log v2.4.0 · works offline</p>
+  <p class="ver">Expense log v2.5.0 · works offline</p>
 </section>
 </main></div>
 <div class="scrim" id="scrim" hidden></div>
@@ -993,6 +1006,28 @@ const XL = (() => {
     'OT Log': { input: ['A', 'B', 'C', 'D', 'E'], cols: 'ABCDEFGHIJKLMN'.split(''), endCol: 'F' },
     Income: { input: ['A', 'C', 'D', 'F', 'G', 'J', 'K', 'N', 'O', 'P', 'Q', 'R', 'S', 'T', 'U', 'W', 'X'], cols: 'ABCDEFGHIJKLMNOPQRSTUVWX'.split('') },
   };
+  // Typed rows of a data table, for viewing and editing in the app: values of the input columns, which of them hold formulas, row-4 labels.
+  async function readRows(book, name) {
+    const cfg = SHEETS[name]; if (!cfg || !book.sheets[name]) return null;
+    const xml = await book.zip.file(book.sheets[name]).async('string'); const g = readGrid(xml), ss = book.ss;
+    const { last } = tableRows(g, ss, cfg.input, cfg.endCol);
+    const head = {}; for (const col of cfg.input) { const v = cellValue((g[4] || {})[col], ss); head[col] = v == null ? col : String(v).replace(/\s+/g, ' ').trim(); }
+    const rows = [];
+    for (let r = 5; r <= last; r++) {
+      const c = g[r] || {}, v = {}, f = []; let any = false;
+      for (const col of cfg.input) { const cell = c[col], x = cellValue(cell, ss); if (cell && cell.f !== undefined) f.push(col); v[col] = typeof x === 'string' ? x.trim() : x; if (cell && cell.f === undefined && x != null && x !== '') any = true; }
+      if (any) rows.push({ r, v, f });
+    }
+    return { head, rows };
+  }
+  // Where a row is now: the given row if its key cells still match, else the one row that matches (rows can move when Excel inserts or sorts).
+  async function findRow(book, name, row, key) {
+    const xml = await book.zip.file(book.sheets[name]).async('string'), g = readGrid(xml), ss = book.ss;
+    const same = r => Object.entries(key).every(([col, want]) => { const x = cellValue((g[r] || {})[col], ss); const a = typeof x === 'string' ? x.trim() : x; return (a == null || a === '' ? '' : typeof a === 'number' ? Math.round(a * 100) / 100 : a) === (want == null || want === '' ? '' : typeof want === 'number' ? Math.round(want * 100) / 100 : want); });
+    if (same(row)) return row;
+    const hits = Object.keys(g).map(Number).filter(r => r >= 5 && same(r));
+    return hits.length === 1 ? hits[0] : 0;
+  }
   async function readTable(book, name) {
     const cfg = SHEETS[name];
     const xml = await book.zip.file(book.sheets[name]).async('string');
@@ -1187,7 +1222,7 @@ const XL = (() => {
 
   async function save(book) { return book.zip.generateAsync({ type: 'blob', compression: 'DEFLATE', mimeType: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }); }
 
-  return { setCells, readForms, readHeadline, readDayTypes, readAccounts, open, readLists, readLedger, readTable, plan, exportAll, save, shiftFormula, serialToISO, isoToSerial };
+  return { setCells, readRows, findRow, readForms, readHeadline, readDayTypes, readAccounts, open, readLists, readLedger, readTable, plan, exportAll, save, shiftFormula, serialToISO, isoToSerial };
 })();
 
 
@@ -1263,7 +1298,7 @@ function chip(text, on, fn, extra) { const b = el('button', 'chip', text); b.typ
 const nearestPayday = () => { const t = dt(today()); const c = []; for (let k = -1; k <= 1; k++) for (const d of [13, 28]) c.push(new Date(t.getFullYear(), t.getMonth() + k, d)); c.sort((a, b) => Math.abs(a - t) - Math.abs(b - t)); return isoOf(c[0]); };
 
 // ---------- form ----------
-function setKind(k) {
+function setKind(k) { $('scanRow').hidden = k !== 'exp'; $('smsBox').hidden = true;
   kind = k;
   for (const b of $('kinds').children) b.setAttribute('aria-pressed', b.dataset.k === k ? 'true' : 'false');
   $('fExp').hidden = k !== 'exp'; $('fTr').hidden = k !== 'tr'; $('fPay').hidden = k !== 'pay'; $('fOt').hidden = k !== 'ot'; $('amtBox').hidden = k === 'ot'; $('more').hidden = k === 'ot';
@@ -1367,6 +1402,81 @@ function fillFrom(d) {
   renderChips(); renderCatSum();
 }
 function render() { renderSelects(); renderChips(); renderCatSum(); }
+// ---------- scan: read amount, place, date and how you paid from a text message or a receipt photo ----------
+const MON3 = { jan: 0, feb: 1, mar: 2, apr: 3, may: 4, jun: 5, jul: 6, aug: 7, sep: 8, oct: 9, nov: 10, dec: 11 };
+function parseMoneyText(raw) {
+  const text = String(raw || '').replace(/\r/g, ''), lines = text.split('\n').map(x => x.trim()).filter(Boolean), out = {};
+  const money = str => { const r = []; for (const m of str.matchAll(/(?:(PHP|Php|php|P|₱)\s?)?(\d{1,3}(?:,\d{3})+(?:\.\d{1,2})?|\d+\.\d{2}|\d+)(?![\d/:-])/g)) { const v = +m[2].replace(/,/g, ''); if (v > 0 && v < 1e7) r.push({ v, cur: !!m[1], dec: /\.\d{2}$/.test(m[2]) }); } return r; };
+  // amount: a "total / amount due" line first (not subtotal), then a peso-marked amount, then the largest decimal amount
+  const totLines = lines.filter(l => /(grand\s*total|total\s*(amount|due|sales)?|amount\s*(due|paid)?|amt)\b/i.test(l) && !/sub\s*-?total|total\s*(items?|qty|quantity)|discount|vat(able)?\b|change|cash\s*tend/i.test(l));
+  for (const l of totLines) { const m = money(l).filter(x => x.dec || x.cur); if (m.length) { out.amt = Math.max(...m.map(x => x.v)); break; } }
+  if (out.amt == null) { const c = money(text).filter(x => x.cur); if (c.length) out.amt = c[0].v; }
+  if (out.amt == null) { const d = money(text).filter(x => x.dec); if (d.length) out.amt = Math.max(...d.map(x => x.v)); }
+  // date: ISO, 14 Dec 2026, Dec 14 2026, 12/14/2026 or 12-14-26 (month first, as on PH receipts); only within 90 days of today
+  const t = today(), ok = iso => iso && Math.abs(dt(iso) - dt(t)) <= 90 * 864e5 ? iso : null, mk = (y, m, d) => { y = y < 100 ? 2000 + y : y; if (m < 0 || m > 11 || d < 1 || d > 31) return null; return `${y}-${String(m + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`; };
+  let m;
+  if ((m = /\b(20\d{2})-(\d{1,2})-(\d{1,2})\b/.exec(text))) out.date = ok(mk(+m[1], +m[2] - 1, +m[3]));
+  if (!out.date && (m = /\b(\d{1,2})[ -]?(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?,?[ -]?(\d{2,4})\b/i.exec(text))) out.date = ok(mk(+m[3], MON3[m[2].toLowerCase()], +m[1]));
+  if (!out.date && (m = /\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s+(\d{1,2}),?\s+(\d{2,4})\b/i.exec(text))) out.date = ok(mk(+m[3], MON3[m[1].toLowerCase()], +m[2]));
+  if (!out.date && (m = /\b(\d{1,2})[\/-](\d{1,2})[\/-](\d{2,4})\b/.exec(text))) { const a = +m[1], b = +m[2]; out.date = ok(a <= 12 ? mk(+m[3], a - 1, b) : mk(+m[3], b - 1, a)); }
+  // where: "at X", "to X", "paid X", else the receipt's first line of words
+  const cut = x => x.replace(/\s+(on|with|via|using|ref|reference|for|amounting|amt|worth|has|was|is)\b.*$/i, '').replace(/[.,;:]+$/, '').trim();
+  for (const kw of ['at', 'to', 'payment to', 'paid']) {
+    const re = new RegExp(`\\b${kw}\\s+([A-Za-z0-9][^\\n]{1,40}?)(?=\\s+(?:on|with|via|using|ref|for|amounting|worth|has|was|is)\\b|[.,;\\n]|$)`, 'gi');
+    for (const x of text.matchAll(re)) { const c = cut(x[1]); if (c && !/^(php|p|₱)?\s?[\d,.]+/i.test(c) && /[A-Za-z]{2,}/.test(c) && !/^(you|your|the|us|be|use)$/i.test(c)) { out.desc = c; break; } }
+    if (out.desc) break;
+  }
+  if (!out.desc) { const l = lines.find(x => /[A-Za-z]{3,}/.test(x) && !/receipt|invoice|official|\btin\b|vat|reg|address|tel|welcome|thank|cashier|date|time|\bor\b\s*#|terminal|sn:|min:/i.test(x) && x.replace(/[^A-Za-z]/g, '').length >= 3); if (l) out.desc = cut(l.replace(/[^\w &'.\-]/g, ' ').replace(/\s+/g, ' ')).slice(0, 40); }
+  if (out.desc && out.desc === out.desc.toUpperCase()) out.desc = out.desc.toLowerCase().replace(/\b\w/g, c => c.toUpperCase());
+  // how you paid: a payment method from your Lists whose name, or its first word, appears in the text
+  const low = text.toLowerCase(), words = p => [p.toLowerCase(), ...p.toLowerCase().split(/[\s()]+/).filter(w => w.length >= 4 && !/credit|debit|card|savings|account/.test(w))];
+  const pays = (lists.pays || []).filter(p => p !== 'Estimate'); const wb = w => new RegExp('(^|[^a-z0-9])' + w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '($|[^a-z0-9])').test(low); const hit = pays.find(p => wb(p.toLowerCase())) || pays.find(p => words(p).slice(1).some(w => new RegExp('\\b' + w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\b').test(low)));
+  if (hit) out.pay = hit; else if (/(^|[^a-z])cash\s*(tendered|paid|payment)?\b/.test(low) && !/gcash/.test(low) && pays.includes('Cash')) out.pay = 'Cash';
+  return out;
+}
+function applyScan(r, from) {
+  if (kind !== 'exp') setKind('exp');
+  const got = [];
+  if (r.amt != null) { $('amt').value = r.amt.toFixed(2); got.push(peso(r.amt)); }
+  if (r.desc) { $('desc').value = r.desc; fillFrom(r.desc); if (r.amt != null) $('amt').value = r.amt.toFixed(2); got.push(r.desc); }
+  if (r.pay) { st.pay = r.pay; got.push(r.pay); }
+  if (r.date) { st.date = r.date; $('date').value = r.date; got.push(short(r.date)); }
+  renderChips(); renderCatSum();
+  toast(got.length ? `From the ${from}: ${got.join(' · ')}. Check it, then Save.` : `Couldn't find an amount in the ${from}. Type it in.`);
+  if (!r.desc) $('desc').focus();
+}
+$('scanSms').onclick = async () => {
+  let txt = ''; try { if (navigator.clipboard && navigator.clipboard.readText) txt = await navigator.clipboard.readText(); } catch (e) { txt = ''; }
+  const r = txt ? parseMoneyText(txt) : null;
+  if (r && r.amt != null) { applyScan(r, 'message'); return; }
+  $('smsBox').hidden = false; $('smsTxt').value = ''; $('smsTxt').focus();
+};
+$('smsCancel').onclick = () => { $('smsBox').hidden = true; };
+$('smsGo').onclick = () => { const v = $('smsTxt').value; if (!v.trim()) { $('smsTxt').focus(); return; } $('smsBox').hidden = true; applyScan(parseMoneyText(v), 'message'); };
+let ocrWorker = null;
+async function ocrLoad() {
+  if (ocrWorker) return ocrWorker;
+  if (!window.Tesseract) await new Promise((ok, no) => { const sc = document.createElement('script'); sc.src = 'ocr/tesseract.min.js'; sc.onload = ok; sc.onerror = () => no(new Error('load')); document.head.append(sc); });
+  ocrWorker = await Tesseract.createWorker('eng', 1, { workerPath: new URL('ocr/worker.min.js', location.href).href, corePath: new URL('ocr/', location.href).href, langPath: new URL('ocr/', location.href).href, gzip: true, workerBlobURL: false });
+  return ocrWorker;
+}
+async function shrink(file) {
+  const bmp = await createImageBitmap(file), k = Math.min(1, 1800 / Math.max(bmp.width, bmp.height)), c = document.createElement('canvas');
+  c.width = Math.round(bmp.width * k); c.height = Math.round(bmp.height * k); const g = c.getContext('2d'); g.filter = 'grayscale(1) contrast(1.3)'; g.drawImage(bmp, 0, 0, c.width, c.height);
+  return c;
+}
+$('scanPhoto').onclick = () => $('scanFile').click();
+$('scanFile').onchange = async () => {
+  const f = $('scanFile').files[0]; $('scanFile').value = ''; if (!f) return;
+  const b = $('scanPhoto'), lbl = b.lastChild.textContent; b.disabled = true; b.lastChild.textContent = 'Reading…';
+  try {
+    if (!ocrWorker && !navigator.onLine && !LS.get('xlog.ocrReady', false)) throw new Error('offline');
+    const w = await ocrLoad(); LS.set('xlog.ocrReady', true);
+    const { data } = await w.recognize(await shrink(f));
+    window.__ocrText = data.text; applyScan(parseMoneyText(data.text), 'receipt');
+  } catch (e) { toast(e.message === 'offline' ? 'The first receipt scan needs internet once (about 7 MB). After that it works offline.' : 'Couldn’t read that photo. Try again in good light, with the receipt flat and filling the frame.'); }
+  finally { b.disabled = false; b.lastChild.textContent = lbl; }
+};
 
 function clearForm(keepCtx) {
   editing = null; $('f').reset();
@@ -1614,14 +1724,69 @@ function renderBreak(mon, days) {
   const cats = Object.entries(sp).filter(([, v]) => v > 0).sort((a, b) => b[1] - a[1]), top = cats.slice(0, 5), rest = cats.slice(5).reduce((a, [, v]) => a + v, 0);
   if (rest > 0) top.push([cats.length - 5 === 1 ? cats[5][0] : `${cats.length - 5} other categories`, rest]);
   const max = top[0] ? top[0][1] : 1;
+  const fx = plan27.fixed || [], fxOn = fx.length > 0; $('fxBox').hidden = !fxOn;
+  if (fxOn) { let f = 0; for (const [c, v] of Object.entries(sp)) if (fx.includes(c)) f += v; const fl = tot - f, pf = Math.round(f / (tot || 1) * 100);
+    $('fxBar').replaceChildren(...[[f, 'n'], [fl, 'w']].filter(([v]) => v > 0).map(([v, c]) => { const i = el('i', c); i.style.flexGrow = v; return i; }));
+    $('fxLeg').replaceChildren(...[['Fixed', f, 'n', pf], ['Flexible', fl, 'w', 100 - pf]].map(([l, v, c, p]) => { const x = el('span', c); x.append(el('b', '', l), document.createTextNode(` ${peso(Math.round(v * 100) / 100)} · ${p}%`)); return x; })); }
   $('brkCard').dataset.st = top[0] ? `Most on ${top[0][0]} · ${Math.round(top[0][1] / tot * 100)}%` + (nw.Need + nw.Want ? ` · needs ${pc(nw.Need)}%` : '') : '';
   $('brk').replaceChildren(...top.map(([c, v]) => { const li = el('li'), r = el('div', 'row'); r.append(el('span', '', c), el('span', 'v', `${peso(v)} · ${Math.round(v / tot * 100)}%`)); const m = el('div', 'meter'), i = el('i'); i.style.width = (v / max * 100) + '%'; m.append(i); li.append(r, m); return li; }));
 }
 $('dPrev').onclick = () => { if (sumDay) { sumDay = shift(sumDay, -1); renderSum(); } };
 $('dNext').onclick = () => { if (sumDay) { sumDay = shift(sumDay, 1); renderSum(); } };
 let budAll = false;
+// ---------- 2027 tools: budget rollover, fixed vs flexible, savings goals, net worth (kept on this phone, saved in backups) ----------
+let plan27 = Object.assign({ goals: [], fixed: [], rollover: false, nw: {} }, LS.get('xlog.plan27', {})), lastBal = {};
+const save27 = () => LS.set('xlog.plan27', plan27);
+function budgetFor(mon) {
+  const base = lists.budgets || {}; if (!plan27.rollover) return base;
+  const prev = shift(mon + '-01', -1).slice(0, 7), ps = monthByCat(prev).spent, out = {};
+  for (const [c, b] of Object.entries(base)) out[c] = Math.round((b + (b - (ps[c] || 0))) * 100) / 100;
+  return out;
+}
+function renderBudSet() {
+  $('rollOn').checked = !!plan27.rollover;
+  $('fixChips').replaceChildren(...Object.keys(lists.budgets || {}).concat((lists.cats || []).filter(c => !(c in (lists.budgets || {})))).map(c => { const b = el('button', 'chip', c); b.type = 'button'; b.setAttribute('aria-pressed', plan27.fixed.includes(c) ? 'true' : 'false'); b.onclick = () => { plan27.fixed = plan27.fixed.includes(c) ? plan27.fixed.filter(x => x !== c) : [...plan27.fixed, c]; save27(); renderSum(); }; return b; }));
+}
+$('rollOn').onchange = () => { plan27.rollover = $('rollOn').checked; save27(); renderHist(); };
+function goalSaved(g) { return g.acct && g.acct in lastBal ? lastBal[g.acct] : (g.saved || 0); }
+function renderGoals() {
+  const box = $('goalList'); box.replaceChildren();
+  const t = today(); let near = null;
+  for (const [i, g] of plan27.goals.entries()) {
+    const sv = goalSaved(g), pc = g.target ? Math.max(0, Math.min(100, Math.round(sv / g.target * 100))) : 0, left = Math.max(0, g.target - sv);
+    const months = g.by ? Math.max(1, (+g.by.slice(0, 4) - +t.slice(0, 4)) * 12 + (+g.by.slice(5, 7) - +t.slice(5, 7))) : 0;
+    const d = editor([g.name, `${pc}%`], `${peso(sv)} of ${peso(g.target)}` + (left && months ? ` · ${peso(Math.ceil(left / months))} a month to reach it by ${dt(g.by).toLocaleDateString('en-PH', { month: 'short', year: 'numeric' })}` : left ? '' : ' · reached ✓') + (g.acct ? ` · follows ${g.acct}` : ''), false, body => goalForm(body, g), v => saveGoal(i, v), () => { plan27.goals.splice(i, 1); save27(); renderGoals(); });
+    const m = el('div', 'meter'), bar = el('i'); bar.style.width = pc + '%'; m.append(bar); d.querySelector('summary').append(m); d.classList.add('goal'); d.dataset.okmsg = 'Goal saved.'; box.append(d);
+    if (!near || pc > near.pc) near = { g, pc };
+  }
+  if (!plan27.goals.length) box.append(el('p', 'note', 'No goals yet.'));
+  $('goalCard').dataset.st = plan27.goals.length ? `${plan27.goals.length} goal${plan27.goals.length === 1 ? '' : 's'}` + (near ? ` · ${near.g.name} ${near.pc}%` : '') : 'Set a target and track it';
+}
+function goalForm(body, g) {
+  const name = inp('text', g.name || '', 'Emergency fund'), target = inp('number', g.target || ''), by = inp('month', g.by ? g.by.slice(0, 7) : '');
+  const accts = acc ? acc.accounts.map(a => a.name) : [], src = sel([['An amount I type', ''], ...accts.map(a => [a + ' balance', a])], g.acct || ''), saved = inp('number', g.saved || '');
+  const sv = field('Saved so far', saved); const tog = () => { sv.hidden = !!src.value; }; src.onchange = tog; tog();
+  body.append(field('Goal', name), field('Target amount', target), field('Reach it by (optional)', by), field('Count progress from', src), sv);
+  return () => ({ name: name.value.trim(), target: target.value, by: by.value, acct: src.value, saved: saved.value });
+}
+function saveGoal(i, v) {
+  if (!v.name) return 'Name the goal.'; const t = numOrNull(v.target); if (!t || t <= 0) return 'Type the target amount.';
+  const g = { name: v.name, target: t, by: v.by ? v.by + '-01' : '', acct: v.acct || '', saved: v.acct ? 0 : (numOrNull(v.saved) || 0) };
+  if (i == null) plan27.goals.push(g); else plan27.goals[i] = g; save27(); renderGoals(); return '';
+}
+$('goalAdd').onclick = () => { const d = editor(['New goal', ''], 'Fill in and save', false, body => goalForm(body, {}), v => saveGoal(null, v)); d.dataset.okmsg = 'Goal saved.'; d.open = true; $('goalList').prepend(d); };
+function renderNW(net) {
+  const cur = today().slice(0, 7); if (net != null) { plan27.nw[cur] = net; save27(); }
+  const ks = Object.keys(plan27.nw).sort(), now = plan27.nw[cur], prevK = ks.filter(k => k < cur).pop(), prev = prevK ? plan27.nw[prevK] : null;
+  $('nwCard').hidden = now == null;
+  if (now == null) return;
+  $('nwNow').textContent = peso(now); $('nwChg').textContent = prev == null ? '–' : (now - prev >= 0 ? '+' : '−') + peso(Math.abs(Math.round((now - prev) * 100) / 100)).replace('−', '');
+  $('nwList').replaceChildren(...ks.slice().reverse().map((k, i, a) => { const v = plan27.nw[k], p = a[i + 1] != null ? plan27.nw[a[i + 1]] : null; return kvRow(dt(k + '-01').toLocaleDateString('en-PH', { month: 'long', year: 'numeric' }) + (k === cur ? ' (so far)' : ''), peso(v) + (p != null ? `  (${v - p >= 0 ? '+' : '−'}${peso(Math.abs(Math.round((v - p) * 100) / 100)).replace('−', '')})` : '')); }));
+  $('nwCard').dataset.st = `${peso(now)}` + (prev != null ? ` · ${now - prev >= 0 ? 'up' : 'down'} ${peso(Math.abs(Math.round((now - prev) * 100) / 100)).replace('−', '')} vs ${dt(prevK + '-01').toLocaleDateString('en-PH', { month: 'short' })}` : '');
+  $('nwNote').textContent = 'Net worth = what’s in your accounts minus what you owe on cards and loans, as the Accounts tab counts it. The app saves each month’s figure from December 2026 on, so this list grows month by month.';
+}
 function renderBudget(mon, bud) {
-  const budgets = lists.budgets || {}, spent = bud.spent;
+  const budgets = budgetFor(mon), spent = bud.spent; renderBudSet();
   const cats = [...Object.keys(budgets), ...Object.keys(spent).filter(c => !(c in budgets)).sort((a, b) => spent[b] - spent[a])];
   $('budCard').hidden = !cats.length; if (!cats.length) return;
   $('budT').textContent = 'Budget for ' + dt(mon + '-01').toLocaleDateString('en-PH', { month: 'long' });
@@ -1638,6 +1803,7 @@ function renderBudget(mon, bud) {
   }));
   $('budMore').hidden = cats.length <= 5 || sub === 'bud'; $('budMore').textContent = budAll ? 'Show less' : `Show all ${cats.length}`;
   $('budNote').textContent = bud.fromBook ? `Includes ${snap.file} as loaded on ${short(isoOf(new Date(snap.at)))}, plus entries not yet in it. Budgets come from its Lists sheet.` : 'Only entries on this phone so far. Load your workbook on the Export tab to include rows you typed in Excel and your budgets.';
+  if (plan27.rollover) $('budNote').textContent += ' Each budget includes what was left (or overspent) last month.';
 }
 // ---------- accounts: recounted the same way as the Accounts sheet, from workbook rows + entries not yet in it ----------
 let debtState = [], bankState = [], negAcc = [];
@@ -1706,7 +1872,7 @@ function renderHeadSum(mon, spentLive) {
 }
 function renderHeadAcc(tot, dtot) {
   const pos = head && head.pos, net = Math.round((tot - dtot) * 100) / 100;
-  $('netTot').textContent = peso(net);
+  $('netTot').textContent = peso(net); renderNW(net);
   const r = [];
   if (pos && pos.debtFree) r.push(kvRow('Debt-free by', dt(pos.debtFree).toLocaleDateString('en-PH', { month: 'long', year: 'numeric' }), 'tot'));
   if (pos && pos.monthly != null) r.push(kvRow('Planned payments a month', peso(pos.monthly)));
@@ -1752,7 +1918,7 @@ function computeAttn() {
   for (const [n, v] of negAcc) out.push({ t: `${n} is below zero`, s: peso(v) + ': an entry may be missing', tab: 'acc' });
   for (const b of bankState) out.push({ t: `${b.name} doesn't match your bank`, s: `off by ${peso(Math.abs(b.diff))}`, tab: 'acc', sub: 'bank' });
   const mon = t.slice(0, 7), bud = monthByCat(mon), budgets = lists.budgets || {};
-  for (const [c, b] of Object.entries(budgets)) { const sp = bud.spent[c] || 0; if (b && sp > b) out.push({ t: `${c} over budget`, s: `${peso(sp - b)} over ${peso(b)}`, tab: 'sum', sub: 'bud' }); }
+  for (const [c, b] of Object.entries(budgetFor(today().slice(0, 7)))) { const sp = bud.spent[c] || 0; if (b && sp > b) out.push({ t: `${c} over budget`, s: `${peso(sp - b)} over ${peso(b)}`, tab: 'sum', sub: 'bud' }); }
   return out;
 }
 function renderAttn() {
@@ -1804,7 +1970,7 @@ function renderAcc() {
     return li;
   }));
   $('accCard').hidden = !acc.accounts.length; $('debtCard').hidden = !acc.debts.length;
-  renderBank(balOf); renderStmt(led, trs); renderIncoming();
+  lastBal = balOf; renderBank(balOf); renderStmt(led, trs); renderIncoming(); renderGoals();
   $('accTot').textContent = peso(r2(tot)); $('debtTot').textContent = peso(r2(dtot)); renderHeadAcc(r2(tot), r2(dtot));
   const n = app.filter(e => kindOf(e) !== 'ot').length;
   $('accNote').textContent = `Counted like your Accounts sheet: from ${short(acc.start)}, up to today. Uses ${acc.file} (loaded ${short(isoOf(new Date(acc.at)))})${n ? ` plus ${n} ${n === 1 ? 'entry' : 'entries'} not yet in it` : ''}. Entries dated in the future count on their date.`;
@@ -1818,7 +1984,7 @@ function setCell(sheet, ref, v, label, wbv) {
   if (same(v, wbv)) delete cells[k]; else cells[k] = { sheet, ref, v, label, at: Date.now() };
   LS.set('xlog.cells', cells); refresh();
 }
-const showV = (v, label) => v == null || v === '' ? 'blank' : v.date ? short(v.date) : typeof v === 'number' ? (/amount|balance|payment/i.test(label || '') ? peso(v) : String(v)) : String(v);
+const showV = (v, label) => v == null || v === '' ? 'blank' : v.date ? short(v.date) : typeof v === 'number' ? (/amount|balance|payment|total|share|net|basic|deduct|tax|reimburse|addition|tardi|hdmf|philhealth|sss/i.test(label || '') ? peso(v) : String(v)) : String(v);
 function field(label, input) { const l = el('label'); l.append(document.createTextNode(label), input); return l; }
 function inp(type, value, ph) { const x = el('input'); x.type = type; if (type === 'number') { x.inputMode = 'decimal'; x.step = 'any'; } x.value = value ?? ''; if (ph) x.placeholder = ph; return x; }
 function sel(options, value) { const x = el('select'); opts(x, [{ items: options.map(o => Array.isArray(o) ? o : [o, o]) }]); x.value = value ?? ''; if (x.selectedIndex < 0 && value) { const o = document.createElement('option'); o.value = o.textContent = value; x.append(o); x.value = value; } return x; }
@@ -1827,7 +1993,7 @@ function editor(top, sub, pending, build, onSave, onRemove) {
   const t = el('span', '', top[0]); if (pending) t.append(el('span', 'pend', 'not in workbook yet'));
   row.append(t, el('span', '', top[1] || '')); sm.append(row); if (sub) sm.append(el('div', 'sub', sub));
   const body = el('div', 'body'), get = build(body), acts = el('div', 'acts'), sv = el('button', 'btn', 'Save'); sv.type = 'button';
-  sv.onclick = () => { const msg = onSave(get()); if (msg) { toast(msg); return; } closeTop('ed'); shut(d); toast('Saved. It goes into the workbook on your next export.'); };
+  sv.onclick = () => { const msg = onSave(get()); if (msg) { toast(msg); return; } closeTop('ed'); shut(d); toast(d.dataset.okmsg || 'Saved. It goes into the workbook on your next export.'); };
   acts.append(sv);
   if (onRemove) { const rm = el('button', 'btn alt', 'Remove'); rm.type = 'button'; rm.onclick = () => { if (rm.dataset.sure !== '1') { rm.dataset.sure = '1'; rm.textContent = 'Sure?'; setTimeout(() => { rm.dataset.sure = ''; rm.textContent = 'Remove'; }, 3000); return; } onRemove(); closeTop('ed'); shut(d); }; acts.append(rm); }
   body.append(acts); d.append(sm, body); return d;
@@ -1867,7 +2033,7 @@ function renderStmt(led, trs) {
         setCell('Checks', 'C' + s.row, n, `${s.name} statement balance (Checks C${s.row})`, s.bal); });
   }));
 }
-function renderPlan() {
+function renderPlan() { renderGoals();
   const f = forms; $('noForms').hidden = !!f; $('billCard').hidden = !(f && f.hasBills); $('planCard').hidden = !(f && f.hasPlan); $('dueCard').hidden = !(f && f.debts.length); $('chkCard').hidden = !(f && f.checks.length);
   if (!f) return;
   const parties = lists.parties.length ? lists.parties : [];
@@ -1957,6 +2123,8 @@ $('planAdd').onclick = () => {
   const o = forms.plan.find(x => x.row === r) || { row: r, A: null, B: null, C: null, D: null, E: null };
   const d = editor(['New plan item', ''], `Goes in row ${r}`, false, body => planForm(body, o, (x, c) => cv('Payoff plan', c + x.row, x[c])), v => savePlan(o, v)); d.open = true; $('planList').append(d);
 };
+let bookRows = LS.get('xlog.rows', null);
+async function takeRows(b) { try { const o = { file: bookName, at: Date.now() }; for (const n of ['Ledger', 'Transfers', 'Income', 'OT Log']) o[n] = await XL.readRows(b, n); bookRows = o; } catch (er) { bookRows = null; } LS.set('xlog.rows', bookRows); }
 async function takeHead(b) { try { head = { ...(await XL.readHeadline(b)), file: bookName, at: Date.now() }; } catch (er) { head = null; } LS.set('xlog.head', head); }
 async function takeForms(b) {
   try { const fm = await XL.readForms(b); forms = { ...fm, file: bookName, at: Date.now() }; } catch (er) { forms = null; }
@@ -2015,6 +2183,8 @@ function renderHist() {
   stripOf($('hStrip'), [['all', 'All months'], ...monthsAvail().filter(k => all.some(e => e.date && e.date.slice(0, 7) === k)).reverse().map(k => [k, monChip(k)])], hMon, k => { hMon = k; renderHist(); });
   $('hStrip').hidden = $('hStrip').children.length <= 2 && hMon === 'all';
   if (hMon !== 'all') { const b2 = monthByCat(hMon); $('tMonth').textContent = peso(Object.values(b2.spent).reduce((s, v) => s + v, 0)); $('hMonL').textContent = 'Spent in ' + dt(hMon + '-01').toLocaleDateString('en-PH', { month: 'long' }); } else $('hMonL').textContent = 'Spent this month';
+  if (hSrc === 'book') { renderBook(); const pn = all.filter(e => !e.exported).length + Object.keys(cells).length; $('pend').textContent = pn + (pn === 1 ? ' entry' : ' entries'); $('nb').textContent = pn; $('nb').hidden = !pn; renderAcc(); renderAttn(); return; }
+  $('hFbtn').hidden = false; $('tCount').previousElementSibling.textContent = 'Entries shown';
   const q = ($('q').value || '').trim().toLowerCase();
   const hit = e => !q || [e.desc, e.cat, e.sub, e.pay, e.remarks, e.notes, e.from, e.to, e.purpose, e.source, e.dayType, e.split, String(e.total), peso(e.total)].some(v => v && String(v).toLowerCase().includes(q));
   const shown = all.filter(e => (filter === 'all' || kindOf(e) === filter) && (hMon === 'all' || (e.date || '').slice(0, 7) === hMon) && hit(e) && fMatchEntry(fH, e));
@@ -2050,6 +2220,84 @@ function renderHist() {
   renderAcc(); renderAttn();
 }
 $('budMore').onclick = () => { budAll = !budAll; renderHist(); };
+// ---------- workbook rows: view and edit typed cells of Ledger, Transfers, Income and OT Log rows; written on export ----------
+let hSrc = 'phone';
+for (const b of $('hSrc').children) b.onclick = () => { hSrc = b.dataset.s; for (const x of $('hSrc').children) x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); hMon = hSrc === 'book' ? today().slice(0, 7) : 'all'; renderHist(); };
+const BK = {
+  exp: { sheet: 'Ledger', key: ['A', 'F', 'H'], types: { A: 'date', H: 'num', I: 'num' }, opt: { C: () => lists.cats, D: () => lists.subs, E: () => ['Need', 'Want'], G: () => lists.pays, J: () => lists.people },
+    title: v => v.F || '(no description)', amt: v => v.H, meta: v => [v.C, v.G, v.J ? 'split with ' + v.J : '', v.N] },
+  tr: { sheet: 'Transfers', key: ['A', 'C', 'D', 'E'], types: { A: 'date', E: 'num' }, opt: { C: () => lists.parties, D: () => lists.parties, F: () => lists.purposes },
+    title: v => `${v.C || '?'} → ${v.D || '?'}`, amt: v => v.E, meta: v => [v.F, v.G] },
+  pay: { sheet: 'Income', key: ['A', 'C'], types: { A: 'date', F: 'date', G: 'num', J: 'num', K: 'num', N: 'num', O: 'num', P: 'num', Q: 'num', R: 'num', S: 'num', T: 'num', U: 'num', W: 'num' }, opt: { C: () => lists.sources, D: () => ['Expected', 'Received'] },
+    title: v => v.C || 'Pay', amt: v => v.G, meta: v => [v.D, v.F ? 'arrived ' + short(serialISO(v.F)) : '', v.X] },
+  ot: { sheet: 'OT Log', key: ['A', 'C', 'D'], types: { A: 'date', C: 'time', D: 'time', E: 'date' }, opt: { B: () => (lists.dayTypes || []).map(d => d.name || d) },
+    title: v => v.B || 'OT', amt: () => null, meta: v => [v.C != null ? `${hhmm(v.C)}–${hhmm(v.D)}` : '', v.E ? 'paid ' + short(serialISO(v.E)) : ''] },
+};
+const serialISO = n => typeof n === 'number' ? new Date(Date.UTC(1899, 11, 30) + Math.round(n) * 864e5).toISOString().slice(0, 10) : null;
+const isoSerial = d => Math.round((Date.parse(d + 'T00:00:00Z') - Date.UTC(1899, 11, 30)) / 864e5);
+const hhmm = x => { if (typeof x !== 'number') return ''; const m = Math.round((x % 1) * 1440); return String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0'); };
+function bookList() {
+  const out = []; if (!bookRows) return out;
+  for (const [k, cfg] of Object.entries(BK)) { if (filter !== 'all' && filter !== k) continue; const t = bookRows[cfg.sheet]; if (!t) continue; for (const row of t.rows) out.push({ k, cfg, t, row, d: serialISO(row.v.A) }); }
+  return out;
+}
+function renderBook() {
+  const box = $('list'), all = bookList(), q = ($('q').value || '').trim().toLowerCase();
+  $('hFbtn').hidden = true; $('hFchips').replaceChildren();
+  const mons = [...new Set(all.map(x => (x.d || '').slice(0, 7)).filter(Boolean))].sort().reverse();
+  stripOf($('hStrip'), [['all', 'All months'], ...mons.map(k => [k, monChip(k)])], hMon, k => { hMon = k; renderHist(); }); $('hStrip').hidden = false;
+  const cur = (cfg, row, col) => cv(cfg.sheet, col + row.r, row.v[col]);
+  const shown = all.filter(x => (hMon === 'all' || (x.d || '').slice(0, 7) === hMon) && (!q || Object.values(x.row.v).some(v => v != null && String(v).toLowerCase().includes(q)))).sort((a, b) => (b.d || '').localeCompare(a.d || '') || b.row.r - a.row.r);
+  $('hMonL').textContent = 'Rows shown'; $('tMonth').textContent = String(shown.length); $('tCount').textContent = String(Object.values(cells).filter(c => c.key).length); $('tCount').previousElementSibling && ($('tCount').previousElementSibling.textContent = 'Edits to export');
+  if (!bookRows) { box.replaceChildren(el('p', 'empty', 'Load your workbook on Export to see and edit its rows here.')); return; }
+  const cap = 120, list = shown.slice(0, cap), card = el('div', 'card bk');
+  let lastD = null;
+  for (const x of list) {
+    if (x.d !== lastD) { card.append(el('h5', '', x.d ? dayLbl(x.d) : 'No date')); lastD = x.d; }
+    card.append(bookEditor(x));
+  }
+  box.replaceChildren(...(list.length ? [card] : []), ...(shown.length > cap ? [el('p', 'note', `Showing the newest ${cap} of ${shown.length}. Pick a month or search to find others.`)] : []), ...(!shown.length ? [el('p', 'empty', q ? `No workbook rows match “${$('q').value.trim()}”.` : 'No workbook rows here.')] : []),
+    el('p', 'note', `From ${bookRows.file} (loaded ${short(isoOf(new Date(bookRows.at)))}). Edits go into the workbook on your next export, in the same row; cells worked out by formulas stay as they are. Totals update after that export.`));
+}
+function bookEditor(x) {
+  const { cfg, t, row } = x, val = col => cv(cfg.sheet, col + row.r, row.v[col]), v = Object.fromEntries(Object.keys(row.v).map(c => [c, val(c)]));
+  const pending = Object.keys(row.v).some(c => isPend(cfg.sheet, c + row.r)), a = cfg.amt(v);
+  const d = editor([cfg.title(v), a == null ? '' : (x.k === 'pay' ? '+' : '') + peso(a)], (x => x.length > 110 ? x.slice(0, 108) + '…' : x)([cfg.sheet + ' row ' + row.r, ...cfg.meta(v)].filter(Boolean).join(' · ')), pending, body => {
+    const get = {};
+    for (const col of Object.keys(row.v)) {
+      const label = t.head[col] || col, ty = cfg.types[col], cur = val(col);
+      if (row.f.includes(col)) { body.append(el('p', 'ro', `${label}: ${cur == null || cur === '' ? '—' : ty === 'date' ? short(serialISO(cur)) : ty === 'num' ? peso(cur) : cur} (worked out in the workbook)`)); continue; }
+      let input;
+      if (ty === 'date') input = inp('date', cur && cur.date ? cur.date : serialISO(cur) || '');
+      else if (ty === 'time') input = inp('time', hhmm(cur));
+      else if (ty === 'num') input = inp('number', typeof cur === 'number' ? cur : '');
+      else if (cfg.opt[col]) { const o = [...new Set([...(cfg.opt[col]() || []), ...(cur ? [String(cur)] : [])])]; input = sel([['—', ''], ...o.map(z => [z, z])], cur ?? ''); }
+      else input = inp('text', cur ?? '');
+      body.append(field(label, input)); get[col] = { input, ty };
+    }
+    return () => get;
+  }, get => {
+    const nv = {};
+    for (const [col, { input, ty }] of Object.entries(get)) {
+      const raw = input.value.trim();
+      if (ty === 'num') { if (raw === '') nv[col] = null; else { const n = numOrNull(raw); if (n == null) return `${t.head[col]}: type a number.`; nv[col] = n; } }
+      else if (ty === 'date') nv[col] = raw ? { date: raw } : null;
+      else if (ty === 'time') { if (!raw) nv[col] = null; else { const [h, m] = raw.split(':').map(Number); nv[col] = Math.round((h * 60 + m) / 1440 * 1e6) / 1e6; } }
+      else nv[col] = raw || null;
+    }
+    if (!nv.A && 'A' in nv) return 'The date can’t be blank.';
+    const key = { row: row.r, vals: Object.fromEntries(cfg.key.map(c => [c, row.v[c]])) };
+    for (const [col, v2] of Object.entries(nv)) {
+      const wbv = cfg.types[col] === 'date' && typeof row.v[col] === 'number' ? { date: serialISO(row.v[col]) } : cfg.types[col] === 'time' && typeof row.v[col] === 'number' ? Math.round(row.v[col] * 1e6) / 1e6 : row.v[col] ?? null;
+      setCell(cfg.sheet, col + row.r, v2, `${cfg.sheet} row ${row.r} (${cfg.title(row.v)}) ${(t.head[col] || col).toLowerCase()}`, wbv);
+      const k = cellKey(cfg.sheet, col + row.r); if (cells[k]) cells[k].key = key;
+    }
+    LS.set('xlog.cells', cells); return '';
+  });
+  const pd = d.querySelector('.pend'); if (pd) pd.textContent = 'edited, not exported';
+  if (pending) { const und = el('button', 'btn alt', 'Undo my edits'); und.type = 'button'; und.onclick = () => { for (const c of Object.keys(row.v)) delete cells[cellKey(cfg.sheet, c + row.r)]; LS.set('xlog.cells', cells); closeTop('ed'); shut(d); refresh(); toast('Edits removed.'); }; d.querySelector('.acts').append(und); }
+  return d;
+}
 for (const b of $('filt').children) b.onclick = () => { filter = b.dataset.f; for (const x of $('filt').children) x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); renderHist(); };
 
 function tab(w) {
@@ -2071,7 +2319,7 @@ function shut(d) { if (d.open) { closingByNav.add(d); d.open = false; } }
 // ---------- sub-pages: a section shows a menu; tapping a row opens one card as its own page (Back returns) ----------
 let sub = null;
 const TITLES = { add: 'Expense log', hist: 'History', sum: 'Summary', acc: 'Accounts', plan: 'Plan', exp: 'Export' };
-const SUBT = { bank: 'Bank check', stmt: 'Statement check', bills: 'Bills', due: 'Due dates', plan: 'Payoff plan', chk: 'Checks to review', bak: 'Backup and restore', tidy: 'Tidy up', bud: 'Budget', brk: 'Where it went', days: 'Each day', yr: 'Year so far', car: 'Drove to work', inc: 'Pay coming in', pos: 'Debt outlook' };
+const SUBT = { bank: 'Bank check', stmt: 'Statement check', bills: 'Bills', due: 'Due dates', plan: 'Payoff plan', chk: 'Checks to review', bak: 'Backup and restore', tidy: 'Tidy up', bud: 'Budget', brk: 'Where it went', days: 'Each day', yr: 'Year so far', car: 'Drove to work', goals: 'Savings goals', nw: 'Net worth', inc: 'Pay coming in', pos: 'Debt outlook' };
 function secOf(k) { const c = document.querySelector(`[data-sub="${k}"]`); return c && c.closest('section'); }
 function showSub(k) {
   for (const x of document.querySelectorAll('section.insub')) x.classList.remove('insub');
@@ -2099,7 +2347,7 @@ function updateMenus() {
     bak: () => { const lb = LS.get('xlog.lastBackup', null); return lb ? 'Last backup ' + short(lb) : 'No backup yet'; },
     tidy: () => { const n = entries().filter(e => e.exported).length; return n ? `${n} exported entries can be cleared` : 'Nothing to clear'; },
     lock: () => lockCfg() ? 'On' : 'Off',
-    car: c => c.dataset.st || '', brk: c => c.dataset.st || '', days: c => c.dataset.st || '', yr: c => c.dataset.st || '', inc: c => c.dataset.st || '', pos: c => c.dataset.st || '',
+    car: c => c.dataset.st || '', goals: c => c.dataset.st || '', nw: c => c.dataset.st || '', brk: c => c.dataset.st || '', days: c => c.dataset.st || '', yr: c => c.dataset.st || '', inc: c => c.dataset.st || '', pos: c => c.dataset.st || '',
     bud: c => { const o = c.querySelectorAll('li.over').length; return o ? `${o} over budget` : 'All within budget'; }
   };
   for (const r of document.querySelectorAll('.mrow')) {
@@ -2171,7 +2419,7 @@ $('file').onchange = async () => {
     const nh = {}, cs = {};
     for (const it of led.items) if (it.desc && it.cat) { nh[it.desc] = { cat: it.cat, sub: it.sub, need: it.need, pay: it.pay }; if (it.sub) { cs[it.cat] = cs[it.cat] || {}; cs[it.cat][it.sub] = (cs[it.cat][it.sub] || 0) + 1; } }
     nl.catSubs = Object.fromEntries(Object.entries(cs).map(([c, o]) => [c, Object.keys(o).sort((a, b) => o[b] - o[a])]));
-    nl.dayTypes = await XL.readDayTypes(book); lists = Object.assign({}, DEFAULT_LISTS, nl); hist = nh; takeSnap(led); await takeAcc(book); await takeForms(book); await takeHead(book); renderHist(); LS.set('xlog.lists', lists); LS.set('xlog.hist', hist);
+    nl.dayTypes = await XL.readDayTypes(book); lists = Object.assign({}, DEFAULT_LISTS, nl); hist = nh; takeSnap(led); await takeAcc(book); await takeForms(book); await takeHead(book); await takeRows(book); renderHist(); LS.set('xlog.lists', lists); LS.set('xlog.hist', hist);
         if (!editing) render(); setStatus();
     $('fileInfo').textContent = `${f.name} is ready. Latest Ledger entry: ${led.lastDate ? dayLbl(led.lastDate) : 'none'}. Your dropdowns now match its Lists sheet.`;
     await planExport();
@@ -2187,6 +2435,7 @@ function cellPlan() {
     if (c.sheet === 'Checks' && col === 'E') return ((f.checks || []).find(x => x.row === r) || {}).reviewed;
     if (c.sheet === 'Checks') { const s = (f.stmt || []).find(x => x.row === r) || {}; return col === 'B' ? (s.date ? { date: s.date } : null) : s.bal; }
     if (c.sheet === 'Bills') return ((f.bills || []).find(x => x.row === r) || {})[col];
+    if (c.key && bookRows && bookRows[c.sheet]) { const o = bookRows[c.sheet].rows.find(x => x.r === r); if (!o) return null; const v = o.v[col]; const ty = (Object.values(BK).find(b => b.sheet === c.sheet) || { types: {} }).types[col]; return ty === 'date' && typeof v === 'number' ? { date: serialISO(v) } : ty === 'time' && typeof v === 'number' ? hhmm(v) : v; }
     if (c.sheet === 'Payoff plan') { const o = (f.plan || []).find(x => x.row === r) || {}; return col === 'D' && o.D ? { date: o.D } : o[col]; }
     return undefined;
   };
@@ -2235,6 +2484,11 @@ async function buildExport() {
   const fresh = await XL.open(JSZip, srcBuf.slice(0));
   const p = await XL.plan(fresh, entries(), lists);
   const groups = {}; for (const c of Object.values(cells)) (groups[c.sheet] = groups[c.sheet] || []).push({ ref: c.ref, v: c.v });
+  for (const c of Object.values(cells)) if (c.key) {
+    const r0 = +c.ref.replace(/^[A-Z]+/, ''), r = await XL.findRow(fresh, c.sheet, c.key.row || r0, c.key.vals);
+    if (!r) throw new Error(`${c.label}: that row isn't in ${bookName} any more (it may have been changed or deleted in Excel). Open the row in History > In workbook and check it, or remove the edit.`);
+    if (r !== r0) for (const g of groups[c.sheet]) if (g.ref === c.ref) g.ref = c.ref.replace(/\d+$/, r);
+  }
   for (const [sh, eds] of Object.entries(groups)) await XL.setCells(fresh, sh, eds);
   const res = await XL.exportAll(fresh, p, lists);
   const blob = await XL.save(fresh);
@@ -2253,7 +2507,7 @@ async function finishExport(b, how) {
   if (res.Income) parts.push('Income ' + [res.Income.added.length ? (res.Income.added.length === 1 ? 'new row ' : 'new rows ') + res.Income.added.join(', ') : '', p.payUpd.length ? 'filled the expected pay' : ''].filter(Boolean).join(' and '));
   const where = how === 'share' ? `Shared ${bookName}` : how === 'fallback' ? `Chrome wouldn't share the file, so ${bookName} was saved to Downloads instead. To put it in OneDrive: open the OneDrive app, go to your EXPENSES folder, tap + then Upload, and pick it from Downloads` : `Saved ${bookName} to Downloads`;
   $('expInfo').textContent = `${where}. ${parts.join('; ')}.${how === 'share' ? ' If you picked OneDrive, save it in your EXPENSES folder in place of the old copy.' : how === 'download' ? ' Put it in your EXPENSES folder in place of the old copy.' : ''} Excel updates every total when it opens it.`;
-  srcBuf = await blob.arrayBuffer(); book = await XL.open(JSZip, srcBuf.slice(0)); takeSnap(await XL.readLedger(book)); await takeAcc(book); await takeForms(book); await takeHead(book); renderHist(); await planExport();
+  srcBuf = await blob.arrayBuffer(); book = await XL.open(JSZip, srcBuf.slice(0)); takeSnap(await XL.readLedger(book)); await takeAcc(book); await takeForms(book); await takeHead(book); await takeRows(book); renderHist(); await planExport();
 }
 function resetShare() { $('expShare').textContent = 'Share to OneDrive or another app'; $('expShare').classList.add('alt'); }
 async function doExport(share) {
@@ -2288,7 +2542,7 @@ $('expShare').onclick = () => doExport(true);
 $('expShare').hidden = !canShareFiles();
 $('goSetup').onclick = () => goTab('exp');
 $('bak').onclick = () => {
-  const data = { app: 'expense-log', version: 1, saved: new Date().toISOString(), entries: entries(), lists, hist, favs, cells };
+  const data = { app: 'expense-log', version: 1, saved: new Date().toISOString(), entries: entries(), lists, hist, favs, cells, plan27 };
   download(new Blob([JSON.stringify(data)], { type: 'application/json' }), `expense-log-backup-${today()}.json`);
   LS.set('xlog.lastBackup', today()); LS.set('xlog.lastBackupAt', Date.now()); setStatus(); $('bakInfo').textContent = `Saved expense-log-backup-${today()}.json to Downloads (${entries().length} entries).`;
 };
@@ -2302,6 +2556,7 @@ $('restore').onchange = async () => {
     if (d.lists && d.lists.cats && d.lists.cats.length && !lists.cats.length) { lists = Object.assign({}, DEFAULT_LISTS, d.lists); LS.set('xlog.lists', lists); }
     if (d.hist && !Object.keys(hist).length) { hist = d.hist; LS.set('xlog.hist', hist); }
     if (Array.isArray(d.favs) && !favs.length) { favs = d.favs; LS.set('xlog.favs', favs); }
+    if (d.plan27 && typeof d.plan27 === 'object' && !plan27.goals.length && !plan27.fixed.length) { plan27 = Object.assign({ goals: [], fixed: [], rollover: false, nw: {} }, d.plan27); save27(); }
     if (d.cells && typeof d.cells === 'object' && !Object.keys(cells).length) { cells = d.cells; LS.set('xlog.cells', cells); }
     persist(); render(); refresh();
     $('bakInfo').textContent = `Restored ${added} ${added === 1 ? 'entry' : 'entries'}${kept ? `; ${kept} were already here` : ''}.`;
@@ -2445,6 +2700,7 @@ document.addEventListener('visibilitychange', () => {
 st.payday = nearestPayday();
 persist(); render(); renderHist(); setStatus(); renderLock();
 if (lockCfg()) showLock('unlock');
+{ const sp = new URLSearchParams(location.search), shared = [sp.get('title'), sp.get('text'), sp.get('url')].filter(Boolean).join('\n'); if (shared) { history.replaceState(null, '', location.pathname); setTimeout(() => applyScan(parseMoneyText(shared), 'message'), 300); } }
 { const go = new URLSearchParams(location.search).get('go'); if (go) { history.replaceState(null, '', location.pathname); if (['hist', 'sum', 'acc', 'plan', 'exp'].includes(go)) goTab(go); } }
 if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {

@@ -4,6 +4,7 @@ Each version is a commit on `main`. To see or restore one, open the commit link.
 
 | Version | Date | Commit | What changed |
 |---|---|---|---|
+| 2.5.0 | 14 Dec 2026 | see next commit | History > In workbook: see and edit Ledger, Transfers, Income and OT Log rows (written to the same row on export; formula cells untouched; refuses if the row changed in Excel). Scan a receipt photo (offline after first use) or paste/share a bank, GCash or Maya message to fill an expense. Budget rollover, fixed vs flexible spending, savings goals, net worth history |
 | 2.4.0 | 14 Dec 2026 | see next commit | Summary > Drove to work: days with office parking (LKG in Description or Remarks), office parking cost, days per month and for the year; plain "Parking" ₱200 with no place noted shows in amber as likely |
 | 2.3.1 | 14 Dec 2026 | see next commit | The app now updates itself: when a new version is out it reloads on open (or tells you, if you are mid-entry), so old screens don't linger |
 | 2.3.0 | 14 Dec 2026 | see next commit | Filters on History and Summary; chart axis, labels and averages; pay coming in; workbook headline numbers (money this month, safe to spend, year so far with month bars, debt outlook, people). Tidied into groups: Summary = this month + drill-downs (Where it went, Each day, Budget, Year); Accounts = net position, balances, checks; Plan = what is coming (pay, bills, due dates, debt). Paid-card false alert fixed |
