@@ -346,6 +346,53 @@ header{flex-wrap:wrap}
 .mt small:empty{display:none}
 .chev{color:var(--dim);font-size:24px;line-height:1}
 .ver{text-align:center;font-size:13px;color:var(--dim);margin:var(--s6) 0 0}
+/* ---- polish pass 2: one radius scale (Apple: 12 grouped containers, 10 fields, capsules for chips) ---- */
+.card,.tile,.mlist,#list>ul,.attn{border-radius:12px}
+input,select,.add,.sum,.swap,.amt{border-radius:10px}
+.btn,.btn.alt{border-radius:12px}
+.toast{border-radius:999px}
+.k,.tag{border-radius:5px}
+/* month strips */
+.mstrip{gap:var(--s2);padding:0 var(--s4) 2px;margin:0 calc(-1*var(--s4)) var(--s3);scroll-behavior:smooth}
+.mstrip .chip{min-height:34px;border-radius:999px;font-size:15px;font-weight:500;background:#2A2A2A;border-color:transparent;padding:0 var(--s4)}
+.mstrip .chip[aria-pressed=true]{background:var(--ink);color:#141414;font-weight:600}
+#hStrip{margin-bottom:var(--s2)}
+/* selected day */
+.chart .bar.sel::after{background:var(--ink)}
+.chart .bar.sel::before{content:"";position:absolute;inset:0 -1px;border-radius:4px;background:rgba(255,255,255,.07)}
+.chart .bar.now:not(.sel)::after{background:var(--sky);box-shadow:0 0 0 1.5px var(--ink)}
+.dayc{padding:var(--s3) var(--s3) var(--s4)}
+.dhead{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;text-align:center}
+.dmid b{display:block;font-size:17px;font-weight:600}
+.dmid span{font-size:15px;color:var(--mute)}
+.step{all:unset;box-sizing:border-box;min-height:44px;min-width:44px;text-align:center;color:var(--sky);font-size:28px;line-height:44px;cursor:pointer;border-radius:10px}
+.step:disabled{color:#3A3A3A;cursor:default}
+.step:focus-visible{outline:2px solid var(--sky)}
+#dItems{padding:var(--s2) var(--s1) 0}
+#dItems li{display:flex;justify-content:space-between;gap:var(--s3);padding:var(--s2) 0;border-top:.5px solid var(--line);font-size:15px}
+#dItems li .n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#dItems li small{display:block;font-size:13px;color:var(--mute);font-style:italic}
+#dItems li .iv{flex:none;color:var(--mute);font-style:italic;font-variant-numeric:tabular-nums}
+#dItems li .iv.app{color:var(--ink);font-style:normal}
+/* critical: only items that need action now */
+.attn{background:#3A1E20;padding:var(--s4) var(--s4) var(--s2);margin:var(--s2) 0 var(--s4)}
+.attn h3{margin:0 0 var(--s1);font-size:17px;font-weight:600;color:var(--err);display:flex;align-items:center;gap:var(--s2)}
+.attn h3 span{background:var(--err);color:#fff;font-size:12px;font-weight:700;min-width:20px;height:20px;line-height:20px;border-radius:10px;text-align:center;padding:0 6px}
+.arow{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:var(--s3);width:100%;min-height:52px;padding:var(--s2) 0;cursor:pointer}
+.arow+.arow{border-top:.5px solid rgba(255,92,92,.25)}
+.arow .at{flex:1;font-size:16px;line-height:21px;overflow:hidden}
+.arow small{display:block;font-size:13px;line-height:18px;color:#FFB3B3}
+.arow:focus-visible{outline:2px solid var(--err)}
+.crit .row>span:first-child::before,.crit>summary .row>span:first-child::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--err);margin-right:var(--s2);vertical-align:2px}
+.crit .left,.crit .sub{color:var(--err)!important;font-style:normal!important;font-weight:600}
+.cnt{flex:none;background:var(--err);color:#fff;font-size:13px;font-weight:600;min-width:22px;height:22px;line-height:22px;border-radius:11px;text-align:center;padding:0 7px}
+nav.tabs button.alert .ic::after{content:"";position:absolute;top:1px;right:-5px;width:8px;height:8px;border-radius:50%;background:var(--err);box-shadow:0 0 0 2px #181818}
+/* swipe right to delete */
+#list li{position:relative;overflow:hidden}
+#list li>button{background:var(--panel);touch-action:pan-y;will-change:transform}
+.swdel{position:absolute;inset:0;display:flex;align-items:center;padding-left:var(--s5);background:#5A2326;color:#fff;font-weight:600;font-size:17px;opacity:0}
+#list li.sw .swdel{opacity:1}
+#list li.arm .swdel{background:var(--err)}
 [hidden]{display:none!important}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -429,6 +476,7 @@ header{flex-wrap:wrap}
 </section>
 
 <section id="pHist" hidden>
+  <div class="chips mstrip" id="hStrip" role="group" aria-label="Month"></div>
   <div class="chips filt" id="filt" role="group" aria-label="Show">
     <button type="button" class="chip" data-f="all" aria-pressed="true">All</button>
     <button type="button" class="chip" data-f="exp" aria-pressed="false">Expenses</button>
@@ -436,16 +484,18 @@ header{flex-wrap:wrap}
     <button type="button" class="chip" data-f="pay" aria-pressed="false">Pay</button>
     <button type="button" class="chip" data-f="ot" aria-pressed="false">OT</button>
   </div>
-  <div class="tiles"><div class="tile hl"><span class="tl">Spent this month</span><b class="tv" id="tMonth">₱0.00</b></div><div class="tile"><span class="tl">Entries shown</span><b class="tv" id="tCount">0</b></div></div>
+  <div class="tiles"><div class="tile hl"><span class="tl" id="hMonL">Spent this month</span><b class="tv" id="tMonth">₱0.00</b></div><div class="tile"><span class="tl">Entries shown</span><b class="tv" id="tCount">0</b></div></div>
   <div id="list"></div>
 </section>
 
 <section id="pSum" hidden>
-  <div class="mon" role="group" aria-label="Month"><button type="button" id="mPrev" aria-label="Previous month">‹</button><b id="mLbl"></b><button type="button" id="mNext" aria-label="Next month">›</button></div>
+  <div class="attn" id="attn" hidden><h3>Needs attention <span id="attnN"></span></h3><div id="attnList"></div></div>
+  <div class="chips mstrip" id="mStrip" role="group" aria-label="Month"></div>
   <div class="card stats hero"><span class="note" id="sTotL">Spent this month</span><div class="big" id="sTot">₱0.00</div>
     </div>
   <div class="tiles three"><div class="tile"><span class="tl" id="s1L">Today</span><b class="tv" id="tToday">₱0.00</b></div><div class="tile"><span class="tl" id="s2L">This week</span><b class="tv" id="sWeek">₱0.00</b></div><div class="tile"><span class="tl">Per day</span><b class="tv" id="sAvg">₱0.00</b></div></div>
   <div class="card"><h3>Day by day</h3><div class="chart" id="chart" role="img"></div><div class="axis" id="axis"></div><p class="legend" id="legend"></p></div>
+  <div class="card dayc" id="dayCard" hidden><div class="dhead"><button type="button" class="step" id="dPrev" aria-label="Previous day">‹</button><div class="dmid"><b id="dLbl"></b><span id="dTot"></span></div><button type="button" class="step" id="dNext" aria-label="Next day">›</button></div><ul id="dItems"></ul></div>
   <div class="menu"><div class="mlist"><button type="button" class="mrow" data-go="bud"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v9l6.5 6"/></svg></span><span class="mt">Budget by category<small data-subt="bud"></small></span><span class="chev" aria-hidden="true">›</span></button></div></div><div class="card days"><h3>Each day</h3><div id="dayList"></div><p class="note" id="sumNote" style="margin:12px 0 0"></p></div><div class="card" id="budCard" data-sub="bud" hidden><h3 id="budT">Budget this month</h3><ul class="bud" id="bud"></ul><button class="more" type="button" id="budMore" hidden></button><p class="note" id="budNote" style="margin:10px 0 0"></p></div>
 </section>
 
@@ -497,7 +547,7 @@ header{flex-wrap:wrap}
     <button class="btn alt" id="clean" type="button">Clear exported entries</button>
     <p class="note" id="cleanInfo" style="margin:10px 0 0"></p>
   </div>
-  <p class="ver">Expense log v2.0.0 · works offline</p>
+  <p class="ver">Expense log v2.1.0 · works offline</p>
 </section>
 </main></div>
 
@@ -1215,7 +1265,22 @@ function monthByCat(mon) {
   return { spent, fromBook: !!snap };
 }
 // ---------- Summary: spending per day for a month, from the workbook snapshot + entries not yet in it ----------
-let sumMon = today().slice(0, 7);
+let sumMon = today().slice(0, 7), sumDay = today(), hMon = 'all';
+function monthsAvail() {
+  const cur = today().slice(0, 7), ds = [cur];
+  if (snap && snap.items) for (const it of snap.items) ds.push(it[0].slice(0, 7));
+  if (snap && snap.months) ds.push(...Object.keys(snap.months));
+  for (const e of entries()) if (e.date) ds.push(e.date.slice(0, 7));
+  const first = ds.filter(m => /^\d{4}-\d\d$/.test(m)).sort()[0], out = [];
+  let [y, m] = first.split('-').map(Number);
+  while (true) { const k = `${y}-${String(m).padStart(2, '0')}`; if (k > cur) break; out.push(k); if (++m > 12) { m = 1; y++; } }
+  return out;
+}
+const monChip = (mon) => { const [y] = mon.split('-').map(Number), d = dt(mon + '-01'); return d.toLocaleDateString('en-PH', { month: 'short' }) + (y !== +today().slice(0, 4) ? ' ' + y : ''); };
+function stripOf(box, list, val, onPick) {
+  box.replaceChildren(...list.map(([k, label]) => { const b = el('button', 'chip', label); b.type = 'button'; b.setAttribute('aria-pressed', k === val ? 'true' : 'false'); b.onclick = () => onPick(k); return b; }));
+  const on = box.querySelector('[aria-pressed=true]'); if (on) requestAnimationFrame(() => { box.scrollLeft = on.offsetLeft - box.clientWidth / 2 + on.offsetWidth / 2; });
+}
 function dayItems(mon) {
   const days = {}, put = (d, it) => (days[d] = days[d] || []).push(it);
   if (snap && snap.items) for (const [d, desc, cat, v] of snap.items) if (d.slice(0, 7) === mon) put(d, { desc, cat, v, app: 0 });
@@ -1224,8 +1289,7 @@ function dayItems(mon) {
 }
 function renderSum() {
   const t = today(), cur = t.slice(0, 7), mon = sumMon, [y, m] = mon.split('-').map(Number), nDays = new Date(y, m, 0).getDate();
-  $('mLbl').textContent = dt(mon + '-01').toLocaleDateString('en-PH', { month: 'long', year: 'numeric' });
-  $('mNext').disabled = mon >= cur;
+  stripOf($('mStrip'), monthsAvail().map(k => [k, monChip(k)]), mon, k => { sumMon = k; sumDay = k === cur ? t : null; renderSum(); });
   const days = dayItems(mon), tot = d => Math.round((days[d] || []).reduce((s, x) => s + x.v, 0) * 100) / 100;
   const iso = k => `${mon}-${String(k).padStart(2, '0')}`;
   const last = mon === cur ? +t.slice(8) : mon < cur ? nDays : 0;
@@ -1250,11 +1314,22 @@ function renderSum() {
   $('chart').replaceChildren(...totals.map((v, i) => {
     const b = el('button', 'bar' + (i + 1 > last ? ' fut' : '') + (iso(i + 1) === t ? ' now' : '')); b.type = 'button';
     b.style.setProperty('--h', (v ? Math.max(3, v / max * 100) : 0) + '%'); b.title = `${short(iso(i + 1))}: ${peso(v)}`; b.setAttribute('aria-label', b.title);
-    b.onclick = () => { const r = document.getElementById('day-' + iso(i + 1)); if (r) { r.open = true; r.scrollIntoView({ behavior: 'smooth', block: 'center' }); } };
+    if (iso(i + 1) === sumDay) b.classList.add('sel');
+    b.setAttribute('aria-pressed', iso(i + 1) === sumDay ? 'true' : 'false');
+    b.onclick = () => { if (i + 1 > last) return; sumDay = sumDay === iso(i + 1) ? null : iso(i + 1); renderSum(); };
     return b;
   }));
   const avgLine = el('i', 'avg'); avgLine.style.bottom = (avg / max * 100) + '%'; if (avg) $('chart').append(avgLine);
   $('legend').textContent = avg ? `Dashed line: your daily average, ${peso(avg)}. Tap a bar to see that day.` : '';
+  // selected day
+  const sd = sumDay && sumDay.slice(0, 7) === mon && +sumDay.slice(8) <= last ? sumDay : null;
+  $('dayCard').hidden = !sd;
+  if (sd) {
+    $('dLbl').textContent = dt(sd).toLocaleDateString('en-PH', { weekday: 'long', day: 'numeric', month: 'long' });
+    const v = tot(sd); $('dTot').textContent = v ? peso(v) + ' spent' : 'No spending';
+    $('dPrev').disabled = +sd.slice(8) <= 1; $('dNext').disabled = +sd.slice(8) >= last;
+    $('dItems').replaceChildren(...(days[sd] || []).slice().sort((a, b) => b.v - a.v).map(x => { const li = el('li'), a = el('span', 'n', x.desc || '(no description)'); if (x.cat) a.append(el('small', '', x.cat)); li.append(a, el('span', x.app ? 'iv app' : 'iv', peso(x.v))); return li; }));
+  }
   $('axis').replaceChildren(...[1, 8, 15, 22, nDays].map(k => el('span', '', String(k))));
   // each day, newest first
   const rows = [];
@@ -1274,8 +1349,8 @@ function renderSum() {
     : snap ? 'Load your workbook again on Export to see rows you typed in Excel here day by day.' : 'Only entries on this phone so far. Load your workbook on Export to include rows you typed in Excel.';
   renderBudget(mon, monthByCat(mon));
 }
-$('mPrev').onclick = () => { const [y, m] = sumMon.split('-').map(Number); sumMon = isoOf(new Date(y, m - 2, 1)).slice(0, 7); renderSum(); };
-$('mNext').onclick = () => { const [y, m] = sumMon.split('-').map(Number); sumMon = isoOf(new Date(y, m, 1)).slice(0, 7); renderSum(); };
+$('dPrev').onclick = () => { if (sumDay) { sumDay = shift(sumDay, -1); renderSum(); } };
+$('dNext').onclick = () => { if (sumDay) { sumDay = shift(sumDay, 1); renderSum(); } };
 let budAll = false;
 function renderBudget(mon, bud) {
   const budgets = lists.budgets || {}, spent = bud.spent;
@@ -1297,6 +1372,25 @@ function renderBudget(mon, bud) {
   $('budNote').textContent = bud.fromBook ? `Includes ${snap.file} as loaded on ${short(isoOf(new Date(snap.at)))}, plus entries not yet in it. Budgets come from its Lists sheet.` : 'Only entries on this phone so far. Load your workbook on the Export tab to include rows you typed in Excel and your budgets.';
 }
 // ---------- accounts: recounted the same way as the Accounts sheet, from workbook rows + entries not yet in it ----------
+let debtState = [], bankState = [], negAcc = [];
+const dueWord = d => { const t = today(); return d < t ? 'Overdue since ' + short(d) : d === t ? 'Due today' : d === shift(t, 1) ? 'Due tomorrow' : 'Due ' + short(d); };
+const billCrit = b => !!(b.next && !/paid/i.test(String(b.status || '')) && b.next <= shift(today(), 1));
+function computeAttn() {
+  const out = [], t = today();
+  if (forms && forms.bills) for (const b of forms.bills) { const nm = cv('Bills', 'B' + b.row, b.B), amt = cv('Bills', 'C' + b.row, b.C); if (!blank(nm) && billCrit(b)) out.push({ t: `${nm}${typeof amt === 'number' ? ' ' + peso(amt) : ''}`, s: dueWord(b.next), tab: 'plan', sub: 'bills' }); }
+  for (const d of debtState) if (d.crit) out.push({ t: `${d.name} ${peso(d.rem)}`, s: dueWord(d.due), tab: 'acc' });
+  for (const [n, v] of negAcc) out.push({ t: `${n} is below zero`, s: peso(v) + ': an entry may be missing', tab: 'acc' });
+  for (const b of bankState) out.push({ t: `${b.name} doesn't match your bank`, s: `off by ${peso(Math.abs(b.diff))}`, tab: 'acc', sub: 'bank' });
+  const mon = t.slice(0, 7), bud = monthByCat(mon), budgets = lists.budgets || {};
+  for (const [c, b] of Object.entries(budgets)) { const sp = bud.spent[c] || 0; if (b && sp > b) out.push({ t: `${c} over budget`, s: `${peso(sp - b)} over ${peso(b)}`, tab: 'sum', sub: 'bud' }); }
+  return out;
+}
+function renderAttn() {
+  const items = computeAttn();
+  $('attn').hidden = !items.length; $('attnN').textContent = items.length;
+  $('attnList').replaceChildren(...items.map(x => { const b = el('button', 'arow'); b.type = 'button'; const tx = el('span', 'at', x.t); tx.append(el('small', '', x.s)); b.append(tx, el('span', 'chev', '›')); b.onclick = () => { if (curTab !== x.tab) goTab(x.tab); if (x.sub) openSub(x.sub); }; return b; }));
+  for (const [id, k] of [['tAcc', 'acc'], ['tPlan', 'plan'], ['tSum', 'sum']]) $(id).classList.toggle('alert', items.some(x => x.tab === k));
+}
 function renderAcc() {
   if (!acc) { $('accCard').hidden = $('debtCard').hidden = true; $('accTot').textContent = $('debtTot').textContent = '—'; $('accNote').textContent = 'Load your workbook on the Export tab once. After that, balances update here every time you log something.'; return; }
   const t = today(), inR = (d, from) => d && d >= from && d <= t, r2 = n => Math.round(n * 100) / 100;
@@ -1314,14 +1408,17 @@ function renderAcc() {
     if (delta) li.append(el('div', 'left', `${delta > 0 ? '+' : '−'}${peso(Math.abs(delta))} from entries not yet in the workbook`));
     return li;
   }));
-  let dtot = 0;
+  let dtot = 0; debtState = []; negAcc = acc.accounts.filter(a => balOf[a.name] < 0).map(a => [a.name, balOf[a.name]]);
   $('debtList').replaceChildren(...acc.debts.map(dbt => {
     const ch = dbt.chargesFrom ? sum(led, x => x.a === dbt.name && inR(x.d, dbt.chargesFrom)) : [0, 0];
     const out = sum(trs, x => x.f === dbt.name && inR(x.d, dbt.paymentsFrom)), paid = sum(trs, x => x.t === dbt.name && inR(x.d, dbt.paymentsFrom));
     const rem = r2(Math.max(dbt.opening + ch[0] + out[0] - paid[0], 0)), delta = r2(ch[1] + out[1] - paid[1]); dtot += rem;
     const li = el('li'), row = el('div', 'row'); row.append(el('span', '', dbt.name), el('span', '', rem > 0 ? peso(rem) : 'Paid ✓')); li.append(row);
     const bits = []; if (delta) bits.push(`${delta > 0 ? '+' : '−'}${peso(Math.abs(delta))} from entries not yet in the workbook`);
-    if (rem > 0 && dbt.due && dbt.due >= t) bits.push('due ' + short(dbt.due));
+    const crit = rem > 0 && dbt.due && dbt.due >= t && dbt.due <= shift(t, 2);
+    if (rem > 0 && dbt.due && dbt.due >= t && !crit) bits.push('due ' + short(dbt.due));
+    if (crit) { li.classList.add('crit'); bits.unshift(dueWord(dbt.due)); }
+    debtState.push({ name: dbt.name, rem, due: dbt.due, crit });
     if (bits.length) li.append(el('div', 'left', bits.join(' · ')));
     return li;
   }));
@@ -1357,13 +1454,16 @@ function editor(top, sub, pending, build, onSave, onRemove) {
 const numOrNull = v => { const n = num(v); return n == null ? null : n; };
 function renderBank(balOf) {
   const rows = forms && forms.bank || [];
+  bankState = [];
   $('bankCard').hidden = !rows.length || !acc; if (!rows.length || !acc) return;
   $('bankList').replaceChildren(...rows.map(b => {
     const ref = 'H' + b.row, h = cv('Accounts', ref, b.h), app = balOf[b.name];
     const diff = h == null || app == null ? null : Math.round((h - app) * 100) / 100;
     const sub = h == null ? 'Not checked yet' : diff === 0 ? 'Matches the sheet ✓' : `Bank ${diff > 0 ? 'has ' + peso(diff) + ' more' : 'has ' + peso(-diff) + ' less'} than the sheet: something is missing or extra`;
-    return editor([b.name, h == null ? '' : peso(h)], sub, isPend('Accounts', ref), body => { const x = inp('number', h ?? '', 'Balance in your bank app'); body.append(field('Bank / app balance', x)); return () => x.value; },
+    if (diff) bankState.push({ name: b.name, diff });
+    const ed = editor([b.name, h == null ? '' : peso(h)], sub, isPend('Accounts', ref), body => { const x = inp('number', h ?? '', 'Balance in your bank app'); body.append(field('Bank / app balance', x)); return () => x.value; },
       v => { const n = v.trim() === '' ? null : numOrNull(v); if (v.trim() !== '' && n == null) return 'Type a number.'; setCell('Accounts', ref, n, `${b.name} bank balance (Accounts ${ref})`, b.h); });
+    if (diff) ed.classList.add('crit'); return ed;
   }));
 }
 function renderStmt(led, trs) {
@@ -1396,8 +1496,9 @@ function renderPlan() {
   $('billList').replaceChildren(...used.map(b => {
     const pend = [...'BCDEFL'].some(c => isPend('Bills', c + b.row)), amt = bv(b, 'C');
     const sub = [`due day ${bv(b, 'D') ?? '?'}`, bv(b, 'E') ? 'from ' + bv(b, 'E') : '', b.status && !pend ? b.status : ''].filter(Boolean).join(' · ');
-    return editor([String(bv(b, 'B')), typeof amt === 'number' ? peso(amt) : ''], sub, pend, body => billForm(body, b, bv, parties),
+    const ed = editor([String(bv(b, 'B')), typeof amt === 'number' ? peso(amt) : ''], billCrit(b) ? dueWord(b.next) + ' · ' + sub.replace(/[⏰ ]*Due today/, '').replace(/ · $/, '') : sub, pend, body => billForm(body, b, bv, parties),
       v => saveBill(b, v), () => { for (const c of 'BCDEFL') if (!b['f' + c]) setCell('Bills', c + b.row, null, `Bills ${c}${b.row} cleared`, b[c]); toast('Removed. It clears from the workbook on your next export.'); });
+    if (billCrit(b)) ed.classList.add('crit'); return ed;
   }));
   $('billAdd').hidden = !f.bills.some(b => blank(bv(b, 'B')));
   // due dates
@@ -1493,12 +1594,34 @@ function takeSnap(led) {
   const items = led.items.filter(it => it.date && it.total != null).map(it => [it.date, it.desc || '', it.cat || '', Math.round((it.my != null ? it.my : it.total - (it.share || 0)) * 100) / 100]);
   snap = { at: Date.now(), file: bookName, months, items }; LS.set('xlog.snap', snap);
 }
+function swipe(li, btn, e) {
+  let x0 = 0, y0 = 0, dx = 0, mode = null, id = null;
+  btn.addEventListener('pointerdown', ev => { if (ev.pointerType === 'mouse' && ev.button !== 0) return; x0 = ev.clientX; y0 = ev.clientY; dx = 0; mode = null; id = ev.pointerId; });
+  btn.addEventListener('pointermove', ev => {
+    if (ev.pointerId !== id) return; const mx = ev.clientX - x0, my = ev.clientY - y0;
+    if (mode === null) { if (Math.abs(mx) > 10 && Math.abs(mx) > Math.abs(my) * 1.5 && mx > 0) { mode = 'x'; btn.setPointerCapture(id); li.classList.add('sw'); } else if (Math.abs(my) > 10 || mx < -10) mode = 'y'; }
+    if (mode === 'x') { dx = Math.max(0, mx); btn.style.transform = `translateX(${dx}px)`; li.classList.toggle('arm', dx > li.clientWidth * 0.4); }
+  });
+  const end = () => {
+    if (mode !== 'x') { id = null; return; }
+    btn.dataset.swiped = '1'; setTimeout(() => delete btn.dataset.swiped, 400); id = null;
+    if (dx > li.clientWidth * 0.4) {
+      btn.style.transition = 'transform .2s ease-out'; btn.style.transform = `translateX(${li.clientWidth}px)`;
+      setTimeout(() => { const rec = JSON.parse(JSON.stringify(cache[e.id] || e)); drop(e.id); toast('Deleted ' + (e.desc || e.source || e.dayType || 'entry'), () => { put(rec); toast('Restored'); }); }, 180);
+    } else { btn.style.transition = 'transform .2s ease-out'; btn.style.transform = ''; li.classList.remove('arm'); setTimeout(() => { btn.style.transition = ''; li.classList.remove('sw'); }, 220); }
+    mode = null;
+  };
+  btn.addEventListener('pointerup', end); btn.addEventListener('pointercancel', end);
+}
 function renderHist() {
   const t = today(), mon = t.slice(0, 7), all = entries();
   const bud = monthByCat(mon);
   $('tMonth').textContent = peso(Object.values(bud.spent).reduce((s, v) => s + v, 0));
   renderSum();
-  const shown = all.filter(e => filter === 'all' || kindOf(e) === filter);
+  stripOf($('hStrip'), [['all', 'All months'], ...monthsAvail().filter(k => all.some(e => e.date && e.date.slice(0, 7) === k)).reverse().map(k => [k, monChip(k)])], hMon, k => { hMon = k; renderHist(); });
+  $('hStrip').hidden = $('hStrip').children.length <= 2 && hMon === 'all';
+  if (hMon !== 'all') { const b2 = monthByCat(hMon); $('tMonth').textContent = peso(Object.values(b2.spent).reduce((s, v) => s + v, 0)); $('hMonL').textContent = 'Spent in ' + dt(hMon + '-01').toLocaleDateString('en-PH', { month: 'long' }); } else $('hMonL').textContent = 'Spent this month';
+  const shown = all.filter(e => (filter === 'all' || kindOf(e) === filter) && (hMon === 'all' || (e.date || '').slice(0, 7) === hMon));
   $('tCount').textContent = shown.length;
   const box = $('list'); box.replaceChildren();
   if (!shown.length) box.append(el('p', 'empty', all.length ? 'Nothing of this kind yet.' : 'Nothing logged yet. Saved entries show here by day.'));
@@ -1520,14 +1643,14 @@ function renderHist() {
         : k === 'tr' ? [e.purpose, e.notes] : k === 'ot' ? [`${e.tin}–${e.tout}`, 'paid ' + short(e.payday)] : ['arrived ' + short(e.deposited), e.notes];
       const am = el('span', 'a' + (k === 'pay' ? ' in' : k === 'tr' || k === 'ot' ? ' mv' : ''), k === 'ot' ? `${Number(e.total).toFixed(2)} hrs` : (k === 'pay' ? '+' : '') + peso(e.total));
       btn.append(top, am, el('span', 'm', meta.filter(Boolean).join(' · ') || ' '));
-      btn.onclick = () => loadForm(e); li.append(btn); ul.append(li);
+      btn.onclick = () => { if (btn.dataset.swiped) { delete btn.dataset.swiped; return; } loadForm(e); }; li.append(el('span', 'swdel', 'Delete'), btn); swipe(li, btn, e); ul.append(li);
     }
     box.append(h, ul);
   }
   const pend = all.filter(e => !e.exported).length + Object.keys(cells).length;
   $('pend').textContent = pend + (pend === 1 ? ' entry' : ' entries');
   $('nb').textContent = pend; $('nb').hidden = !pend;
-  renderAcc();
+  renderAcc(); renderAttn();
 }
 $('budMore').onclick = () => { budAll = !budAll; renderHist(); };
 for (const b of $('filt').children) b.onclick = () => { filter = b.dataset.f; for (const x of $('filt').children) x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); renderHist(); };
@@ -1582,6 +1705,7 @@ function updateMenus() {
   for (const r of document.querySelectorAll('.mrow')) {
     const k = r.dataset.go, c = document.querySelector(`[data-sub="${k}"]`); r.hidden = c.hidden;
     try { r.querySelector('small').textContent = txt[k](c) || ''; } catch (e) { r.querySelector('small').textContent = ''; }
+    const nc = c.querySelectorAll('.crit, li.over').length; let bd = r.querySelector('.cnt'); if (!bd) { bd = el('span', 'cnt'); r.insertBefore(bd, r.querySelector('.chev')); } bd.textContent = nc || ''; bd.hidden = !nc;
   }
   for (const m of document.querySelectorAll('.menu')) m.hidden = ![...m.querySelectorAll('.mrow')].some(r => !r.hidden);
 }

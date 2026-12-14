@@ -4,6 +4,7 @@ Each version is a commit on `main`. To see or restore one, open the commit link.
 
 | Version | Date | Commit | What changed |
 |---|---|---|---|
+| 2.1.0 | 14 Dec 2026 | see next commit | Needs attention card (bills due/overdue, card due within 2 days, bank mismatch, below-zero account, over budget) with red marks only on those; month chips on Summary and History; tap a day for its items with ‹ › stepping; swipe right on an entry to delete with Undo; one corner-radius scale |
 | 2.0.0 | 14 Dec 2026 | d69e894 + this commit | Apple-style redesign; Summary tab with day-by-day spending; sub-pages with Back; headline numbers in tiles; Export button in the header |
 | 1.1.2 | 14 Dec 2026 | eb460e6 | Phone Back button closes the open item, then returns to Add, instead of leaving the app |
 | 1.1.1 | 13 Dec 2026 | 22a130f | Share to OneDrive: prepare first, share on the next tap, Downloads fallback |
