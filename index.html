@@ -719,7 +719,7 @@ nav.tabs button.alert .ic::after{content:"";position:absolute;top:1px;right:-5px
     <button class="btn alt" type="button" id="lockOff" style="margin-top:8px" hidden>Turn off app lock</button>
     <p class="note" style="margin:12px 0 0">The PIN keeps others from opening the app on your phone. It doesn't encrypt your entries. If you forget it, you'd have to clear this site's data in Chrome and restore your latest backup, so keep backups.</p>
   </div>
-  <p class="ver">Expense log v2.5.0 · works offline</p>
+  <p class="ver">Expense log v2.5.1 · works offline</p>
 </section>
 </main></div>
 <div class="scrim" id="scrim" hidden></div>
@@ -2414,7 +2414,7 @@ $('file').onchange = async () => {
   const f = $('file').files[0]; if (!f) return;
   $('fileInfo').textContent = 'Reading ' + f.name + '…'; $('step2').hidden = true; book = null; pl = null; $('expInfo').textContent = '';
   try {
-    srcBuf = await f.arrayBuffer(); book = await XL.open(JSZip, srcBuf.slice(0)); bookName = f.name;
+    srcBuf = await f.arrayBuffer(); book = await XL.open(JSZip, srcBuf.slice(0)); bookName = f.name.replace(/\s*\(\d+\)(?=\.xlsx$)/i, ''); // drop Chrome's " (3)" copy number so the file keeps its real name
     const nl = await XL.readLists(book), led = await XL.readLedger(book);
     const nh = {}, cs = {};
     for (const it of led.items) if (it.desc && it.cat) { nh[it.desc] = { cat: it.cat, sub: it.sub, need: it.need, pay: it.pay }; if (it.sub) { cs[it.cat] = cs[it.cat] || {}; cs[it.cat][it.sub] = (cs[it.cat][it.sub] || 0) + 1; } }
@@ -2505,7 +2505,7 @@ async function finishExport(b, how) {
   if (nCells) parts.push(`${nCells} other ${nCells === 1 ? 'cell' : 'cells'} updated`);
   if (res['OT Log']) parts.push(`OT Log ${res['OT Log'].added.length === 1 ? 'row' : 'rows'} ${res['OT Log'].added.join(', ')}`);
   if (res.Income) parts.push('Income ' + [res.Income.added.length ? (res.Income.added.length === 1 ? 'new row ' : 'new rows ') + res.Income.added.join(', ') : '', p.payUpd.length ? 'filled the expected pay' : ''].filter(Boolean).join(' and '));
-  const where = how === 'share' ? `Shared ${bookName}` : how === 'fallback' ? `Chrome wouldn't share the file, so ${bookName} was saved to Downloads instead. To put it in OneDrive: open the OneDrive app, go to your EXPENSES folder, tap + then Upload, and pick it from Downloads` : `Saved ${bookName} to Downloads`;
+  const where = how === 'share' ? `Shared ${bookName}` : how === 'fallback' ? `Chrome on this phone can't share Excel files, so ${bookName} was saved to Downloads instead (the Share button is now hidden). To put it in OneDrive: open the OneDrive app, go to your EXPENSES folder, tap + then Upload, pick it from Downloads, and replace the old copy. Then delete it from Downloads, or Chrome will add (1), (2)… to the next one` : `Saved ${bookName} to Downloads`;
   $('expInfo').textContent = `${where}. ${parts.join('; ')}.${how === 'share' ? ' If you picked OneDrive, save it in your EXPENSES folder in place of the old copy.' : how === 'download' ? ' Put it in your EXPENSES folder in place of the old copy.' : ''} Excel updates every total when it opens it.`;
   srcBuf = await blob.arrayBuffer(); book = await XL.open(JSZip, srcBuf.slice(0)); takeSnap(await XL.readLedger(book)); await takeAcc(book); await takeForms(book); await takeHead(book); await takeRows(book); renderHist(); await planExport();
 }
@@ -2518,6 +2518,7 @@ async function doExport(share) {
     try { await navigator.share({ files: [new File([b.blob], bookName, { type: XLSX_TYPE })], title: bookName }); await finishExport(b, 'share'); }
     catch (er) {
       if (er && er.name === 'AbortError') { $('expInfo').textContent = 'Share cancelled. Nothing changed. Tap Share now to try again.'; return; }
+      LS.set('xlog.noShare', true); $('expShare').hidden = true; // this phone's Chrome won't share .xlsx files, so stop offering it
       download(b.blob, bookName); await finishExport(b, 'fallback');
     }
     return;
@@ -2539,7 +2540,7 @@ async function doExport(share) {
 }
 $('exp').onclick = () => doExport(false);
 $('expShare').onclick = () => doExport(true);
-$('expShare').hidden = !canShareFiles();
+$('expShare').hidden = !canShareFiles() || LS.get('xlog.noShare', false);
 $('goSetup').onclick = () => goTab('exp');
 $('bak').onclick = () => {
   const data = { app: 'expense-log', version: 1, saved: new Date().toISOString(), entries: entries(), lists, hist, favs, cells, plan27 };

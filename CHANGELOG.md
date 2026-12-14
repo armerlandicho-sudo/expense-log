@@ -4,6 +4,7 @@ Each version is a commit on `main`. To see or restore one, open the commit link.
 
 | Version | Date | Commit | What changed |
 |---|---|---|---|
+| 2.5.1 | 15 Dec 2026 | see next commit | Exported file keeps its real name (drops Chrome's " (3)" copy number). If Chrome refuses to share an Excel file, the Share button is hidden from then on and the file goes to Downloads with clear steps |
 | 2.5.0 | 14 Dec 2026 | see next commit | History > In workbook: see and edit Ledger, Transfers, Income and OT Log rows (written to the same row on export; formula cells untouched; refuses if the row changed in Excel). Scan a receipt photo (offline after first use) or paste/share a bank, GCash or Maya message to fill an expense. Budget rollover, fixed vs flexible spending, savings goals, net worth history |
 | 2.4.0 | 14 Dec 2026 | see next commit | Summary > Drove to work: days with office parking (LKG in Description or Remarks), office parking cost, days per month and for the year; plain "Parking" ₱200 with no place noted shows in amber as likely |
 | 2.3.1 | 14 Dec 2026 | see next commit | The app now updates itself: when a new version is out it reloads on open (or tells you, if you are mid-entry), so old screens don't linger |
