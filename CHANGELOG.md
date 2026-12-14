@@ -4,6 +4,7 @@ Each version is a commit on `main`. To see or restore one, open the commit link.
 
 | Version | Date | Commit | What changed |
 |---|---|---|---|
+| 2.3.0 | 14 Dec 2026 | see next commit | Filters on History and Summary; chart axis, labels and averages; pay coming in; workbook headline numbers (money this month, safe to spend, year so far with month bars, debt outlook, people). Tidied into groups: Summary = this month + drill-downs (Where it went, Each day, Budget, Year); Accounts = net position, balances, checks; Plan = what is coming (pay, bills, due dates, debt). Paid-card false alert fixed |
 | 2.2.1 | 14 Dec 2026 | see next commit | Needs attention moved from the top of Summary into a bell drop-down panel in the header |
 | 2.2.0 | 14 Dec 2026 | see next commit | Swipe left = log again today; History search; + − × ÷ in the amount box; Summary "Where it went" (categories, Needs vs Wants); home-screen shortcuts; light vibration; optional PIN lock |
 | 2.1.1 | 14 Dec 2026 | see next commit | Swipe to delete starts sooner, needs less distance (35%), and a quick flick also deletes |

@@ -329,6 +329,8 @@ section.insub>:not(.on){display:none!important}
 section.insub>.on{margin-top:var(--s2)}
 section.insub>.on>h3:first-child{display:none}
 header{flex-wrap:wrap}
+header.sub{display:grid;grid-template-columns:1fr auto;grid-template-areas:"back acts" "ttl ttl";align-items:center;row-gap:2px}
+header.sub .back{grid-area:back;justify-self:start}header.sub h1{grid-area:ttl}header.sub .hacts{grid-area:acts}
 .back{all:unset;box-sizing:border-box;flex-basis:100%;display:flex;align-items:center;gap:2px;min-height:44px;margin:calc(-1*var(--s2)) 0 0 calc(-1*var(--s2));padding:0 var(--s2);color:var(--sky);font-size:17px;cursor:pointer;border-radius:10px}
 .back span:first-child{font-size:30px;line-height:1;margin-top:-3px}
 .back:focus-visible{outline:2px solid var(--sky)}
@@ -453,6 +455,78 @@ nav.tabs button.alert .ic::after{content:"";position:absolute;top:1px;right:-5px
 .panel .arow .at::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--err);margin-right:var(--s2);vertical-align:2px}
 .panel .arow small{color:var(--err);padding-left:16px}
 .pempty{color:var(--mute);font-size:15px;margin:var(--s2) 0 var(--s3)}
+/* filters */
+.srow{display:flex;gap:var(--s2);align-items:center;margin:var(--s1) 0 var(--s3)}
+.srow .search{flex:1;margin:0}
+.frow{display:flex;gap:var(--s2);align-items:center;margin:0 0 var(--s3);flex-wrap:wrap}
+.fbtn{flex:none;display:flex;align-items:center;gap:6px;min-height:40px;padding:0 var(--s3);border:0;border-radius:10px;background:#2A2A2A;color:var(--ink);font-size:15px;font-weight:500;cursor:pointer}
+.fbtn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
+.fbtn.on{background:var(--tot);color:var(--sky)}
+.fcount{background:var(--sky);color:#141414;font-size:12px;min-width:20px;height:20px;line-height:20px;border-radius:10px;text-align:center;padding:0 6px}
+.fchips{display:flex;flex-wrap:wrap;gap:var(--s2);margin:0 0 var(--s3)}
+.frow .fchips{margin:0;flex:1}
+.fchip{display:flex;align-items:center;gap:6px;min-height:32px;padding:0 6px 0 12px;border:1px solid var(--sky);border-radius:999px;background:none;color:var(--sky);font-size:14px;cursor:pointer}
+.fchip span{font-size:18px;line-height:1;width:20px;text-align:center}
+.fclear{border:0;background:none;color:var(--mute);font-size:14px;min-height:32px;cursor:pointer}
+.sheet{position:fixed;z-index:10;left:0;right:0;bottom:0;max-height:86vh;display:flex;flex-direction:column;background:#242424;border-radius:14px 14px 0 0;padding:6px var(--s4) calc(var(--s4) + env(safe-area-inset-bottom));transform:translateY(100%);transition:transform .22s ease-out;box-shadow:0 -10px 40px rgba(0,0,0,.5)}
+.sheet.on{transform:none}
+.grab{width:36px;height:5px;border-radius:3px;background:#5A5A5A;margin:0 auto var(--s2)}
+.shh{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;min-height:44px}
+.shh h3{margin:0;font-size:17px;font-weight:600}
+.lnk{border:0;background:none;color:var(--sky);font-size:17px;min-height:44px;cursor:pointer;justify-self:start;padding:0}
+.lnk.b{font-weight:600;justify-self:end}
+.shb{overflow-y:auto;padding-bottom:var(--s3)}
+.shb h4{margin:var(--s5) 0 var(--s2);font-size:13px;font-weight:400;text-transform:uppercase;letter-spacing:.02em;color:var(--mute)}
+.fwrap{display:flex;flex-wrap:wrap;gap:var(--s2)}
+.sheet .btn{flex:none;margin-top:var(--s2)}
+/* chart metrics */
+.cw{display:grid;grid-template-columns:40px 1fr;gap:6px}
+.yax{position:relative;height:150px;margin-top:var(--s2)}
+.yax span{position:absolute;right:0;transform:translateY(50%);font-size:11px;color:var(--dim);font-variant-numeric:tabular-nums;white-space:nowrap}
+.cplot{position:relative}
+.grid{position:absolute;left:0;right:0;top:var(--s2);height:150px;pointer-events:none}
+.grid i{position:absolute;left:0;right:0;border-top:.5px solid #333}
+.chart{height:158px}
+.chart .bar.we:not(.fut)::before{content:"";position:absolute;inset:0;background:rgba(255,255,255,.025)}
+.chart .bar.sel::before{background:rgba(255,255,255,.09)}
+.tip{position:absolute;left:50%;transform:translateX(-50%);background:var(--ink);color:#141414;font-size:12px;font-weight:700;padding:2px 6px;border-radius:6px;white-space:nowrap;z-index:2;font-variant-numeric:tabular-nums}
+.tip.hi{background:none;color:var(--mute);font-weight:600;padding:0}
+.tip.l{left:0;transform:none}.tip.r{left:auto;right:0;transform:none}
+.chart .avg em{position:absolute;right:0;bottom:2px;font-size:11px;font-style:italic;color:var(--amber);background:var(--panel);padding:0 3px;border-radius:3px}
+.legend{color:var(--mute)!important;font-style:normal!important}
+.inc .row .iamt{color:var(--ink);font-style:normal;font-weight:600;font-variant-numeric:tabular-nums}
+.inc li.late .of{color:var(--amber)}
+/* headline numbers */
+.kv li{display:flex;justify-content:space-between;gap:var(--s3);padding:10px 0;border-top:.5px solid var(--line);font-size:16px}
+.kv li:first-child{border-top:0;padding-top:2px}
+.kv .v{flex:none;font-weight:600;font-variant-numeric:tabular-nums}
+.kv li.mute{color:var(--mute)}.kv li.mute .v{font-weight:500}
+.kv li.side{font-size:14px;color:var(--mute);padding:6px 0}.kv li.side .v{font-weight:500}
+.kv li.tot{font-weight:700}.kv li.tot .v{font-size:18px;font-weight:700}
+.kv li.neg .v{color:var(--err)}
+.safe{display:flex;justify-content:space-between;align-items:flex-end;gap:var(--s3)}
+.safe .tl{display:block;font-size:13px;color:var(--mute)}
+.safe b{display:block;font-size:28px;line-height:34px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.safe .r{text-align:right}.safe .r b{font-size:20px;color:var(--mute)}
+#safeCard{background:var(--tot);border-radius:10px;padding:var(--s3);margin-top:var(--s3)}
+.how{margin-top:var(--s3)}.how summary{font-size:14px;color:var(--sky);min-height:32px;display:flex;align-items:center}.how .note{font-size:13px;line-height:18px;margin:var(--s2) 0 0}
+.hero .dayc,.card .dayc{margin:var(--s3) calc(-1*var(--s3)) calc(-1*var(--s3));border-top:.5px solid var(--line);padding:var(--s3) var(--s3) 0}
+.trio.two{grid-template-columns:1fr 1fr}
+.trio b{font-size:clamp(15px,4.6vw,17px)}
+.yt{margin:0 0 var(--s4)}
+.yt .tile{background:#1F1F1F}
+.mbars{display:flex;align-items:flex-end;gap:4px;height:120px}
+.mb{all:unset;flex:1;height:100%;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;border-radius:6px}
+.mb .bb{flex:1;width:100%;display:flex;align-items:flex-end;justify-content:center;gap:1px}
+.mb i{display:block;width:42%;border-radius:2px 2px 0 0;min-height:1px}
+.mb i.p{background:var(--sky)}.mb i.s{background:var(--amber)}
+.mb small{font-size:11px;color:var(--dim)}
+.mb.on small{color:var(--ink);font-weight:700}
+.mb.on{background:rgba(255,255,255,.06)}
+.mb:focus-visible{outline:2px solid var(--sky)}
+.mleg{display:flex;gap:var(--s4);font-size:13px;color:var(--mute);margin:var(--s2) 0 var(--s3)}
+.mleg span::before{content:"";display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:6px}
+.mleg .p::before{background:var(--sky)}.mleg .s::before{background:var(--amber)}
 [hidden]{display:none!important}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -537,7 +611,7 @@ nav.tabs button.alert .ic::after{content:"";position:absolute;top:1px;right:-5px
 </section>
 
 <section id="pHist" hidden>
-  <label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input type="search" id="q" placeholder="Search description, category, amount" enterkeyhint="search" aria-label="Search entries" autocomplete="off"></label>
+  <div class="srow"><label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input type="search" id="q" placeholder="Search description, category, amount" enterkeyhint="search" aria-label="Search entries" autocomplete="off"></label><button type="button" class="fbtn" id="hFbtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18l-7 8v6l-4 2v-8z"/></svg><span>Filter</span><b class="fcount" hidden></b></button></div><div class="fchips" id="hFchips"></div>
   <div class="chips mstrip" id="hStrip" role="group" aria-label="Month"></div>
   <div class="chips filt" id="filt" role="group" aria-label="Show">
     <button type="button" class="chip" data-f="all" aria-pressed="true">All</button>
@@ -552,32 +626,46 @@ nav.tabs button.alert .ic::after{content:"";position:absolute;top:1px;right:-5px
 
 <section id="pSum" hidden>
   <div class="chips mstrip" id="mStrip" role="group" aria-label="Month"></div>
+  <div class="frow"><button type="button" class="fbtn" id="sFbtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18l-7 8v6l-4 2v-8z"/></svg><span>Filter</span><b class="fcount" hidden></b></button><div class="fchips" id="sFchips"></div></div>
   <div class="card stats hero"><span class="note" id="sTotL">Spent this month</span><div class="big" id="sTot">₱0.00</div>
-    </div>
-  <div class="tiles three"><div class="tile"><span class="tl" id="s1L">Today</span><b class="tv" id="tToday">₱0.00</b></div><div class="tile"><span class="tl" id="s2L">This week</span><b class="tv" id="sWeek">₱0.00</b></div><div class="tile"><span class="tl">Per day</span><b class="tv" id="sAvg">₱0.00</b></div></div>
-  <div class="card"><h3>Day by day</h3><div class="chart" id="chart" role="img"></div><div class="axis" id="axis"></div><p class="legend" id="legend"></p></div>
-  <div class="card" id="brkCard" hidden><h3>Where it went</h3><div class="nw" id="nwBar"></div><div class="nwl" id="nwLeg"></div><ul class="brk" id="brk"></ul></div>
-  <div class="card dayc" id="dayCard" hidden><div class="dhead"><button type="button" class="step" id="dPrev" aria-label="Previous day">‹</button><div class="dmid"><b id="dLbl"></b><span id="dTot"></span></div><button type="button" class="step" id="dNext" aria-label="Next day">›</button></div><ul id="dItems"></ul></div>
-  <div class="menu"><div class="mlist"><button type="button" class="mrow" data-go="bud"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v9l6.5 6"/></svg></span><span class="mt">Budget by category<small data-subt="bud"></small></span><span class="chev" aria-hidden="true">›</span></button></div></div><div class="card days"><h3>Each day</h3><div id="dayList"></div><p class="note" id="sumNote" style="margin:12px 0 0"></p></div><div class="card" id="budCard" data-sub="bud" hidden><h3 id="budT">Budget this month</h3><ul class="bud" id="bud"></ul><button class="more" type="button" id="budMore" hidden></button><p class="note" id="budNote" style="margin:10px 0 0"></p></div>
+    <div class="trio"><div><span id="s1L">Today</span><b id="tToday">₱0.00</b></div><div><span id="s2L">This week</span><b id="sWeek">₱0.00</b></div><div><span>Per day</span><b id="sAvg">₱0.00</b></div></div></div>
+  <div class="card" id="monCard" hidden><h3 id="monT">Money this month</h3><ul class="kv" id="monList"></ul>
+    <div class="safe" id="safeCard" hidden><div><span class="tl">Safe to spend, rest of month</span><b id="safeV"></b></div><div class="r"><span class="tl">a day</span><b id="safeD"></b></div></div>
+    <details class="how"><summary>How these are worked out</summary><p class="note" id="monN"></p><p class="note" id="safeN"></p></details></div>
+  <div class="card"><h3>Day by day</h3><div class="cw"><div class="yax" id="yax"></div><div class="cplot"><div class="grid" id="grid"></div><div class="chart" id="chart" role="img"></div><div class="axis" id="axis"></div></div></div><p class="legend" id="legend"></p>
+    <div class="dayc" id="dayCard" hidden><div class="dhead"><button type="button" class="step" id="dPrev" aria-label="Previous day">‹</button><div class="dmid"><b id="dLbl"></b><span id="dTot"></span></div><button type="button" class="step" id="dNext" aria-label="Next day">›</button></div><ul id="dItems"></ul></div></div>
+  <div class="menu" id="sumMenu"><h4 id="sumMenuT">This month</h4><div class="mlist"><button type="button" class="mrow" data-go="brk"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v9h9"/></svg></span><span class="mt">Where it went<small data-subt="brk"></small></span><span class="chev" aria-hidden="true">›</span></button><button type="button" class="mrow" data-go="days"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg></span><span class="mt">Each day<small data-subt="days"></small></span><span class="chev" aria-hidden="true">›</span></button><button type="button" class="mrow" data-go="bud"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v9l6.5 6"/></svg></span><span class="mt">Budget by category<small data-subt="bud"></small></span><span class="chev" aria-hidden="true">›</span></button></div></div>
+  <div class="menu"><h4>Year</h4><div class="mlist"><button type="button" class="mrow" data-go="yr"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V10M10 20V4M15 20v-8M20 20V7"/></svg></span><span class="mt">2026 so far<small data-subt="yr"></small></span><span class="chev" aria-hidden="true">›</span></button></div></div>
+  <div class="card" id="brkCard" data-sub="brk" hidden><h3>Where it went</h3><div class="nw" id="nwBar"></div><div class="nwl" id="nwLeg"></div><ul class="brk" id="brk"></ul></div>
+  <div class="card days" id="daysCard" data-sub="days"><h3>Each day</h3><div id="dayList"></div><p class="note" id="sumNote" style="margin:12px 0 0"></p></div>
+  <div class="card" id="budCard" data-sub="bud" hidden><h3 id="budT">Budget this month</h3><ul class="bud" id="bud"></ul><button class="more" type="button" id="budMore" hidden></button><p class="note" id="budNote" style="margin:10px 0 0"></p></div>
+  <div class="card" id="yrCard" data-sub="yr" hidden><h3 id="yrT">2026 so far</h3>
+    <div class="mbars" id="mbars" role="img"></div><div class="mleg"><span class="p">Pay received</span><span class="s">Spent</span></div>
+    <ul class="kv" id="yrList"></ul><p class="note" id="yrN"></p></div>
 </section>
 
 <section id="pAcc" hidden>
-  <div class="tiles"><div class="tile hl"><span class="tl">In your accounts</span><b class="tv" id="accTot">₱0.00</b></div><div class="tile"><span class="tl">Debt left</span><b class="tv" id="debtTot">₱0.00</b></div></div>
+  <div class="card stats hero"><span class="note">Net position, accounts minus debt</span><div class="big" id="netTot">₱0.00</div>
+    <div class="trio two"><div><span>In your accounts</span><b id="accTot">₱0.00</b></div><div><span>Debt left</span><b id="debtTot">₱0.00</b></div></div></div>
   <div class="card" id="accCard"><h3>Accounts</h3><ul class="bud" id="accList"></ul></div>
   <div class="card" id="debtCard"><h3>Cards and loans</h3><ul class="bud" id="debtList"></ul></div>
-  <div class="menu"><h4>Check your numbers</h4><div class="mlist"><button type="button" class="mrow" data-go="bank"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10h18M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 21h18M12 3l9 5H3z"/></svg></span><span class="mt">Check against your bank<small data-subt="bank"></small></span><span class="chev" aria-hidden="true">›</span></button><button type="button" class="mrow" data-go="stmt"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg></span><span class="mt">Card statement check<small data-subt="stmt"></small></span><span class="chev" aria-hidden="true">›</span></button></div></div>
+  <div class="card" id="pplCard" hidden><h3>Owed between you and others</h3><ul class="kv" id="pplList"></ul></div>
+  <div class="menu"><h4>Check your numbers</h4><div class="mlist"><button type="button" class="mrow" data-go="bank"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10h18M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 21h18M12 3l9 5H3z"/></svg></span><span class="mt">Check against your bank<small data-subt="bank"></small></span><span class="chev" aria-hidden="true">›</span></button><button type="button" class="mrow" data-go="stmt"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg></span><span class="mt">Card statement check<small data-subt="stmt"></small></span><span class="chev" aria-hidden="true">›</span></button><button type="button" class="mrow" data-go="chk"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg></span><span class="mt">Checks to review<small data-subt="chk"></small></span><span class="chev" aria-hidden="true">›</span></button></div></div>
   <div class="card" id="bankCard" data-sub="bank" hidden><h3>Check against your bank</h3><p class="note">Type what your bank or e-wallet app shows. The difference updates as you log.</p><div id="bankList"></div></div>
   <div class="card" id="stmtCard" data-sub="stmt" hidden><h3>Card statement check</h3><p class="note">Type the statement date and ending balance from each card or loan statement.</p><div id="stmtList"></div></div>
+  <div class="card" id="chkCard" data-sub="chk" hidden><h3>Checks to review</h3><p class="note" id="chkNote"></p><div id="chkList"></div></div>
   <p class="note" id="accNote" style="margin:12px 4px 0"></p>
 </section>
 
 <section id="pPlan" hidden>
-  <div class="card" id="noForms"><p class="note" style="margin:0">Load your workbook on the Export tab to see your bills, payoff plan and checks here.</p></div>
-  <div class="menu"><div class="mlist"><button type="button" class="mrow" data-go="bills"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg></span><span class="mt">Bills<small data-subt="bills"></small></span><span class="chev" aria-hidden="true">›</span></button><button type="button" class="mrow" data-go="due"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16" rx="2.5"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4M12 13v3l2 1"/></svg></span><span class="mt">Card and loan due dates<small data-subt="due"></small></span><span class="chev" aria-hidden="true">›</span></button><button type="button" class="mrow" data-go="plan"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19l5-6 4 3 7-9"/><path d="M15 7h5v5"/></svg></span><span class="mt">Payoff plan<small data-subt="plan"></small></span><span class="chev" aria-hidden="true">›</span></button><button type="button" class="mrow" data-go="chk"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg></span><span class="mt">Checks to review<small data-subt="chk"></small></span><span class="chev" aria-hidden="true">›</span></button></div></div>
+  <div class="card" id="noForms"><p class="note" style="margin:0">Load your workbook on the Export tab to see your bills, due dates and payoff plan here.</p></div>
+  <div class="menu"><h4>Coming up</h4><div class="mlist"><button type="button" class="mrow" data-go="inc"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V6M6 12l6-6 6 6"/><path d="M4 21h16"/></svg></span><span class="mt">Pay coming in<small data-subt="inc"></small></span><span class="chev" aria-hidden="true">›</span></button><button type="button" class="mrow" data-go="bills"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg></span><span class="mt">Bills<small data-subt="bills"></small></span><span class="chev" aria-hidden="true">›</span></button><button type="button" class="mrow" data-go="due"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16" rx="2.5"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4M12 13v3l2 1"/></svg></span><span class="mt">Card and loan due dates<small data-subt="due"></small></span><span class="chev" aria-hidden="true">›</span></button></div></div>
+  <div class="menu"><h4>Paying off debt</h4><div class="mlist"><button type="button" class="mrow" data-go="pos"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19l5-6 4 3 7-9"/><path d="M4 4v15h16"/></svg></span><span class="mt">Debt outlook<small data-subt="pos"></small></span><span class="chev" aria-hidden="true">›</span></button><button type="button" class="mrow" data-go="plan"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19l5-6 4 3 7-9"/><path d="M15 7h5v5"/></svg></span><span class="mt">Payoff plan<small data-subt="plan"></small></span><span class="chev" aria-hidden="true">›</span></button></div></div>
   <div class="card" id="billCard" data-sub="bills" hidden><h3>Bills</h3><div id="billList"></div><button class="add" type="button" id="billAdd">+ Add a bill</button></div>
   <div class="card" id="dueCard" data-sub="due" hidden><h3>Card and loan due dates</h3><div id="dueList"></div></div>
   <div class="card" id="planCard" data-sub="plan" hidden><h3>Payoff plan</h3><div id="planList"></div><button class="add" type="button" id="planAdd">+ Add a plan item</button></div>
-  <div class="card" id="chkCard" data-sub="chk" hidden><h3>Checks to review</h3><p class="note" id="chkNote"></p><div id="chkList"></div></div>
+  <div class="card" id="incCard" data-sub="inc" hidden><h3>Pay coming in</h3><ul class="bud inc" id="incList"></ul><p class="note" id="incNote" style="margin:12px 0 0"></p></div>
+  <div class="card" id="posCard" data-sub="pos" hidden><h3>Debt outlook</h3><ul class="kv" id="posList"></ul><p class="note" id="posN"></p></div>
 </section>
 
 <section id="pExp" hidden>
@@ -616,10 +704,11 @@ nav.tabs button.alert .ic::after{content:"";position:absolute;top:1px;right:-5px
     <button class="btn alt" type="button" id="lockOff" style="margin-top:8px" hidden>Turn off app lock</button>
     <p class="note" style="margin:12px 0 0">The PIN keeps others from opening the app on your phone. It doesn't encrypt your entries. If you forget it, you'd have to clear this site's data in Chrome and restore your latest backup, so keep backups.</p>
   </div>
-  <p class="ver">Expense log v2.2.1 · works offline</p>
+  <p class="ver">Expense log v2.3.0 · works offline</p>
 </section>
 </main></div>
 <div class="scrim" id="scrim" hidden></div>
+<div class="sheet" id="fSheet" hidden role="dialog" aria-labelledby="fT"><div class="grab"></div><div class="shh"><button type="button" class="lnk" id="fReset">Reset</button><h3 id="fT">Filter</h3><button type="button" class="lnk b" id="fDone">Done</button></div><div class="shb" id="fBody"></div><button type="button" class="btn" id="fApply">Show results</button></div>
 <div class="panel" id="attn" hidden role="dialog" aria-labelledby="attnT"><div class="ph"><h3 id="attnT">Needs attention</h3><span id="attnN"></span></div><div id="attnList"></div><p class="pempty" id="attnNone">Nothing needs your attention right now.</p></div>
 <div class="lock" id="lock" hidden role="dialog" aria-modal="true" aria-labelledby="lockT">
   <div class="lk"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><h2 id="lockT">Enter your PIN</h2><p id="lockMsg"></p><div class="pins" id="pins"><i></i><i></i><i></i><i></i></div></div>
@@ -788,7 +877,8 @@ const XL = (() => {
     const ledger = L.rows.filter(o => o.date && typeof o.H === 'number').map(o => ({ d: o.date, a: payMap[o.G] || (typeof o.L === 'string' ? o.L : ''), x: o.H })).filter(o => o.a);
     const transfers = T.rows.filter(o => o.date && typeof o.E === 'number').map(o => ({ d: o.date, f: o.C || '', t: o.D || '', x: o.E }));
     const income = I.rows.filter(o => typeof o.F === 'number' && typeof o.G === 'number').map(o => ({ d: serialToISO(o.F), x: o.G }));
-    return { start, accounts, debts, payMap, payAcct, ledger, transfers, income };
+    const upcoming = I.rows.filter(o => o.date && typeof o.G !== 'number' && !/received/i.test(String(o.D || ''))).map(o => ({ d: o.date, src: o.C || '', status: o.D || '', x: typeof o.E === 'number' ? o.E : null, note: o.X || '' }));
+    return { start, accounts, debts, payMap, payAcct, ledger, transfers, income, upcoming };
   }
   // Set typed (non-formula) cells in place, keeping each cell's style. Refuses to overwrite a formula.
   // edits: [{ref:'H17', v: number | string | {date:'YYYY-MM-DD'} | null}]
@@ -824,6 +914,37 @@ const XL = (() => {
     book.zip.file(path, xml);
   }
   // The typed cells on Accounts, Checks, Bills and Payoff plan that the app can show and change.
+  // Headline numbers as Excel last calculated them: 2026 in review, Accounts position, Bills safe-to-spend + cash flow, Summary people.
+  async function readHeadline(book) {
+    const g = {}; for (const n of ['2026 in review', 'Accounts', 'Bills', 'Summary']) { try { g[n] = await readSheetGrid(book, n); } catch (e) { g[n] = null; } }
+    const val = (n, col, r) => { const x = cellValue(((g[n] || {})[r] || {})[col], book.ss); return typeof x === 'string' ? x.trim() : x; };
+    const nb = x => typeof x === 'number' ? Math.round(x * 100) / 100 : null, iso = x => typeof x === 'number' ? serialToISO(x) : null;
+    const find = (n, col, re, a, b) => { for (let r = a; r <= b; r++) { const v = val(n, col, r); if (typeof v === 'string' && re.test(v)) return r; } return 0; };
+    const out = { months: [], year: null, avg: null, pos: null, debts: {}, bills: null, cash: null, people: [] };
+    if (g['2026 in review']) {
+      const R = '2026 in review', row = r => ({ pay: nb(val(R, 'C', r)), spent: nb(val(R, 'D', r)), est: nb(val(R, 'E', r)), house: nb(val(R, 'F', r)), fin: nb(val(R, 'G', r)), left: nb(val(R, 'H', r)), cards: nb(val(R, 'I', r)), saved: nb(val(R, 'J', r)) });
+      for (let r = 5; r <= 30; r++) { const d = val(R, 'B', r); if (typeof d === 'number') out.months.push({ mon: serialToISO(d).slice(0, 7), ...row(r) }); }
+      const yr = find(R, 'B', /^year total/i, 5, 40), av = find(R, 'B', /^average/i, 5, 40);
+      if (yr) out.year = row(yr); if (av) out.avg = { ...row(av), label: String(val(R, 'B', av)) };
+    }
+    if (g.Accounts) {
+      const A = 'Accounts', at = re => { const r = find(A, 'B', re, 5, 13); return r ? val(A, 'C', r) : null; };
+      out.pos = { net: nb(at(/^net position/i)), monthly: nb(at(/^planned monthly/i)), interest: nb(at(/^estimated interest/i)), debtFree: iso(at(/^debt-free by/i)) };
+      for (let r = 31; r <= 34; r++) { const n = val(A, 'B', r); if (n) out.debts[String(n)] = { interest: nb(val(A, 'H', r)), debtFree: iso(val(A, 'I', r)) }; }
+    }
+    if (g.Bills) {
+      const B = 'Bills', at = re => { const r = find(B, 'B', re, 4, 14); return r ? val(B, 'C', r) : null; };
+      out.bills = { month: String(val(B, 'B', 4) || ''), pay: nb(at(/^pay this month/i)), spent: nb(at(/spent this month/i)), house: nb(at(/house contribution/i)), cards: nb(at(/card & loan/i)), billsLeft: nb(at(/bills still to pay/i)), safe: nb(at(/^safe to spend/i)), perDay: nb(at(/^per day/i)) };
+      const cr = find(B, 'B', /^cash now/i, 30, 40);
+      if (cr) { const rows = []; for (let r = cr + 2; r <= cr + 40; r++) { const d = val(B, 'B', r); if (typeof d !== 'number') break; rows.push({ d: serialToISO(d), pay: nb(val(B, 'C', r)), bills: nb(val(B, 'D', r)), cash: nb(val(B, 'F', r)), alert: val(B, 'G', r) || '' }); }
+        out.cash = { now: nb(val(B, 'C', cr)), label: String(val(B, 'B', cr) || ''), rows }; }
+    }
+    if (g.Summary) {
+      const S = 'Summary', h = find(S, 'B', /^person$/i, 30, 50);
+      if (h) for (let r = h + 1; r <= h + 14; r++) { const n = val(S, 'B', r); if (!n || /^balance =/i.test(String(n))) continue; const net = nb(val(S, 'E', r)); if (net) out.people.push({ name: String(n), net }); }
+    }
+    return out;
+  }
   async function readForms(book) {
     const g = {}; for (const n of ['Accounts', 'Checks', 'Bills', 'Payoff plan']) g[n] = await readSheetGrid(book, n);
     const cell = (n, col, r) => ((g[n] || {})[r] || {})[col];
@@ -1064,7 +1185,7 @@ const XL = (() => {
 
   async function save(book) { return book.zip.generateAsync({ type: 'blob', compression: 'DEFLATE', mimeType: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }); }
 
-  return { setCells, readForms, readDayTypes, readAccounts, open, readLists, readLedger, readTable, plan, exportAll, save, shiftFormula, serialToISO, isoToSerial };
+  return { setCells, readForms, readHeadline, readDayTypes, readAccounts, open, readLists, readLedger, readTable, plan, exportAll, save, shiftFormula, serialToISO, isoToSerial };
 })();
 
 
@@ -1073,7 +1194,7 @@ const XL = (() => {
 {
 const DEFAULT_LISTS = {"cats": [], "subs": [], "needs": ["Need", "Want"], "dayTypes": [], "pays": [], "people": [], "parties": [], "purposes": [], "sources": [], "presets": [], "catSubs": {}};
 const $ = id => document.getElementById(id);
-const peso = n => '₱' + Number(n || 0).toLocaleString('en-PH', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const peso = n => (Number(n) < 0 ? '−' : '') + '₱' + Math.abs(Number(n || 0)).toLocaleString('en-PH', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const pad = n => String(n).padStart(2, '0');
 const isoOf = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
 const today = () => isoOf(new Date());
@@ -1106,7 +1227,7 @@ let outbox = LS.get('xlog.v2.outbox', []);
 let favs = LS.get('xlog.favs', []);
 let snap = LS.get('xlog.snap', null);
 let acc = LS.get('xlog.acc', null);
-let forms = LS.get('xlog.forms', null);
+let forms = LS.get('xlog.forms', null), head = LS.get('xlog.head', null);
 let cells = LS.get('xlog.cells', {});
 if (!cache) cache = {};
 const entries = () => Object.values(cache);
@@ -1369,11 +1490,13 @@ function stripOf(box, list, val, onPick) {
 }
 function dayItems(mon) {
   const days = {}, put = (d, it) => (days[d] = days[d] || []).push(it);
-  if (snap && snap.items) for (const [d, desc, cat, v] of snap.items) if (d.slice(0, 7) === mon) put(d, { desc, cat, v, app: 0 });
-  for (const e of entries()) if (kindOf(e) === 'exp' && !e.exported && e.date && e.date.slice(0, 7) === mon) put(e.date, { desc: e.desc, cat: e.cat, v: mine(e), app: 1 });
+  if (snap && snap.items) for (const [d, desc, cat, v, need, pay] of snap.items) if (d.slice(0, 7) === mon) put(d, { desc, cat, v, need: need || '', pay: pay || '', app: 0 });
+  for (const e of entries()) if (kindOf(e) === 'exp' && !e.exported && e.date && e.date.slice(0, 7) === mon) put(e.date, { desc: e.desc, cat: e.cat, v: mine(e), need: e.need || '', pay: e.pay || '', app: 1 });
+  if (fActive(fS)) for (const d of Object.keys(days)) { days[d] = days[d].filter(x => fMatch(fS, x)); if (!days[d].length) delete days[d]; }
   return days;
 }
 function renderSum() {
+  fChips($('sFchips'), $('sFbtn'), fS, f => { fS = f; });
   const t = today(), cur = t.slice(0, 7), mon = sumMon, [y, m] = mon.split('-').map(Number), nDays = new Date(y, m, 0).getDate();
   stripOf($('mStrip'), monthsAvail().map(k => [k, monChip(k)]), mon, k => { sumMon = k; sumDay = k === cur ? t : null; renderSum(); });
   const days = dayItems(mon), tot = d => Math.round((days[d] || []).reduce((s, x) => s + x.v, 0) * 100) / 100;
@@ -1381,8 +1504,10 @@ function renderSum() {
   const last = mon === cur ? +t.slice(8) : mon < cur ? nDays : 0;
   const totals = Array.from({ length: nDays }, (_, i) => tot(iso(i + 1)));
   const month = Math.round(totals.reduce((a, b) => a + b, 0) * 100) / 100;
-  $('sTotL').textContent = 'Spent in ' + dt(mon + '-01').toLocaleDateString('en-PH', { month: 'long' });
+  $('sTotL').textContent = 'Spent in ' + dt(mon + '-01').toLocaleDateString('en-PH', { month: 'long' }) + (fActive(fS) ? ' · filtered' : '');
   $('sTot').textContent = peso(month);
+  $('sumMenuT').textContent = dt(mon + '-01').toLocaleDateString('en-PH', { month: 'long', year: 'numeric' });
+  { const full = fActive(fS) ? null : month; renderHeadSum(mon, full != null ? full : month); }
   if (mon === cur) {
     const dow = (dt(t).getDay() + 6) % 7, wk = Array.from({ length: dow + 1 }, (_, i) => shift(t, -i));
     $('s1L').textContent = 'Today'; $('tToday').textContent = peso(tot(t));
@@ -1394,19 +1519,28 @@ function renderSum() {
     $('s2L').textContent = 'No-spend days'; $('sWeek').textContent = String(totals.filter(v => !v).length);
   }
   $('sAvg').textContent = peso(last ? month / last : 0);
-  // chart
-  const max = Math.max(1, ...totals), avg = last ? month / last : 0;
-  $('chart').setAttribute('aria-label', `Daily spending, highest ${peso(Math.max(0, ...totals))}`);
+  // chart: nice scale, gridlines with peso labels, highest day + average labelled, tapped bar shows its amount
+  const hi = Math.max(0, ...totals), avg = last ? month / last : 0;
+  const nice = v => { if (v <= 0) return 100; const p = Math.pow(10, Math.floor(Math.log10(v))), f = v / p; return (f <= 1 ? 1 : f <= 2 ? 2 : f <= 2.5 ? 2.5 : f <= 5 ? 5 : 10) * p; };
+  const max = nice(hi * 1.08), kfmt = v => v >= 1000 ? '₱' + (v / 1000).toFixed(v % 1000 ? 1 : 0).replace(/\.0$/, '') + 'k' : '₱' + Math.round(v);
+  $('yax').replaceChildren(...[1, 0.5, 0].map(f => { const x = el('span', '', kfmt(max * f)); x.style.bottom = (f * 100) + '%'; return x; }));
+  $('grid').replaceChildren(...[1, 0.5, 0].map(f => { const x = el('i'); x.style.bottom = (f * 100) + '%'; return x; }));
+  const hiIdx = hi ? totals.indexOf(hi) : -1;
+  $('chart').setAttribute('aria-label', `Daily spending, highest ${peso(hi)}, average ${peso(avg)}`);
   $('chart').replaceChildren(...totals.map((v, i) => {
-    const b = el('button', 'bar' + (i + 1 > last ? ' fut' : '') + (iso(i + 1) === t ? ' now' : '')); b.type = 'button';
-    b.style.setProperty('--h', (v ? Math.max(3, v / max * 100) : 0) + '%'); b.title = `${short(iso(i + 1))}: ${peso(v)}`; b.setAttribute('aria-label', b.title);
-    if (iso(i + 1) === sumDay) b.classList.add('sel');
-    b.setAttribute('aria-pressed', iso(i + 1) === sumDay ? 'true' : 'false');
-    b.onclick = () => { if (i + 1 > last) return; sumDay = sumDay === iso(i + 1) ? null : iso(i + 1); renderSum(); };
+    const d = iso(i + 1), wd = dt(d).getDay();
+    const b = el('button', 'bar' + (i + 1 > last ? ' fut' : '') + (d === t ? ' now' : '') + (wd === 0 || wd === 6 ? ' we' : '')); b.type = 'button';
+    b.style.setProperty('--h', (v ? Math.max(2, v / max * 100) : 0) + '%'); b.title = `${short(d)}: ${peso(v)}`; b.setAttribute('aria-label', b.title);
+    const on = d === sumDay; if (on) b.classList.add('sel'); b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    if (on && i + 1 <= last) { const tip = el('span', 'tip', peso(v)); tip.style.bottom = `calc(${v / max * 100}% + 6px)`; if (i < 4) tip.classList.add('l'); if (i > nDays - 5) tip.classList.add('r'); b.append(tip); }
+    else if (i === hiIdx && !(sumDay && sumDay.slice(0, 7) === mon && Math.abs(+sumDay.slice(8) - (i + 1)) < 4)) { const tip = el('span', 'tip hi', 'High ' + kfmt(v)); tip.style.bottom = `calc(${v / max * 100}% + 6px)`; if (i < 4) tip.classList.add('l'); if (i > nDays - 5) tip.classList.add('r'); b.append(tip); }
+    b.onclick = () => { if (i + 1 > last) return; sumDay = sumDay === d ? null : d; buzz(5); renderSum(); };
     return b;
   }));
-  const avgLine = el('i', 'avg'); avgLine.style.bottom = (avg / max * 100) + '%'; if (avg) $('chart').append(avgLine);
-  $('legend').textContent = avg ? `Dashed line: your daily average, ${peso(avg)}. Tap a bar to see that day.` : '';
+  if (avg) { const avgLine = el('i', 'avg'); avgLine.style.bottom = (avg / max * 100) + '%'; avgLine.append(el('em', '', 'avg ' + kfmt(avg))); $('chart').append(avgLine); }
+  const nSp = totals.slice(0, last).filter(v => v > 0).length;
+  $('legend').textContent = avg ? `Highest ${peso(hi)} on ${short(iso(hiIdx + 1))} · ${nSp} of ${last} days with spending. Tap a bar for its items.` : '';
+  $('daysCard').dataset.st = last ? `${nSp} of ${last} days with spending` : '';
   // selected day
   const sd = sumDay && sumDay.slice(0, 7) === mon && +sumDay.slice(8) <= last ? sumDay : null;
   $('dayCard').hidden = !sd;
@@ -1437,17 +1571,18 @@ function renderSum() {
   renderBudget(mon, monthByCat(mon));
 }
 function renderBreak(mon, days) {
-  const sp = monthByCat(mon).spent, tot = Object.values(sp).reduce((a, b) => a + b, 0);
+  const sp = {}; for (const its of Object.values(days)) for (const x of its) { const c = x.cat || 'No category'; sp[c] = Math.round(((sp[c] || 0) + x.v) * 100) / 100; }
+  const tot = Object.values(sp).reduce((a, b) => a + b, 0);
   $('brkCard').hidden = !(tot > 0); if (!(tot > 0)) return;
   const nw = { Need: 0, Want: 0, '': 0 };
-  if (snap && snap.items) for (const it of snap.items) if (it[0].slice(0, 7) === mon) { const k = /need/i.test(it[4] || '') ? 'Need' : /want/i.test(it[4] || '') ? 'Want' : ''; nw[k] += it[3]; }
-  for (const e of entries()) if (kindOf(e) === 'exp' && !e.exported && e.date && e.date.slice(0, 7) === mon) { const k = /need/i.test(e.need || '') ? 'Need' : /want/i.test(e.need || '') ? 'Want' : ''; nw[k] += mine(e); }
+  for (const its of Object.values(days)) for (const x of its) { const k = /need/i.test(x.need) ? 'Need' : /want/i.test(x.need) ? 'Want' : ''; nw[k] += x.v; }
   const nt = nw.Need + nw.Want + nw[''] || 1, pc = v => Math.round(v / nt * 100);
   $('nwBar').replaceChildren(...[['Need', 'n'], ['Want', 'w'], ['', 'u']].filter(([k]) => nw[k] > 0).map(([k, c]) => { const i = el('i', c); i.style.flexGrow = nw[k]; return i; }));
   $('nwLeg').replaceChildren(...[['Need', 'Needs', 'n'], ['Want', 'Wants', 'w'], ['', 'Not set', 'u']].filter(([k]) => nw[k] > 0).map(([k, l, c]) => { const x = el('span', c); x.append(el('b', '', l), document.createTextNode(` ${peso(nw[k])} · ${pc(nw[k])}%`)); return x; }));
   const cats = Object.entries(sp).filter(([, v]) => v > 0).sort((a, b) => b[1] - a[1]), top = cats.slice(0, 5), rest = cats.slice(5).reduce((a, [, v]) => a + v, 0);
   if (rest > 0) top.push([cats.length - 5 === 1 ? cats[5][0] : `${cats.length - 5} other categories`, rest]);
   const max = top[0] ? top[0][1] : 1;
+  $('brkCard').dataset.st = top[0] ? `Most on ${top[0][0]} · ${Math.round(top[0][1] / tot * 100)}%` + (nw.Need + nw.Want ? ` · needs ${pc(nw.Need)}%` : '') : '';
   $('brk').replaceChildren(...top.map(([c, v]) => { const li = el('li'), r = el('div', 'row'); r.append(el('span', '', c), el('span', 'v', `${peso(v)} · ${Math.round(v / tot * 100)}%`)); const m = el('div', 'meter'), i = el('i'); i.style.width = (v / max * 100) + '%'; m.append(i); li.append(r, m); return li; }));
 }
 $('dPrev').onclick = () => { if (sumDay) { sumDay = shift(sumDay, -1); renderSum(); } };
@@ -1474,6 +1609,108 @@ function renderBudget(mon, bud) {
 }
 // ---------- accounts: recounted the same way as the Accounts sheet, from workbook rows + entries not yet in it ----------
 let debtState = [], bankState = [], negAcc = [];
+const kvRow = (k, v, cls) => { const li = el('li', cls || ''); li.append(el('span', '', k), el('span', 'v', v)); return li; };
+function headNote() { return head ? `From ${head.file} as Excel last calculated it (loaded ${short(isoOf(new Date(head.at)))})` : ''; }
+function appPayIn(mon) { return entries().filter(e => kindOf(e) === 'pay' && !e.exported && (e.date || '').slice(0, 7) === mon).reduce((a, e) => a + (e.total || 0), 0); }
+function expectedIn(mon) {
+  const app = entries().filter(e => !e.exported && kindOf(e) === 'pay');
+  return (acc && acc.upcoming || []).filter(u => u.d.slice(0, 7) === mon && u.x != null && !app.some(e => e.date === u.d && String(e.source || '').toLowerCase() === u.src.toLowerCase())).reduce((a, u) => a + u.x, 0);
+}
+function renderHeadSum(mon, spentLive) {
+  const t = today(), cur = t.slice(0, 7), r2 = n => Math.round(n * 100) / 100, src = head ? `${head.file} (${short(isoOf(new Date(head.at)))})` : '';
+  // safe to spend: Bills as Excel calculated it, minus your share of entries logged here since
+  const b = head && head.bills, appSpent = entries().filter(e => kindOf(e) === 'exp' && !e.exported && (e.date || '').slice(0, 7) === cur).reduce((a, e) => a + mine(e), 0);
+  const showSafe = !!(b && b.safe != null && mon === cur && !fActive(fS));
+  $('safeCard').hidden = !showSafe; $('safeN').textContent = '';
+  if (showSafe) {
+    const [y, m] = cur.split('-').map(Number), left = new Date(y, m, 0).getDate() - +t.slice(8) + 1, safe = r2(b.safe - appSpent);
+    $('safeV').textContent = peso(safe); $('safeV').classList.toggle('neg', safe < 0); $('safeD').textContent = peso(left ? safe / left : 0);
+    $('safeN').textContent = `Safe to spend = pay this month ${peso(b.pay)} minus spent, house, card payments and ${peso(b.billsLeft)} of bills still to pay` + (appSpent ? `, less ${peso(appSpent)} logged here since` : '') + `. Per day = that over the ${left} days left, today included.`;
+  }
+  // money this month
+  const mr = head && head.months.find(x => x.mon === mon);
+  $('monCard').hidden = !(mr || acc || showSafe) || fActive(fS);
+  if (!$('monCard').hidden) {
+    const pay = r2((mr ? mr.pay || 0 : 0) + appPayIn(mon)), exp = r2(expectedIn(mon)), house = mr ? mr.house || 0 : 0, fin = mr ? mr.fin || 0 : 0, left = r2(pay - spentLive - house - fin);
+    $('monT').textContent = 'Money in ' + dt(mon + '-01').toLocaleDateString('en-PH', { month: 'long' });
+    const rows = [kvRow('Pay received', '+' + peso(pay))];
+    if (exp) rows.push(kvRow('Pay still expected', '+' + peso(exp), 'mute'));
+    rows.push(kvRow('Spent (your share)', '−' + peso(spentLive)));
+    if (house) rows.push(kvRow('House contribution', '−' + peso(house)));
+    if (fin) rows.push(kvRow('Finance charges', '−' + peso(fin)));
+    rows.push(kvRow('Left', peso(left), 'tot' + (left < 0 ? ' neg' : '')));
+    if (exp) rows.push(kvRow('Left once expected pay arrives', peso(r2(left + exp)), 'mute'));
+    const side = [mr && mr.cards ? `${peso(mr.cards)} paid to cards and loans` : '', mr && mr.saved ? `${peso(mr.saved)} saved to Maya` : ''].filter(Boolean);
+    if (side.length) rows.push(kvRow('Also moved', side.join(' · '), 'side'));
+    $('monList').replaceChildren(...rows);
+    $('monN').textContent = 'Left = pay received − spent − house − finance charges, the same as your 2026 in review sheet. Card payments and savings are shown, not subtracted.' + (src ? ` From ${src}, plus entries not yet in it.` : '');
+  }
+  // year (its own page)
+  const yr = head && head.year, ms = head ? head.months : [];
+  $('yrCard').hidden = !yr || fActive(fS);
+  const yrow = document.querySelector('.mrow[data-go="yr"] .mt'); if (yrow && yrow.firstChild) yrow.firstChild.textContent = `${cur.slice(0, 4)} so far`;
+  if (yr) {
+    const unexpSpent = entries().filter(e => kindOf(e) === 'exp' && !e.exported && (e.date || '').slice(0, 4) === cur.slice(0, 4)).reduce((a, e) => a + mine(e), 0);
+    const unexpPay = entries().filter(e => kindOf(e) === 'pay' && !e.exported && (e.date || '').slice(0, 4) === cur.slice(0, 4)).reduce((a, e) => a + (e.total || 0), 0);
+    const pay = r2((yr.pay || 0) + unexpPay), sp = r2((yr.spent || 0) + unexpSpent), left = r2(pay - sp - (yr.house || 0) - (yr.fin || 0));
+    $('yrT').textContent = `${cur.slice(0, 4)} so far`; SUBT.yr = `${cur.slice(0, 4)} so far`;
+    $('yrCard').dataset.st = `Pay ${peso(pay)} · left ${peso(left)}`;
+    const mx = Math.max(1, ...ms.map(x => Math.max(x.pay || 0, x.spent || 0)));
+    $('mbars').setAttribute('aria-label', 'Pay received and spent per month');
+    $('mbars').replaceChildren(...ms.map(x => { const c = el('button', 'mb' + (x.mon === mon ? ' on' : '')); c.type = 'button'; c.title = `${monChip(x.mon)}: pay ${peso(x.pay)}, spent ${peso(x.spent)}`; c.setAttribute('aria-label', c.title);
+      const p = el('i', 'p'), q = el('i', 's'); p.style.height = ((x.pay || 0) / mx * 100) + '%'; q.style.height = ((x.spent || 0) / mx * 100) + '%'; const bars = el('span', 'bb'); bars.append(p, q); c.append(bars, el('small', '', dt(x.mon + '-01').toLocaleDateString('en-PH', { month: 'narrow' })));
+      c.onclick = () => { sumMon = x.mon; sumDay = x.mon === cur ? t : null; if (sub === 'yr') $('back').click(); renderSum(); $('scroll').scrollTo({ top: 0, behavior: 'smooth' }); }; return c; }));
+    const av = head.avg, avl = av ? (av.label.match(/\(([^)]+)\)/) || [, 'so far'])[1] : '';
+    $('yrList').replaceChildren(...[
+      kvRow('Pay received', '+' + peso(pay)), kvRow('Spent (your share)', '−' + peso(sp)),
+      kvRow('House contribution', '−' + peso(yr.house || 0)), kvRow('Finance charges', '−' + peso(yr.fin || 0)),
+      kvRow('Left', peso(left), 'tot' + (left < 0 ? ' neg' : '')),
+      kvRow('Paid to cards and loans', peso(yr.cards || 0), 'side'), kvRow('Saved to Maya', peso(yr.saved || 0), 'side'),
+      yr.est ? kvRow('Estimated spending included', peso(yr.est), 'side') : null,
+      av ? kvRow(`Pay a month, average ${avl}`, peso(av.pay || 0), 'side') : null,
+      av ? kvRow(`Spent a month, average ${avl}`, peso(av.spent || 0), 'side') : null].filter(Boolean));
+    $('yrN').textContent = 'Tap a month to open it. ' + (src ? `From ${src}` : '') + (unexpSpent || unexpPay ? ', plus entries not yet in it.' : '.');
+  }
+}
+function renderHeadAcc(tot, dtot) {
+  const pos = head && head.pos, net = Math.round((tot - dtot) * 100) / 100;
+  $('netTot').textContent = peso(net);
+  const r = [];
+  if (pos && pos.debtFree) r.push(kvRow('Debt-free by', dt(pos.debtFree).toLocaleDateString('en-PH', { month: 'long', year: 'numeric' }), 'tot'));
+  if (pos && pos.monthly != null) r.push(kvRow('Planned payments a month', peso(pos.monthly)));
+  if (pos && pos.interest != null) r.push(kvRow('Estimated interest a month', peso(pos.interest)));
+  const c = head && head.cash; let low = null;
+  if (c && c.rows.length) {
+    const fut = c.rows.filter(x => x.d >= today()); if (fut.length) { low = fut.reduce((a, x) => x.cash < a.cash ? x : a, fut[0]); r.push(kvRow(`Lowest cash ahead, ${short(low.d)}`, peso(low.cash), low.cash < 0 ? 'neg' : ''));
+      const pd = fut.find(x => /payday/i.test(x.alert)); if (pd) r.push(kvRow(`Cash after payday, ${short(pd.d)}`, peso(pd.cash), 'mute')); }
+  }
+  $('posCard').hidden = !r.length;
+  $('posList').replaceChildren(...r);
+  $('posCard').dataset.st = pos && pos.debtFree ? `Debt-free by ${dt(pos.debtFree).toLocaleDateString('en-PH', { month: 'short', year: 'numeric' })}` + (pos.interest != null ? ` · ${peso(pos.interest)} interest a month` : '') : '';
+  $('posN').textContent = head ? `From ${head.file} (${short(isoOf(new Date(head.at)))}): Accounts and Bills sheets.` : '';
+  const ppl = head && head.people || [];
+  $('pplCard').hidden = !ppl.length;
+  $('pplList').replaceChildren(...ppl.map(p => kvRow(p.net > 0 ? `${p.name} owes you` : `You owe ${p.name}`, peso(Math.abs(p.net)))));
+}
+function renderIncoming() {
+  const t = today(), up = (acc && acc.upcoming || []).filter(u => u.d >= shift(t, -7));
+  const app = entries().filter(e => !e.exported);
+  const rows = up.filter(u => !app.some(e => kindOf(e) === 'pay' && e.date === u.d && String(e.source || '').toLowerCase() === u.src.toLowerCase())).sort((a, b) => a.d < b.d ? -1 : 1);
+  $('incCard').hidden = !rows.length; if (!rows.length) return;
+  const days = d => Math.round((dt(d) - dt(t)) / 864e5), when = d => { const n = days(d); return n === 0 ? 'today' : n === 1 ? 'tomorrow' : n < 0 ? `${-n} days late` : `in ${n} days`; };
+  let tot = 0;
+  $('incList').replaceChildren(...rows.map(u => {
+    const li = el('li'), r = el('div', 'row'); if (u.x) tot += u.x;
+    r.append(el('span', '', `${u.src}${u.note ? ' · ' + u.note : ''}`), el('span', 'iamt', u.x != null ? '+' + peso(u.x) : 'amount not set')); li.append(r);
+    const ot = app.filter(e => kindOf(e) === 'ot' && e.payday === u.d), hrs = ot.reduce((a, e) => a + (e.total || 0), 0);
+    li.append(el('div', 'of', `${short(u.d)} · ${when(u.d)}` + (ot.length && /salary/i.test(u.src) ? ` · plus ${hrs.toFixed(2)} OT hrs logged here, added after export` : '')));
+    if (days(u.d) < 0) li.classList.add('late');
+    return li;
+  }));
+  const nx = rows.find(u => u.d >= t) || rows[0];
+  $('incCard').dataset.st = `${peso(tot)} expected` + (nx ? ` · next ${short(nx.d)}` : '');
+  $('incNote').textContent = `From Income rows not marked Received in ${acc.file}. Log the Pay when it arrives and it drops off.`;
+}
 const dueWord = d => { const t = today(); return d < t ? 'Overdue since ' + short(d) : d === t ? 'Due today' : d === shift(t, 1) ? 'Due tomorrow' : 'Due ' + short(d); };
 const billCrit = b => !!(b.next && !/paid/i.test(String(b.status || '')) && b.next <= shift(today(), 1));
 function computeAttn() {
@@ -1499,7 +1736,7 @@ function closePanel(viaUi) {
   setTimeout(() => { $('attn').hidden = $('scrim').hidden = true; }, 180);
 }
 $('bell').onclick = () => $('attn').hidden ? openPanel() : closePanel(true);
-$('scrim').onclick = () => closePanel(true);
+$('scrim').onclick = () => { closePanel(true); closeFilter(true); };
 function renderAcc() {
   if (!acc) { $('accCard').hidden = $('debtCard').hidden = true; $('accTot').textContent = $('debtTot').textContent = '—'; $('accNote').textContent = 'Load your workbook on the Export tab once. After that, balances update here every time you log something.'; return; }
   const t = today(), inR = (d, from) => d && d >= from && d <= t, r2 = n => Math.round(n * 100) / 100;
@@ -1524,16 +1761,19 @@ function renderAcc() {
     const rem = r2(Math.max(dbt.opening + ch[0] + out[0] - paid[0], 0)), delta = r2(ch[1] + out[1] - paid[1]); dtot += rem;
     const li = el('li'), row = el('div', 'row'); row.append(el('span', '', dbt.name), el('span', '', rem > 0 ? peso(rem) : 'Paid ✓')); li.append(row);
     const bits = []; if (delta) bits.push(`${delta > 0 ? '+' : '−'}${peso(Math.abs(delta))} from entries not yet in the workbook`);
-    const crit = rem > 0 && dbt.due && dbt.due >= t && dbt.due <= shift(t, 2);
-    if (rem > 0 && dbt.due && dbt.due >= t && !crit) bits.push('due ' + short(dbt.due));
+    const bill = forms && forms.bills && forms.bills.find(b => String(b.F || '').trim() === dbt.name && !blank(b.B));
+    const paidCycle = bill && /paid/i.test(String(bill.status || ''));
+    const crit = !bill && rem > 0 && dbt.due && dbt.due >= t && dbt.due <= shift(t, 2);
+    if (paidCycle) bits.push('this month paid ✓' + (bill.next ? ' · next due ' + short(bill.next) : '')); else if (bill && billCrit(bill)) { li.classList.add('crit'); bits.unshift(dueWord(bill.next)); } else if (rem > 0 && dbt.due && dbt.due >= t && !crit) bits.push('due ' + short(dbt.due));
     if (crit) { li.classList.add('crit'); bits.unshift(dueWord(dbt.due)); }
+    const hd = head && head.debts && head.debts[dbt.name]; if (rem > 0 && hd) { if (hd.interest) bits.push(`interest next statement ${peso(hd.interest)}`); if (hd.debtFree) bits.push('debt-free ' + dt(hd.debtFree).toLocaleDateString('en-PH', { month: 'short', year: 'numeric' })); }
     debtState.push({ name: dbt.name, rem, due: dbt.due, crit });
     if (bits.length) li.append(el('div', 'left', bits.join(' · ')));
     return li;
   }));
   $('accCard').hidden = !acc.accounts.length; $('debtCard').hidden = !acc.debts.length;
-  renderBank(balOf); renderStmt(led, trs);
-  $('accTot').textContent = peso(r2(tot)); $('debtTot').textContent = peso(r2(dtot));
+  renderBank(balOf); renderStmt(led, trs); renderIncoming();
+  $('accTot').textContent = peso(r2(tot)); $('debtTot').textContent = peso(r2(dtot)); renderHeadAcc(r2(tot), r2(dtot));
   const n = app.filter(e => kindOf(e) !== 'ot').length;
   $('accNote').textContent = `Counted like your Accounts sheet: from ${short(acc.start)}, up to today. Uses ${acc.file} (loaded ${short(isoOf(new Date(acc.at)))})${n ? ` plus ${n} ${n === 1 ? 'entry' : 'entries'} not yet in it` : ''}. Entries dated in the future count on their date.`;
 }
@@ -1685,6 +1925,7 @@ $('planAdd').onclick = () => {
   const o = forms.plan.find(x => x.row === r) || { row: r, A: null, B: null, C: null, D: null, E: null };
   const d = editor(['New plan item', ''], `Goes in row ${r}`, false, body => planForm(body, o, (x, c) => cv('Payoff plan', c + x.row, x[c])), v => savePlan(o, v)); d.open = true; $('planList').append(d);
 };
+async function takeHead(b) { try { head = { ...(await XL.readHeadline(b)), file: bookName, at: Date.now() }; } catch (er) { head = null; } LS.set('xlog.head', head); }
 async function takeForms(b) {
   try { const fm = await XL.readForms(b); forms = { ...fm, file: bookName, at: Date.now() }; } catch (er) { forms = null; }
   LS.set('xlog.forms', forms);
@@ -1700,7 +1941,7 @@ function takeSnap(led) {
     const mo = it.date.slice(0, 7), c = it.cat || 'No category', v = it.my != null ? it.my : it.total - (it.share || 0);
     months[mo] = months[mo] || {}; months[mo][c] = Math.round(((months[mo][c] || 0) + v) * 100) / 100;
   }
-  const items = led.items.filter(it => it.date && it.total != null).map(it => [it.date, it.desc || '', it.cat || '', Math.round((it.my != null ? it.my : it.total - (it.share || 0)) * 100) / 100, it.need || '']);
+  const items = led.items.filter(it => it.date && it.total != null).map(it => [it.date, it.desc || '', it.cat || '', Math.round((it.my != null ? it.my : it.total - (it.share || 0)) * 100) / 100, it.need || '', it.pay || '']);
   snap = { at: Date.now(), file: bookName, months, items }; LS.set('xlog.snap', snap);
 }
 function swipe(li, btn, e) {
@@ -1744,7 +1985,8 @@ function renderHist() {
   if (hMon !== 'all') { const b2 = monthByCat(hMon); $('tMonth').textContent = peso(Object.values(b2.spent).reduce((s, v) => s + v, 0)); $('hMonL').textContent = 'Spent in ' + dt(hMon + '-01').toLocaleDateString('en-PH', { month: 'long' }); } else $('hMonL').textContent = 'Spent this month';
   const q = ($('q').value || '').trim().toLowerCase();
   const hit = e => !q || [e.desc, e.cat, e.sub, e.pay, e.remarks, e.notes, e.from, e.to, e.purpose, e.source, e.dayType, e.split, String(e.total), peso(e.total)].some(v => v && String(v).toLowerCase().includes(q));
-  const shown = all.filter(e => (filter === 'all' || kindOf(e) === filter) && (hMon === 'all' || (e.date || '').slice(0, 7) === hMon) && hit(e));
+  const shown = all.filter(e => (filter === 'all' || kindOf(e) === filter) && (hMon === 'all' || (e.date || '').slice(0, 7) === hMon) && hit(e) && fMatchEntry(fH, e));
+  fChips($('hFchips'), $('hFbtn'), fH, f => { fH = f; });
   $('tCount').textContent = shown.length;
   const box = $('list'); box.replaceChildren();
   if (!shown.length) box.append(el('p', 'empty', q ? `No entries match “${$('q').value.trim()}”.` : all.length ? 'Nothing of this kind yet.' : 'Nothing logged yet. Saved entries show here by day.'));
@@ -1797,13 +2039,14 @@ function shut(d) { if (d.open) { closingByNav.add(d); d.open = false; } }
 // ---------- sub-pages: a section shows a menu; tapping a row opens one card as its own page (Back returns) ----------
 let sub = null;
 const TITLES = { add: 'Expense log', hist: 'History', sum: 'Summary', acc: 'Accounts', plan: 'Plan', exp: 'Export' };
-const SUBT = { bank: 'Bank check', stmt: 'Statement check', bills: 'Bills', due: 'Due dates', plan: 'Payoff plan', chk: 'Checks to review', bak: 'Backup and restore', tidy: 'Tidy up', bud: 'Budget' };
+const SUBT = { bank: 'Bank check', stmt: 'Statement check', bills: 'Bills', due: 'Due dates', plan: 'Payoff plan', chk: 'Checks to review', bak: 'Backup and restore', tidy: 'Tidy up', bud: 'Budget', brk: 'Where it went', days: 'Each day', yr: 'Year so far', inc: 'Pay coming in', pos: 'Debt outlook' };
 function secOf(k) { const c = document.querySelector(`[data-sub="${k}"]`); return c && c.closest('section'); }
 function showSub(k) {
   for (const x of document.querySelectorAll('section.insub')) x.classList.remove('insub');
   for (const x of document.querySelectorAll('[data-sub].on')) x.classList.remove('on');
   sub = k || null;
   if (sub) { const c = document.querySelector(`[data-sub="${sub}"]`); c.classList.add('on'); c.closest('section').classList.add('insub'); }
+  document.querySelector('header').classList.toggle('sub', !!sub);
   $('back').hidden = !sub; $('backL').textContent = TITLES[curTab] || 'Back';
   $('ttl').textContent = sub ? SUBT[sub] : TITLES[curTab];
   if (sub === 'bud' || (!sub && budAll)) { budAll = sub === 'bud'; renderHist(); }
@@ -1824,6 +2067,7 @@ function updateMenus() {
     bak: () => { const lb = LS.get('xlog.lastBackup', null); return lb ? 'Last backup ' + short(lb) : 'No backup yet'; },
     tidy: () => { const n = entries().filter(e => e.exported).length; return n ? `${n} exported entries can be cleared` : 'Nothing to clear'; },
     lock: () => lockCfg() ? 'On' : 'Off',
+    brk: c => c.dataset.st || '', days: c => c.dataset.st || '', yr: c => c.dataset.st || '', inc: c => c.dataset.st || '', pos: c => c.dataset.st || '',
     bud: c => { const o = c.querySelectorAll('li.over').length; return o ? `${o} over budget` : 'All within budget'; }
   };
   for (const r of document.querySelectorAll('.mrow')) {
@@ -1851,6 +2095,7 @@ window.addEventListener('popstate', () => {
   else if (top === 'edit') { clearForm(); tab(editFrom); }
   else if (top === 'sub') closeSub();
   else if (top === 'panel') closePanel(false);
+  else if (top === 'sheet') closeFilter(false);
   else if (top === 'tab') { if (editing) clearForm(); tab('add'); }
 });
 document.addEventListener('toggle', e => {
@@ -1894,7 +2139,7 @@ $('file').onchange = async () => {
     const nh = {}, cs = {};
     for (const it of led.items) if (it.desc && it.cat) { nh[it.desc] = { cat: it.cat, sub: it.sub, need: it.need, pay: it.pay }; if (it.sub) { cs[it.cat] = cs[it.cat] || {}; cs[it.cat][it.sub] = (cs[it.cat][it.sub] || 0) + 1; } }
     nl.catSubs = Object.fromEntries(Object.entries(cs).map(([c, o]) => [c, Object.keys(o).sort((a, b) => o[b] - o[a])]));
-    nl.dayTypes = await XL.readDayTypes(book); lists = Object.assign({}, DEFAULT_LISTS, nl); hist = nh; takeSnap(led); await takeAcc(book); await takeForms(book); renderHist(); LS.set('xlog.lists', lists); LS.set('xlog.hist', hist);
+    nl.dayTypes = await XL.readDayTypes(book); lists = Object.assign({}, DEFAULT_LISTS, nl); hist = nh; takeSnap(led); await takeAcc(book); await takeForms(book); await takeHead(book); renderHist(); LS.set('xlog.lists', lists); LS.set('xlog.hist', hist);
         if (!editing) render(); setStatus();
     $('fileInfo').textContent = `${f.name} is ready. Latest Ledger entry: ${led.lastDate ? dayLbl(led.lastDate) : 'none'}. Your dropdowns now match its Lists sheet.`;
     await planExport();
@@ -1976,7 +2221,7 @@ async function finishExport(b, how) {
   if (res.Income) parts.push('Income ' + [res.Income.added.length ? (res.Income.added.length === 1 ? 'new row ' : 'new rows ') + res.Income.added.join(', ') : '', p.payUpd.length ? 'filled the expected pay' : ''].filter(Boolean).join(' and '));
   const where = how === 'share' ? `Shared ${bookName}` : how === 'fallback' ? `Chrome wouldn't share the file, so ${bookName} was saved to Downloads instead. To put it in OneDrive: open the OneDrive app, go to your EXPENSES folder, tap + then Upload, and pick it from Downloads` : `Saved ${bookName} to Downloads`;
   $('expInfo').textContent = `${where}. ${parts.join('; ')}.${how === 'share' ? ' If you picked OneDrive, save it in your EXPENSES folder in place of the old copy.' : how === 'download' ? ' Put it in your EXPENSES folder in place of the old copy.' : ''} Excel updates every total when it opens it.`;
-  srcBuf = await blob.arrayBuffer(); book = await XL.open(JSZip, srcBuf.slice(0)); takeSnap(await XL.readLedger(book)); await takeAcc(book); await takeForms(book); renderHist(); await planExport();
+  srcBuf = await blob.arrayBuffer(); book = await XL.open(JSZip, srcBuf.slice(0)); takeSnap(await XL.readLedger(book)); await takeAcc(book); await takeForms(book); await takeHead(book); renderHist(); await planExport();
 }
 function resetShare() { $('expShare').textContent = 'Share to OneDrive or another app'; $('expShare').classList.add('alt'); }
 async function doExport(share) {
@@ -2040,6 +2285,76 @@ $('clean').onclick = () => {
   $('cleanInfo').textContent = `Cleared ${done.length} ${done.length === 1 ? 'entry' : 'entries'} from the app.`;
 };
 
+// ---------- filters (History and Summary) ----------
+const fNew = () => ({ cats: [], pays: [], need: '', status: '', min: '', max: '' });
+let fH = fNew(), fS = fNew(), fCur = null, fDraft = null;
+const fActive = f => !!(f.cats.length || f.pays.length || f.need || f.status || f.min !== '' || f.max !== '');
+const fCount = f => f.cats.length + f.pays.length + (f.need ? 1 : 0) + (f.status ? 1 : 0) + (f.min !== '' || f.max !== '' ? 1 : 0);
+function fMatch(f, x) {
+  if (f.cats.length && !f.cats.includes(x.cat || 'No category')) return false;
+  if (f.pays.length && !f.pays.includes(x.pay || '')) return false;
+  if (f.need && !new RegExp(f.need, 'i').test(x.need || '')) return false;
+  return true;
+}
+function fMatchEntry(f, e) {
+  const k = kindOf(e);
+  if ((f.cats.length || f.pays.length || f.need) && k !== 'exp') return false;
+  if (k === 'exp' && !fMatch(f, { cat: e.cat, pay: e.pay, need: e.need })) return false;
+  if (f.status === 'new' && e.exported) return false; if (f.status === 'done' && !e.exported) return false;
+  const v = Math.abs(e.total || 0); if (f.min !== '' && v < +f.min) return false; if (f.max !== '' && v > +f.max) return false;
+  return true;
+}
+function fOptions(which) {
+  const cats = new Set(lists.cats || []), pays = new Set((lists.pays || []).filter(p => p !== 'Estimate'));
+  for (const e of entries()) if (kindOf(e) === 'exp') { if (e.cat) cats.add(e.cat); if (e.pay) pays.add(e.pay); }
+  if (which === 'sum' && snap && snap.items) for (const it of snap.items) { if (it[2]) cats.add(it[2]); if (it[5]) pays.add(it[5]); }
+  return { cats: [...cats], pays: [...pays] };
+}
+function fRender() {
+  const f = fDraft, which = fCur, o = fOptions(which), body = $('fBody'); body.replaceChildren();
+  const sec = (title, node) => { const h = el('h4', '', title); body.append(h, node); };
+  const multi = (vals, key) => { const box = el('div', 'fwrap'); for (const v of vals) { const b = el('button', 'chip', v); b.type = 'button'; b.setAttribute('aria-pressed', f[key].includes(v) ? 'true' : 'false'); b.onclick = () => { f[key] = f[key].includes(v) ? f[key].filter(x => x !== v) : [...f[key], v]; fRender(); }; box.append(b); } return box; };
+  const seg = (opts, key) => { const box = el('div', 'seg'); for (const [v, l] of opts) { const b = el('button', '', l); b.type = 'button'; b.setAttribute('aria-pressed', f[key] === v ? 'true' : 'false'); b.onclick = () => { f[key] = v; fRender(); }; box.append(b); } return box; };
+  sec('Category', multi(o.cats, 'cats'));
+  sec('Paid with', multi(o.pays, 'pays'));
+  sec('Needs or wants', seg([['', 'Any'], ['need', 'Needs'], ['want', 'Wants']], 'need'));
+  if (which === 'hist') {
+    sec('Workbook', seg([['', 'Any'], ['new', 'Not exported'], ['done', 'In workbook']], 'status'));
+    const r = el('div', 'two'), a = inp('number', f.min, 'Min ₱'), b = inp('number', f.max, 'Max ₱');
+    a.oninput = () => { f.min = a.value; fCountBtn(); }; b.oninput = () => { f.max = b.value; fCountBtn(); }; r.append(a, b); sec('Amount', r);
+  }
+  if (which === 'sum' && snap && snap.items && snap.items.length && !snap.items.some(it => it.length > 5)) body.append(el('p', 'note', 'To filter Excel rows by Paid with, load your workbook once more on Export.'));
+  fCountBtn();
+}
+function fCountBtn() {
+  const f = fDraft; let n;
+  if (fCur === 'hist') n = entries().filter(e => fMatchEntry(f, e)).length;
+  else { const keep = fS; fS = f; const d = dayItems(sumMon); fS = keep; n = Object.values(d).reduce((a, x) => a + x.length, 0); }
+  $('fApply').textContent = `Show ${n} ${n === 1 ? 'result' : 'results'}`;
+}
+function openFilter(which) {
+  fCur = which; fDraft = JSON.parse(JSON.stringify(which === 'hist' ? fH : fS)); fRender();
+  openLayer('sheet'); $('fSheet').hidden = $('scrim').hidden = false; requestAnimationFrame(() => { $('fSheet').classList.add('on'); $('scrim').classList.add('on'); });
+}
+function closeFilter(viaUi) {
+  if ($('fSheet').hidden) return;
+  if (viaUi && layers[layers.length - 1] === 'sheet') { layers.pop(); ignorePop++; history.back(); }
+  $('fSheet').classList.remove('on'); $('scrim').classList.remove('on'); setTimeout(() => { $('fSheet').hidden = $('scrim').hidden = true; }, 200);
+}
+function fApplyNow() { if (fCur === 'hist') fH = fDraft; else fS = fDraft; closeFilter(true); renderHist(); }
+$('fApply').onclick = fApplyNow; $('fDone').onclick = fApplyNow;
+$('fReset').onclick = () => { fDraft = fNew(); fRender(); };
+$('hFbtn').onclick = () => openFilter('hist'); $('sFbtn').onclick = () => openFilter('sum');
+function fChips(box, btn, f, setF) {
+  const n = fCount(f), c = btn.querySelector('.fcount'); c.hidden = !n; c.textContent = n; btn.classList.toggle('on', !!n);
+  const items = [...f.cats.map(v => [v, () => setF({ ...f, cats: f.cats.filter(x => x !== v) })]), ...f.pays.map(v => [v, () => setF({ ...f, pays: f.pays.filter(x => x !== v) })])];
+  if (f.need) items.push([f.need === 'need' ? 'Needs' : 'Wants', () => setF({ ...f, need: '' })]);
+  if (f.status) items.push([f.status === 'new' ? 'Not exported' : 'In workbook', () => setF({ ...f, status: '' })]);
+  if (f.min !== '' || f.max !== '') items.push([`₱${f.min || 0}–${f.max ? '₱' + f.max : 'any'}`, () => setF({ ...f, min: '', max: '' })]);
+  box.replaceChildren(...items.map(([l, rm]) => { const b = el('button', 'fchip', l); b.type = 'button'; b.setAttribute('aria-label', 'Remove filter ' + l); b.append(el('span', '', '×')); b.onclick = () => { rm(); renderHist(); }; return b; }));
+  if (items.length > 1) { const b = el('button', 'fclear', 'Clear all'); b.type = 'button'; b.onclick = () => { setF(fNew()); renderHist(); }; box.append(b); }
+  box.hidden = !items.length;
+}
 // ---------- amount: + − × ÷ ----------
 function amtPreview() {
   const v = $('amt').value, isExpr = /[-+*/×÷x−]/i.test(v.replace(/^[-+]/, ''));
