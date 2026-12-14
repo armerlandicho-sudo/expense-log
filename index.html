@@ -704,7 +704,7 @@ nav.tabs button.alert .ic::after{content:"";position:absolute;top:1px;right:-5px
     <button class="btn alt" type="button" id="lockOff" style="margin-top:8px" hidden>Turn off app lock</button>
     <p class="note" style="margin:12px 0 0">The PIN keeps others from opening the app on your phone. It doesn't encrypt your entries. If you forget it, you'd have to clear this site's data in Chrome and restore your latest backup, so keep backups.</p>
   </div>
-  <p class="ver">Expense log v2.3.0 · works offline</p>
+  <p class="ver">Expense log v2.3.1 · works offline</p>
 </section>
 </main></div>
 <div class="scrim" id="scrim" hidden></div>
@@ -2415,7 +2415,12 @@ persist(); render(); renderHist(); setStatus(); renderLock();
 if (lockCfg()) showLock('unlock');
 { const go = new URLSearchParams(location.search).get('go'); if (go) { history.replaceState(null, '', location.pathname); if (['hist', 'sum', 'acc', 'plan', 'exp'].includes(go)) goTab(go); } }
 if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
-if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) navigator.serviceWorker.register('sw.js').catch(() => {});
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+  // new version: the waiting worker takes over at once; reload so the new screens show, unless something is being typed
+  const had = !!navigator.serviceWorker.controller; let done = false;
+  navigator.serviceWorker.addEventListener('controllerchange', () => { if (!had || done) return; done = true; const busy = ($('amt') && $('amt').value) || editing; if (!busy) location.reload(); else toast('App updated. It will show the new version next time you open it.'); });
+  navigator.serviceWorker.register('sw.js').then(r => { document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') r.update().catch(() => {}); }); }).catch(() => {});
+}
 }
 </script>
 </body>
