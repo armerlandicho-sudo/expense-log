@@ -437,13 +437,29 @@ nav.tabs button.alert .ic::after{content:"";position:absolute;top:1px;right:-5px
 .pad button:active{background:#4A4A4A}
 .pad button.txt{background:none;font-size:17px;color:var(--sky)}
 .pad #lockDel{font-size:26px;color:var(--ink)}
+/* header actions + attention drop-down */
+.hacts{display:flex;align-items:center;gap:var(--s1);margin-left:auto}
+.hbtn.bell{padding:0 10px;margin-right:0}
+.hbtn.bell .badge{left:20px}
+.hbtn.bell[aria-expanded=true]{background:#2A2A2A}
+.scrim{position:fixed;inset:0;z-index:8;background:rgba(0,0,0,.5);opacity:0;transition:opacity .18s}
+.scrim.on{opacity:1}
+.panel{position:fixed;z-index:9;left:var(--s3);right:var(--s3);top:calc(64px + env(safe-area-inset-top));max-height:70vh;overflow-y:auto;background:#2A2A2A;border-radius:14px;padding:var(--s4) var(--s4) var(--s2);box-shadow:0 12px 40px rgba(0,0,0,.5);transform:translateY(-8px) scale(.98);transform-origin:top right;opacity:0;transition:opacity .18s,transform .18s}
+.panel.on{opacity:1;transform:none}
+.ph{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:var(--s1)}
+.ph h3{margin:0;font-size:17px;font-weight:600}
+.ph span{font-size:13px;color:var(--err);font-weight:600}
+.panel .arow+.arow{border-top:.5px solid var(--line)}
+.panel .arow .at::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--err);margin-right:var(--s2);vertical-align:2px}
+.panel .arow small{color:var(--err);padding-left:16px}
+.pempty{color:var(--mute);font-size:15px;margin:var(--s2) 0 var(--s3)}
 [hidden]{display:none!important}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
 <div id="scroll"><main>
-<header><button type="button" class="back" id="back" hidden><span aria-hidden="true">‹</span><span id="backL">Back</span></button><h1 id="ttl">Expense log</h1><button type="button" class="hbtn" role="tab" id="tExp" aria-selected="false" aria-label="Export to workbook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5"/><path d="M4 14v4.5A2.5 2.5 0 0 0 6.5 21h11a2.5 2.5 0 0 0 2.5-2.5V14"/></svg><span>Export</span><span class="badge" id="nb" hidden>0</span></button></header>
+<header><button type="button" class="back" id="back" hidden><span aria-hidden="true">‹</span><span id="backL">Back</span></button><h1 id="ttl">Expense log</h1><div class="hacts"><button type="button" class="hbtn bell" id="bell" aria-label="Needs attention" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span class="badge" id="bellN" hidden>0</span></button><button type="button" class="hbtn" role="tab" id="tExp" aria-selected="false" aria-label="Export to workbook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5"/><path d="M4 14v4.5A2.5 2.5 0 0 0 6.5 21h11a2.5 2.5 0 0 0 2.5-2.5V14"/></svg><span>Export</span><span class="badge" id="nb" hidden>0</span></button></div></header>
 
 <section id="pAdd">
   <div class="card nudge" id="nudge" hidden style="margin:0 0 12px"><h3 id="nudgeT"></h3><p class="note" id="nudgeP"></p><button class="btn alt" type="button" id="nudgeGo">Go to Export</button></div>
@@ -535,7 +551,6 @@ nav.tabs button.alert .ic::after{content:"";position:absolute;top:1px;right:-5px
 </section>
 
 <section id="pSum" hidden>
-  <div class="attn" id="attn" hidden><h3>Needs attention <span id="attnN"></span></h3><div id="attnList"></div></div>
   <div class="chips mstrip" id="mStrip" role="group" aria-label="Month"></div>
   <div class="card stats hero"><span class="note" id="sTotL">Spent this month</span><div class="big" id="sTot">₱0.00</div>
     </div>
@@ -601,9 +616,11 @@ nav.tabs button.alert .ic::after{content:"";position:absolute;top:1px;right:-5px
     <button class="btn alt" type="button" id="lockOff" style="margin-top:8px" hidden>Turn off app lock</button>
     <p class="note" style="margin:12px 0 0">The PIN keeps others from opening the app on your phone. It doesn't encrypt your entries. If you forget it, you'd have to clear this site's data in Chrome and restore your latest backup, so keep backups.</p>
   </div>
-  <p class="ver">Expense log v2.2.0 · works offline</p>
+  <p class="ver">Expense log v2.2.1 · works offline</p>
 </section>
 </main></div>
+<div class="scrim" id="scrim" hidden></div>
+<div class="panel" id="attn" hidden role="dialog" aria-labelledby="attnT"><div class="ph"><h3 id="attnT">Needs attention</h3><span id="attnN"></span></div><div id="attnList"></div><p class="pempty" id="attnNone">Nothing needs your attention right now.</p></div>
 <div class="lock" id="lock" hidden role="dialog" aria-modal="true" aria-labelledby="lockT">
   <div class="lk"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><h2 id="lockT">Enter your PIN</h2><p id="lockMsg"></p><div class="pins" id="pins"><i></i><i></i><i></i><i></i></div></div>
   <div class="pad" id="pad"><button type="button">1</button><button type="button">2</button><button type="button">3</button><button type="button">4</button><button type="button">5</button><button type="button">6</button><button type="button">7</button><button type="button">8</button><button type="button">9</button><button type="button" id="lockCancel" class="txt">Cancel</button><button type="button">0</button><button type="button" id="lockDel" class="txt" aria-label="Delete">⌫</button></div>
@@ -1471,10 +1488,18 @@ function computeAttn() {
 }
 function renderAttn() {
   const items = computeAttn();
-  $('attn').hidden = !items.length; $('attnN').textContent = items.length;
-  $('attnList').replaceChildren(...items.map(x => { const b = el('button', 'arow'); b.type = 'button'; const tx = el('span', 'at', x.t); tx.append(el('small', '', x.s)); b.append(tx, el('span', 'chev', '›')); b.onclick = () => { if (curTab !== x.tab) goTab(x.tab); if (x.sub) openSub(x.sub); }; return b; }));
-  for (const [id, k] of [['tAcc', 'acc'], ['tPlan', 'plan'], ['tSum', 'sum']]) $(id).classList.toggle('alert', items.some(x => x.tab === k));
+  $('bellN').hidden = !items.length; $('bellN').textContent = items.length; $('attnN').textContent = items.length ? items.length + (items.length === 1 ? ' item' : ' items') : ''; $('attnNone').hidden = !!items.length;
+  $('attnList').replaceChildren(...items.map(x => { const b = el('button', 'arow'); b.type = 'button'; const tx = el('span', 'at', x.t); tx.append(el('small', '', x.s)); b.append(tx, el('span', 'chev', '›')); b.onclick = () => { closePanel(true); setTimeout(() => { if (curTab !== x.tab) goTab(x.tab); if (x.sub) openSub(x.sub); }, 60); }; return b; }));
 }
+function openPanel() { if (!$('attn').hidden) return; openLayer('panel'); $('attn').style.top = (document.querySelector('header').getBoundingClientRect().bottom + 6) + 'px'; $('attn').hidden = $('scrim').hidden = false; requestAnimationFrame(() => { $('attn').classList.add('on'); $('scrim').classList.add('on'); }); $('bell').setAttribute('aria-expanded', 'true'); buzz(5); }
+function closePanel(viaUi) {
+  if ($('attn').hidden) return;
+  if (viaUi && layers[layers.length - 1] === 'panel') { layers.pop(); ignorePop++; history.back(); }
+  $('attn').classList.remove('on'); $('scrim').classList.remove('on'); $('bell').setAttribute('aria-expanded', 'false');
+  setTimeout(() => { $('attn').hidden = $('scrim').hidden = true; }, 180);
+}
+$('bell').onclick = () => $('attn').hidden ? openPanel() : closePanel(true);
+$('scrim').onclick = () => closePanel(true);
 function renderAcc() {
   if (!acc) { $('accCard').hidden = $('debtCard').hidden = true; $('accTot').textContent = $('debtTot').textContent = '—'; $('accNote').textContent = 'Load your workbook on the Export tab once. After that, balances update here every time you log something.'; return; }
   const t = today(), inR = (d, from) => d && d >= from && d <= t, r2 = n => Math.round(n * 100) / 100;
@@ -1825,6 +1850,7 @@ window.addEventListener('popstate', () => {
   if (top === 'ed') { const d = [...document.querySelectorAll('details.ed[open]')].pop(); if (d) shut(d); else if (layers.length) history.back(); }
   else if (top === 'edit') { clearForm(); tab(editFrom); }
   else if (top === 'sub') closeSub();
+  else if (top === 'panel') closePanel(false);
   else if (top === 'tab') { if (editing) clearForm(); tab('add'); }
 });
 document.addEventListener('toggle', e => {
