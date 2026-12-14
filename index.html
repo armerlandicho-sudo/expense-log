@@ -746,7 +746,7 @@ let cells = LS.get('xlog.cells', {});
 if (!cache) cache = {};
 const entries = () => Object.values(cache);
 
-let kind = 'exp', editing = null, filter = 'all';
+let kind = 'exp', editing = null, filter = 'all', curTab = 'add', editFrom = 'hist';
 const st = { pay: '', need: '', date: today(), purpose: '', src: '', payday: '', dep: today(), catOpen: true, dayType: '', otPay: '' };
 const dayTypes = () => lists.dayTypes && lists.dayTypes.length ? lists.dayTypes : ['Workday OT'];
 // OT worked on the 1st-15th is paid on the 28th; 16th to month end on the 13th of next month
@@ -941,7 +941,7 @@ function loadForm(e) {
   editing = e.id;
   for (const b of $('kinds').children) b.disabled = true;
   $('newActs').hidden = true; $('editActs').hidden = false; renderChips(); renderCatSum();
-  tab('add'); $('scroll').scrollTop = 0;
+  editFrom = curTab === 'add' ? 'hist' : curTab; tab('add'); $('scroll').scrollTop = 0; openLayer('edit');
 }
 const FIELDS = ['kind', 'date', 'desc', 'total', 'pay', 'cat', 'sub', 'need', 'split', 'share', 'remarks', 'from', 'to', 'purpose', 'notes', 'source', 'deposited', 'dayType', 'tin', 'tout', 'payday'];
 function submit() {
@@ -950,15 +950,17 @@ function submit() {
   const same = old && FIELDS.every(k => (old[k] ?? '') === (e[k] ?? ''));
   const rec = old ? { ...old, ...e, updated: Date.now(), exported: same ? old.exported || null : null } : { ...e, id: 'e' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), created: Date.now(), exported: null };
   put(rec); toast(old ? 'Updated' : 'Saved ' + (kindOf(rec) === 'ot' ? `OT ${rec.total.toFixed(2)} hrs` : peso(rec.total))); clearForm(!old);
+  if (old) endEdit();
 }
 $('save').onclick = submit; $('upd').onclick = submit;
 $('f').onsubmit = ev => { ev.preventDefault(); submit(); };
 $('del').onclick = () => {
   const b = $('del');
   if (b.dataset.sure !== '1') { b.dataset.sure = '1'; b.textContent = 'Sure?'; setTimeout(() => { b.dataset.sure = ''; b.textContent = 'Delete'; }, 3000); return; }
-  b.dataset.sure = ''; b.textContent = 'Delete'; const id = editing; clearForm(); drop(id); toast('Deleted');
+  b.dataset.sure = ''; b.textContent = 'Delete'; const id = editing; clearForm(); drop(id); toast('Deleted'); endEdit();
 };
-$('cancel').onclick = () => clearForm();
+$('cancel').onclick = () => { clearForm(); endEdit(); };
+function endEdit() { closeTop('edit'); tab(editFrom); }
 $('desc').addEventListener('change', () => fillFrom($('desc').value.trim()));
 $('desc').addEventListener('input', () => { const v = $('desc').value.trim(); if (lists.presets.some(p => p.d === v)) fillFrom(v); renderChips(); });
 $('cat').addEventListener('change', () => { opts($('sub'), subGroups($('cat').value)); renderCatSum(); });
@@ -1051,9 +1053,9 @@ function editor(top, sub, pending, build, onSave, onRemove) {
   const t = el('span', '', top[0]); if (pending) t.append(el('span', 'pend', 'not in workbook yet'));
   row.append(t, el('span', '', top[1] || '')); sm.append(row); if (sub) sm.append(el('div', 'sub', sub));
   const body = el('div', 'body'), get = build(body), acts = el('div', 'acts'), sv = el('button', 'btn', 'Save'); sv.type = 'button';
-  sv.onclick = () => { const msg = onSave(get()); if (msg) { toast(msg); return; } d.open = false; toast('Saved. It goes into the workbook on your next export.'); };
+  sv.onclick = () => { const msg = onSave(get()); if (msg) { toast(msg); return; } closeTop('ed'); shut(d); toast('Saved. It goes into the workbook on your next export.'); };
   acts.append(sv);
-  if (onRemove) { const rm = el('button', 'btn alt', 'Remove'); rm.type = 'button'; rm.onclick = () => { if (rm.dataset.sure !== '1') { rm.dataset.sure = '1'; rm.textContent = 'Sure?'; setTimeout(() => { rm.dataset.sure = ''; rm.textContent = 'Remove'; }, 3000); return; } onRemove(); d.open = false; }; acts.append(rm); }
+  if (onRemove) { const rm = el('button', 'btn alt', 'Remove'); rm.type = 'button'; rm.onclick = () => { if (rm.dataset.sure !== '1') { rm.dataset.sure = '1'; rm.textContent = 'Sure?'; setTimeout(() => { rm.dataset.sure = ''; rm.textContent = 'Remove'; }, 3000); return; } onRemove(); closeTop('ed'); shut(d); }; acts.append(rm); }
   body.append(acts); d.append(sm, body); return d;
 }
 const numOrNull = v => { const n = num(v); return n == null ? null : n; };
@@ -1234,13 +1236,43 @@ function renderHist() {
 for (const b of $('filt').children) b.onclick = () => { filter = b.dataset.f; for (const x of $('filt').children) x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); renderHist(); };
 
 function tab(w) {
+  curTab = w;
   for (const [id, k] of [['tAdd', 'add'], ['tHist', 'hist'], ['tAcc', 'acc'], ['tPlan', 'plan'], ['tExp', 'exp']]) $(id).setAttribute('aria-selected', w === k ? 'true' : 'false');
   $('pAdd').hidden = w !== 'add'; $('pHist').hidden = w !== 'hist'; $('pAcc').hidden = w !== 'acc'; $('pPlan').hidden = w !== 'plan'; $('pExp').hidden = w !== 'exp';
   if (w === 'acc') renderAcc(); if (w === 'plan') renderPlan(); $('bar').hidden = w !== 'add';
   if (w === 'exp' && book) planExport();
   $('scroll').scrollTop = 0;
 }
-$('tAdd').onclick = () => tab('add'); $('tHist').onclick = () => tab('hist'); $('tExp').onclick = () => tab('exp'); $('tAcc').onclick = () => tab('acc'); $('tPlan').onclick = () => tab('plan');
+$('tAdd').onclick = () => goTab('add'); $('tHist').onclick = () => goTab('hist'); $('tExp').onclick = () => goTab('exp'); $('tAcc').onclick = () => goTab('acc'); $('tPlan').onclick = () => goTab('plan');
+
+// ---------- phone Back button: closes an open item, then an entry being edited, then goes back to Add, before leaving the app ----------
+const layers = [], closingByNav = new WeakSet(); let ignorePop = 0, pendingPush = null;
+function openLayer(t) { layers.push(t); history.pushState({ xlog: layers.length }, ''); }
+function closeTop(t) { if (layers.length && layers[layers.length - 1] === t) { layers.pop(); ignorePop++; history.back(); } }
+function shut(d) { if (d.open) { closingByNav.add(d); d.open = false; } }
+function goTab(w) {
+  let drop = 0;
+  for (const d of document.querySelectorAll('details.ed[open]')) shut(d);
+  while (layers.length && layers[layers.length - 1] !== 'tab') { if (layers.pop() === 'edit') clearForm(); drop++; }
+  if (editing) clearForm();
+  if (w === 'add') { if (layers.length) { layers.pop(); drop++; } }
+  else if (!layers.length) { if (drop) pendingPush = 'tab'; else openLayer('tab'); }
+  if (drop) { ignorePop++; history.go(-drop); }
+  tab(w);
+}
+window.addEventListener('popstate', () => {
+  if (ignorePop) { ignorePop--; if (pendingPush) { const t = pendingPush; pendingPush = null; openLayer(t); } return; }
+  const top = layers.pop();
+  if (top === 'ed') { const d = [...document.querySelectorAll('details.ed[open]')].pop(); if (d) shut(d); else if (layers.length) history.back(); }
+  else if (top === 'edit') { clearForm(); tab(editFrom); }
+  else if (top === 'tab') { if (editing) clearForm(); tab('add'); }
+});
+document.addEventListener('toggle', e => {
+  const d = e.target; if (!(d instanceof HTMLDetailsElement) || !d.classList.contains('ed')) return;
+  if (d.open) openLayer('ed');
+  else if (closingByNav.has(d)) closingByNav.delete(d);
+  else closeTop('ed');
+}, true);
 
 // ---------- storage: everything stays on this phone ----------
 let lsOK = true;
@@ -1265,7 +1297,7 @@ function setStatus() {
     $('nudgeP').textContent = `The oldest was logged on ${short(isoOf(new Date(oldest)))}. Export to your workbook or save a backup, so clearing Chrome or losing the phone can't wipe them.`;
   }
 }
-$('nudgeGo').onclick = () => tab('exp');
+$('nudgeGo').onclick = () => goTab('exp');
 // ---------- export ----------
 $('file').onchange = async () => {
   const f = $('file').files[0]; if (!f) return;
@@ -1391,7 +1423,7 @@ async function doExport(share) {
 $('exp').onclick = () => doExport(false);
 $('expShare').onclick = () => doExport(true);
 $('expShare').hidden = !canShareFiles();
-$('goSetup').onclick = () => tab('exp');
+$('goSetup').onclick = () => goTab('exp');
 $('bak').onclick = () => {
   const data = { app: 'expense-log', version: 1, saved: new Date().toISOString(), entries: entries(), lists, hist, favs, cells };
   download(new Blob([JSON.stringify(data)], { type: 'application/json' }), `expense-log-backup-${today()}.json`);
