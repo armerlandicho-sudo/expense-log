@@ -547,7 +547,7 @@ nav.tabs button.alert .ic::after{content:"";position:absolute;top:1px;right:-5px
     <button class="btn alt" id="clean" type="button">Clear exported entries</button>
     <p class="note" id="cleanInfo" style="margin:10px 0 0"></p>
   </div>
-  <p class="ver">Expense log v2.1.0 · works offline</p>
+  <p class="ver">Expense log v2.1.1 · works offline</p>
 </section>
 </main></div>
 
@@ -1595,17 +1595,17 @@ function takeSnap(led) {
   snap = { at: Date.now(), file: bookName, months, items }; LS.set('xlog.snap', snap);
 }
 function swipe(li, btn, e) {
-  let x0 = 0, y0 = 0, dx = 0, mode = null, id = null;
-  btn.addEventListener('pointerdown', ev => { if (ev.pointerType === 'mouse' && ev.button !== 0) return; x0 = ev.clientX; y0 = ev.clientY; dx = 0; mode = null; id = ev.pointerId; });
+  let x0 = 0, y0 = 0, dx = 0, mode = null, id = null, t0 = 0, lx = 0, lt = 0, vel = 0;
+  btn.addEventListener('pointerdown', ev => { if (ev.pointerType === 'mouse' && ev.button !== 0) return; x0 = lx = ev.clientX; y0 = ev.clientY; dx = 0; vel = 0; mode = null; id = ev.pointerId; t0 = lt = ev.timeStamp; });
   btn.addEventListener('pointermove', ev => {
     if (ev.pointerId !== id) return; const mx = ev.clientX - x0, my = ev.clientY - y0;
-    if (mode === null) { if (Math.abs(mx) > 10 && Math.abs(mx) > Math.abs(my) * 1.5 && mx > 0) { mode = 'x'; btn.setPointerCapture(id); li.classList.add('sw'); } else if (Math.abs(my) > 10 || mx < -10) mode = 'y'; }
-    if (mode === 'x') { dx = Math.max(0, mx); btn.style.transform = `translateX(${dx}px)`; li.classList.toggle('arm', dx > li.clientWidth * 0.4); }
+    if (mode === null) { if (Math.abs(mx) > 8 && Math.abs(mx) > Math.abs(my) * 1.2 && mx > 0) { mode = 'x'; btn.setPointerCapture(id); li.classList.add('sw'); } else if (Math.abs(my) > 10 || mx < -10) mode = 'y'; }
+    if (mode === 'x') { const dt2 = ev.timeStamp - lt; if (dt2 > 0) vel = 0.7 * vel + 0.3 * (ev.clientX - lx) / dt2; lx = ev.clientX; lt = ev.timeStamp; dx = Math.max(0, mx); btn.style.transform = `translateX(${dx}px)`; li.classList.toggle('arm', dx > li.clientWidth * 0.35); }
   });
   const end = () => {
     if (mode !== 'x') { id = null; return; }
     btn.dataset.swiped = '1'; setTimeout(() => delete btn.dataset.swiped, 400); id = null;
-    if (dx > li.clientWidth * 0.4) {
+    if (dx > li.clientWidth * 0.35 || (dx > 60 && vel > 0.6)) {
       btn.style.transition = 'transform .2s ease-out'; btn.style.transform = `translateX(${li.clientWidth}px)`;
       setTimeout(() => { const rec = JSON.parse(JSON.stringify(cache[e.id] || e)); drop(e.id); toast('Deleted ' + (e.desc || e.source || e.dayType || 'entry'), () => { put(rec); toast('Restored'); }); }, 180);
     } else { btn.style.transition = 'transform .2s ease-out'; btn.style.transform = ''; li.classList.remove('arm'); setTimeout(() => { btn.style.transition = ''; li.classList.remove('sw'); }, 220); }
