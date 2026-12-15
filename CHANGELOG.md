@@ -4,6 +4,7 @@ Each version is a commit on `main`. To see or restore one, open the commit link.
 
 | Version | Date | Commit | What changed |
 |---|---|---|---|
+| 2.6.2 | 15 Dec 2026 | see next commit | Version number always shows next to the page title on every screen |
 | 2.6.1 | 15 Dec 2026 | see next commit | Tab bar always shows: the app is pinned to the visible screen (it could start too tall right after an update and push the tabs off the bottom) |
 | 2.6.0 | 15 Dec 2026 | see next commit | Google Drive: put the workbook in Drive once, then Export loads the latest copy and saves back over the same file (no Downloads). Uses the newer copy if it changed in Drive; also overwrites one backup of your entries there |
 | 2.5.1 | 15 Dec 2026 | see next commit | Exported file keeps its real name (drops Chrome's " (3)" copy number). If Chrome refuses to share an Excel file, the Share button is hidden from then on and the file goes to Downloads with clear steps |
