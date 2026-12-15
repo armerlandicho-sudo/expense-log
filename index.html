@@ -14,6 +14,8 @@
 html{-webkit-text-size-adjust:100%}
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden;display:flex;flex-direction:column;height:100vh;height:100dvh}
+/* pin the app to the visible screen: 100dvh can be measured too tall on a fresh start (e.g. right after an update reload), which pushed the tab bar off the bottom */
+body{position:fixed;inset:0;height:auto}
 #scroll{flex:1;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch}
 footer{flex:none;background:var(--bg);position:relative}
 button,input,select{font:inherit;color:inherit}
@@ -720,7 +722,7 @@ nav.tabs button.alert .ic::after{content:"";position:absolute;top:1px;right:-5px
     <button class="btn alt" type="button" id="lockOff" style="margin-top:8px" hidden>Turn off app lock</button>
     <p class="note" style="margin:12px 0 0">The PIN keeps others from opening the app on your phone. It doesn't encrypt your entries. If you forget it, you'd have to clear this site's data in Chrome and restore your latest backup, so keep backups.</p>
   </div>
-  <p class="ver">Expense log v2.6.0 · works offline</p>
+  <p class="ver">Expense log v2.6.1 · works offline</p>
 </section>
 </main></div>
 <div class="scrim" id="scrim" hidden></div>
