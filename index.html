@@ -357,6 +357,8 @@ header.sub .back{grid-area:back;justify-self:start}header.sub h1{grid-area:ttl}h
 .mt small:empty{display:none}
 .chev{color:var(--dim);font-size:24px;line-height:1}
 #ttl::after{content:attr(data-v);margin-left:8px;font-size:12px;line-height:1;font-weight:500;letter-spacing:0;color:#8A8A8A;vertical-align:middle;white-space:nowrap}
+.wbf{display:flex;gap:12px;align-items:center;margin:4px 0 14px}.wbf svg{width:28px;height:28px;flex:none;fill:none;stroke:var(--sky);stroke-width:1.6;stroke-linejoin:round}.wbf b{display:block;font-weight:600;word-break:break-all}.wbf small{display:block;color:var(--mute);font-size:13px;margin-top:2px}
+.wbhelp ul{margin:0 0 12px;padding-left:18px;color:var(--mute);font-size:15px;line-height:21px}.wbhelp li{margin:6px 0}
 .ver{text-align:center;font-size:13px;color:var(--dim);margin:var(--s6) 0 0}
 /* ---- polish pass 2: one radius scale (Apple: 12 grouped containers, 10 fields, capsules for chips) ---- */
 .card,.tile,.mlist,#list>ul,.attn{border-radius:12px}
@@ -544,7 +546,7 @@ nav.tabs button.alert .ic::after{content:"";position:absolute;top:1px;right:-5px
 </head>
 <body>
 <div id="scroll"><main>
-<header><button type="button" class="back" id="back" hidden><span aria-hidden="true">‹</span><span id="backL">Back</span></button><h1 id="ttl" data-v="v2.8.0">Expense log</h1><div class="hacts"><button type="button" class="hbtn bell" id="bell" aria-label="Needs attention" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span class="badge" id="bellN" hidden>0</span></button><button type="button" class="hbtn" role="tab" id="tExp" aria-selected="false" aria-label="Export to workbook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5"/><path d="M4 14v4.5A2.5 2.5 0 0 0 6.5 21h11a2.5 2.5 0 0 0 2.5-2.5V14"/></svg><span>Export</span><span class="badge" id="nb" hidden>0</span></button></div></header>
+<header><button type="button" class="back" id="back" hidden><span aria-hidden="true">‹</span><span id="backL">Back</span></button><h1 id="ttl" data-v="v2.8.1">Expense log</h1><div class="hacts"><button type="button" class="hbtn bell" id="bell" aria-label="Needs attention" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span class="badge" id="bellN" hidden>0</span></button><button type="button" class="hbtn" role="tab" id="tExp" aria-selected="false" aria-label="Export to workbook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5"/><path d="M4 14v4.5A2.5 2.5 0 0 0 6.5 21h11a2.5 2.5 0 0 0 2.5-2.5V14"/></svg><span>Export</span><span class="badge" id="nb" hidden>0</span></button></div></header>
 
 <section id="pAdd">
   <div class="card nudge" id="nudge" hidden style="margin:0 0 12px"><h3 id="nudgeT"></h3><p class="note" id="nudgeP"></p><button class="btn alt" type="button" id="nudgeGo">Go to Export</button></div>
@@ -688,21 +690,21 @@ nav.tabs button.alert .ic::after{content:"";position:absolute;top:1px;right:-5px
 
 <section id="pExp" hidden>
   <div class="card"><p class="big" id="pend">0 entries</p><p class="note" style="margin:0">waiting to go into your workbook.</p></div>
-  <div class="card" id="gdCard" hidden><h3>Google Drive</h3><button class="btn" type="button" id="gdSave">Save to Google Drive</button><button class="btn alt" type="button" id="gdSaveDl" style="margin-top:8px">Save to Drive + download a copy</button><p class="note" id="gdMsg" style="margin:10px 0 0"></p><p class="note" id="gdInfo" style="margin:10px 0 0"></p><div class="file"><button class="more" type="button" tabindex="-1" id="gdChgB">Change the file in Google Drive</button><input id="gdChg" type="file" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" aria-label="Pick the workbook to use in Google Drive"></div><div id="gdChgBox" hidden><p class="note" id="gdChgInfo" style="margin:10px 0 0"></p><button class="btn" type="button" id="gdChgGo" style="margin-top:8px">Replace in Google Drive</button><button class="btn alt" type="button" id="gdChgNo" style="margin-top:8px">Cancel</button></div><button class="more" type="button" id="localGo">Use a file on this phone instead</button><button class="more" type="button" id="gdOff">Stop using Google Drive</button></div>
+  <div class="card" id="gdCard" hidden><h3>Your workbook</h3><div class="wbf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2.5h8l5 5v14H6z"/><path d="M14 2.5v5h5M9 12.5h7M9 16h7"/></svg><div><b id="gdName"></b><small id="gdWhere"></small></div></div><button class="btn" type="button" id="gdSave">Save to Google Drive</button><button class="btn alt" type="button" id="gdSaveDl" style="margin-top:8px">Save + download a copy</button><p class="note" id="gdMsg" style="margin:10px 0 0"></p><details class="wbhelp"><summary>Where is my file?</summary><ul id="gdHelp"></ul></details><div class="file"><button class="more" type="button" tabindex="-1" id="gdChgB">Use a different workbook</button><input id="gdChg" type="file" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" aria-label="Pick the workbook to use in Google Drive"></div><div id="gdChgBox" hidden><p class="note" id="gdChgInfo" style="margin:10px 0 0"></p><button class="btn" type="button" id="gdChgGo" style="margin-top:8px">Use this workbook</button><button class="btn alt" type="button" id="gdChgNo" style="margin-top:8px">Cancel</button></div><button class="more" type="button" id="localGo">Save to this phone instead</button><button class="more" type="button" id="gdOff">Stop using Google Drive</button></div>
   <div id="localWrap">
   <div class="card">
-    <h3>1. Pick your latest workbook</h3>
+    <h3>1. Pick your workbook</h3>
     <p class="note" id="step1N">The newest Expense_2026 file from your EXPENSES folder. Only your new rows go in; nothing else in it changes.</p>
     <div class="file"><button class="btn alt" type="button" tabindex="-1">Choose .xlsx file</button><input id="file" type="file" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" aria-label="Choose workbook"></div>
     <p class="note" id="fileInfo" style="margin:10px 0 0"></p>
   </div>
   <div class="card" id="step2" hidden>
-    <h3>2. Save the updated workbook</h3>
+    <h3>2. Save it</h3>
     <div id="plan" class="plan"></div>
     <button class="btn" id="expDrive" type="button" style="margin-top:14px" hidden>Save to Google Drive</button>
     <button class="btn" id="exp" type="button" style="margin-top:14px">Save updated workbook</button>
     <button class="btn alt" id="expShare" type="button" style="margin-top:8px" hidden>Share to OneDrive or another app</button>
-    <p class="note" id="expInfo" style="margin:10px 0 0"></p>
+    <p class="note" id="step2N" style="margin:10px 0 0" hidden>The app keeps this workbook in Google Drive (folder “Expense log”) and adds your entries to it from now on. It doesn't change the copy on your laptop.</p><p class="note" id="expInfo" style="margin:10px 0 0"></p>
   </div>
   </div>
   <div class="menu"><h4>Keep your data safe</h4><div class="mlist"><button type="button" class="mrow" data-go="bak"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></span><span class="mt">Backup and restore<small data-subt="bak"></small></span><span class="chev" aria-hidden="true">›</span></button><button type="button" class="mrow" data-go="tidy"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg></span><span class="mt">Tidy up<small data-subt="tidy"></small></span><span class="chev" aria-hidden="true">›</span></button><button type="button" class="mrow" data-go="lock"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="mt">App lock<small data-subt="lock"></small></span><span class="chev" aria-hidden="true">›</span></button></div></div>
@@ -726,7 +728,7 @@ nav.tabs button.alert .ic::after{content:"";position:absolute;top:1px;right:-5px
     <button class="btn alt" type="button" id="lockOff" style="margin-top:8px" hidden>Turn off app lock</button>
     <p class="note" style="margin:12px 0 0">The PIN keeps others from opening the app on your phone. It doesn't encrypt your entries. If you forget it, you'd have to clear this site's data in Chrome and restore your latest backup, so keep backups.</p>
   </div>
-  <p class="ver">Expense log v2.8.0 · works offline</p>
+  <p class="ver">Expense log v2.8.1 · works offline</p>
 </section>
 </main></div>
 <div class="scrim" id="scrim" hidden></div>
@@ -2513,8 +2515,8 @@ async function finishExport(b, how) {
   if (nCells) parts.push(`${nCells} other ${nCells === 1 ? 'cell' : 'cells'} updated`);
   if (res['OT Log']) parts.push(`OT Log ${res['OT Log'].added.length === 1 ? 'row' : 'rows'} ${res['OT Log'].added.join(', ')}`);
   if (res.Income) parts.push('Income ' + [res.Income.added.length ? (res.Income.added.length === 1 ? 'new row ' : 'new rows ') + res.Income.added.join(', ') : '', p.payUpd.length ? 'filled the expected pay' : ''].filter(Boolean).join(' and '));
-  const where = how === 'drive' || how === 'drivenew' ? `Saved ${bookName} to Google Drive (${gd.folderName})${how === 'drive' ? '. Drive keeps the old version too, under Manage versions' : ''}` : how === 'share' ? `Shared ${bookName}` : how === 'fallback' ? `Chrome on this phone can't share Excel files, so ${bookName} was saved to Downloads instead (the Share button is now hidden). To put it in OneDrive: open the OneDrive app, go to your EXPENSES folder, tap + then Upload, pick it from Downloads, and replace the old copy. Then delete it from Downloads, or Chrome will add (1), (2)… to the next one` : `Saved ${bookName} to Downloads`;
-  $('expInfo').textContent = $('gdMsg').textContent = `${where}. ${parts.join('; ')}.${how === 'share' ? ' If you picked OneDrive, save it in your EXPENSES folder in place of the old copy.' : how === 'download' ? ' Put it in your EXPENSES folder in place of the old copy.' : ''} Excel updates every total when it opens it.`;
+  const where = how === 'drive' || how === 'drivenew' ? `Saved to Google Drive. Added` : how === 'share' ? `Shared ${bookName}` : how === 'fallback' ? `Chrome on this phone can't share Excel files, so ${bookName} was saved to Downloads instead (the Share button is now hidden). To put it in OneDrive: open the OneDrive app, go to your EXPENSES folder, tap + then Upload, pick it from Downloads, and replace the old copy. Then delete it from Downloads, or Chrome will add (1), (2)… to the next one` : `Saved ${bookName} to Downloads`;
+  $('expInfo').textContent = $('gdMsg').textContent = how === 'drive' || how === 'drivenew' ? `${where} ${parts.join('; ')}.` : `${where}. ${parts.join('; ')}.${how === 'share' ? ' If you picked OneDrive, save it in your EXPENSES folder in place of the old copy.' : how === 'download' ? ' Put it in your EXPENSES folder in place of the old copy.' : ''} Excel updates every total when it opens it.`;
   srcBuf = await blob.arrayBuffer(); book = await XL.open(JSZip, srcBuf.slice(0)); takeSnap(await XL.readLedger(book)); await takeAcc(book); await takeForms(book); await takeHead(book); await takeRows(book); renderHist(); await planExport();
 }
 function resetShare() { $('expShare').textContent = 'Share to OneDrive or another app'; $('expShare').classList.add('alt'); }
@@ -2592,10 +2594,19 @@ const gdSay = t => { $('gdMsg').textContent = t; if (!gd.id) $('expInfo').textCo
 function renderDrive() {
   const on = !!GD_CLIENT, linked = on && !!gd.id;
   $('gdCard').hidden = !linked; $('localWrap').hidden = linked && !localOpen;
-  $('localGo').textContent = localOpen ? 'Hide the phone file option' : 'Use a file on this phone instead';
+  $('localGo').textContent = localOpen ? 'Hide this option' : 'Save to this phone instead';
   if (on && navigator.onLine) gsiLoad().catch(() => {}); // ready before the tap, so Google's sign-in window isn't blocked
-  $('gdInfo').textContent = linked ? `Saves into Drive › ${gd.folderName} › ${gd.name}${gd.mod ? `, last saved ${short(isoOf(new Date(gd.mod)))} ${new Date(gd.mod).toLocaleTimeString('en-PH', { hour: 'numeric', minute: '2-digit' })}` : ''}. It gets the latest copy from Drive first, so changes made in Excel are kept.` : '';
-  $('step1N').textContent = on && !linked ? 'The newest Expense_2026 file from your EXPENSES folder. You only do this once: after you save it to Google Drive, Export just needs one tap.' : 'The newest Expense_2026 file from your EXPENSES folder. Only your new rows go in; nothing else in it changes.';
+  const when = gd.mod ? `${short(isoOf(new Date(gd.mod)))}, ${new Date(gd.mod).toLocaleTimeString('en-PH', { hour: 'numeric', minute: '2-digit' })}` : '';
+  if (linked) {
+    $('gdName').textContent = gd.name; $('gdWhere').textContent = `Google Drive › ${gd.folderName}${when ? ' · saved ' + when : ''}`;
+    $('gdHelp').replaceChildren(...[
+      `The app adds your entries to this one file in Google Drive (folder “${gd.folderName}”).`,
+      'It doesn’t change the copy on your laptop (your EXPENSES folder). To bring the latest to your laptop, tap Save + download a copy and put that file in EXPENSES, replacing the old one.',
+      'If you change the workbook on your laptop, bring it back here with Use a different workbook, so the app adds to the newest one.',
+      'Open it in Excel, not Google Sheets. Google Sheets changes the formatting when it saves.'].map(t => el('li', '', t)));
+  }
+  $('step1N').textContent = on && !linked ? 'Choose your newest Expense_2026 file. You only do this once.' : 'Choose your newest Expense_2026 file. Only your new rows go in; nothing else in it changes.';
+  $('step2N').hidden = !on || linked;
   $('expDrive').hidden = !on || linked;
   $('exp').classList.toggle('alt', on && !linked);
   $('exp').textContent = on && !linked ? 'Save to Downloads instead' : linked ? 'Save to Downloads' : 'Save updated workbook';
@@ -2606,7 +2617,7 @@ $('gdChg').onchange = async () => {
   const f = $('gdChg').files[0]; $('gdChg').value = ''; if (!f) return;
   const name = f.name.replace(/\s*\(\d+\)(?=\.xlsx$)/i, '');
   try { const buf = await f.arrayBuffer(); const bk = await XL.open(JSZip, buf.slice(0)); const led = await XL.readLedger(bk); chg = { buf, name };
-    $('gdChgInfo').textContent = `${name}: latest Ledger entry ${led.lastDate ? dayLbl(led.lastDate) : 'none'}. Tap Replace to make it the file in Drive › ${gd.folderName}${name !== gd.name ? ` (renamed from ${gd.name})` : ''}. Your app entries are checked against it as usual, so nothing goes in twice.`;
+    $('gdChgInfo').textContent = `${name}, latest entry ${led.lastDate ? dayLbl(led.lastDate) : 'none'}. Use it as your workbook? It replaces ${gd.name} in Google Drive. Entries already in it won’t be added twice.`;
     $('gdChgBox').hidden = false; $('gdChgBox').scrollIntoView({ behavior: 'smooth', block: 'center' }); }
   catch (e) { chg = null; $('gdChgBox').hidden = true; gdSay('That file could not be read as a workbook. Pick the .xlsx again.'); }
 };
@@ -2618,7 +2629,7 @@ $('gdChgGo').onclick = async () => {
     const r = await gdUpdate(gd.id, new Blob([chg.buf], { type: XLSX_TYPE }), chg.name !== gd.name ? chg.name : '');
     gd.mod = r.modifiedTime; gd.name = r.name; gd.signed = true; saveGd();
     await loadBook(chg.buf, r.name, true); chg = null; $('gdChgBox').hidden = true;
-    gdSay(`Done. Drive › ${gd.folderName} › ${gd.name} is now the file you picked. The old one is still under Manage versions in Drive.`);
+    gdSay(`Done. The app now uses ${gd.name}.`);
   } catch (e) { if (e.code === 404) { gd.id = ''; saveGd(); gdSay('The Drive file is gone. Pick the workbook below and save it to Drive again.'); } else gdSay('Could not replace it. ' + (e.message || e)); }
   $('gdChgGo').disabled = false; renderDrive();
 };
@@ -2632,9 +2643,9 @@ async function gdSaveTap(dl) {
     const m = await gdMeta(gd.id); if (m.trashed) throw Object.assign(new Error('not found'), { code: 404 });
     const buf = await (await gdFetch(`${GDF}/${gd.id}?alt=media`)).arrayBuffer(); gd.name = m.name; gd.mod = m.modifiedTime; gd.signed = true; saveGd();
     if (!(await loadBook(buf, m.name, true))) throw new Error('The copy in Drive could not be read.');
-    if (!pl || !pl.n) { if (dl) { download(new Blob([srcBuf], { type: XLSX_TYPE }), bookName); gdSay(`Nothing new to save. Downloaded ${bookName} (the copy in Drive) to this phone.`); } else gdSay(`Nothing new to save. ${m.name} in Drive already has everything.`); return; }
+    if (!pl || !pl.n) { if (dl) { download(new Blob([srcBuf], { type: XLSX_TYPE }), bookName); gdSay(`Nothing new to add. Downloaded ${bookName} to this phone.`); } else gdSay('Nothing new to add. The workbook already has everything.'); return; }
     gdSay('Saving to Google Drive…'); await driveSave(await buildExport());
-    if (dl) { download(new Blob([srcBuf], { type: XLSX_TYPE }), bookName); $('gdMsg').textContent += ` Also downloaded the same file to this phone (Downloads).`; }
+    if (dl) { download(new Blob([srcBuf], { type: XLSX_TYPE }), bookName); $('gdMsg').textContent += ' A copy is in your phone’s Downloads.'; }
   } catch (e) {
     if (e.code === 404) { gd.id = ''; saveGd(); gdSay('The workbook is no longer in Google Drive. Pick it below and save it to Drive again.'); }
     else gdSay('Could not save. ' + (e.message || e));
