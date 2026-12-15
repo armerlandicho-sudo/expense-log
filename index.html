@@ -358,6 +358,7 @@ header.sub .back{grid-area:back;justify-self:start}header.sub h1{grid-area:ttl}h
 .chev{color:var(--dim);font-size:24px;line-height:1}
 #ttl::after{content:attr(data-v);margin-left:8px;font-size:12px;line-height:1;font-weight:500;letter-spacing:0;color:#8A8A8A;vertical-align:middle;white-space:nowrap}
 .wbf{display:flex;gap:12px;align-items:center;margin:4px 0 14px}.wbf svg{width:28px;height:28px;flex:none;fill:none;stroke:var(--sky);stroke-width:1.6;stroke-linejoin:round}.wbf b{display:block;font-weight:600;word-break:break-all}.wbf small{display:block;color:var(--mute);font-size:13px;margin-top:2px}
+.lockrow{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:12px 0 0;font-size:15px;color:var(--mute)}.lockrow .lnk{background:none;border:0;color:var(--sky);font:inherit;font-weight:600;min-height:44px;padding:0;cursor:pointer;flex:none}
 .wbhelp ul{margin:0 0 12px;padding-left:18px;color:var(--mute);font-size:15px;line-height:21px}.wbhelp li{margin:6px 0}
 .ver{text-align:center;font-size:13px;color:var(--dim);margin:var(--s6) 0 0}
 /* ---- polish pass 2: one radius scale (Apple: 12 grouped containers, 10 fields, capsules for chips) ---- */
@@ -546,7 +547,7 @@ nav.tabs button.alert .ic::after{content:"";position:absolute;top:1px;right:-5px
 </head>
 <body>
 <div id="scroll"><main>
-<header><button type="button" class="back" id="back" hidden><span aria-hidden="true">‹</span><span id="backL">Back</span></button><h1 id="ttl" data-v="v2.8.1">Expense log</h1><div class="hacts"><button type="button" class="hbtn bell" id="bell" aria-label="Needs attention" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span class="badge" id="bellN" hidden>0</span></button><button type="button" class="hbtn" role="tab" id="tExp" aria-selected="false" aria-label="Export to workbook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5"/><path d="M4 14v4.5A2.5 2.5 0 0 0 6.5 21h11a2.5 2.5 0 0 0 2.5-2.5V14"/></svg><span>Export</span><span class="badge" id="nb" hidden>0</span></button></div></header>
+<header><button type="button" class="back" id="back" hidden><span aria-hidden="true">‹</span><span id="backL">Back</span></button><h1 id="ttl" data-v="v2.9.0">Expense log</h1><div class="hacts"><button type="button" class="hbtn bell" id="bell" aria-label="Needs attention" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span class="badge" id="bellN" hidden>0</span></button><button type="button" class="hbtn" role="tab" id="tExp" aria-selected="false" aria-label="Export to workbook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5"/><path d="M4 14v4.5A2.5 2.5 0 0 0 6.5 21h11a2.5 2.5 0 0 0 2.5-2.5V14"/></svg><span>Export</span><span class="badge" id="nb" hidden>0</span></button></div></header>
 
 <section id="pAdd">
   <div class="card nudge" id="nudge" hidden style="margin:0 0 12px"><h3 id="nudgeT"></h3><p class="note" id="nudgeP"></p><button class="btn alt" type="button" id="nudgeGo">Go to Export</button></div>
@@ -690,7 +691,7 @@ nav.tabs button.alert .ic::after{content:"";position:absolute;top:1px;right:-5px
 
 <section id="pExp" hidden>
   <div class="card"><p class="big" id="pend">0 entries</p><p class="note" style="margin:0">waiting to go into your workbook.</p></div>
-  <div class="card" id="gdCard" hidden><h3>Your workbook</h3><div class="wbf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2.5h8l5 5v14H6z"/><path d="M14 2.5v5h5M9 12.5h7M9 16h7"/></svg><div><b id="gdName"></b><small id="gdWhere"></small></div></div><button class="btn" type="button" id="gdSave">Save to Google Drive</button><button class="btn alt" type="button" id="gdSaveDl" style="margin-top:8px">Save + download a copy</button><p class="note" id="gdMsg" style="margin:10px 0 0"></p><details class="wbhelp"><summary>Where is my file?</summary><ul id="gdHelp"></ul></details><div class="file"><button class="more" type="button" tabindex="-1" id="gdChgB">Use a different workbook</button><input id="gdChg" type="file" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" aria-label="Pick the workbook to use in Google Drive"></div><div id="gdChgBox" hidden><p class="note" id="gdChgInfo" style="margin:10px 0 0"></p><button class="btn" type="button" id="gdChgGo" style="margin-top:8px">Use this workbook</button><button class="btn alt" type="button" id="gdChgNo" style="margin-top:8px">Cancel</button></div><button class="more" type="button" id="localGo">Save to this phone instead</button><button class="more" type="button" id="gdOff">Stop using Google Drive</button></div>
+  <div class="card" id="gdCard" hidden><h3>Your workbook</h3><div class="wbf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2.5h8l5 5v14H6z"/><path d="M14 2.5v5h5M9 12.5h7M9 16h7"/></svg><div><b id="gdName"></b><small id="gdWhere"></small></div></div><button class="btn" type="button" id="gdSave">Save to Google Drive</button><button class="btn alt" type="button" id="gdSaveDl" style="margin-top:8px">Save + download a copy</button><p class="note" id="gdMsg" style="margin:10px 0 0"></p><div class="lockrow"><span id="gdLockS"></span><button type="button" class="lnk" id="gdLockB"></button></div><details class="wbhelp"><summary>Where is my file?</summary><ul id="gdHelp"></ul></details><div class="file"><button class="more" type="button" tabindex="-1" id="gdChgB">Use a different workbook</button><input id="gdChg" type="file" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" aria-label="Pick the workbook to use in Google Drive"></div><div id="gdChgBox" hidden><p class="note" id="gdChgInfo" style="margin:10px 0 0"></p><button class="btn" type="button" id="gdChgGo" style="margin-top:8px">Use this workbook</button><button class="btn alt" type="button" id="gdChgNo" style="margin-top:8px">Cancel</button></div><button class="more" type="button" id="localGo">Save to this phone instead</button><button class="more" type="button" id="gdOff">Stop using Google Drive</button></div>
   <div id="localWrap">
   <div class="card">
     <h3>1. Pick your workbook</h3>
@@ -728,7 +729,7 @@ nav.tabs button.alert .ic::after{content:"";position:absolute;top:1px;right:-5px
     <button class="btn alt" type="button" id="lockOff" style="margin-top:8px" hidden>Turn off app lock</button>
     <p class="note" style="margin:12px 0 0">The PIN keeps others from opening the app on your phone. It doesn't encrypt your entries. If you forget it, you'd have to clear this site's data in Chrome and restore your latest backup, so keep backups.</p>
   </div>
-  <p class="ver">Expense log v2.8.1 · works offline</p>
+  <p class="ver">Expense log v2.9.0 · works offline</p>
 </section>
 </main></div>
 <div class="scrim" id="scrim" hidden></div>
@@ -2573,7 +2574,7 @@ async function gdFetch(url, opt = {}) {
   return r;
 }
 const GDF = 'https://www.googleapis.com/drive/v3/files', GDU = 'https://www.googleapis.com/upload/drive/v3/files';
-async function gdMeta(id) { return (await gdFetch(`${GDF}/${id}?fields=id,name,modifiedTime,trashed,parents`)).json(); }
+async function gdMeta(id) { const m = await (await gdFetch(`${GDF}/${id}?fields=id,name,modifiedTime,trashed,parents,contentRestrictions`)).json(); if (id === gd.id) { gd.locked = !!(m.contentRestrictions || []).some(c => c.readOnly); saveGd(); } return m; }
 async function gdCreate(name, mime, blob, parent) {
   const meta = { name, mimeType: mime, ...(parent ? { parents: [parent] } : {}) };
   if (!blob) return (await gdFetch(`${GDF}?fields=id,name`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(meta) })).json();
@@ -2584,6 +2585,20 @@ async function gdUpdate(id, blob, name) {
   if (!name) return (await gdFetch(`${GDU}/${id}?uploadType=media&fields=id,name,modifiedTime`, { method: 'PATCH', body: blob })).json();
   const fd = new FormData(); fd.append('metadata', new Blob([JSON.stringify({ name })], { type: 'application/json' })); fd.append('file', blob);
   return (await gdFetch(`${GDU}/${id}?uploadType=multipart&fields=id,name,modifiedTime`, { method: 'PATCH', body: fd })).json();
+}
+// Lock: Drive's "read-only" content restriction on the workbook, so no other app (Google Sheets, a Drive preview, Excel through Drive) can change it.
+// Every app save unlocks it, writes, and locks it again. Unlock in Export to edit it in Excel; it relocks on the next save or after 6 hours.
+const LOCK_REASON = 'Locked by the Expense log app so other apps can\'t change it. To edit it, open the app > Export > Unlock to edit.';
+async function gdLock(on) {
+  const r = await (await gdFetch(`${GDF}/${gd.id}?fields=id,modifiedTime,contentRestrictions`, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ contentRestrictions: [on ? { readOnly: true, reason: LOCK_REASON } : { readOnly: false }] }) })).json();
+  gd.locked = !!(r.contentRestrictions || []).some(c => c.readOnly); if (r.modifiedTime) gd.mod = r.modifiedTime; saveGd(); return r;
+}
+// write the workbook: unlock, replace the content, lock again (a failed lock is retried by the next save, which always ends locked)
+async function gdWrite(blob, name) {
+  if (gd.locked !== false || gd.unlockedAt) { try { await gdLock(false); } catch (e) { if (e.code === 404) throw e; } }
+  let r; try { r = await gdUpdate(gd.id, blob, name); gd.mod = r.modifiedTime; gd.name = r.name; saveGd(); }
+  finally { try { await gdLock(true); gd.unlockedAt = 0; saveGd(); } catch (e) { gd.locked = false; saveGd(); } }
+  return r;
 }
 async function gdFolder() {
   if (gd.folder) { try { const m = await gdMeta(gd.folder); if (!m.trashed) return gd.folder; } catch (e) { if (e.code !== 404) throw e; } }
@@ -2598,12 +2613,16 @@ function renderDrive() {
   if (on && navigator.onLine) gsiLoad().catch(() => {}); // ready before the tap, so Google's sign-in window isn't blocked
   const when = gd.mod ? `${short(isoOf(new Date(gd.mod)))}, ${new Date(gd.mod).toLocaleTimeString('en-PH', { hour: 'numeric', minute: '2-digit' })}` : '';
   if (linked) {
+    const unl = gd.locked !== true;
+    $('gdLockS').textContent = gd.locked === undefined ? '🔓 Not locked yet' : unl ? `🔓 Unlocked${gd.unlockedAt ? ' since ' + new Date(gd.unlockedAt).toLocaleTimeString('en-PH', { hour: 'numeric', minute: '2-digit' }) : ''}: other apps can change it` : '🔒 Locked: other apps can only view it';
+    $('gdLockB').textContent = gd.locked === undefined ? 'Lock it' : unl ? 'Lock again' : 'Unlock to edit';
     $('gdName').textContent = gd.name; $('gdWhere').textContent = `Google Drive › ${gd.folderName}${when ? ' · saved ' + when : ''}`;
     $('gdHelp').replaceChildren(...[
       `The app adds your entries to this one file in Google Drive (folder “${gd.folderName}”).`,
       'It doesn’t change the copy on your laptop (your EXPENSES folder). To bring the latest to your laptop, tap Save + download a copy and put that file in EXPENSES, replacing the old one.',
       'If you change the workbook on your laptop, bring it back here with Use a different workbook, so the app adds to the newest one.',
-      'Open it in Excel, not Google Sheets. Google Sheets changes the formatting when it saves.'].map(t => el('li', '', t)));
+      'It stays locked, so Google Sheets or any other app can only view it. To edit it in Excel, tap Unlock to edit first. It locks again on your next save from the app, or after 6 hours.',
+      'Edit it in Excel, not Google Sheets. Google Sheets changes the formatting when it saves.'].map(t => el('li', '', t)));
   }
   $('step1N').textContent = on && !linked ? 'Choose your newest Expense_2026 file. You only do this once.' : 'Choose your newest Expense_2026 file. Only your new rows go in; nothing else in it changes.';
   $('step2N').hidden = !on || linked;
@@ -2626,13 +2645,25 @@ $('gdChgGo').onclick = async () => {
   if (!chg) return; $('gdChgGo').disabled = true;
   try {
     await gdAuth(); gdSay('Replacing the file in Google Drive…');
-    const r = await gdUpdate(gd.id, new Blob([chg.buf], { type: XLSX_TYPE }), chg.name !== gd.name ? chg.name : '');
+    const r = await gdWrite(new Blob([chg.buf], { type: XLSX_TYPE }), chg.name !== gd.name ? chg.name : '');
     gd.mod = r.modifiedTime; gd.name = r.name; gd.signed = true; saveGd();
     await loadBook(chg.buf, r.name, true); chg = null; $('gdChgBox').hidden = true;
     gdSay(`Done. The app now uses ${gd.name}.`);
   } catch (e) { if (e.code === 404) { gd.id = ''; saveGd(); gdSay('The Drive file is gone. Pick the workbook below and save it to Drive again.'); } else gdSay('Could not replace it. ' + (e.message || e)); }
   $('gdChgGo').disabled = false; renderDrive();
 };
+$('gdLockB').onclick = async () => {
+  const b = $('gdLockB'), unlock = gd.locked === true; b.disabled = true;
+  try { await gdAuth(); await gdLock(!unlock); gd.unlockedAt = unlock ? Date.now() : 0; saveGd(); gdSay(unlock ? 'Unlocked. Edit it in Excel, then save it. The app locks it again on your next save, or after 6 hours.' : 'Locked. Other apps can only view it now.'); }
+  catch (e) { gdSay((unlock ? 'Could not unlock. ' : 'Could not lock. ') + (e.message || e)); }
+  b.disabled = false; renderDrive();
+};
+// relock after 6 hours unlocked: quietly when the app already has a Google sign-in, else on the next tap of any Drive button
+async function gdAutoLock() {
+  if (!gd.id || !gd.unlockedAt || Date.now() - gd.unlockedAt < 6 * 3600e3 || !gdToken || Date.now() > gdExp - 60000) return;
+  try { await gdLock(true); gd.unlockedAt = 0; saveGd(); renderDrive(); } catch (e) {}
+}
+document.addEventListener('visibilitychange', () => { if (!document.hidden) gdAutoLock(); });
 $('localGo').onclick = () => { localOpen = !localOpen; renderDrive(); if (localOpen) $('localWrap').scrollIntoView({ behavior: 'smooth', block: 'start' }); };
 // linked: one tap gets the latest copy from Drive, adds the new entries and saves it back over the same file
 async function gdSaveTap(dl) {
@@ -2643,6 +2674,7 @@ async function gdSaveTap(dl) {
     const m = await gdMeta(gd.id); if (m.trashed) throw Object.assign(new Error('not found'), { code: 404 });
     const buf = await (await gdFetch(`${GDF}/${gd.id}?alt=media`)).arrayBuffer(); gd.name = m.name; gd.mod = m.modifiedTime; gd.signed = true; saveGd();
     if (!(await loadBook(buf, m.name, true))) throw new Error('The copy in Drive could not be read.');
+    if ((!pl || !pl.n) && gd.locked === false && (!gd.unlockedAt || Date.now() - gd.unlockedAt >= 6 * 3600e3)) { try { await gdLock(true); gd.unlockedAt = 0; saveGd(); } catch (e) {} }
     if (!pl || !pl.n) { if (dl) { download(new Blob([srcBuf], { type: XLSX_TYPE }), bookName); gdSay(`Nothing new to add. Downloaded ${bookName} to this phone.`); } else gdSay('Nothing new to add. The workbook already has everything.'); return; }
     gdSay('Saving to Google Drive…'); await driveSave(await buildExport());
     if (dl) { download(new Blob([srcBuf], { type: XLSX_TYPE }), bookName); $('gdMsg').textContent += ' A copy is in your phone’s Downloads.'; }
@@ -2661,6 +2693,7 @@ $('expDrive').onclick = async () => {
     const folder = await gdFolder(); gd.signed = true;
     const f = await gdCreate(bookName, XLSX_TYPE, b ? b.blob : new Blob([srcBuf], { type: XLSX_TYPE }), folder);
     gd.id = f.id; gd.name = f.name; gd.mod = f.modifiedTime || ''; saveGd(); bookFromDrive = true; localOpen = false;
+    try { await gdLock(true); gd.unlockedAt = 0; } catch (e) { gd.locked = false; } saveGd();
     if (b) await finishExport(b, 'drivenew'); else $('gdMsg').textContent = `Saved ${bookName} to Google Drive (${gd.folderName}).`;
     await gdBackup(); toast('Your workbook is in Google Drive. Next time, just tap Save to Google Drive.');
   } catch (e) { $('expInfo').textContent = 'Could not save to Google Drive. ' + (e.message || e); }
@@ -2678,7 +2711,7 @@ async function driveSave(b) {
     if (!(await loadBook(buf, m.name, true))) throw new Error('The latest copy in Drive could not be read.');
     b = await buildExport();
   }
-  const r = await gdUpdate(gd.id, b.blob); gd.mod = r.modifiedTime; gd.name = r.name; saveGd();
+  await gdWrite(b.blob);
   await finishExport(b, 'drive'); await gdBackup(); renderDrive();
 }
 // a backup of the entries in the same Drive folder, updated on every Drive save

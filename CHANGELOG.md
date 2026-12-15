@@ -4,6 +4,7 @@ Each version is a commit on `main`. To see or restore one, open the commit link.
 
 | Version | Date | Commit | What changed |
 |---|---|---|---|
+| 2.9.0 | 15 Dec 2026 | see next commit | The workbook in Google Drive stays locked (Drive read-only), so Google Sheets or any other app can only view it. Each app save unlocks, writes and locks it again. "Unlock to edit" for Excel; it relocks on the next save or after 6 hours |
 | 2.8.1 | 15 Dec 2026 | see next commit | Export in plain words: "Your workbook" shows the file name and where it is (Google Drive › Expense log, last saved); "Where is my file?" explains Drive vs the laptop EXPENSES folder; shorter messages; clearer button names |
 | 2.8.0 | 15 Dec 2026 | see next commit | Export > Google Drive: "Change the file in Google Drive" picks a workbook from the phone and replaces the Drive file with it (same file, renamed if needed; Drive keeps the old one under Manage versions) |
 | 2.7.1 | 15 Dec 2026 | see next commit | Export: "Save to Drive + download a copy" saves to Google Drive and downloads the same file to the phone (or just downloads the Drive copy if nothing is new) |
