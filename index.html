@@ -720,7 +720,7 @@ nav.tabs button.alert .ic::after{content:"";position:absolute;top:1px;right:-5px
     <button class="btn alt" type="button" id="lockOff" style="margin-top:8px" hidden>Turn off app lock</button>
     <p class="note" style="margin:12px 0 0">The PIN keeps others from opening the app on your phone. It doesn't encrypt your entries. If you forget it, you'd have to clear this site's data in Chrome and restore your latest backup, so keep backups.</p>
   </div>
-  <p class="ver">Expense log v2.5.1 · works offline</p>
+  <p class="ver">Expense log v2.6.0 · works offline</p>
 </section>
 </main></div>
 <div class="scrim" id="scrim" hidden></div>
@@ -2544,7 +2544,7 @@ async function doExport(share) {
 $('exp').onclick = () => doExport(false);
 // ---------- Google Drive: the workbook lives in Drive; Export reads the latest copy and saves back to the same file ----------
 // Uses Google sign-in with the drive.file permission: the app can only see files it created itself.
-const GD_CLIENT = '';
+const GD_CLIENT = '305780763965-7kc2i1g78cm5c5pgjcd58knj21316dvm.apps.googleusercontent.com';
 let gd = Object.assign({ id: '', name: '', folder: '', folderName: 'Expense log', mod: '', bak: '' }, LS.get('xlog.gdrive', {})), gdToken = null, gdExp = 0, bookFromDrive = false;
 const saveGd = () => LS.set('xlog.gdrive', gd);
 function gsiLoad() { return window.google && google.accounts ? Promise.resolve() : new Promise((ok, no) => { const sc = document.createElement('script'); sc.src = 'https://accounts.google.com/gsi/client'; sc.onload = ok; sc.onerror = () => no(new Error('Could not reach Google. Check your internet.')); document.head.append(sc); }); }
