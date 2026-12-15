@@ -4,6 +4,7 @@ Each version is a commit on `main`. To see or restore one, open the commit link.
 
 | Version | Date | Commit | What changed |
 |---|---|---|---|
+| 2.7.1 | 15 Dec 2026 | see next commit | Export: "Save to Drive + download a copy" saves to Google Drive and downloads the same file to the phone (or just downloads the Drive copy if nothing is new) |
 | 2.7.0 | 15 Dec 2026 | see next commit | Export rearranged around Google Drive: once your workbook is in Drive, one "Save to Google Drive" button gets the latest copy, adds your entries and saves it back. First time: pick the file, then Save to Google Drive. The phone-file and Downloads route moved under "Use a file on this phone instead" |
 | 2.6.2 | 15 Dec 2026 | see next commit | Version number always shows next to the page title on every screen |
 | 2.6.1 | 15 Dec 2026 | see next commit | Tab bar always shows: the app is pinned to the visible screen (it could start too tall right after an update and push the tabs off the bottom) |

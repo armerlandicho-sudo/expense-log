@@ -544,7 +544,7 @@ nav.tabs button.alert .ic::after{content:"";position:absolute;top:1px;right:-5px
 </head>
 <body>
 <div id="scroll"><main>
-<header><button type="button" class="back" id="back" hidden><span aria-hidden="true">‹</span><span id="backL">Back</span></button><h1 id="ttl" data-v="v2.7.0">Expense log</h1><div class="hacts"><button type="button" class="hbtn bell" id="bell" aria-label="Needs attention" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span class="badge" id="bellN" hidden>0</span></button><button type="button" class="hbtn" role="tab" id="tExp" aria-selected="false" aria-label="Export to workbook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5"/><path d="M4 14v4.5A2.5 2.5 0 0 0 6.5 21h11a2.5 2.5 0 0 0 2.5-2.5V14"/></svg><span>Export</span><span class="badge" id="nb" hidden>0</span></button></div></header>
+<header><button type="button" class="back" id="back" hidden><span aria-hidden="true">‹</span><span id="backL">Back</span></button><h1 id="ttl" data-v="v2.7.1">Expense log</h1><div class="hacts"><button type="button" class="hbtn bell" id="bell" aria-label="Needs attention" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span class="badge" id="bellN" hidden>0</span></button><button type="button" class="hbtn" role="tab" id="tExp" aria-selected="false" aria-label="Export to workbook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5"/><path d="M4 14v4.5A2.5 2.5 0 0 0 6.5 21h11a2.5 2.5 0 0 0 2.5-2.5V14"/></svg><span>Export</span><span class="badge" id="nb" hidden>0</span></button></div></header>
 
 <section id="pAdd">
   <div class="card nudge" id="nudge" hidden style="margin:0 0 12px"><h3 id="nudgeT"></h3><p class="note" id="nudgeP"></p><button class="btn alt" type="button" id="nudgeGo">Go to Export</button></div>
@@ -688,7 +688,7 @@ nav.tabs button.alert .ic::after{content:"";position:absolute;top:1px;right:-5px
 
 <section id="pExp" hidden>
   <div class="card"><p class="big" id="pend">0 entries</p><p class="note" style="margin:0">waiting to go into your workbook.</p></div>
-  <div class="card" id="gdCard" hidden><h3>Google Drive</h3><button class="btn" type="button" id="gdSave">Save to Google Drive</button><p class="note" id="gdMsg" style="margin:10px 0 0"></p><p class="note" id="gdInfo" style="margin:10px 0 0"></p><button class="more" type="button" id="localGo">Use a file on this phone instead</button><button class="more" type="button" id="gdOff">Stop using Google Drive</button></div>
+  <div class="card" id="gdCard" hidden><h3>Google Drive</h3><button class="btn" type="button" id="gdSave">Save to Google Drive</button><button class="btn alt" type="button" id="gdSaveDl" style="margin-top:8px">Save to Drive + download a copy</button><p class="note" id="gdMsg" style="margin:10px 0 0"></p><p class="note" id="gdInfo" style="margin:10px 0 0"></p><button class="more" type="button" id="localGo">Use a file on this phone instead</button><button class="more" type="button" id="gdOff">Stop using Google Drive</button></div>
   <div id="localWrap">
   <div class="card">
     <h3>1. Pick your latest workbook</h3>
@@ -726,7 +726,7 @@ nav.tabs button.alert .ic::after{content:"";position:absolute;top:1px;right:-5px
     <button class="btn alt" type="button" id="lockOff" style="margin-top:8px" hidden>Turn off app lock</button>
     <p class="note" style="margin:12px 0 0">The PIN keeps others from opening the app on your phone. It doesn't encrypt your entries. If you forget it, you'd have to clear this site's data in Chrome and restore your latest backup, so keep backups.</p>
   </div>
-  <p class="ver">Expense log v2.7.0 · works offline</p>
+  <p class="ver">Expense log v2.7.1 · works offline</p>
 </section>
 </main></div>
 <div class="scrim" id="scrim" hidden></div>
@@ -2598,21 +2598,23 @@ function renderDrive() {
 }
 $('localGo').onclick = () => { localOpen = !localOpen; renderDrive(); if (localOpen) $('localWrap').scrollIntoView({ behavior: 'smooth', block: 'start' }); };
 // linked: one tap gets the latest copy from Drive, adds the new entries and saves it back over the same file
-$('gdSave').onclick = async () => {
-  const btn = $('gdSave'); btn.disabled = true;
+async function gdSaveTap(dl) {
+  const btn = $('gdSave'), btn2 = $('gdSaveDl'); btn.disabled = btn2.disabled = true;
   try {
     await gdAuth(); // first, while the tap still counts, so the sign-in window can open
     gdSay('Getting the latest copy from Google Drive…');
     const m = await gdMeta(gd.id); if (m.trashed) throw Object.assign(new Error('not found'), { code: 404 });
     const buf = await (await gdFetch(`${GDF}/${gd.id}?alt=media`)).arrayBuffer(); gd.name = m.name; gd.mod = m.modifiedTime; gd.signed = true; saveGd();
     if (!(await loadBook(buf, m.name, true))) throw new Error('The copy in Drive could not be read.');
-    if (!pl || !pl.n) { gdSay(`Nothing new to save. ${m.name} in Drive already has everything.`); return; }
+    if (!pl || !pl.n) { if (dl) { download(new Blob([srcBuf], { type: XLSX_TYPE }), bookName); gdSay(`Nothing new to save. Downloaded ${bookName} (the copy in Drive) to this phone.`); } else gdSay(`Nothing new to save. ${m.name} in Drive already has everything.`); return; }
     gdSay('Saving to Google Drive…'); await driveSave(await buildExport());
+    if (dl) { download(new Blob([srcBuf], { type: XLSX_TYPE }), bookName); $('gdMsg').textContent += ` Also downloaded the same file to this phone (Downloads).`; }
   } catch (e) {
     if (e.code === 404) { gd.id = ''; saveGd(); gdSay('The workbook is no longer in Google Drive. Pick it below and save it to Drive again.'); }
     else gdSay('Could not save. ' + (e.message || e));
-  } finally { btn.disabled = false; renderDrive(); }
-};
+  } finally { btn.disabled = btn2.disabled = false; renderDrive(); }
+}
+$('gdSave').onclick = () => gdSaveTap(false); $('gdSaveDl').onclick = () => gdSaveTap(true);
 // not linked yet: pick the file once, then this saves it (with the new rows) into Drive and links it
 $('expDrive').onclick = async () => {
   if (!book || !srcBuf) return; $('expDrive').disabled = $('exp').disabled = true;
