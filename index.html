@@ -357,6 +357,7 @@ header.sub .back{grid-area:back;justify-self:start}header.sub h1{grid-area:ttl}h
 .mt small:empty{display:none}
 .chev{color:var(--dim);font-size:24px;line-height:1}
 #ttl::after{content:attr(data-v);margin-left:8px;font-size:12px;line-height:1;font-weight:500;letter-spacing:0;color:#8A8A8A;vertical-align:middle;white-space:nowrap}
+details.pp{margin:0;border-top:.5px solid var(--line)}details.pp:first-child{border-top:0}details.pp summary{min-height:56px;color:var(--ink);font-weight:400;gap:12px}details.pp summary::after{content:"›";font-size:20px;color:var(--mute);margin-left:4px;transition:transform .2s}details.pp[open] summary::after{content:"›";transform:rotate(90deg)}details.pp .pn{display:flex;flex-direction:column;flex:1;min-width:0}details.pp .pn small{color:var(--mute);font-size:13px}details.pp .pv{font-weight:600;font-variant-numeric:tabular-nums}details.pp .pv.in{color:var(--sky)}details.pp ul{margin:0 0 6px}details.pp .note{margin:0 0 12px}
 .wbf{display:flex;gap:12px;align-items:center;margin:4px 0 14px}.wbf svg{width:28px;height:28px;flex:none;fill:none;stroke:var(--sky);stroke-width:1.6;stroke-linejoin:round}.wbf b{display:block;font-weight:600;word-break:break-all}.wbf small{display:block;color:var(--mute);font-size:13px;margin-top:2px}
 .lockrow{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:12px 0 0;font-size:15px;color:var(--mute)}.lockrow .lnk{background:none;border:0;color:var(--sky);font:inherit;font-weight:600;min-height:44px;padding:0;cursor:pointer;flex:none}
 .wbhelp ul{margin:0 0 12px;padding-left:18px;color:var(--mute);font-size:15px;line-height:21px}.wbhelp li{margin:6px 0}
@@ -547,7 +548,7 @@ nav.tabs button.alert .ic::after{content:"";position:absolute;top:1px;right:-5px
 </head>
 <body>
 <div id="scroll"><main>
-<header><button type="button" class="back" id="back" hidden><span aria-hidden="true">‹</span><span id="backL">Back</span></button><h1 id="ttl" data-v="v2.9.0">Expense log</h1><div class="hacts"><button type="button" class="hbtn bell" id="bell" aria-label="Needs attention" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span class="badge" id="bellN" hidden>0</span></button><button type="button" class="hbtn" role="tab" id="tExp" aria-selected="false" aria-label="Export to workbook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5"/><path d="M4 14v4.5A2.5 2.5 0 0 0 6.5 21h11a2.5 2.5 0 0 0 2.5-2.5V14"/></svg><span>Export</span><span class="badge" id="nb" hidden>0</span></button></div></header>
+<header><button type="button" class="back" id="back" hidden><span aria-hidden="true">‹</span><span id="backL">Back</span></button><h1 id="ttl" data-v="v2.10.0">Expense log</h1><div class="hacts"><button type="button" class="hbtn bell" id="bell" aria-label="Needs attention" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span class="badge" id="bellN" hidden>0</span></button><button type="button" class="hbtn" role="tab" id="tExp" aria-selected="false" aria-label="Export to workbook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5"/><path d="M4 14v4.5A2.5 2.5 0 0 0 6.5 21h11a2.5 2.5 0 0 0 2.5-2.5V14"/></svg><span>Export</span><span class="badge" id="nb" hidden>0</span></button></div></header>
 
 <section id="pAdd">
   <div class="card nudge" id="nudge" hidden style="margin:0 0 12px"><h3 id="nudgeT"></h3><p class="note" id="nudgeP"></p><button class="btn alt" type="button" id="nudgeGo">Go to Export</button></div>
@@ -667,7 +668,7 @@ nav.tabs button.alert .ic::after{content:"";position:absolute;top:1px;right:-5px
     <div class="trio two"><div><span>In your accounts</span><b id="accTot">₱0.00</b></div><div><span>Debt left</span><b id="debtTot">₱0.00</b></div></div></div>
   <div class="card" id="accCard"><h3>Accounts</h3><ul class="bud" id="accList"></ul></div>
   <div class="card" id="debtCard"><h3>Cards and loans</h3><ul class="bud" id="debtList"></ul></div>
-  <div class="card" id="pplCard" hidden><h3>Owed between you and others</h3><ul class="kv" id="pplList"></ul></div>
+  <div class="card" id="pplCard" hidden><h3>Lend and loan</h3><div id="pplList"></div><p class="note" id="pplNote" style="margin:10px 0 0"></p></div>
   <div class="menu"><h4>Check your numbers</h4><div class="mlist"><button type="button" class="mrow" data-go="bank"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10h18M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 21h18M12 3l9 5H3z"/></svg></span><span class="mt">Check against your bank<small data-subt="bank"></small></span><span class="chev" aria-hidden="true">›</span></button><button type="button" class="mrow" data-go="stmt"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg></span><span class="mt">Card statement check<small data-subt="stmt"></small></span><span class="chev" aria-hidden="true">›</span></button><button type="button" class="mrow" data-go="chk"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg></span><span class="mt">Checks to review<small data-subt="chk"></small></span><span class="chev" aria-hidden="true">›</span></button></div></div>
   <div class="card" id="bankCard" data-sub="bank" hidden><h3>Check against your bank</h3><p class="note">Type what your bank or e-wallet app shows. The difference updates as you log.</p><div id="bankList"></div></div>
   <div class="card" id="stmtCard" data-sub="stmt" hidden><h3>Card statement check</h3><p class="note">Type the statement date and ending balance from each card or loan statement.</p><div id="stmtList"></div></div>
@@ -729,7 +730,7 @@ nav.tabs button.alert .ic::after{content:"";position:absolute;top:1px;right:-5px
     <button class="btn alt" type="button" id="lockOff" style="margin-top:8px" hidden>Turn off app lock</button>
     <p class="note" style="margin:12px 0 0">The PIN keeps others from opening the app on your phone. It doesn't encrypt your entries. If you forget it, you'd have to clear this site's data in Chrome and restore your latest backup, so keep backups.</p>
   </div>
-  <p class="ver">Expense log v2.9.0 · works offline</p>
+  <p class="ver">Expense log v2.10.0 · works offline</p>
 </section>
 </main></div>
 <div class="scrim" id="scrim" hidden></div>
@@ -887,6 +888,7 @@ const XL = (() => {
     return out;
   }
   // Everything the Accounts sheet's balance formulas read, as plain data, so the app can recount balances any day.
+  const LENDP = ['Lend', 'Loan', 'Lend Payment', 'Loan Payment', 'Settle up'];
   async function readAccounts(book) {
     const A = await readSheetGrid(book, 'Accounts'), S = await readSheetGrid(book, 'Settings'), Li = await readSheetGrid(book, 'Lists');
     if (!A || !Li) return null;
@@ -903,7 +905,13 @@ const XL = (() => {
     const transfers = T.rows.filter(o => o.date && typeof o.E === 'number').map(o => ({ d: o.date, f: o.C || '', t: o.D || '', x: o.E }));
     const income = I.rows.filter(o => typeof o.F === 'number' && typeof o.G === 'number').map(o => ({ d: serialToISO(o.F), x: o.G }));
     const upcoming = I.rows.filter(o => o.date && typeof o.G !== 'number' && !/received/i.test(String(o.D || ''))).map(o => ({ d: o.date, src: o.C || '', status: o.D || '', x: typeof o.E === 'number' ? o.E : null, note: o.X || '' }));
-    return { start, accounts, debts, payMap, payAcct, ledger, transfers, income, upcoming };
+    // lend / loan by person, read the same way as Summary B38:E47 (people = Lists M5:M14)
+    const people = []; for (let r = 5; r <= 14; r++) { const n = v(Li, 'M', r); if (n) people.push(String(n)); }
+    const PP = new Set(people), num = x => typeof x === 'number' ? x : 0;
+    const pled = L.rows.filter(o => typeof o.H === 'number' && (PP.has(o.J) || PP.has(o.G) || (!o.J && num(o.I) && o.date > '2026-11-30')))
+      .map(o => ({ d: o.date || '', desc: o.F || '', g: o.G || '', j: o.J || '', i: num(o.I), m: typeof o.M === 'number' ? o.M : o.H - num(o.I), row: o.row }));
+    const ptr = T.rows.filter(o => typeof o.E === 'number' && LENDP.includes(o.F) && (PP.has(o.C) || PP.has(o.D))).map(o => ({ d: o.date || '', c: o.C || '', t: o.D || '', x: o.E, f: o.F, note: o.G || '', row: o.row }));
+    return { start, accounts, debts, payMap, payAcct, ledger, transfers, income, upcoming, people, pled, ptr };
   }
   // Set typed (non-formula) cells in place, keeping each cell's style. Refuses to overwrite a formula.
   // edits: [{ref:'H17', v: number | string | {date:'YYYY-MM-DD'} | null}]
@@ -1896,9 +1904,6 @@ function renderHeadAcc(tot, dtot) {
   $('posList').replaceChildren(...r);
   $('posCard').dataset.st = pos && pos.debtFree ? `Debt-free by ${dt(pos.debtFree).toLocaleDateString('en-PH', { month: 'short', year: 'numeric' })}` + (pos.interest != null ? ` · ${peso(pos.interest)} interest a month` : '') : '';
   $('posN').textContent = head ? `From ${head.file} (${short(isoOf(new Date(head.at)))}): Accounts and Bills sheets.` : '';
-  const ppl = head && head.people || [];
-  $('pplCard').hidden = !ppl.length;
-  $('pplList').replaceChildren(...ppl.map(p => kvRow(p.net > 0 ? `${p.name} owes you` : `You owe ${p.name}`, peso(Math.abs(p.net)))));
 }
 function renderIncoming() {
   const t = today(), up = (acc && acc.upcoming || []).filter(u => u.d >= shift(t, -7));
@@ -1945,7 +1950,54 @@ function closePanel(viaUi) {
 }
 $('bell').onclick = () => $('attn').hidden ? openPanel() : closePanel(true);
 $('scrim').onclick = () => { closePanel(true); closeFilter(true); };
+// Balance per person, same rule as the workbook's Summary B38:E47: their share of bills you paid, minus your share of bills they paid,
+// plus money you sent them, minus money they sent you (Transfers, Purpose Settle up / Lend / Loan ...). Includes entries not exported yet.
+const LEND_P = ['Lend', 'Loan', 'Lend Payment', 'Loan Payment', 'Settle up'];
+function peopleBal() {
+  if (!acc || !acc.people) return null;
+  const P = acc.people, PP = new Set(P), app = entries().filter(e => !e.exported);
+  const led = [...acc.pled.map(x => ({ ...x, app: 0 })), ...app.filter(e => kindOf(e) === 'exp').map(e => ({ d: e.date, desc: e.desc, g: e.pay || '', j: e.split || '', i: Number(e.share) || 0, m: e.total - (Number(e.share) || 0), app: 1 }))];
+  const trs = [...acc.ptr.map(x => ({ ...x, app: 0 })), ...app.filter(e => kindOf(e) === 'tr' && LEND_P.includes(e.purpose)).map(e => ({ d: e.date, c: e.from, t: e.to, x: e.total, f: e.purpose, note: e.notes || '', app: 1 }))];
+  const out = P.map(name => ({ name, net: 0, items: [] }));
+  const by = Object.fromEntries(out.map(o => [o.name, o]));
+  const add = (o, d, what, v, app) => { if (!v) return; o.net += v; o.items.push({ d, what, v, app }); };
+  for (const x of led) {
+    if (PP.has(x.j) && x.g !== x.j) add(by[x.j], x.d, `${x.desc} · their share`, x.i, x.app);
+    if (PP.has(x.g) && !(!x.j && x.d && x.d <= '2026-11-30')) add(by[x.g], x.d, `${x.desc} · they paid, your share`, -x.m, x.app);
+  }
+  for (const x of trs) {
+    if (PP.has(x.t)) add(by[x.t], x.d, `You sent them · ${x.f}${x.note ? ' · ' + x.note : ''}`, x.x, x.app);
+    if (PP.has(x.c)) add(by[x.c], x.d, `They sent you · ${x.f}${x.note ? ' · ' + x.note : ''}`, -x.x, x.app);
+  }
+  for (const o of out) { o.net = Math.round(o.net * 100) / 100; o.items.sort((a, b) => (b.d || '').localeCompare(a.d || '')); }
+  const noName = Math.round(led.filter(x => !x.j && x.i && x.d > '2026-11-30').reduce((t, x) => t + x.i, 0) * 100) / 100;
+  return { people: out, noName };
+}
+function renderPeople() {
+  const pb = peopleBal(); $('pplCard').hidden = !acc;
+  if (!pb) { $('pplList').replaceChildren(); $('pplNote').textContent = 'Open Export and save once (or load your workbook) to show who owes what.'; $('pplCard').dataset.st = ''; return; }
+  const open = new Set([...document.querySelectorAll('#pplList details[open]')].map(d => d.dataset.p));
+  const owed = pb.people.filter(p => Math.abs(p.net) >= 0.005), settled = pb.people.filter(p => Math.abs(p.net) < 0.005);
+  const rows = owed.map(p => {
+    const d = el('details', 'pp'); d.dataset.p = p.name; if (open.has(p.name)) d.open = true;
+    const sm = el('summary'); const nm = el('span', 'pn'); nm.append(el('b', '', p.name), el('small', '', p.net > 0 ? 'owes you' : 'you owe them'));
+    sm.append(nm, el('span', 'pv' + (p.net > 0 ? ' in' : ''), peso(Math.abs(p.net)))); d.append(sm);
+    const ul = el('ul', 'kv'); let run = p.net; const shown = p.items.slice(0, 40);
+    ul.append(...shown.map(it => kvRow(`${it.d ? short(it.d) : 'No date'} · ${it.what}${it.app ? ' (not exported yet)' : ''}`, (it.v > 0 ? '+' : '−') + peso(Math.abs(it.v)).replace('−', ''))));
+    if (p.items.length > shown.length) ul.append(kvRow(`${p.items.length - shown.length} older entries`, ''));
+    d.append(ul, el('p', 'note', '+ adds to what they owe you, − to what you owe them.')); return d;
+  });
+  if (!owed.length) rows.push(el('p', 'note', 'Everyone is settled. Nobody owes you and you owe nobody.'));
+  $('pplList').replaceChildren(...rows);
+  const notes = [];
+  if (owed.length && settled.length) notes.push(`Settled: ${settled.map(p => p.name).join(', ')}.`);
+  if (pb.noName) notes.push(`${peso(pb.noName)} of “their share” since 1 Dec has no person picked (Split with is blank).`);
+  notes.push('To settle up, log a Transfer with Purpose “Settle up”.');
+  $('pplNote').textContent = notes.join(' ');
+  $('pplCard').dataset.st = owed.length ? owed.map(p => `${p.name} ${p.net > 0 ? '+' : '−'}${peso(Math.abs(p.net)).replace('−', '')}`).join(' · ') : 'All settled';
+}
 function renderAcc() {
+  renderPeople();
   if (!acc) { $('accCard').hidden = $('debtCard').hidden = true; $('accTot').textContent = $('debtTot').textContent = '—'; $('accNote').textContent = 'Load your workbook on the Export tab once. After that, balances update here every time you log something.'; return; }
   const t = today(), inR = (d, from) => d && d >= from && d <= t, r2 = n => Math.round(n * 100) / 100;
   const app = entries().filter(e => !e.exported);
