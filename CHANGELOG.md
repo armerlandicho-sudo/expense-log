@@ -4,6 +4,7 @@ Each version is a commit on `main`. To see or restore one, open the commit link.
 
 | Version | Date | Commit | What changed |
 |---|---|---|---|
+| 2.11.1 | 21 Dec 2026 | see next commit | History > In workbook: swipe a row right to delete it on the next save (Undo); swipe a marked row again to keep it. Long pop-up messages now wrap instead of running off the screen |
 | 2.11.0 | 20 Dec 2026 | see next commit | Deleting an entry that is already in the workbook now removes its row on the next save (Ledger, Transfers, OT Log; a pay entry sets its Income row back to Expected). Editing a saved entry replaces its row. History > In workbook has "Delete this row" for rows already removed from the app. The Export page lists the rows it will remove |
 | 2.10.0 | 17 Dec 2026 | see next commit | Accounts > Lend and loan: live balance per person (same rule as Summary B38:E47), including entries not exported yet; tap a person for the entries behind it; flags "their share" with no person since 1 Dec |
 | 2.9.0 | 15 Dec 2026 | see next commit | The workbook in Google Drive stays locked (Drive read-only), so Google Sheets or any other app can only view it. Each app save unlocks, writes and locks it again. "Unlock to edit" for Excel; it relocks on the next save or after 6 hours |

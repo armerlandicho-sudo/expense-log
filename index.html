@@ -367,6 +367,7 @@ details.pp{margin:0;border-top:.5px solid var(--line)}details.pp:first-child{bor
 input,select,.add,.sum,.swap,.amt{border-radius:10px}
 .btn,.btn.alt{border-radius:12px}
 .toast{border-radius:999px}
+.toast{white-space:normal;width:max-content;max-width:calc(100vw - 32px);box-sizing:border-box;text-align:center;line-height:22px}.toast.act{display:flex;align-items:center;gap:14px;text-align:left;border-radius:20px}.toast.act button{margin-left:0;flex:none}
 .k,.tag{border-radius:5px}
 /* month strips */
 .mstrip{gap:var(--s2);padding:0 var(--s4) 2px;margin:0 calc(-1*var(--s4)) var(--s3);scroll-behavior:smooth}
@@ -409,6 +410,7 @@ nav.tabs button.alert .ic::after{content:"";position:absolute;top:1px;right:-5px
 .swdel{position:absolute;inset:0;display:flex;align-items:center;padding-left:var(--s5);background:#5A2326;color:#fff;font-weight:600;font-size:17px;opacity:0}
 #list li.sw .swdel{opacity:1}
 #list li.arm .swdel{background:var(--err)}
+.bk details.bsw>summary{position:relative;overflow:hidden;touch-action:pan-y}.bk .swin{position:relative;z-index:1;background:var(--panel);will-change:transform}.bk details.bsw .swdel{z-index:0}.bk details.sw .swdel{opacity:1}.bk details.arm .swdel{background:var(--err)}.bk .swdel.keep{background:#1C2C48}.bk details.arm .swdel.keep{background:var(--sky);color:#141414}
 /* search */
 .search{display:flex;align-items:center;gap:var(--s2);background:#2A2A2A;border-radius:10px;padding:0 var(--s3);margin:var(--s1) 0 var(--s3);min-height:40px}
 .search svg{flex:none;width:18px;height:18px;fill:none;stroke:var(--mute);stroke-width:2;stroke-linecap:round}
@@ -548,7 +550,7 @@ nav.tabs button.alert .ic::after{content:"";position:absolute;top:1px;right:-5px
 </head>
 <body>
 <div id="scroll"><main>
-<header><button type="button" class="back" id="back" hidden><span aria-hidden="true">‹</span><span id="backL">Back</span></button><h1 id="ttl" data-v="v2.11.0">Expense log</h1><div class="hacts"><button type="button" class="hbtn bell" id="bell" aria-label="Needs attention" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span class="badge" id="bellN" hidden>0</span></button><button type="button" class="hbtn" role="tab" id="tExp" aria-selected="false" aria-label="Export to workbook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5"/><path d="M4 14v4.5A2.5 2.5 0 0 0 6.5 21h11a2.5 2.5 0 0 0 2.5-2.5V14"/></svg><span>Export</span><span class="badge" id="nb" hidden>0</span></button></div></header>
+<header><button type="button" class="back" id="back" hidden><span aria-hidden="true">‹</span><span id="backL">Back</span></button><h1 id="ttl" data-v="v2.11.1">Expense log</h1><div class="hacts"><button type="button" class="hbtn bell" id="bell" aria-label="Needs attention" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span class="badge" id="bellN" hidden>0</span></button><button type="button" class="hbtn" role="tab" id="tExp" aria-selected="false" aria-label="Export to workbook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5"/><path d="M4 14v4.5A2.5 2.5 0 0 0 6.5 21h11a2.5 2.5 0 0 0 2.5-2.5V14"/></svg><span>Export</span><span class="badge" id="nb" hidden>0</span></button></div></header>
 
 <section id="pAdd">
   <div class="card nudge" id="nudge" hidden style="margin:0 0 12px"><h3 id="nudgeT"></h3><p class="note" id="nudgeP"></p><button class="btn alt" type="button" id="nudgeGo">Go to Export</button></div>
@@ -730,7 +732,7 @@ nav.tabs button.alert .ic::after{content:"";position:absolute;top:1px;right:-5px
     <button class="btn alt" type="button" id="lockOff" style="margin-top:8px" hidden>Turn off app lock</button>
     <p class="note" style="margin:12px 0 0">The PIN keeps others from opening the app on your phone. It doesn't encrypt your entries. If you forget it, you'd have to clear this site's data in Chrome and restore your latest backup, so keep backups.</p>
   </div>
-  <p class="ver">Expense log v2.11.0 · works offline</p>
+  <p class="ver">Expense log v2.11.1 · works offline</p>
 </section>
 </main></div>
 <div class="scrim" id="scrim" hidden></div>
@@ -2352,6 +2354,24 @@ function renderBook() {
   box.replaceChildren(...(list.length ? [card] : []), ...(shown.length > cap ? [el('p', 'note', `Showing the newest ${cap} of ${shown.length}. Pick a month or search to find others.`)] : []), ...(!shown.length ? [el('p', 'empty', q ? `No workbook rows match “${$('q').value.trim()}”.` : 'No workbook rows here.')] : []),
     el('p', 'note', `From ${bookRows.file} (loaded ${short(isoOf(new Date(bookRows.at)))}). Edits go into the workbook on your next export, in the same row; cells worked out by formulas stay as they are. Totals update after that export.`));
 }
+function swipeRow(box, h, mv, act) {
+  let x0 = 0, y0 = 0, dx = 0, mode = null, id = null, armed = false, swiped = false;
+  h.addEventListener('pointerdown', ev => { if (box.open || (ev.pointerType === 'mouse' && ev.button !== 0)) return; x0 = ev.clientX; y0 = ev.clientY; dx = 0; mode = null; armed = false; id = ev.pointerId; });
+  h.addEventListener('pointermove', ev => {
+    if (ev.pointerId !== id) return; const mx = ev.clientX - x0, my = ev.clientY - y0;
+    if (mode === null) { if (mx > 8 && mx > Math.abs(my) * 1.2) { mode = 'x'; h.setPointerCapture(id); box.classList.add('sw'); } else if (Math.abs(my) > 10 || mx < -10) mode = 'y'; }
+    if (mode === 'x') { dx = Math.max(0, mx); mv.style.transform = `translateX(${dx}px)`; const a = dx > box.clientWidth * 0.35; if (a !== armed) { armed = a; if (a) buzz(8); } box.classList.toggle('arm', a); }
+  });
+  const end = () => {
+    if (mode !== 'x') { id = null; return; }
+    id = null; mode = null; swiped = true; setTimeout(() => swiped = false, 400);
+    mv.style.transition = 'transform .2s ease-out';
+    if (armed) { mv.style.transform = `translateX(${box.clientWidth}px)`; setTimeout(act, 180); }
+    else { mv.style.transform = ''; setTimeout(() => { mv.style.transition = ''; box.classList.remove('sw', 'arm'); }, 220); }
+  };
+  h.addEventListener('pointerup', end); h.addEventListener('pointercancel', end);
+  h.addEventListener('click', ev => { if (swiped) { ev.preventDefault(); swiped = false; } }, true);
+}
 function bookEditor(x) {
   const { cfg, t, row } = x, val = col => cv(cfg.sheet, col + row.r, row.v[col]), v = Object.fromEntries(Object.keys(row.v).map(c => [c, val(c)]));
   const pending = Object.keys(row.v).some(c => isPend(cfg.sheet, c + row.r)), a = cfg.amt(v);
@@ -2392,18 +2412,26 @@ function bookEditor(x) {
   const bid = `b:${cfg.sheet}:${row.r}`, marked = !!dels[bid], acts = d.querySelector('.acts');
   if (marked) { const tg = el('span', 'pend', 'deleted on next save'); d.querySelector('summary .row span').append(tg); }
   const db = el('button', 'btn alt', marked ? 'Keep this row' : 'Delete this row'); db.type = 'button';
-  db.onclick = () => {
-    if (marked) { delete dels[bid]; saveDels(); closeTop('ed'); shut(d); refresh(); toast('Kept. It stays in the workbook.'); return; }
-    if (db.dataset.sure !== '1') { db.dataset.sure = '1'; db.textContent = 'Sure? Tap again to delete'; setTimeout(() => { db.dataset.sure = ''; db.textContent = 'Delete this row'; }, 3000); return; }
-    const nz = x => typeof x === 'number' ? Math.round(x * 100) / 100 : String(x ?? '').trim();
+  const nz = x => typeof x === 'number' ? Math.round(x * 100) / 100 : String(x ?? '').trim();
+  const keepRow = () => { delete dels[bid]; saveDels(); closeTop('ed'); shut(d); refresh(); toast('Kept. It stays in the workbook.'); };
+  const delRow = () => {
     dels[bid] = { sheet: cfg.sheet, row: row.r, key: Object.fromEntries(cfg.key.map(c => [c, row.v[c]])), label: [cfg.title(row.v), cfg.amt(row.v) != null ? peso(cfg.amt(row.v)) : ''].filter(Boolean).join(' · ') };
     if (row.v.A != null) dels[bid].label = short(serialISO(row.v.A)) + ' · ' + dels[bid].label;
     saveDels();
     const twins = entries().filter(e => kindOf(e) === x.k && (() => { const k = (delFor(e) || {}).key || {}; return cfg.key.every(c => nz(k[c]) === nz(row.v[c])); })());
-    if (twins.length) for (const e of twins.slice(0, 1)) drop(e.id);
+    const gone = twins.slice(0, 1).map(e => JSON.parse(JSON.stringify(e))); for (const e of gone) drop(e.id);
     closeTop('ed'); shut(d); refresh(); buzz(15);
-    toast(`Row ${row.r} will be deleted from ${cfg.sheet} on your next save.${twins.length ? ' Removed it from the app too.' : ''}`);
+    toast(`Row ${row.r} will be deleted from ${cfg.sheet} on your next save.${gone.length ? ' Removed it from the app too.' : ''}`, () => { delete dels[bid]; saveDels(); for (const e of gone) put(e); refresh(); toast('Kept. It stays in the workbook.'); });
   };
+  db.onclick = () => {
+    if (marked) { keepRow(); return; }
+    if (db.dataset.sure !== '1') { db.dataset.sure = '1'; db.textContent = 'Sure? Tap again to delete'; setTimeout(() => { db.dataset.sure = ''; db.textContent = 'Delete this row'; }, 3000); return; }
+    delRow();
+  };
+  // swipe right on the row: delete it on the next save (or keep it, if it is already marked)
+  d.classList.add('bsw'); const sm = d.querySelector('summary'), lay = el('span', 'swdel', marked ? 'Keep' : 'Delete'), inn = el('div', 'swin'); if (marked) lay.classList.add('keep');
+  inn.append(...sm.childNodes); sm.append(lay, inn);
+  swipeRow(d, sm, inn, () => marked ? keepRow() : delRow());
   acts.append(db);
   if (pending) { const und = el('button', 'btn alt', 'Undo my edits'); und.type = 'button'; und.onclick = () => { for (const c of Object.keys(row.v)) delete cells[cellKey(cfg.sheet, c + row.r)]; LS.set('xlog.cells', cells); closeTop('ed'); shut(d); refresh(); toast('Edits removed.'); }; d.querySelector('.acts').append(und); }
   return d;
