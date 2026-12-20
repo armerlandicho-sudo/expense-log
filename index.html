@@ -80,7 +80,7 @@ li>button:focus-visible{outline:2px solid var(--sky)}
 .tag{display:inline-block;font-size:11px;font-weight:600;border:1px solid currentColor;border-radius:6px;padding:0 5px;margin-left:6px;vertical-align:2px}
 .tag.ok{color:var(--mute)}.tag.wait{color:var(--amber)}
 .k{display:inline-block;font-size:11px;font-weight:700;color:#141414;border-radius:5px;padding:0 5px;margin-right:6px;vertical-align:2px}
-.k.tr{background:var(--sky)}.k.pay{background:var(--mute)}.k.ot{background:var(--amber)}
+.k.tr{background:var(--sky)}.pm{font-weight:600;font-style:normal}.pdot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:1px;flex:none}#list>h2.dh{color:var(--ink);font-size:15px;font-weight:700;text-transform:none;letter-spacing:0;margin-top:var(--s6)}#list>h2.dh:first-of-type{margin-top:var(--s3)}.k.pay{background:var(--mute)}.k.ot{background:var(--amber)}
 .empty{color:var(--dim);padding:28px 0;text-align:center}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:12px}
 .card p{margin:0 0 8px}
@@ -550,7 +550,7 @@ nav.tabs button.alert .ic::after{content:"";position:absolute;top:1px;right:-5px
 </head>
 <body>
 <div id="scroll"><main>
-<header><button type="button" class="back" id="back" hidden><span aria-hidden="true">‹</span><span id="backL">Back</span></button><h1 id="ttl" data-v="v2.12.0">Expense log</h1><div class="hacts"><button type="button" class="hbtn bell" id="bell" aria-label="Needs attention" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span class="badge" id="bellN" hidden>0</span></button><button type="button" class="hbtn" role="tab" id="tExp" aria-selected="false" aria-label="Export to workbook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5"/><path d="M4 14v4.5A2.5 2.5 0 0 0 6.5 21h11a2.5 2.5 0 0 0 2.5-2.5V14"/></svg><span>Export</span><span class="badge" id="nb" hidden>0</span></button></div></header>
+<header><button type="button" class="back" id="back" hidden><span aria-hidden="true">‹</span><span id="backL">Back</span></button><h1 id="ttl" data-v="v2.13.0">Expense log</h1><div class="hacts"><button type="button" class="hbtn bell" id="bell" aria-label="Needs attention" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span class="badge" id="bellN" hidden>0</span></button><button type="button" class="hbtn" role="tab" id="tExp" aria-selected="false" aria-label="Export to workbook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5"/><path d="M4 14v4.5A2.5 2.5 0 0 0 6.5 21h11a2.5 2.5 0 0 0 2.5-2.5V14"/></svg><span>Export</span><span class="badge" id="nb" hidden>0</span></button></div></header>
 
 <section id="pAdd">
   <div class="card nudge" id="nudge" hidden style="margin:0 0 12px"><h3 id="nudgeT"></h3><p class="note" id="nudgeP"></p><button class="btn alt" type="button" id="nudgeGo">Go to Export</button></div>
@@ -732,7 +732,7 @@ nav.tabs button.alert .ic::after{content:"";position:absolute;top:1px;right:-5px
     <button class="btn alt" type="button" id="lockOff" style="margin-top:8px" hidden>Turn off app lock</button>
     <p class="note" style="margin:12px 0 0">The PIN keeps others from opening the app on your phone. It doesn't encrypt your entries. If you forget it, you'd have to clear this site's data in Chrome and restore your latest backup, so keep backups.</p>
   </div>
-  <p class="ver">Expense log v2.12.0 · works offline</p>
+  <p class="ver">Expense log v2.13.0 · works offline</p>
 </section>
 </main></div>
 <div class="scrim" id="scrim" hidden></div>
@@ -1395,6 +1395,13 @@ function opts(sel, groups, keep) {
   if (keep) sel.value = v;
   if (sel.selectedIndex < 0) sel.value = '';
 }
+// payment method colours (armer, 21 Dec): brand colours lightened for the dark theme
+const PAYC = [[/^cash$/i, '#85BB65'], [/^(debit bpi|bpi)$/i, '#C9505F'], [/^(cc bpi petron|bpi petron( \(credit\))?|petron)$/i, '#3F7FE6'], [/^(cc bpi omni|bpi omni( \(credit\))?|omni)$/i, '#D5B527'], [/^maya( \(savings\))?$/i, '#2EE08F'], [/^beep ?card$/i, '#5CC8F5'], [/^aika$/i, '#F6A8C8']];
+const payColor = n => { n = String(n || '').trim(); for (const [r, c] of PAYC) if (r.test(n)) return c; return null; };
+const payEl = n => { const s = el('span', 'pm', n); const c = payColor(n); if (c) s.style.color = c; return s; };
+// meta line: parts joined by " · ", the payment method part in its colour
+function metaEl(cls, parts, pay) { const m = cls === 'small' ? el('small', '') : el(cls === 'div' ? 'div' : 'span', cls === 'div' ? '' : cls); parts = parts.filter(Boolean); if (!parts.length) { m.textContent = ' '; return m; } parts.forEach((x, i) => { if (i) m.append(document.createTextNode(' · ')); m.append(pay && x === pay && payColor(x) ? payEl(x) : document.createTextNode(x)); }); return m; }
+const partyEl = (a, b) => { const f = document.createDocumentFragment(); f.append(payColor(a) ? payEl(a) : document.createTextNode(a), document.createTextNode(' → '), payColor(b) ? payEl(b) : document.createTextNode(b)); return f; };
 function chip(text, on, fn, extra) { const b = el('button', 'chip', text); b.type = 'button'; if (extra) b.append(el('small', '', extra)); b.setAttribute('aria-pressed', on ? 'true' : 'false'); b.onclick = fn; return b; }
 const nearestPayday = () => { const t = dt(today()); const c = []; for (let k = -1; k <= 1; k++) for (const d of [13, 28]) c.push(new Date(t.getFullYear(), t.getMonth() + k, d)); c.sort((a, b) => Math.abs(a - t) - Math.abs(b - t)); return isoOf(c[0]); };
 
@@ -1431,7 +1438,7 @@ function renderSelects() {
 }
 function renderChips() {
   const t = today();
-  $('cPay').replaceChildren(...lists.pays.filter(p => p !== 'Estimate').map(p => chip(p, p === st.pay, () => { st.pay = st.pay === p ? '' : p; renderChips(); })));
+  $('cPay').replaceChildren(...lists.pays.filter(p => p !== 'Estimate').map(p => { const b = chip(p, p === st.pay, () => { st.pay = st.pay === p ? '' : p; renderChips(); }); const c = payColor(p); if (c) { const dot = el('span', 'pdot'); dot.style.background = c; b.prepend(dot); } return b; }));
   $('cNeed').replaceChildren(...lists.needs.map(n => { const b = chip(n, n === st.need, () => { st.need = st.need === n ? '' : n; renderChips(); renderCatSum(); }); b.className = ''; return b; }));
   $('cDate').replaceChildren(...[[t, 'Today'], [shift(t, -1), 'Yesterday']].map(([iso, l]) => chip(l, iso === st.date, () => { st.date = iso; renderChips(); })));
   $('date').value = st.date;
@@ -1762,7 +1769,7 @@ function renderSum() {
     $('dLbl').textContent = dt(sd).toLocaleDateString('en-PH', { weekday: 'long', day: 'numeric', month: 'long' });
     const v = tot(sd); $('dTot').textContent = v ? peso(v) + ' spent' : 'No spending';
     $('dPrev').disabled = +sd.slice(8) <= 1; $('dNext').disabled = +sd.slice(8) >= last;
-    $('dItems').replaceChildren(...(days[sd] || []).slice().sort((a, b) => b.v - a.v).map(x => { const li = el('li'), a = el('span', 'n', x.desc || '(no description)'); if (x.cat) a.append(el('small', '', x.cat)); li.append(a, el('span', x.app ? 'iv app' : 'iv', peso(x.v))); return li; }));
+    $('dItems').replaceChildren(...(days[sd] || []).slice().sort((a, b) => b.v - a.v).map(x => { const li = el('li'), a = el('span', 'n', x.desc || '(no description)'); if (x.cat || x.pay) a.append(metaEl('small', [x.cat, x.pay], x.pay)); li.append(a, el('span', x.app ? 'iv app' : 'iv', peso(x.v))); return li; }));
   }
   $('axis').replaceChildren(...[1, 8, 15, 22, nDays].map(k => el('span', '', String(k))));
   // each day, newest first
@@ -1773,7 +1780,7 @@ function renderSum() {
     r.append(sm);
     if (its.length) {
       const ul = el('ul');
-      for (const x of its.sort((a, b) => b.v - a.v)) { const li = el('li'); const a = el('span', 'n', x.desc || '(no description)'); if (x.cat) a.append(el('small', '', x.cat)); li.append(a, el('span', x.app ? 'iv app' : 'iv', peso(x.v))); ul.append(li); }
+      for (const x of its.sort((a, b) => b.v - a.v)) { const li = el('li'); const a = el('span', 'n', x.desc || '(no description)'); if (x.cat || x.pay) a.append(metaEl('small', [x.cat, x.pay], x.pay)); li.append(a, el('span', x.app ? 'iv app' : 'iv', peso(x.v))); ul.append(li); }
       r.append(ul);
     } else sm.classList.add('nil');
     rows.push(r);
@@ -2137,7 +2144,7 @@ function sel(options, value) { const x = el('select'); opts(x, [{ items: options
 function editor(top, sub, pending, build, onSave, onRemove) {
   const d = el('details', 'ed'), sm = el('summary'), row = el('div', 'row');
   const t = el('span', '', top[0]); if (pending) t.append(el('span', 'pend', 'not in workbook yet'));
-  row.append(t, el('span', '', top[1] || '')); sm.append(row); if (sub) sm.append(el('div', 'sub', sub));
+  row.append(t, el('span', '', top[1] || '')); sm.append(row); if (sub) sm.append(sub instanceof Node ? (sub.classList.add('sub'), sub) : el('div', 'sub', sub));
   const body = el('div', 'body'), get = build(body), acts = el('div', 'acts'), sv = el('button', 'btn', 'Save'); sv.type = 'button';
   sv.onclick = () => { const msg = onSave(get()); if (msg) { toast(msg); return; } closeTop('ed'); shut(d); toast(d.dataset.okmsg || 'Saved. It goes into the workbook on your next export.'); };
   acts.append(sv);
@@ -2341,7 +2348,7 @@ function renderHist() {
   const waiting = new Set(outbox.map(idOf));
   const days = {}; for (const e of shown) (days[e.date] = days[e.date] || []).push(e);
   for (const d of Object.keys(days).sort().reverse()) {
-    const h = el('h2'); h.append(el('span', '', dayLbl(d)));
+    const h = el('h2', 'dh'); h.append(el('span', '', dayLbl(d)));
     const sp = days[d].reduce((s, e) => s + mine(e), 0); h.append(el('span', '', sp ? peso(sp) : ''));
     const ul = el('ul');
     for (const e of days[d].sort((x, y) => (y.created || 0) - (x.created || 0))) {
@@ -2349,13 +2356,13 @@ function renderHist() {
       btn.type = 'button';
       const top = el('span', 'd');
       if (k !== 'exp') top.append(el('span', 'k ' + k, k === 'tr' ? 'Transfer' : k === 'ot' ? 'OT' : 'Pay'));
-      top.append(document.createTextNode(k === 'exp' ? e.desc : k === 'tr' ? `${e.from} → ${e.to}` : k === 'ot' ? e.dayType : e.source));
+      top.append(k === 'tr' ? partyEl(e.from, e.to) : document.createTextNode(k === 'exp' ? e.desc : k === 'ot' ? e.dayType : e.source));
       if (waiting.has(e.id)) top.append(el('span', 'tag wait', 'not synced'));
       else if (e.exported) top.append(el('span', 'tag ok', 'in workbook'));
       const meta = k === 'exp' ? [e.cat, e.pay, e.split ? (e.pay === e.split ? 'paid by ' : 'split with ') + e.split : '', e.remarks]
         : k === 'tr' ? [e.purpose, e.notes] : k === 'ot' ? [`${e.tin}–${e.tout}`, 'paid ' + short(e.payday)] : ['arrived ' + short(e.deposited), e.notes];
       const am = el('span', 'a' + (k === 'pay' ? ' in' : k === 'tr' || k === 'ot' ? ' mv' : ''), k === 'ot' ? `${Number(e.total).toFixed(2)} hrs` : (k === 'pay' ? '+' : '') + peso(e.total));
-      btn.append(top, am, el('span', 'm', meta.filter(Boolean).join(' · ') || ' '));
+      btn.append(top, am, metaEl('m', meta, k === 'exp' ? e.pay : null));
       btn.onclick = () => { if (btn.dataset.swiped) { delete btn.dataset.swiped; return; } loadForm(e); }; li.append(el('span', 'swdel', 'Delete'), el('span', 'swdup', 'Log again today'), btn); swipe(li, btn, e); ul.append(li);
     }
     box.append(h, ul);
@@ -2396,13 +2403,13 @@ function renderBook() {
   const shown = all.filter(x => (hMon === 'all' || (x.d || '').slice(0, 7) === hMon) && (!q || Object.values(x.row.v).some(v => v != null && String(v).toLowerCase().includes(q)))).sort((a, b) => (b.d || '').localeCompare(a.d || '') || b.row.r - a.row.r);
   $('hMonL').textContent = 'Rows shown'; $('tMonth').textContent = String(shown.length); $('tCount').textContent = String(Object.values(cells).filter(c => c.key).length); $('tCount').previousElementSibling && ($('tCount').previousElementSibling.textContent = 'Edits to export');
   if (!bookRows) { box.replaceChildren(el('p', 'empty', 'Load your workbook on Export to see and edit its rows here.')); return; }
-  const cap = 120, list = shown.slice(0, cap), card = el('div', 'card bk');
-  let lastD = null;
+  const cap = 120, list = shown.slice(0, cap), groups = [];
+  let lastD, card = null;
   for (const x of list) {
-    if (x.d !== lastD) { card.append(el('h5', '', x.d ? dayLbl(x.d) : 'No date')); lastD = x.d; }
+    if (!card || x.d !== lastD) { const h = el('h2', 'dh'); h.append(el('span', '', x.d ? dayLbl(x.d) : 'No date'), el('span', '', '')); card = el('div', 'card bk'); groups.push(h, card); lastD = x.d; }
     card.append(bookEditor(x));
   }
-  box.replaceChildren(...(list.length ? [card] : []), ...(shown.length > cap ? [el('p', 'note', `Showing the newest ${cap} of ${shown.length}. Pick a month or search to find others.`)] : []), ...(!shown.length ? [el('p', 'empty', q ? `No workbook rows match “${$('q').value.trim()}”.` : 'No workbook rows here.')] : []),
+  box.replaceChildren(...groups, ...(shown.length > cap ? [el('p', 'note', `Showing the newest ${cap} of ${shown.length}. Pick a month or search to find others.`)] : []), ...(!shown.length ? [el('p', 'empty', q ? `No workbook rows match “${$('q').value.trim()}”.` : 'No workbook rows here.')] : []),
     el('p', 'note', `From ${bookRows.file} (loaded ${short(isoOf(new Date(bookRows.at)))}). Edits go into the workbook on your next export, in the same row; cells worked out by formulas stay as they are. Totals update after that export.`));
 }
 function swipeRow(box, h, mv, act) {
@@ -2426,7 +2433,7 @@ function swipeRow(box, h, mv, act) {
 function bookEditor(x) {
   const { cfg, t, row } = x, val = col => cv(cfg.sheet, col + row.r, row.v[col]), v = Object.fromEntries(Object.keys(row.v).map(c => [c, val(c)]));
   const pending = Object.keys(row.v).some(c => isPend(cfg.sheet, c + row.r)), a = cfg.amt(v);
-  const d = editor([cfg.title(v), a == null ? '' : (x.k === 'pay' ? '+' : '') + peso(a)], (x => x.length > 110 ? x.slice(0, 108) + '…' : x)([cfg.sheet + ' row ' + row.r, ...cfg.meta(v)].filter(Boolean).join(' · ')), pending, body => {
+  const d = editor([cfg.title(v), a == null ? '' : (x.k === 'pay' ? '+' : '') + peso(a)], (parts => { const s = parts.filter(Boolean).join(' · '); if (s.length > 110) return s.slice(0, 108) + '…'; const m = metaEl('div', parts, x.k === 'exp' ? v.G : null); return m; })([cfg.sheet + ' row ' + row.r, ...cfg.meta(v)]), pending, body => {
     const get = {};
     for (const col of Object.keys(row.v)) {
       const label = t.head[col] || col, ty = cfg.types[col], cur = val(col);
@@ -2485,6 +2492,7 @@ function bookEditor(x) {
   swipeRow(d, sm, inn, () => marked ? keepRow() : delRow());
   acts.append(db);
   if (pending) { const und = el('button', 'btn alt', 'Undo my edits'); und.type = 'button'; und.onclick = () => { for (const c of Object.keys(row.v)) delete cells[cellKey(cfg.sheet, c + row.r)]; LS.set('xlog.cells', cells); closeTop('ed'); shut(d); refresh(); toast('Edits removed.'); }; d.querySelector('.acts').append(und); }
+  if (x.k === 'tr') { const t0 = d.querySelector('summary .row > span'); if (t0 && t0.firstChild && t0.firstChild.nodeType === 3) t0.firstChild.replaceWith(partyEl(v.C || '?', v.D || '?')); }
   return d;
 }
 for (const b of $('filt').children) b.onclick = () => { filter = b.dataset.f; for (const x of $('filt').children) x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); renderHist(); };
@@ -2988,7 +2996,7 @@ function fOptions(which) {
 function fRender() {
   const f = fDraft, which = fCur, o = fOptions(which), body = $('fBody'); body.replaceChildren();
   const sec = (title, node) => { const h = el('h4', '', title); body.append(h, node); };
-  const multi = (vals, key) => { const box = el('div', 'fwrap'); for (const v of vals) { const b = el('button', 'chip', v); b.type = 'button'; b.setAttribute('aria-pressed', f[key].includes(v) ? 'true' : 'false'); b.onclick = () => { f[key] = f[key].includes(v) ? f[key].filter(x => x !== v) : [...f[key], v]; fRender(); }; box.append(b); } return box; };
+  const multi = (vals, key) => { const box = el('div', 'fwrap'); for (const v of vals) { const b = el('button', 'chip', v); b.type = 'button'; if (key === 'pays' && payColor(v)) { const dot = el('span', 'pdot'); dot.style.background = payColor(v); b.prepend(dot); } b.setAttribute('aria-pressed', f[key].includes(v) ? 'true' : 'false'); b.onclick = () => { f[key] = f[key].includes(v) ? f[key].filter(x => x !== v) : [...f[key], v]; fRender(); }; box.append(b); } return box; };
   const seg = (opts, key) => { const box = el('div', 'seg'); for (const [v, l] of opts) { const b = el('button', '', l); b.type = 'button'; b.setAttribute('aria-pressed', f[key] === v ? 'true' : 'false'); b.onclick = () => { f[key] = v; fRender(); }; box.append(b); } return box; };
   sec('Category', multi(o.cats, 'cats'));
   sec('Paid with', multi(o.pays, 'pays'));
