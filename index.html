@@ -548,7 +548,7 @@ nav.tabs button.alert .ic::after{content:"";position:absolute;top:1px;right:-5px
 </head>
 <body>
 <div id="scroll"><main>
-<header><button type="button" class="back" id="back" hidden><span aria-hidden="true">‹</span><span id="backL">Back</span></button><h1 id="ttl" data-v="v2.10.0">Expense log</h1><div class="hacts"><button type="button" class="hbtn bell" id="bell" aria-label="Needs attention" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span class="badge" id="bellN" hidden>0</span></button><button type="button" class="hbtn" role="tab" id="tExp" aria-selected="false" aria-label="Export to workbook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5"/><path d="M4 14v4.5A2.5 2.5 0 0 0 6.5 21h11a2.5 2.5 0 0 0 2.5-2.5V14"/></svg><span>Export</span><span class="badge" id="nb" hidden>0</span></button></div></header>
+<header><button type="button" class="back" id="back" hidden><span aria-hidden="true">‹</span><span id="backL">Back</span></button><h1 id="ttl" data-v="v2.11.0">Expense log</h1><div class="hacts"><button type="button" class="hbtn bell" id="bell" aria-label="Needs attention" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span class="badge" id="bellN" hidden>0</span></button><button type="button" class="hbtn" role="tab" id="tExp" aria-selected="false" aria-label="Export to workbook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5"/><path d="M4 14v4.5A2.5 2.5 0 0 0 6.5 21h11a2.5 2.5 0 0 0 2.5-2.5V14"/></svg><span>Export</span><span class="badge" id="nb" hidden>0</span></button></div></header>
 
 <section id="pAdd">
   <div class="card nudge" id="nudge" hidden style="margin:0 0 12px"><h3 id="nudgeT"></h3><p class="note" id="nudgeP"></p><button class="btn alt" type="button" id="nudgeGo">Go to Export</button></div>
@@ -730,7 +730,7 @@ nav.tabs button.alert .ic::after{content:"";position:absolute;top:1px;right:-5px
     <button class="btn alt" type="button" id="lockOff" style="margin-top:8px" hidden>Turn off app lock</button>
     <p class="note" style="margin:12px 0 0">The PIN keeps others from opening the app on your phone. It doesn't encrypt your entries. If you forget it, you'd have to clear this site's data in Chrome and restore your latest backup, so keep backups.</p>
   </div>
-  <p class="ver">Expense log v2.10.0 · works offline</p>
+  <p class="ver">Expense log v2.11.0 · works offline</p>
 </section>
 </main></div>
 <div class="scrim" id="scrim" hidden></div>
@@ -1039,6 +1039,12 @@ const XL = (() => {
     return { head, rows };
   }
   // Where a row is now: the given row if its key cells still match, else the one row that matches (rows can move when Excel inserts or sorts).
+  // All rows whose key cells match (numbers compared to the cent).
+  async function findRows(book, name, key) {
+    const xml = await book.zip.file(book.sheets[name]).async('string'), g = readGrid(xml), ss = book.ss;
+    const nz = x => { const a = typeof x === 'string' ? x.trim() : x; return a == null || a === '' ? '' : typeof a === 'number' ? Math.round(a * 100) / 100 : a; };
+    return Object.keys(g).map(Number).filter(r => r >= 5 && Object.entries(key).every(([col, want]) => nz(cellValue((g[r] || {})[col], ss)) === nz(want))).sort((a, b) => a - b);
+  }
   async function findRow(book, name, row, key) {
     const xml = await book.zip.file(book.sheets[name]).async('string'), g = readGrid(xml), ss = book.ss;
     const same = r => Object.entries(key).every(([col, want]) => { const x = cellValue((g[r] || {})[col], ss); const a = typeof x === 'string' ? x.trim() : x; return (a == null || a === '' ? '' : typeof a === 'number' ? Math.round(a * 100) / 100 : a) === (want == null || want === '' ? '' : typeof want === 'number' ? Math.round(want * 100) / 100 : want); });
@@ -1107,7 +1113,8 @@ const XL = (() => {
   // Insert rows into a table in date order and/or fill cells of existing rows.
   // adds: [{date:'YYYY-MM-DD', vals:{col: value | {v, soft:true}}}]  (soft = keep the row's formula if it has one)
   // updates: [{row, vals:{col: value}}]  (date values given as {date:'YYYY-MM-DD'})
-  async function writeTable(book, name, adds, updates) {
+  // dels: row numbers to remove; the rows below move up and the freed rows at the end become blank template rows again.
+  async function writeTable(book, name, adds, updates, dels) {
     const cfg = SHEETS[name], path = book.sheets[name], ss = book.ss;
     let xml = unshare(await book.zip.file(path).async('string'));
     const g = readGrid(xml);
@@ -1122,7 +1129,7 @@ const XL = (() => {
       for (const [col, v] of Object.entries(u.vals)) {
         const cur = c[col] || { col, s: (tmpl[col] || {}).s };
         const vv = v && v.date ? isoToSerial(v.date) : v;
-        c[col] = parseCell(valCell(col, u.row, cur.s, vv).replace(/ t="inlineStr"><is>/, ' t="inlineStr"><is>'));
+        c[col] = parseCell(blank(vv) ? cellXml(col, u.row, cur.s) : valCell(col, u.row, cur.s, vv).replace(/ t="inlineStr"><is>/, ' t="inlineStr"><is>'));
       }
       upd[u.row] = true;
     }
@@ -1133,7 +1140,7 @@ const XL = (() => {
       if (typeof a === 'number') prev = a; dates[r] = typeof a === 'number' ? a : null;
     }
     const news = adds.map((e, i) => ({ e, i, d: isoToSerial(e.date) })).sort((a, b) => a.d - b.d || a.i - b.i);
-    const seq = []; for (let r = 5; r <= last; r++) seq.push({ src: r });
+    const gone = new Set(dels || []); const seq = []; for (let r = 5; r <= last; r++) if (!gone.has(r)) seq.push({ src: r });
     for (const n of news) {
       let pos = seq.length;
       while (pos > 0) { const it = seq[pos - 1]; const d = it.src ? dates[it.src] : it.n.d; if (d != null && d <= n.d) break; pos--; }
@@ -1167,9 +1174,11 @@ const XL = (() => {
         added.push(row);
       }
     });
+    // rows freed by deletions: same as the blank template row under the table
+    for (let row = 5 + seq.length; row <= last; row++) out[row] = cfg.cols.map(col => { const t0 = tmpl[col]; if (!t0) return ''; return t0.f !== undefined ? moveCell(t0, row, row - tmplRow) : cellXml(col, row, t0.s); }).join('');
     xml = xml.replace(rowRe, (all, r, attrs) => (+r in out) ? `<row r="${r}"${attrs}>${out[+r]}</row>` : all);
     book.zip.file(path, xml);
-    return { added, moved: seq.filter((it, k) => it.src && it.src !== 5 + k).length };
+    return { added, removed: gone.size, moved: seq.filter((it, k) => it.src && it.src !== 5 + k).length };
   }
 
   async function finish(book) {
@@ -1191,12 +1200,16 @@ const XL = (() => {
   const hm = t => { const [h, m] = String(t || '').split(':').map(Number); return isNaN(h) ? -1 : h * 60 + (m || 0); };
   const low = s => String(s || '').trim().toLowerCase();
   // Plan an export: which entries are new, which are already in the file, and what gets written where.
-  async function plan(book, entries, lists) {
-    const L = await readTable(book, 'Ledger'), T = await readTable(book, 'Transfers'), I = await readTable(book, 'Income');
+  // skip: {sheet: Set(rows)} rows being removed (or, on Income, set back to Expected) in this same export
+  async function plan(book, entries, lists, skip) {
+    const sk = n => (skip && skip[n]) || new Set();
+    const L0 = await readTable(book, 'Ledger'), T0 = await readTable(book, 'Transfers'), I0 = await readTable(book, 'Income');
+    const L = { ...L0, rows: L0.rows.filter(o => !sk('Ledger').has(o.row)) }, T = { ...T0, rows: T0.rows.filter(o => !sk('Transfers').has(o.row)) };
+    const I = { ...I0, rows: I0.rows.map(o => sk('Income').has(o.row) ? { ...o, D: 'Expected', F: null, G: null } : o) };
     const bag = {}, take = k => { if (bag[k]) { bag[k]--; return true; } return false; };
     for (const o of L.rows) if (o.date && !blank(o.F)) { const k = `x|${o.date}|${low(o.F)}|${k2(o.H)}`; bag[k] = (bag[k] || 0) + 1; }
     for (const o of T.rows) { const k = `t|${o.date || ''}|${low(o.C)}|${low(o.D)}|${k2(o.E)}`; bag[k] = (bag[k] || 0) + 1; }
-    const O = book.sheets['OT Log'] ? await readTable(book, 'OT Log') : null;
+    const O0 = book.sheets['OT Log'] ? await readTable(book, 'OT Log') : null, O = O0 && { ...O0, rows: O0.rows.filter(o => !sk('OT Log').has(o.row)) };
     const mins = x => typeof x === 'number' ? Math.round((x % 1) * 1440) : -1;
     if (O) for (const o of O.rows) if (o.date) { const k = `o|${o.date}|${mins(o.C)}|${mins(o.D)}`; bag[k] = (bag[k] || 0) + 1; }
     const res = { exp: [], tr: [], payAdd: [], payUpd: [], ot: [], noOt: [], already: [], info: { Ledger: L, Transfers: T, Income: I, 'OT Log': O } };
@@ -1224,23 +1237,24 @@ const XL = (() => {
 
   async function exportAll(book, p, lists) {
     const presetOf = d => (lists && lists.presets || []).find(x => x.d === d);
-    const out = {};
-    if (p.exp.length) out.Ledger = await writeTable(book, 'Ledger', p.exp.map(e => {
+    const out = {}, D = p.dels || {}, R = p.reverts || [];
+    if (p.exp.length || (D.Ledger || []).length) out.Ledger = await writeTable(book, 'Ledger', p.exp.map(e => {
       const pr = presetOf(e.desc), soft = (v, pv) => ({ v, soft: pr != null && pv != null && String(pv) === String(v) });
       return { date: e.date, vals: { C: soft(e.cat, pr && pr.cat), D: soft(e.sub, pr && pr.sub), E: soft(e.need, pr && pr.need), F: e.desc, G: soft(e.pay, pr && pr.pay), H: Number(e.total), I: e.share ? Number(e.share) : null, J: e.split || null, N: e.remarks || null } };
-    }), []);
-    if (p.tr.length) out.Transfers = await writeTable(book, 'Transfers', p.tr.map(e => ({ date: e.date, vals: { C: e.from, D: e.to, E: Number(e.total), F: e.purpose || null, G: e.notes || null } })), []);
-    if (p.payAdd.length || p.payUpd.length) out.Income = await writeTable(book, 'Income',
+    }), [], D.Ledger);
+    if (p.tr.length || (D.Transfers || []).length) out.Transfers = await writeTable(book, 'Transfers', p.tr.map(e => ({ date: e.date, vals: { C: e.from, D: e.to, E: Number(e.total), F: e.purpose || null, G: e.notes || null } })), [], D.Transfers);
+    if (p.payAdd.length || p.payUpd.length || R.length || (D.Income || []).length) out.Income = await writeTable(book, 'Income',
       p.payAdd.map(e => ({ date: e.date, vals: { C: e.source, D: 'Received', F: { date: e.deposited || e.date }, G: Number(e.total), X: e.notes || null } })),
-      p.payUpd.map(u => ({ row: u.row, vals: Object.assign({ D: 'Received', F: { date: u.e.deposited || u.e.date }, G: Number(u.e.total) }, u.e.notes && blank(u.was.X) ? { X: u.e.notes } : {}) })));
-    if (p.ot && p.ot.length) out['OT Log'] = await writeTable(book, 'OT Log', p.ot.map(e => ({ date: e.date, vals: { B: e.dayType, C: hm(e.tin) / 1440, D: hm(e.tout) / 1440, E: { date: e.payday } } })), []);
+      [...p.payUpd.map(u => ({ row: u.row, vals: Object.assign({ D: 'Received', F: { date: u.e.deposited || u.e.date }, G: Number(u.e.total) }, u.e.notes && blank(u.was.X) ? { X: u.e.notes } : {}) })),
+       ...R.map(row => ({ row, vals: { D: 'Expected', F: null, G: null } }))], D.Income);
+    if ((p.ot && p.ot.length) || (D['OT Log'] || []).length) out['OT Log'] = await writeTable(book, 'OT Log', (p.ot || []).map(e => ({ date: e.date, vals: { B: e.dayType, C: hm(e.tin) / 1440, D: hm(e.tout) / 1440, E: { date: e.payday } } })), [], D['OT Log']);
     await finish(book);
     return out;
   }
 
   async function save(book) { return book.zip.generateAsync({ type: 'blob', compression: 'DEFLATE', mimeType: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }); }
 
-  return { setCells, readRows, findRow, readForms, readHeadline, readDayTypes, readAccounts, open, readLists, readLedger, readTable, plan, exportAll, save, shiftFormula, serialToISO, isoToSerial };
+  return { setCells, readRows, findRow, findRows, readForms, readHeadline, readDayTypes, readAccounts, open, readLists, readLedger, readTable, plan, exportAll, save, shiftFormula, serialToISO, isoToSerial };
 })();
 
 
@@ -1284,6 +1298,22 @@ let snap = LS.get('xlog.snap', null);
 let acc = LS.get('xlog.acc', null);
 let forms = LS.get('xlog.forms', null), head = LS.get('xlog.head', null);
 let cells = LS.get('xlog.cells', {});
+// Workbook rows to remove on the next export: entries deleted (or changed) in the app after they went into the workbook, and rows deleted in History > In workbook.
+// id -> { sheet, row (0 = find by key), key: {col: value}, label, revert (Income: set back to Expected instead of removing) }
+let dels = LS.get('xlog.dels', {});
+const saveDels = () => LS.set('xlog.dels', dels);
+function delFor(e) {
+  const k = kindOf(e), A = isoSerial(e.date);
+  if (k === 'exp') return { sheet: 'Ledger', key: { A, F: e.desc, H: Number(e.total) }, label: `${short(e.date)} · ${e.desc} · ${peso(e.total)}` };
+  if (k === 'tr') return { sheet: 'Transfers', key: { A, C: e.from, D: e.to, E: Number(e.total) }, label: `${short(e.date)} · ${e.from} → ${e.to} · ${peso(e.total)}` };
+  if (k === 'ot') return { sheet: 'OT Log', key: { A, C: Math.round(hmin(e.tin) / 1440 * 1e6) / 1e6, D: Math.round(hmin(e.tout) / 1440 * 1e6) / 1e6 }, label: `${short(e.date)} · OT ${e.tin}–${e.tout}` };
+  if (k === 'pay') return { sheet: 'Income', revert: true, key: { A, C: e.source, G: Number(e.total) }, label: `${short(e.date)} · ${e.source} pay ${peso(e.total)} (set back to Expected)` };
+  return null;
+}
+const hmin = t => { const [h, m] = String(t || '').split(':').map(Number); return isNaN(h) ? 0 : h * 60 + (m || 0); };
+// delete an entry in the app; if it is already in the workbook, its row goes too on the next export
+function dropEntry(e) { if (e.exported) { const d = delFor(e); if (d) { dels['e:' + e.id] = d; saveDels(); } } drop(e.id); }
+function undoDrop(rec) { delete dels['e:' + rec.id]; saveDels(); put(rec); }
 if (!cache) cache = {};
 const entries = () => Object.values(cache);
 
@@ -1565,6 +1595,7 @@ function submit() {
   const [e, msg] = readForm(); $('err').textContent = msg; if (!e) return;
   const old = editing ? cache[editing] : null;
   const same = old && FIELDS.every(k => (old[k] ?? '') === (e[k] ?? ''));
+  if (old && !same && old.exported) { const d = delFor(old); if (d) { d.label += ' (replaced by your edit)'; dels['e:' + old.id] = d; saveDels(); } }
   const rec = old ? { ...old, ...e, updated: Date.now(), exported: same ? old.exported || null : null } : { ...e, id: 'e' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), created: Date.now(), exported: null };
   put(rec); buzz(12); toast(old ? 'Updated' : 'Saved ' + (kindOf(rec) === 'ot' ? `OT ${rec.total.toFixed(2)} hrs` : peso(rec.total))); clearForm(!old);
   if (old) endEdit();
@@ -1574,7 +1605,7 @@ $('f').onsubmit = ev => { ev.preventDefault(); submit(); };
 $('del').onclick = () => {
   const b = $('del');
   if (b.dataset.sure !== '1') { b.dataset.sure = '1'; b.textContent = 'Sure?'; setTimeout(() => { b.dataset.sure = ''; b.textContent = 'Delete'; }, 3000); return; }
-  b.dataset.sure = ''; b.textContent = 'Delete'; const id = editing; clearForm(); drop(id); buzz(15); toast('Deleted'); endEdit();
+  b.dataset.sure = ''; b.textContent = 'Delete'; const id = editing, rec0 = cache[id] && JSON.parse(JSON.stringify(cache[id])); clearForm(); if (rec0) dropEntry(rec0); else drop(id); buzz(15); toast(rec0 && rec0.exported ? 'Deleted. Its workbook row goes on your next save.' : 'Deleted', rec0 ? () => { undoDrop(rec0); toast('Restored'); } : undefined); endEdit();
 };
 $('cancel').onclick = () => { clearForm(); endEdit(); };
 function endEdit() { closeTop('edit'); tab(editFrom); }
@@ -2227,7 +2258,7 @@ function swipe(li, btn, e) {
     const far = Math.abs(dx) > li.clientWidth * 0.35 || (Math.abs(dx) > 60 && Math.abs(vel) > 0.6 && Math.sign(vel) === Math.sign(dx));
     if (far && dx > 0) {
       btn.style.transition = 'transform .2s ease-out'; btn.style.transform = `translateX(${li.clientWidth}px)`; buzz(15);
-      setTimeout(() => { const rec = JSON.parse(JSON.stringify(cache[e.id] || e)); drop(e.id); toast('Deleted ' + (e.desc || e.source || e.dayType || 'entry'), () => { put(rec); toast('Restored'); }); }, 180);
+      setTimeout(() => { const rec = JSON.parse(JSON.stringify(cache[e.id] || e)); dropEntry(rec); toast('Deleted ' + (e.desc || e.source || e.dayType || (e.from ? e.from + ' → ' + e.to : 'entry')) + (rec.exported ? ' (and from the workbook on your next save)' : ''), () => { undoDrop(rec); toast('Restored'); }); }, 180);
     } else if (far && dx < 0) {
       reset(); buzz(15);
       const src = cache[e.id] || e, rec = JSON.parse(JSON.stringify(src)); delete rec.updated;
@@ -2245,7 +2276,7 @@ function renderHist() {
   stripOf($('hStrip'), [['all', 'All months'], ...monthsAvail().filter(k => all.some(e => e.date && e.date.slice(0, 7) === k)).reverse().map(k => [k, monChip(k)])], hMon, k => { hMon = k; renderHist(); });
   $('hStrip').hidden = $('hStrip').children.length <= 2 && hMon === 'all';
   if (hMon !== 'all') { const b2 = monthByCat(hMon); $('tMonth').textContent = peso(Object.values(b2.spent).reduce((s, v) => s + v, 0)); $('hMonL').textContent = 'Spent in ' + dt(hMon + '-01').toLocaleDateString('en-PH', { month: 'long' }); } else $('hMonL').textContent = 'Spent this month';
-  if (hSrc === 'book') { renderBook(); const pn = all.filter(e => !e.exported).length + Object.keys(cells).length; $('pend').textContent = pn + (pn === 1 ? ' entry' : ' entries'); $('nb').textContent = pn; $('nb').hidden = !pn; renderAcc(); renderAttn(); return; }
+  if (hSrc === 'book') { renderBook(); const pn = all.filter(e => !e.exported).length + Object.keys(cells).length + Object.keys(dels).length; $('pend').textContent = pn + (pn === 1 ? ' entry' : ' entries'); $('nb').textContent = pn; $('nb').hidden = !pn; renderAcc(); renderAttn(); return; }
   $('hFbtn').hidden = false; $('tCount').previousElementSibling.textContent = 'Entries shown';
   const q = ($('q').value || '').trim().toLowerCase();
   const hit = e => !q || [e.desc, e.cat, e.sub, e.pay, e.remarks, e.notes, e.from, e.to, e.purpose, e.source, e.dayType, e.split, String(e.total), peso(e.total)].some(v => v && String(v).toLowerCase().includes(q));
@@ -2276,7 +2307,7 @@ function renderHist() {
     }
     box.append(h, ul);
   }
-  const pend = all.filter(e => !e.exported).length + Object.keys(cells).length;
+  const pend = all.filter(e => !e.exported).length + Object.keys(cells).length + Object.keys(dels).length;
   $('pend').textContent = pend + (pend === 1 ? ' entry' : ' entries');
   $('nb').textContent = pend; $('nb').hidden = !pend;
   renderAcc(); renderAttn();
@@ -2357,6 +2388,23 @@ function bookEditor(x) {
     LS.set('xlog.cells', cells); return '';
   });
   const pd = d.querySelector('.pend'); if (pd) pd.textContent = 'edited, not exported';
+  // delete the whole row on the next export (and the matching app entry, so it isn't added back)
+  const bid = `b:${cfg.sheet}:${row.r}`, marked = !!dels[bid], acts = d.querySelector('.acts');
+  if (marked) { const tg = el('span', 'pend', 'deleted on next save'); d.querySelector('summary .row span').append(tg); }
+  const db = el('button', 'btn alt', marked ? 'Keep this row' : 'Delete this row'); db.type = 'button';
+  db.onclick = () => {
+    if (marked) { delete dels[bid]; saveDels(); closeTop('ed'); shut(d); refresh(); toast('Kept. It stays in the workbook.'); return; }
+    if (db.dataset.sure !== '1') { db.dataset.sure = '1'; db.textContent = 'Sure? Tap again to delete'; setTimeout(() => { db.dataset.sure = ''; db.textContent = 'Delete this row'; }, 3000); return; }
+    const nz = x => typeof x === 'number' ? Math.round(x * 100) / 100 : String(x ?? '').trim();
+    dels[bid] = { sheet: cfg.sheet, row: row.r, key: Object.fromEntries(cfg.key.map(c => [c, row.v[c]])), label: [cfg.title(row.v), cfg.amt(row.v) != null ? peso(cfg.amt(row.v)) : ''].filter(Boolean).join(' · ') };
+    if (row.v.A != null) dels[bid].label = short(serialISO(row.v.A)) + ' · ' + dels[bid].label;
+    saveDels();
+    const twins = entries().filter(e => kindOf(e) === x.k && (() => { const k = (delFor(e) || {}).key || {}; return cfg.key.every(c => nz(k[c]) === nz(row.v[c])); })());
+    if (twins.length) for (const e of twins.slice(0, 1)) drop(e.id);
+    closeTop('ed'); shut(d); refresh(); buzz(15);
+    toast(`Row ${row.r} will be deleted from ${cfg.sheet} on your next save.${twins.length ? ' Removed it from the app too.' : ''}`);
+  };
+  acts.append(db);
   if (pending) { const und = el('button', 'btn alt', 'Undo my edits'); und.type = 'button'; und.onclick = () => { for (const c of Object.keys(row.v)) delete cells[cellKey(cfg.sheet, c + row.r)]; LS.set('xlog.cells', cells); closeTop('ed'); shut(d); refresh(); toast('Edits removed.'); }; d.querySelector('.acts').append(und); }
   return d;
 }
@@ -2507,7 +2555,8 @@ function cellPlan() {
 }
 async function planExport() {
   if (!book) return;
-  try { pl = await XL.plan(book, entries(), lists); } catch (er) { $('fileInfo').textContent = 'Could not check the file. ' + (er && er.message || ''); return; }
+  let rd = null;
+  try { rd = await resolveDels(book); pl = await XL.plan(book, entries(), lists, rd.skip); pl.delFound = rd.found; pl.delMissing = rd.missing; } catch (er) { $('fileInfo').textContent = 'Could not check the file. ' + (er && er.message || ''); return; }
   for (const e of pl.already) if (!e.exported && cache[e.id]) put({ ...cache[e.id], exported: bookName });
   const box = $('plan'); box.replaceChildren();
   const line = (a, b) => { const li = el('li'); li.append(el('span', '', a), el('span', '', b)); return li; };
@@ -2519,8 +2568,9 @@ async function planExport() {
     ...pl.payAdd.map(e => line(`New row: ${short(e.date)} ${e.source}, Received, arrived ${short(e.deposited)}`, peso(e.total)))]);
   sec('OT Log: ' + rows(pl.ot.length), pl.ot.map(e => line(`${short(e.date)} · ${e.dayType} · ${e.tin}–${e.tout}, paid ${short(e.payday)}`, `${Number(e.total).toFixed(2)} hrs`)));
   const cl = cellPlan();
+  sec(`Removed from the workbook: ${pl.delFound.length === 1 ? '1 row' : pl.delFound.length + ' rows'}`, pl.delFound.map(d => line(`${d.sheet} row ${d.row} · ${d.label}`, d.revert ? 'reset' : 'remove')));
   sec('Other cells: ' + cl.todo.length, cl.todo.map(c => line(c.label, `${showV(c.was, c.label)} → ${showV(c.v, c.label)}`)));
-  const n = pl.exp.length + pl.tr.length + pl.payAdd.length + pl.payUpd.length + pl.ot.length + cl.todo.length;
+  const n = pl.exp.length + pl.tr.length + pl.payAdd.length + pl.payUpd.length + pl.ot.length + cl.todo.length + pl.delFound.length + pl.delMissing.length;
   const lastO = pl.info['OT Log'] ? pl.info['OT Log'].lastDate : '';
   const lastL = pl.info.Ledger.lastDate, lastT = pl.info.Transfers.lastDate, lastI = pl.info.Income.lastDate;
   const early = pl.exp.filter(e => lastL && e.date < lastL).length + pl.tr.filter(e => lastT && e.date < lastT).length + pl.payAdd.filter(e => lastI && e.date < lastI).length + pl.ot.filter(e => lastO && e.date < lastO).length;
@@ -2528,6 +2578,7 @@ async function planExport() {
   if (!n) notes.push(pl.already.length ? `Everything logged here is already in ${bookName}.` : 'Nothing logged yet.');
   if (n && pl.already.length) notes.push(`${pl.already.length} already in this file, skipped.`);
   if (early) notes.push(`${early === 1 ? '1 row is' : early + ' rows are'} dated before the newest row, so ${early === 1 ? 'it goes' : 'they go'} in date order and later rows move down.`);
+  if (pl.delMissing.length) notes.push(`${pl.delMissing.length === 1 ? '1 deleted entry is' : pl.delMissing.length + ' deleted entries are'} not in this file, so there's nothing to remove for ${pl.delMissing.length === 1 ? 'it' : 'them'}.`);
   if (pl.noOt.length) notes.push(`${pl.noOt.length} OT ${pl.noOt.length === 1 ? 'entry' : 'entries'} can't go in: this file has no OT Log sheet.`);
   if (notes.length) box.append(el('p', 'note', notes.join(' ')));
   pl.n = n; $('exp').disabled = $('expShare').disabled = !n; $('expDrive').disabled = false; $('step2').hidden = false;
@@ -2543,9 +2594,25 @@ const canShareFiles = () => { try { return !!(navigator.canShare && navigator.ca
 // Build the updated workbook. Sharing must start right after a tap (Chrome refuses it once a few seconds have passed),
 // so Share builds first, then asks for one more tap that shares the ready file at once.
 let prepared = null;
+// Find the workbook row of each pending deletion: the remembered row if it still matches, else the last matching row not already taken.
+async function resolveDels(bk) {
+  const out = { dels: {}, revert: [], skip: {}, found: [], missing: [] }, used = {};
+  for (const [id, d] of Object.entries(dels)) {
+    if (!bk.sheets[d.sheet]) { out.missing.push({ id, ...d }); continue; }
+    const hits = (await XL.findRows(bk, d.sheet, d.key)).filter(r => !(used[d.sheet] || new Set()).has(r));
+    const row = hits.includes(d.row) ? d.row : hits[hits.length - 1];
+    if (!row) { out.missing.push({ id, ...d }); continue; }
+    (used[d.sheet] = used[d.sheet] || new Set()).add(row); (out.skip[d.sheet] = out.skip[d.sheet] || new Set()).add(row);
+    if (d.revert) out.revert.push(row); else (out.dels[d.sheet] = out.dels[d.sheet] || []).push(row);
+    out.found.push({ id, row, ...d });
+  }
+  return out;
+}
 async function buildExport() {
   const fresh = await XL.open(JSZip, srcBuf.slice(0));
-  const p = await XL.plan(fresh, entries(), lists);
+  const rd = await resolveDels(fresh);
+  const p = await XL.plan(fresh, entries(), lists, rd.skip);
+  p.dels = rd.dels; p.reverts = rd.revert.filter(r => !p.payUpd.some(u => u.row === r)); p.delFound = rd.found; p.delMissing = rd.missing;
   const groups = {}; for (const c of Object.values(cells)) (groups[c.sheet] = groups[c.sheet] || []).push({ ref: c.ref, v: c.v });
   for (const c of Object.values(cells)) if (c.key) {
     const r0 = +c.ref.replace(/^[A-Z]+/, ''), r = await XL.findRow(fresh, c.sheet, c.key.row || r0, c.key.vals);
@@ -2557,19 +2624,22 @@ async function buildExport() {
   const blob = await XL.save(fresh);
   return { p, res, groups, blob, sig: exportSig() };
 }
-const exportSig = () => bookName + '|' + entries().filter(e => !e.exported).map(e => e.id + (e.updated || '')).join(',') + '|' + JSON.stringify(cells);
+const exportSig = () => bookName + '|' + entries().filter(e => !e.exported).map(e => e.id + (e.updated || '')).join(',') + '|' + JSON.stringify(cells) + '|' + Object.keys(dels).join(',');
 async function finishExport(b, how) {
   const { p, res, groups, blob } = b; prepared = null; resetShare();
   for (const e of [...p.exp, ...p.tr, ...p.payAdd, ...p.ot, ...p.payUpd.map(u => u.e)]) if (cache[e.id]) put({ ...cache[e.id], exported: bookName });
   const nCells = Object.keys(groups).reduce((t, k) => t + groups[k].length, 0); cells = {}; LS.set('xlog.cells', cells);
-  const parts = [];
-  if (res.Ledger) parts.push(`Ledger ${res.Ledger.added.length === 1 ? 'row' : 'rows'} ${res.Ledger.added.join(', ')}`);
-  if (res.Transfers) parts.push(`Transfers ${res.Transfers.added.length === 1 ? 'row' : 'rows'} ${res.Transfers.added.join(', ')}`);
+  const parts = [], addP = (n, r) => { if (r && r.added.length) parts.push(`added ${n} ${r.added.length === 1 ? 'row' : 'rows'} ${r.added.join(', ')}`); };
+  addP('Ledger', res.Ledger); addP('Transfers', res.Transfers); addP('OT Log', res['OT Log']);
+  if (res.Income && (res.Income.added.length || p.payUpd.length)) parts.push('Income: ' + [res.Income.added.length ? (res.Income.added.length === 1 ? 'new row ' : 'new rows ') + res.Income.added.join(', ') : '', p.payUpd.length ? 'filled the expected pay' : ''].filter(Boolean).join(' and '));
   if (nCells) parts.push(`${nCells} other ${nCells === 1 ? 'cell' : 'cells'} updated`);
-  if (res['OT Log']) parts.push(`OT Log ${res['OT Log'].added.length === 1 ? 'row' : 'rows'} ${res['OT Log'].added.join(', ')}`);
-  if (res.Income) parts.push('Income ' + [res.Income.added.length ? (res.Income.added.length === 1 ? 'new row ' : 'new rows ') + res.Income.added.join(', ') : '', p.payUpd.length ? 'filled the expected pay' : ''].filter(Boolean).join(' and '));
-  const where = how === 'drive' || how === 'drivenew' ? `Saved to Google Drive. Added` : how === 'share' ? `Shared ${bookName}` : how === 'fallback' ? `Chrome on this phone can't share Excel files, so ${bookName} was saved to Downloads instead (the Share button is now hidden). To put it in OneDrive: open the OneDrive app, go to your EXPENSES folder, tap + then Upload, pick it from Downloads, and replace the old copy. Then delete it from Downloads, or Chrome will add (1), (2)… to the next one` : `Saved ${bookName} to Downloads`;
-  $('expInfo').textContent = $('gdMsg').textContent = how === 'drive' || how === 'drivenew' ? `${where} ${parts.join('; ')}.` : `${where}. ${parts.join('; ')}.${how === 'share' ? ' If you picked OneDrive, save it in your EXPENSES folder in place of the old copy.' : how === 'download' ? ' Put it in your EXPENSES folder in place of the old copy.' : ''} Excel updates every total when it opens it.`;
+  const nDel = (p.delFound || []).filter(d => !d.revert).length, nRev = (p.reverts || []).length;
+  if (nDel) parts.push(`removed ${nDel} ${nDel === 1 ? 'row' : 'rows'} you deleted`);
+  if (nRev) parts.push(`set ${nRev} pay ${nRev === 1 ? 'row' : 'rows'} back to Expected`);
+  for (const d of [...(p.delFound || []), ...(p.delMissing || [])]) delete dels[d.id]; saveDels();
+  if (!parts.length) parts.push('nothing changed');
+  const where = how === 'drive' || how === 'drivenew' ? `Saved to Google Drive.` : how === 'share' ? `Shared ${bookName}` : how === 'fallback' ? `Chrome on this phone can't share Excel files, so ${bookName} was saved to Downloads instead (the Share button is now hidden). To put it in OneDrive: open the OneDrive app, go to your EXPENSES folder, tap + then Upload, pick it from Downloads, and replace the old copy. Then delete it from Downloads, or Chrome will add (1), (2)… to the next one` : `Saved ${bookName} to Downloads`;
+  $('expInfo').textContent = $('gdMsg').textContent = how === 'drive' || how === 'drivenew' ? `${where} ${parts.join('; ').replace(/^./, c => c.toUpperCase())}.` : `${where}. ${parts.join('; ').replace(/^./, c => c.toUpperCase())}.${how === 'share' ? ' If you picked OneDrive, save it in your EXPENSES folder in place of the old copy.' : how === 'download' ? ' Put it in your EXPENSES folder in place of the old copy.' : ''} Excel updates every total when it opens it.`;
   srcBuf = await blob.arrayBuffer(); book = await XL.open(JSZip, srcBuf.slice(0)); takeSnap(await XL.readLedger(book)); await takeAcc(book); await takeForms(book); await takeHead(book); await takeRows(book); renderHist(); await planExport();
 }
 function resetShare() { $('expShare').textContent = 'Share to OneDrive or another app'; $('expShare').classList.add('alt'); }
@@ -2769,7 +2839,7 @@ async function driveSave(b) {
 // a backup of the entries in the same Drive folder, updated on every Drive save
 async function gdBackup() {
   try {
-    const blob = new Blob([JSON.stringify({ app: 'expense-log', version: 1, saved: new Date().toISOString(), entries: entries(), lists, hist, favs, cells, plan27 })], { type: 'application/json' });
+    const blob = new Blob([JSON.stringify({ app: 'expense-log', version: 1, saved: new Date().toISOString(), entries: entries(), lists, hist, favs, cells, dels, plan27 })], { type: 'application/json' });
     if (gd.bak) { try { await gdUpdate(gd.bak, blob); } catch (e) { if (e.code === 404) gd.bak = ''; else throw e; } }
     if (!gd.bak) { const f = await gdCreate('expense-log-backup.json', 'application/json', blob, await gdFolder()); gd.bak = f.id; }
     saveGd(); LS.set('xlog.lastBackup', today()); LS.set('xlog.lastBackupAt', Date.now()); setStatus();
@@ -2780,7 +2850,7 @@ $('expShare').onclick = () => doExport(true);
 $('expShare').hidden = !canShareFiles() || LS.get('xlog.noShare', false);
 $('goSetup').onclick = () => goTab('exp');
 $('bak').onclick = () => {
-  const data = { app: 'expense-log', version: 1, saved: new Date().toISOString(), entries: entries(), lists, hist, favs, cells, plan27 };
+  const data = { app: 'expense-log', version: 1, saved: new Date().toISOString(), entries: entries(), lists, hist, favs, cells, dels, plan27 };
   download(new Blob([JSON.stringify(data)], { type: 'application/json' }), `expense-log-backup-${today()}.json`);
   LS.set('xlog.lastBackup', today()); LS.set('xlog.lastBackupAt', Date.now()); setStatus(); $('bakInfo').textContent = `Saved expense-log-backup-${today()}.json to Downloads (${entries().length} entries).`;
 };
@@ -2796,6 +2866,7 @@ $('restore').onchange = async () => {
     if (Array.isArray(d.favs) && !favs.length) { favs = d.favs; LS.set('xlog.favs', favs); }
     if (d.plan27 && typeof d.plan27 === 'object' && !plan27.goals.length && !plan27.fixed.length) { plan27 = Object.assign({ goals: [], fixed: [], rollover: false, nw: {} }, d.plan27); save27(); }
     if (d.cells && typeof d.cells === 'object' && !Object.keys(cells).length) { cells = d.cells; LS.set('xlog.cells', cells); }
+    if (d.dels && typeof d.dels === 'object' && !Object.keys(dels).length) { dels = d.dels; saveDels(); }
     persist(); render(); refresh();
     $('bakInfo').textContent = `Restored ${added} ${added === 1 ? 'entry' : 'entries'}${kept ? `; ${kept} were already here` : ''}.`;
   } catch (er) { $('bakInfo').textContent = 'Could not restore. ' + (er && er.message || ''); }
