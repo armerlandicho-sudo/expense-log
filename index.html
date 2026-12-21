@@ -550,7 +550,7 @@ nav.tabs button.alert .ic::after{content:"";position:absolute;top:1px;right:-5px
 </head>
 <body>
 <div id="scroll"><main>
-<header><button type="button" class="back" id="back" hidden><span aria-hidden="true">‹</span><span id="backL">Back</span></button><h1 id="ttl" data-v="v2.14.0">Expense log</h1><div class="hacts"><button type="button" class="hbtn bell" id="bell" aria-label="Needs attention" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span class="badge" id="bellN" hidden>0</span></button><button type="button" class="hbtn" role="tab" id="tExp" aria-selected="false" aria-label="Export to workbook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5"/><path d="M4 14v4.5A2.5 2.5 0 0 0 6.5 21h11a2.5 2.5 0 0 0 2.5-2.5V14"/></svg><span>Export</span><span class="badge" id="nb" hidden>0</span></button></div></header>
+<header><button type="button" class="back" id="back" hidden><span aria-hidden="true">‹</span><span id="backL">Back</span></button><h1 id="ttl" data-v="v2.15.0">Expense log</h1><div class="hacts"><button type="button" class="hbtn bell" id="bell" aria-label="Needs attention" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span class="badge" id="bellN" hidden>0</span></button><button type="button" class="hbtn" role="tab" id="tExp" aria-selected="false" aria-label="Export to workbook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5"/><path d="M4 14v4.5A2.5 2.5 0 0 0 6.5 21h11a2.5 2.5 0 0 0 2.5-2.5V14"/></svg><span>Export</span><span class="badge" id="nb" hidden>0</span></button></div></header>
 
 <section id="pAdd">
   <div class="card nudge" id="nudge" hidden style="margin:0 0 12px"><h3 id="nudgeT"></h3><p class="note" id="nudgeP"></p><button class="btn alt" type="button" id="nudgeGo">Go to Export</button></div>
@@ -732,7 +732,7 @@ nav.tabs button.alert .ic::after{content:"";position:absolute;top:1px;right:-5px
     <button class="btn alt" type="button" id="lockOff" style="margin-top:8px" hidden>Turn off app lock</button>
     <p class="note" style="margin:12px 0 0">The PIN keeps others from opening the app on your phone. It doesn't encrypt your entries. If you forget it, you'd have to clear this site's data in Chrome and restore your latest backup, so keep backups.</p>
   </div>
-  <p class="ver">Expense log v2.14.0 · works offline</p>
+  <p class="ver">Expense log v2.15.0 · works offline</p>
 </section>
 </main></div>
 <div class="scrim" id="scrim" hidden></div>
@@ -2827,6 +2827,8 @@ async function gdFetch(url, opt = {}) {
   if (!r.ok) throw new Error('Google Drive said ' + r.status + '.');
   return r;
 }
+// the app's own workbook in Drive always ends in " (app)", so it stands apart from copies in Archive or Downloads
+const appName = n => (n || 'Expense.xlsx').replace(/\s*\(\d+\)(?=\.xlsx$)/i, '').replace(/\s*\(app\)(?=\.xlsx$)/i, '').replace(/\.xlsx$/i, '') + ' (app).xlsx';
 const GDF = 'https://www.googleapis.com/drive/v3/files', GDU = 'https://www.googleapis.com/upload/drive/v3/files';
 async function gdMeta(id) { const m = await (await gdFetch(`${GDF}/${id}?fields=id,name,modifiedTime,trashed,parents,contentRestrictions`)).json(); if (id === gd.id) { gd.locked = !!(m.contentRestrictions || []).some(c => c.readOnly); saveGd(); } return m; }
 async function gdCreate(name, mime, blob, parent) {
@@ -2872,10 +2874,12 @@ function renderDrive() {
     $('gdLockB').textContent = gd.locked === undefined ? 'Lock it' : unl ? 'Lock again' : 'Unlock to edit';
     $('gdName').textContent = gd.name; $('gdWhere').textContent = `Google Drive › ${gd.folderName}${when ? ' · saved ' + when : ''}`;
     $('gdHelp').replaceChildren(...[
-      `The app adds your entries to this one file in Google Drive (folder “${gd.folderName}”).`,
-      'It doesn’t change the copy on your laptop (your EXPENSES folder). To bring the latest to your laptop, tap Save + download a copy and put that file in EXPENSES, replacing the old one.',
-      'If you change the workbook on your laptop, bring it back here with Use a different workbook, so the app adds to the newest one.',
-      'It stays locked, so Google Sheets or any other app can only view it. To edit it in Excel, tap Unlock to edit first. It locks again on your next save from the app, or after 6 hours.',
+      `This is your one workbook. The app adds your entries to it in Google Drive (folder “${gd.folderName}”).`,
+      `On your laptop it is the same file, in My Drive › ${gd.folderName} (for example G:\\My Drive\\${gd.folderName}). Open it from there in Excel, so the phone and the laptop always use one copy.`,
+      'Its name ends in (app), so you can tell it from copies in Archive or Downloads. Keep the workbook and its Archive in that folder. A copy saved anywhere else is a separate file the app can’t see.',
+      'To edit it in Excel, tap Unlock to edit first. It locks again on your next save from the app, or after 6 hours, so Google Sheets or any other app can only view it.',
+      'Save and close it in Excel before you save from the phone, so the two don’t clash.',
+      'For a new workbook version, bring it here with Use a different workbook. It replaces this file’s content, so there is still only one.',
       'Edit it in Excel, not Google Sheets. Google Sheets changes the formatting when it saves.'].map(t => el('li', '', t)));
   }
   $('step1N').textContent = on && !linked ? 'Choose your newest Expense_2026 file. You only do this once.' : 'Choose your newest Expense_2026 file. Only your new rows go in; nothing else in it changes.';
@@ -2888,7 +2892,7 @@ function renderDrive() {
 let chg = null;
 $('gdChg').onchange = async () => {
   const f = $('gdChg').files[0]; $('gdChg').value = ''; if (!f) return;
-  const name = f.name.replace(/\s*\(\d+\)(?=\.xlsx$)/i, '');
+  const name = appName(f.name);
   try { const buf = await f.arrayBuffer(); const bk = await XL.open(JSZip, buf.slice(0)); const led = await XL.readLedger(bk); chg = { buf, name };
     $('gdChgInfo').textContent = `${name}, latest entry ${led.lastDate ? dayLbl(led.lastDate) : 'none'}. Use it as your workbook? It replaces ${gd.name} in Google Drive. Entries already in it won’t be added twice.`;
     $('gdChgBox').hidden = false; $('gdChgBox').scrollIntoView({ behavior: 'smooth', block: 'center' }); }
@@ -2929,6 +2933,7 @@ async function gdSaveTap(dl) {
     const buf = await (await gdFetch(`${GDF}/${gd.id}?alt=media`)).arrayBuffer(); gd.name = m.name; gd.mod = m.modifiedTime; gd.signed = true; saveGd();
     if (!(await loadBook(buf, m.name, true))) throw new Error('The copy in Drive could not be read.');
     if ((!pl || !pl.n) && gd.locked === false && (!gd.unlockedAt || Date.now() - gd.unlockedAt >= 6 * 3600e3)) { try { await gdLock(true); gd.unlockedAt = 0; saveGd(); } catch (e) {} }
+    if ((!pl || !pl.n) && m.name !== appName(m.name)) { gdSay('Adding (app) to the file name…'); await gdWrite(new Blob([srcBuf], { type: XLSX_TYPE }), appName(m.name)); bookName = gd.name; }
     if (!pl || !pl.n) { if (dl) { download(new Blob([srcBuf], { type: XLSX_TYPE }), bookName); gdSay(`Nothing new to add. Downloaded ${bookName} to this phone.`); } else gdSay('Nothing new to add. The workbook already has everything.'); return; }
     gdSay('Saving to Google Drive…'); await driveSave(await buildExport());
     if (dl) { download(new Blob([srcBuf], { type: XLSX_TYPE }), bookName); $('gdMsg').textContent += ' A copy is in your phone’s Downloads.'; }
@@ -2945,8 +2950,8 @@ $('expDrive').onclick = async () => {
     await gdAuth(); $('expInfo').textContent = 'Saving to Google Drive…';
     const b = pl && pl.n ? await buildExport() : null;
     const folder = await gdFolder(); gd.signed = true;
-    const f = await gdCreate(bookName, XLSX_TYPE, b ? b.blob : new Blob([srcBuf], { type: XLSX_TYPE }), folder);
-    gd.id = f.id; gd.name = f.name; gd.mod = f.modifiedTime || ''; saveGd(); bookFromDrive = true; localOpen = false;
+    const f = await gdCreate(appName(bookName), XLSX_TYPE, b ? b.blob : new Blob([srcBuf], { type: XLSX_TYPE }), folder);
+    gd.id = f.id; gd.name = bookName = f.name; gd.mod = f.modifiedTime || ''; saveGd(); bookFromDrive = true; localOpen = false;
     try { await gdLock(true); gd.unlockedAt = 0; } catch (e) { gd.locked = false; } saveGd();
     if (b) await finishExport(b, 'drivenew'); else $('gdMsg').textContent = `Saved ${bookName} to Google Drive (${gd.folderName}).`;
     await gdBackup(); toast('Your workbook is in Google Drive. Next time, just tap Save to Google Drive.');
@@ -2965,7 +2970,7 @@ async function driveSave(b) {
     if (!(await loadBook(buf, m.name, true))) throw new Error('The latest copy in Drive could not be read.');
     b = await buildExport();
   }
-  await gdWrite(b.blob);
+  await gdWrite(b.blob, m.name !== appName(m.name) ? appName(m.name) : ''); bookName = gd.name;
   await finishExport(b, 'drive'); await gdBackup(); renderDrive();
 }
 // a backup of the entries in the same Drive folder, updated on every Drive save
