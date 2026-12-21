@@ -4,6 +4,7 @@ Each version is a commit on `main`. To see or restore one, open the commit link.
 
 | Version | Date | Commit | What changed |
 |---|---|---|---|
+| 2.12.1 | 21 Dec 2026 | see next commit | Saved workbooks no longer contain empty folder entries (xl/, xl/worksheets/) in the zip |
 | 2.12.0 | 21 Dec 2026 | see next commit | Works with workbook v9.0.0 (newest on top): new rows go in at the top of Ledger, Transfers, Income and OT Log, above older rows (a late entry goes in at its date), and each sheet's Excel table grows or shrinks with the rows added or deleted. Older workbooks (oldest first) work as before |
 | 2.11.1 | 21 Dec 2026 | see next commit | History > In workbook: swipe a row right to delete it on the next save (Undo); swipe a marked row again to keep it. Long pop-up messages now wrap instead of running off the screen |
 | 2.11.0 | 20 Dec 2026 | see next commit | Deleting an entry that is already in the workbook now removes its row on the next save (Ledger, Transfers, OT Log; a pay entry sets its Income row back to Expected). Editing a saved entry replaces its row. History > In workbook has "Delete this row" for rows already removed from the app. The Export page lists the rows it will remove |
