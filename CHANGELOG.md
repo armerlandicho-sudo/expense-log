@@ -4,7 +4,8 @@ Each version is a commit on `main`. To see or restore one, open the commit link.
 
 | Version | Date | Commit | What changed |
 |---|---|---|---|
-| 2.13.0 | 21 Dec 2026 | see next commit | Days stand apart: History (on this phone and in workbook) shows each day under a bold date heading with its own card. Payment methods are colour-coded everywhere they show (History, Summary day items, Add's Paid with chips, Filter): Cash dollar green, Debit BPI maroon, CC BPI Petron blue, CC BPI Omni gold, Maya green, BeepCard light blue, Aika pastel pink. Transfers colour their From and To accounts the same way |
+| 2.13.1 | 21 Dec 2026 | see next commit | Payment method colours now come from your workbook (the Ledger's Payment method colours), so no account or people names are kept in the app's code. Colours show after the app next loads or saves the workbook |
+| 2.13.0 | 21 Dec 2026 | see next commit | Days stand apart: History (on this phone and in workbook) shows each day under a bold date heading with its own card. Payment methods are colour-coded everywhere they show (History, Summary day items, Add's Paid with chips, Filter): each in its own colour. Transfers colour their From and To accounts the same way |
 | 2.12.1 | 21 Dec 2026 | see next commit | Saved workbooks no longer contain empty folder entries (xl/, xl/worksheets/) in the zip |
 | 2.12.0 | 21 Dec 2026 | see next commit | Works with workbook v9.0.0 (newest on top): new rows go in at the top of Ledger, Transfers, Income and OT Log, above older rows (a late entry goes in at its date), and each sheet's Excel table grows or shrinks with the rows added or deleted. Older workbooks (oldest first) work as before |
 | 2.11.1 | 21 Dec 2026 | see next commit | History > In workbook: swipe a row right to delete it on the next save (Undo); swipe a marked row again to keep it. Long pop-up messages now wrap instead of running off the screen |
