@@ -855,7 +855,9 @@ const XL = (() => {
       sheets[name] = 'xl/' + rmap[rid];
     }
     if (!sheets.Ledger || !sheets.Lists) throw new Error('This file has no Ledger or Lists sheet. Pick your expense workbook.');
-    return { zip, ss, sheets };
+    // v9.1.0+: the defined name BlankEntryRow asks for a blank row at the top of each log table (row 5), kept there on every save
+    const blankTop = /<definedName [^>]*name="BlankEntryRow"[^>]*>\s*(TRUE|1)\s*</i.test(wb);
+    return { zip, ss, sheets, blankTop };
   }
 
   // Read a sheet into {row: {col: cell}} plus raw rows (only parses needed rows).
@@ -1088,6 +1090,7 @@ const XL = (() => {
     for (let r = 5; r <= last; r++) {
       const c = g[r] || {}, o = { row: r };
       for (const col of cfg.cols) { const v = cellValue(c[col], ss); o[col] = typeof v === 'string' ? v.trim() : v; }
+      if (!cfg.input.some(k => isConst(c[k]) && !blank(cellValue(c[k], ss)))) continue; // blank entry row
       let a = o.A;
       if (typeof a !== 'number') a = (cfg.aboveDate && c.A && c.A.f !== undefined && !blank(o.F)) ? prev : null;
       if (typeof a === 'number') prev = a;
@@ -1194,6 +1197,9 @@ const XL = (() => {
     const news = adds.map((e, i) => ({ e, i, d: isoToSerial(e.date) })).sort((a, b) => a.d - b.d || a.i - b.i);
     const gone = new Set(dels || []); const seq = []; for (let r = 5; r <= last; r++) if (!gone.has(r)) seq.push({ src: r });
     const desc = newestFirst(tbl, dates);
+    // blank entry row on top (BlankEntryRow workbooks): keep row 5 if it is already blank, else add one there; new rows go under it
+    const isBlankRow = r => !cfg.input.some(k => isConst((g[r] || {})[k]) && !blank(cellValue((g[r] || {})[k], ss)));
+    if (tbl && book.blankTop && !(seq.length && isBlankRow(seq[0].src))) seq.unshift({ n: { d: null, e: { vals: {} } }, blank: true });
     for (const n of news) {
       if (desc) {
         // newest first: goes above the first row dated on or before it (so it tops its own day); undated rows stay on top
@@ -1224,7 +1230,7 @@ const XL = (() => {
           return moveCell(cc, row, dr, undefined, true);
         }).join('') + Object.values(c).filter(x => !cfg.cols.includes(x.col)).map(x => moveCell(x, row, dr, undefined, true)).join('');
       } else {
-        const vals = { A: it.n.d, ...it.n.e.vals };
+        const vals = it.blank ? {} : { A: it.n.d, ...it.n.e.vals };
         out[row] = cfg.cols.map(col => {
           const s = styleOf(col), fs = fsrc(col);
           let v = vals[col];
@@ -1234,7 +1240,7 @@ const XL = (() => {
           if (fs) return moveCell(fs[0], row, row - fs[1], s);
           return (tmpl[col] || (tbl && s != null)) ? cellXml(col, row, s) : '';
         }).join('');
-        added.push(row);
+        if (!it.blank) added.push(row);
       }
     });
     // rows freed by deletions: same as the blank template row under the table;
@@ -1313,6 +1319,12 @@ const XL = (() => {
     return res;
   }
 
+  // Is row 5 of a log table blank (nothing typed in its input columns)?
+  async function topBlank(book, name) {
+    const cfg = SHEETS[name], g = readGrid(await book.zip.file(book.sheets[name]).async('string')), c = g[5] || {};
+    return !cfg.input.some(k => isConst(c[k]) && !blank(cellValue(c[k], book.ss)));
+  }
+
   async function exportAll(book, p, lists) {
     const presetOf = d => (lists && lists.presets || []).find(x => x.d === d);
     const out = {}, D = p.dels || {}, R = p.reverts || [];
@@ -1326,6 +1338,8 @@ const XL = (() => {
       [...p.payUpd.map(u => ({ row: u.row, vals: Object.assign({ D: 'Received', F: { date: u.e.deposited || u.e.date }, G: Number(u.e.total) }, u.e.notes && blank(u.was.X) ? { X: u.e.notes } : {}) })),
        ...R.map(row => ({ row, vals: { D: 'Expected', F: null, G: null } }))], D.Income);
     if ((p.ot && p.ot.length) || (D['OT Log'] || []).length) out['OT Log'] = await writeTable(book, 'OT Log', (p.ot || []).map(e => ({ date: e.date, vals: { B: e.dayType, C: hm(e.tin) / 1440, D: hm(e.tout) / 1440, E: { date: e.payday } } })), [], D['OT Log']);
+    // keep the blank entry row on top of the log sheets this save did not touch
+    if (book.blankTop) for (const n of ['Ledger', 'Transfers', 'Income', 'OT Log']) if (!out[n] && book.sheets[n] && !(await topBlank(book, n))) await writeTable(book, n, [], [], []);
     await finish(book);
     return out;
   }
