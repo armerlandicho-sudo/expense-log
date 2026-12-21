@@ -2,14 +2,14 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <title>Expense log</title>
 <meta name="theme-color" content="#1F1F1F">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <style>
-:root{color-scheme:dark;--bg:#1F1F1F;--panel:#242424;--deep:#141414;--line:#3A3A3A;--ink:#FFFFFF;--mute:#C8C8C8;--dim:#6B6B6B;--sky:#4C8DFF;--pink:#4C8DFF;--err:#FF5C5C;--ok:#4C8DFF;--warn:#FFA94D;--amber:#FFA94D;--tot:#1C2C48}
+:root{color-scheme:dark;--bg:#1F1F1F;--panel:#242424;--deep:#141414;--line:#3A3A3A;--ink:#FFFFFF;--mute:#C8C8C8;--dim:#8E8E8E;--sky:#4C8DFF;--pink:#4C8DFF;--err:#FF5C5C;--ok:#4C8DFF;--warn:#FFA94D;--amber:#FFA94D;--tot:#1C2C48}
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%}
 html,body{height:100%}
@@ -356,7 +356,7 @@ header.sub .back{grid-area:back;justify-self:start}header.sub h1{grid-area:ttl}h
 .mt small{display:block;font-size:13px;line-height:18px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mt small:empty{display:none}
 .chev{color:var(--dim);font-size:24px;line-height:1}
-#ttl::after{content:attr(data-v);margin-left:8px;font-size:12px;line-height:1;font-weight:500;letter-spacing:0;color:#8A8A8A;vertical-align:middle;white-space:nowrap}
+
 details.pp{margin:0;border-top:.5px solid var(--line)}details.pp:first-child{border-top:0}details.pp summary{min-height:56px;color:var(--ink);font-weight:400;gap:12px}details.pp summary::after{content:"›";font-size:20px;color:var(--mute);margin-left:4px;transition:transform .2s}details.pp[open] summary::after{content:"›";transform:rotate(90deg)}details.pp .pn{display:flex;flex-direction:column;flex:1;min-width:0}details.pp .pn small{color:var(--mute);font-size:13px}details.pp .pv{font-weight:600;font-variant-numeric:tabular-nums}details.pp .pv.in{color:var(--sky)}details.pp ul{margin:0 0 6px}details.pp .note{margin:0 0 12px}
 .wbf{display:flex;gap:12px;align-items:center;margin:4px 0 14px}.wbf svg{width:28px;height:28px;flex:none;fill:none;stroke:var(--sky);stroke-width:1.6;stroke-linejoin:round}.wbf b{display:block;font-weight:600;word-break:break-all}.wbf small{display:block;color:var(--mute);font-size:13px;margin-top:2px}
 .lockrow{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:12px 0 0;font-size:15px;color:var(--mute)}.lockrow .lnk{background:none;border:0;color:var(--sky);font:inherit;font-weight:600;min-height:44px;padding:0;cursor:pointer;flex:none}
@@ -544,17 +544,52 @@ nav.tabs button.alert .ic::after{content:"";position:absolute;top:1px;right:-5px
 .mleg{display:flex;gap:var(--s4);font-size:13px;color:var(--mute);margin:var(--s2) 0 var(--s3)}
 .mleg span::before{content:"";display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:6px}
 .mleg .p::before{background:var(--sky)}.mleg .s::before{background:var(--amber)}
+/* ---- v3: one-line top bar, Settings, messages next to Save, room for the keyboard ---- */
+header{flex-wrap:nowrap;align-items:center;gap:var(--s2)}
+.ttlb{flex:1;min-width:0}
+h1{font-size:28px;line-height:32px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vsub{display:block;font-size:12px;line-height:16px;color:#9A9A9A;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
+header.sub{grid-template-areas:"back acts" "ttlb ttlb"}header.sub .ttlb{grid-area:ttlb}header.sub .hacts{grid-area:acts}
+.hacts{flex:none;gap:0}
+.hbtn{padding:0 8px;gap:5px;font-size:16px}
+.hbtn.bell,.hbtn.gear{padding:0 9px;margin-right:0}
+.hbtn.gear{margin-right:calc(-1*var(--s2))}
+.hbtn#tExp{margin-right:0}
+.hbtn .badge{left:20px}
+nav.tabs button{font-size:11px!important;line-height:13px;color:#9A9A9A}
+.lbl button{min-height:40px;margin:-6px 0;padding:0 var(--s2)}
+.two.drow{grid-template-columns:auto minmax(0,1fr)}
+.two.drow input{padding:var(--s2) 10px}
+#bar .err{margin:0 auto var(--s2);min-height:0;font-size:15px;line-height:20px;text-align:center}#bar .err:empty{display:none}
+.bad{outline:2px solid var(--err)!important;outline-offset:2px;border-radius:12px}
+#again{margin-top:var(--s4)}
+.kb nav.tabs{display:none}.kb .bar{padding:var(--s2) var(--s4)}
+input::placeholder,textarea::placeholder{color:#8E8E8E;opacity:1}
+.hint{display:flex;align-items:center;gap:var(--s3);margin:var(--s3) 0 0;padding:var(--s2) var(--s2) var(--s2) var(--s4);background:var(--panel);border-radius:12px;font-size:14px;line-height:19px;color:var(--mute)}.hint span{flex:1}.hint button{border:0;background:none;color:var(--sky);min-height:44px;padding:0 var(--s2);cursor:pointer}
+.tog{flex:none;width:50px;height:30px;border-radius:15px;background:#5A5A5A;position:relative;transition:background .2s}.tog::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .2s}
+[aria-checked=true] .tog{background:var(--sky)}[aria-checked=true] .tog::after{transform:translateX(20px)}
+.help h4{margin:var(--s5) 0 var(--s1);font-size:17px;font-weight:600}.help h4:first-of-type{margin-top:0}
+.help ul{list-style:disc;padding-left:20px}.help li,.help p{font-size:15px;line-height:21px;color:var(--mute);margin:0 0 var(--s2)}.help li b{color:var(--ink);font-weight:600}
+.ver{text-align:center;font-size:13px;color:var(--dim);margin:var(--s6) 0 0}
+@keyframes pgin{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+main>section:not([hidden]){animation:pgin .16s ease-out}
+.mrow[hidden]+.mrow::before{display:none}
+#tExp{gap:9px}
+h1{font-size:clamp(22px,6.9vw,28px)}
+.hbtn .badge,nav.tabs .badge{color:#141414}
+.btn.alt,.hbtn[aria-selected=true]{background:#282828}
+.toast{border-radius:22px!important}
 [hidden]{display:none!important}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
 <div id="scroll"><main>
-<header><button type="button" class="back" id="back" hidden><span aria-hidden="true">‹</span><span id="backL">Back</span></button><h1 id="ttl" data-v="v2.15.0">Expense log</h1><div class="hacts"><button type="button" class="hbtn bell" id="bell" aria-label="Needs attention" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span class="badge" id="bellN" hidden>0</span></button><button type="button" class="hbtn" role="tab" id="tExp" aria-selected="false" aria-label="Export to workbook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5"/><path d="M4 14v4.5A2.5 2.5 0 0 0 6.5 21h11a2.5 2.5 0 0 0 2.5-2.5V14"/></svg><span>Export</span><span class="badge" id="nb" hidden>0</span></button></div></header>
+<header><button type="button" class="back" id="back" hidden><span aria-hidden="true">‹</span><span id="backL">Back</span></button><div class="ttlb"><h1 id="ttl" data-v="v3.0.0">Expense log</h1><span class="vsub" id="vsub">v3.0.0</span></div><div class="hacts"><button type="button" class="hbtn bell" id="bell" aria-label="Needs attention" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span class="badge" id="bellN" hidden>0</span></button><button type="button" class="hbtn" role="tab" id="tExp" aria-selected="false" aria-label="Export to workbook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5"/><path d="M4 14v4.5A2.5 2.5 0 0 0 6.5 21h11a2.5 2.5 0 0 0 2.5-2.5V14"/></svg><span>Export</span><span class="badge" id="nb" hidden>0</span></button><button type="button" class="hbtn gear" id="tSet" role="tab" aria-selected="false" aria-label="Settings and help"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.9 1.2V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-2.9-1.2l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.7 1.7 0 0 0 3.1 14H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.2-2.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1A1.7 1.7 0 0 0 10 3.1V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 2.9 1.2l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0 1.2 2.9h.1a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div></header>
 
 <section id="pAdd">
   <div class="card nudge" id="nudge" hidden style="margin:0 0 12px"><h3 id="nudgeT"></h3><p class="note" id="nudgeP"></p><button class="btn alt" type="button" id="nudgeGo">Go to Export</button></div>
-  <div class="card" id="setup" hidden style="margin:0 0 12px"><h3>First, load your workbook</h3><p class="note">This copies your categories, payment methods, people and transport presets from its Lists sheet. Do it once; nothing leaves your phone.</p><button class="btn" type="button" id="goSetup">Load my workbook</button></div>
+  <div class="card" id="setup" hidden style="margin:0 0 12px"><h3>First, load your workbook</h3><p class="note">This copies your categories, payment methods, people and transport presets from its Lists sheet. Do it once; nothing leaves your phone.</p><button class="btn" type="button" id="goSetup">Load my workbook</button><button class="btn alt" type="button" id="goRestore" style="margin-top:8px">New phone? Restore a backup</button></div>
   <div class="seg" id="kinds" role="group" aria-label="What are you logging">
     <button type="button" data-k="exp" aria-pressed="true">Expense</button>
     <button type="button" data-k="tr" aria-pressed="false">Transfer</button>
@@ -597,7 +632,7 @@ nav.tabs button.alert .ic::after{content:"";position:absolute;top:1px;right:-5px
       <div class="lbl"><span>Pay date (the 13th or 28th)</span></div>
       <div class="two"><div class="chips" id="cPayday"></div><input id="payday" type="date" aria-label="Pay date"></div>
       <div class="lbl"><span>Arrived in the bank on</span></div>
-      <div class="two"><div class="chips" id="cDep"></div><input id="dep" type="date" aria-label="Arrived on"></div>
+      <div class="two drow"><div class="chips" id="cDep"></div><input id="dep" type="date" aria-label="Arrived on"></div>
     </div>
 
     <div id="fOt" hidden>
@@ -612,7 +647,7 @@ nav.tabs button.alert .ic::after{content:"";position:absolute;top:1px;right:-5px
 
     <div id="dateRow">
       <div class="lbl"><span>Date</span></div>
-      <div class="two"><div class="chips" id="cDate"></div><input id="date" type="date" aria-label="Date"></div>
+      <div class="two drow"><div class="chips" id="cDate"></div><input id="date" type="date" aria-label="Date"></div>
     </div>
 
     <details id="more"><summary id="moreLbl">Split or add a remark</summary>
@@ -624,14 +659,14 @@ nav.tabs button.alert .ic::after{content:"";position:absolute;top:1px;right:-5px
       </div>
       <div class="lbl"><span id="remLbl">Remarks</span></div><input id="rem" placeholder="Optional" aria-label="Remarks">
     </details>
-    <div class="err" id="err" role="alert"></div>
+    <button class="btn alt" type="button" id="again" hidden>Log this again today</button>
     <p class="status"><span class="dot" id="dot"></span><span id="sync">Saved on this phone.</span></p>
   </form>
 </section>
 
 <section id="pHist" hidden>
   <div class="seg" id="hSrc" role="group" aria-label="Show entries from"><button type="button" data-s="phone" aria-pressed="true">On this phone</button><button type="button" data-s="book" aria-pressed="false">In workbook</button></div>
-  <div class="srow"><label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input type="search" id="q" placeholder="Search description, category, amount" enterkeyhint="search" aria-label="Search entries" autocomplete="off"></label><button type="button" class="fbtn" id="hFbtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18l-7 8v6l-4 2v-8z"/></svg><span>Filter</span><b class="fcount" hidden></b></button></div><div class="fchips" id="hFchips"></div>
+  <div class="srow"><label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input type="search" id="q" placeholder="Search" enterkeyhint="search" aria-label="Search entries" autocomplete="off"></label><button type="button" class="fbtn" id="hFbtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18l-7 8v6l-4 2v-8z"/></svg><span>Filter</span><b class="fcount" hidden></b></button></div><div class="fchips" id="hFchips"></div>
   <div class="chips mstrip" id="hStrip" role="group" aria-label="Month"></div>
   <div class="chips filt" id="filt" role="group" aria-label="Show">
     <button type="button" class="chip" data-f="all" aria-pressed="true">All</button>
@@ -641,6 +676,7 @@ nav.tabs button.alert .ic::after{content:"";position:absolute;top:1px;right:-5px
     <button type="button" class="chip" data-f="ot" aria-pressed="false">OT</button>
   </div>
   <div class="tiles"><div class="tile hl"><span class="tl" id="hMonL">Spent this month</span><b class="tv" id="tMonth">₱0.00</b></div><div class="tile"><span class="tl">Entries shown</span><b class="tv" id="tCount">0</b></div></div>
+  <div class="hint" id="swHint" hidden><span>Swipe an entry right to delete it, left to log it again today. Tap to edit.</span><button type="button" id="swHintX">Got it</button></div>
   <div id="list"></div>
 </section>
 
@@ -675,11 +711,11 @@ nav.tabs button.alert .ic::after{content:"";position:absolute;top:1px;right:-5px
   <div class="card" id="bankCard" data-sub="bank" hidden><h3>Check against your bank</h3><p class="note">Type what your bank or e-wallet app shows. The difference updates as you log.</p><div id="bankList"></div></div>
   <div class="card" id="stmtCard" data-sub="stmt" hidden><h3>Card statement check</h3><p class="note">Type the statement date and ending balance from each card or loan statement.</p><div id="stmtList"></div></div>
   <div class="card" id="chkCard" data-sub="chk" hidden><h3>Checks to review</h3><p class="note" id="chkNote"></p><div id="chkList"></div></div>
-  <p class="note" id="accNote" style="margin:12px 4px 0"></p>
+  <p class="note" id="accNote" style="margin:12px 4px 0"></p><button class="btn" type="button" data-load id="accLoad" style="margin-top:12px" hidden>Load my workbook</button>
 </section>
 
 <section id="pPlan" hidden>
-  <div class="card" id="noForms"><p class="note" style="margin:0">Load your workbook on the Export tab to see your bills, due dates and payoff plan here.</p></div>
+  <div class="card" id="noForms"><p class="note" style="margin:0">Load your workbook on the Export tab to see your bills, due dates and payoff plan here.</p><button class="btn" type="button" data-load style="margin-top:12px">Load my workbook</button></div>
   <div class="menu"><h4>Coming up</h4><div class="mlist"><button type="button" class="mrow" data-go="inc"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V6M6 12l6-6 6 6"/><path d="M4 21h16"/></svg></span><span class="mt">Pay coming in<small data-subt="inc"></small></span><span class="chev" aria-hidden="true">›</span></button><button type="button" class="mrow" data-go="bills"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg></span><span class="mt">Bills<small data-subt="bills"></small></span><span class="chev" aria-hidden="true">›</span></button><button type="button" class="mrow" data-go="due"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16" rx="2.5"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4M12 13v3l2 1"/></svg></span><span class="mt">Card and loan due dates<small data-subt="due"></small></span><span class="chev" aria-hidden="true">›</span></button></div></div>
   <div class="menu"><h4>Paying off debt</h4><div class="mlist"><button type="button" class="mrow" data-go="pos"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19l5-6 4 3 7-9"/><path d="M4 4v15h16"/></svg></span><span class="mt">Debt outlook<small data-subt="pos"></small></span><span class="chev" aria-hidden="true">›</span></button><button type="button" class="mrow" data-go="plan"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19l5-6 4 3 7-9"/><path d="M15 7h5v5"/></svg></span><span class="mt">Payoff plan<small data-subt="plan"></small></span><span class="chev" aria-hidden="true">›</span></button></div></div>
   <div class="menu"><h4>Saving</h4><div class="mlist"><button type="button" class="mrow" data-go="goals"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg></span><span class="mt">Savings goals<small data-subt="goals"></small></span><span class="chev" aria-hidden="true">›</span></button><button type="button" class="mrow" data-go="nw"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16"/><path d="M6 16l4-5 3 3 5-7"/></svg></span><span class="mt">Net worth<small data-subt="nw"></small></span><span class="chev" aria-hidden="true">›</span></button></div></div>
@@ -693,12 +729,12 @@ nav.tabs button.alert .ic::after{content:"";position:absolute;top:1px;right:-5px
 </section>
 
 <section id="pExp" hidden>
-  <div class="card"><p class="big" id="pend">0 entries</p><p class="note" style="margin:0">waiting to go into your workbook.</p></div>
+  <div class="card"><p class="big" id="pend">0 entries</p><p class="note" id="pendS" style="margin:0">waiting to go into your workbook.</p></div>
   <div class="card" id="gdCard" hidden><h3>Your workbook</h3><div class="wbf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2.5h8l5 5v14H6z"/><path d="M14 2.5v5h5M9 12.5h7M9 16h7"/></svg><div><b id="gdName"></b><small id="gdWhere"></small></div></div><button class="btn" type="button" id="gdSave">Save to Google Drive</button><button class="btn alt" type="button" id="gdSaveDl" style="margin-top:8px">Save + download a copy</button><p class="note" id="gdMsg" style="margin:10px 0 0"></p><div class="lockrow"><span id="gdLockS"></span><button type="button" class="lnk" id="gdLockB"></button></div><details class="wbhelp"><summary>Where is my file?</summary><ul id="gdHelp"></ul></details><div class="file"><button class="more" type="button" tabindex="-1" id="gdChgB">Use a different workbook</button><input id="gdChg" type="file" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" aria-label="Pick the workbook to use in Google Drive"></div><div id="gdChgBox" hidden><p class="note" id="gdChgInfo" style="margin:10px 0 0"></p><button class="btn" type="button" id="gdChgGo" style="margin-top:8px">Use this workbook</button><button class="btn alt" type="button" id="gdChgNo" style="margin-top:8px">Cancel</button></div><button class="more" type="button" id="localGo">Save to this phone instead</button><button class="more" type="button" id="gdOff">Stop using Google Drive</button></div>
   <div id="localWrap">
   <div class="card">
     <h3>1. Pick your workbook</h3>
-    <p class="note" id="step1N">The newest Expense_2026 file from your EXPENSES folder. Only your new rows go in; nothing else in it changes.</p>
+    <p class="note" id="step1N">Your newest Expense_2026 file. Only your new rows go in; nothing else in it changes.</p>
     <div class="file"><button class="btn alt" type="button" tabindex="-1">Choose .xlsx file</button><input id="file" type="file" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" aria-label="Choose workbook"></div>
     <p class="note" id="fileInfo" style="margin:10px 0 0"></p>
   </div>
@@ -707,21 +743,23 @@ nav.tabs button.alert .ic::after{content:"";position:absolute;top:1px;right:-5px
     <div id="plan" class="plan"></div>
     <button class="btn" id="expDrive" type="button" style="margin-top:14px" hidden>Save to Google Drive</button>
     <button class="btn" id="exp" type="button" style="margin-top:14px">Save updated workbook</button>
-    <button class="btn alt" id="expShare" type="button" style="margin-top:8px" hidden>Share to OneDrive or another app</button>
+    <button class="btn alt" id="expShare" type="button" style="margin-top:8px" hidden>Share to another app</button>
     <p class="note" id="step2N" style="margin:10px 0 0" hidden>The app keeps this workbook in Google Drive (folder “Expense log”) and adds your entries to it from now on. It doesn't change the copy on your laptop.</p><p class="note" id="expInfo" style="margin:10px 0 0"></p>
   </div>
   </div>
-  <div class="menu"><h4>Keep your data safe</h4><div class="mlist"><button type="button" class="mrow" data-go="bak"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></span><span class="mt">Backup and restore<small data-subt="bak"></small></span><span class="chev" aria-hidden="true">›</span></button><button type="button" class="mrow" data-go="tidy"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg></span><span class="mt">Tidy up<small data-subt="tidy"></small></span><span class="chev" aria-hidden="true">›</span></button><button type="button" class="mrow" data-go="lock"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="mt">App lock<small data-subt="lock"></small></span><span class="chev" aria-hidden="true">›</span></button></div></div>
+</section>
+<section id="pSet" hidden>
+  <div class="menu"><h4>Your data</h4><div class="mlist"><button type="button" class="mrow" data-go="bak"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></span><span class="mt">Backup and restore<small data-subt="bak"></small></span><span class="chev" aria-hidden="true">›</span></button><button type="button" class="mrow" data-go="tidy"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg></span><span class="mt">Tidy up<small data-subt="tidy"></small></span><span class="chev" aria-hidden="true">›</span></button><button type="button" class="mrow" data-go="lock"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="mt">App lock<small data-subt="lock"></small></span><span class="chev" aria-hidden="true">›</span></button></div></div>
   <div class="card" id="bakCard" data-sub="bak">
     <h3>Backup</h3>
-    <p class="note">Your entries live only on this phone. Save a backup now and then (it's a small .json file), for example into OneDrive.</p>
+    <p class="note">Your entries live only on this phone. Save a backup now and then (it's a small .json file), for example into Google Drive.</p>
     <button class="btn alt" id="bak" type="button">Save a backup</button>
     <div class="file"><button class="btn alt" type="button" tabindex="-1" style="margin-top:8px">Restore from a backup</button><input id="restore" type="file" accept=".json,application/json" aria-label="Restore from a backup"></div>
     <p class="note" id="bakInfo" style="margin:10px 0 0"></p>
   </div>
   <div class="card" id="tidyCard" data-sub="tidy">
     <h3>Tidy up</h3>
-    <p class="note">Clear entries that are already in your workbook. The workbook keeps them.</p>
+    <p class="note">Clear entries older than a week that are already in your workbook. The workbook keeps them.</p>
     <button class="btn alt" id="clean" type="button">Clear exported entries</button>
     <p class="note" id="cleanInfo" style="margin:10px 0 0"></p>
   </div>
@@ -732,7 +770,19 @@ nav.tabs button.alert .ic::after{content:"";position:absolute;top:1px;right:-5px
     <button class="btn alt" type="button" id="lockOff" style="margin-top:8px" hidden>Turn off app lock</button>
     <p class="note" style="margin:12px 0 0">The PIN keeps others from opening the app on your phone. It doesn't encrypt your entries. If you forget it, you'd have to clear this site's data in Chrome and restore your latest backup, so keep backups.</p>
   </div>
-  <p class="ver">Expense log v2.15.0 · works offline</p>
+  <div class="menu"><h4>This phone</h4><div class="mlist"><button type="button" class="mrow" id="setInst" hidden><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11M8 10l4 4 4-4"/><rect x="5" y="17" width="14" height="4" rx="1.5"/></svg></span><span class="mt">Install the app<small id="setInstS">Put it on your home screen</small></span><span class="chev" aria-hidden="true">›</span></button><button type="button" class="mrow" id="setVib" role="switch" aria-checked="true"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="4" width="8" height="16" rx="2"/><path d="M4 9v6M20 9v6"/></svg></span><span class="mt">Vibrate<small id="setVibS">When you save or swipe</small></span><span class="tog" aria-hidden="true"></span></button></div></div>
+  <div class="menu"><h4>Help and about</h4><div class="mlist"><button type="button" class="mrow" data-go="help"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.7M12 17v.01"/></svg></span><span class="mt">How to use the app<small data-subt="help"></small></span><span class="chev" aria-hidden="true">›</span></button><button type="button" class="mrow" data-go="news"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.5 5.5L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-.5z"/></svg></span><span class="mt">What’s new<small data-subt="news"></small></span><span class="chev" aria-hidden="true">›</span></button><button type="button" class="mrow" data-go="priv"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg></span><span class="mt">Your privacy<small data-subt="priv"></small></span><span class="chev" aria-hidden="true">›</span></button><button type="button" class="mrow" id="setUpd"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.5-5.8M20 4v4h-4"/></svg></span><span class="mt">Check for updates<small id="setUpdS"></small></span></button></div></div>
+  <div class="card help" id="helpCard" data-sub="help"><h3>How to use the app</h3>
+    <h4>Log something</h4><ul><li>On <b>Add</b>, type the amount and what it was. A description you used before fills in the category and how you paid.</li><li>Type sums in the amount, like 120+45.</li><li><b>Transfer</b> is for money moved between accounts or people, and card payments. <b>Pay</b> is for salary. <b>OT</b> is for overtime hours.</li><li>Save as favourite makes a button that logs the same expense in one tap.</li></ul>
+    <h4>Fix or repeat an entry</h4><ul><li>In <b>History</b>, tap an entry to change it. Swipe right to delete it, left to log it again today.</li><li><b>In workbook</b> shows the rows in your Excel file. Tap one to change it.</li></ul>
+    <h4>Save to your workbook</h4><ul><li>The number on <b>Export</b> is how many changes are not in your Excel file yet.</li><li>Tap Export, then Save to Google Drive. The app gets the latest copy, adds your entries and saves it back.</li><li>Before you edit in Excel, tap Unlock to edit. Close Excel before you save from the phone.</li></ul>
+    <h4>See where you stand</h4><ul><li><b>Summary</b> is your spending by month. <b>Accounts</b> is what you have and owe now. <b>Plan</b> is what is coming up.</li><li>The bell lists only what needs action, such as a bill due or a category over budget.</li></ul></div>
+  <div class="card help" id="newsCard" data-sub="news"><h3>What’s new</h3>
+    <h4>3.0.0</h4><ul><li>Settings: backup, tidy up, app lock and help are now in one place, behind the gear.</li><li>If something is missing when you save, the app says so next to the Save button and shows you the field.</li><li>Undo after every save.</li><li>An entry you were typing is still there if Android closes the app.</li><li>If the app stays open overnight, the date moves on to today.</li><li>The Save button stays in view above the keyboard.</li><li>You are told if the phone is out of space, instead of an entry getting lost.</li></ul>
+    <h4>2.15</h4><ul><li>The app’s workbook in Google Drive ends in (app), so you can tell it from copies.</li></ul>
+    <h4>2.13 and 2.14</h4><ul><li>Each day has its own card in History, and payment methods have their own colours.</li><li>A blank row stays on top of the log sheets for typing in Excel.</li></ul></div>
+  <div class="card help" id="privCard" data-sub="priv"><h3>Your privacy</h3><ul><li>Your entries are kept on this phone, in the app’s own storage. There is no account, no ads and no tracking.</li><li>If you save to Google Drive, the workbook and a backup of your entries go to your own Drive. The app can only open files it made or that you gave it.</li><li>Receipt photos are read on the phone and are not kept or sent.</li><li>Clearing Chrome’s site data, or uninstalling the app, deletes the entries on this phone. Save to your workbook or make a backup first.</li></ul></div>
+  <p class="ver" id="verL"></p>
 </section>
 </main></div>
 <div class="scrim" id="scrim" hidden></div>
@@ -744,6 +794,7 @@ nav.tabs button.alert .ic::after{content:"";position:absolute;top:1px;right:-5px
 </div>
 
 <footer><div class="bar" id="bar">
+  <div class="err" id="err" role="alert"></div>
   <div id="newActs"><button class="btn" id="save" type="button">Save expense</button></div>
   <div class="edit" id="editActs" hidden><button class="btn" type="button" id="upd">Update</button><button class="btn alt" type="button" id="del">Delete</button><button class="btn alt" type="button" id="cancel">Cancel</button></div>
 </div>
@@ -1375,7 +1426,9 @@ const amtVal = v => {
   const r = nums.reduce((a, b) => a + b, 0); return isFinite(r) ? Math.round(r * 100) / 100 : null;
 };
 const num = v => { const n = parseFloat(String(v).replace(/,/g, '').replace(/[^0-9.]/g, '')); return isNaN(n) ? null : Math.round(n * 100) / 100; };
-const LS = { get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
+const LS = { get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } } };
+// entries that can't be read are set aside, never written over
+try { const raw = localStorage.getItem('xlog.v2.cache'); if (raw) JSON.parse(raw); } catch (e) { try { localStorage.setItem('xlog.v2.cache.damaged', localStorage.getItem('xlog.v2.cache')); } catch (e2) {} }
 const kindOf = e => e.kind || 'exp';
 const mine = e => kindOf(e) === 'exp' ? e.total - (e.share || 0) : 0;
 const el = (tag, cls, text) => { const x = document.createElement(tag); if (cls) x.className = cls; if (text != null) x.textContent = text; return x; };
@@ -1418,12 +1471,12 @@ const otAutoPay = iso => { const d = dt(iso); return d.getDate() <= 15 ? isoOf(n
 const otHours = (a, b) => { if (!a || !b) return null; const m = t => { const [h, mi] = t.split(':').map(Number); return h * 60 + mi; }; let x = m(b) - m(a); if (x <= 0) x += 1440; return Math.round(x / 60 * 100) / 100; };
 let book = null, bookName = '', srcBuf = null, pl = null;
 
-const buzz = ms => { try { if (navigator.vibrate) navigator.vibrate(ms || 12); } catch (e) { } };
-function toast(t, undo) {
+const buzz = ms => { try { if (navigator.vibrate && !LS.get('xlog.noBuzz', false)) navigator.vibrate(ms || 12); } catch (e) { } };
+function toast(t, undo, lbl) {
   const x = $('toast'); x.replaceChildren(document.createTextNode(t));
-  if (undo) { const b = el('button', '', 'Undo'); b.type = 'button'; b.onclick = () => { x.classList.remove('on', 'act'); undo(); }; x.append(b); }
+  if (undo) { const b = el('button', '', lbl || 'Undo'); b.type = 'button'; b.onclick = () => { x.classList.remove('on', 'act'); undo(); }; x.append(b); }
   x.classList.toggle('act', !!undo); x.classList.add('on'); clearTimeout(toast.t);
-  toast.t = setTimeout(() => x.classList.remove('on', 'act'), undo ? 5000 : 1700);
+  toast.t = setTimeout(() => x.classList.remove('on', 'act'), Math.max(undo ? 5000 : 1700, Math.min(9000, t.length * 60)));
 }
 function opts(sel, groups, keep) {
   const v = sel.value;
@@ -1455,7 +1508,7 @@ function setKind(k) { $('scanRow').hidden = k !== 'exp'; $('smsBox').hidden = tr
   $('moreLbl').textContent = k === 'exp' ? 'Split or add a remark' : 'Add a note';
   $('remLbl').textContent = k === 'exp' ? 'Remarks' : 'Notes';
   $('save').textContent = { exp: 'Save expense', tr: 'Save transfer', pay: 'Save pay', ot: 'Save OT' }[k];
-  $('err').textContent = '';
+  showErr('');
   render();
 }
 for (const b of $('kinds').children) b.onclick = () => { if (!editing) setKind(b.dataset.k); };
@@ -1506,6 +1559,7 @@ function renderChips() {
   $('cOtPay').replaceChildren(...[auto, nextPay].map(iso => chip(short(iso), iso === op, () => { st.otPay = iso === auto ? '' : iso; renderChips(); })));
   $('otpay').value = op;
   const h = otHours($('tin').value, $('tout').value);
+  for (const id of ['cPay', 'cPre', 'cPurp', 'cSrc', 'cDay']) seeChip(id);
   $('otHrs').textContent = h == null ? 'Type both times. Hours and pay are worked out in your workbook.' : `${h.toFixed(2)} hours${h > 12 ? ' (check the times)' : ''}`;
 }
 let favEditing = false;
@@ -1519,17 +1573,19 @@ function favTap(f) {
   if (favEditing) { favs = favs.filter(x => x.id !== f.id); LS.set('xlog.favs', favs); renderFavs(); toast('Removed ' + f.desc); return; }
   if (editing) { toast('Finish editing first'); return; }
   const rec = { kind: 'exp', date: st.date || today(), desc: f.desc, total: f.total, pay: f.pay, cat: f.cat, sub: f.sub, need: f.need, split: f.split || '', share: f.share || null, remarks: '', id: 'e' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), created: Date.now(), exported: null };
-  put(rec); buzz(12); toast(`Saved ${f.desc} ${peso(f.total)}`, () => { drop(rec.id); toast('Removed'); });
+  if (!put(rec)) return; buzz(12); toast(`Saved ${f.desc} ${peso(f.total)}${st.date && st.date !== today() ? ' for ' + short(st.date) : ''}`, () => { drop(rec.id); toast('Removed'); });
 }
 $('favEdit').onclick = () => { favEditing = !favEditing; renderFavs(); };
 $('favAdd').onclick = () => {
   if (kind !== 'exp') return;
-  const [e, msg] = readForm(); if (!e) { $('err').textContent = msg + ' Then tap Save as favourite again.'; return; }
-  $('err').textContent = '';
+  const [e, msg, bad] = readForm(); if (!e) { showErr(msg + ' Then tap Save as favourite again.', bad); return; }
+  showErr('');
   if (favs.some(f => f.desc === e.desc && f.total === e.total && f.pay === e.pay)) { toast('Already a favourite'); return; }
   favs.push({ id: 'f' + Date.now().toString(36), desc: e.desc, total: e.total, pay: e.pay, cat: e.cat, sub: e.sub, need: e.need, split: e.split, share: e.share });
   LS.set('xlog.favs', favs); renderFavs(); toast('★ Added to favourites');
 };
+// bring the picked chip into view when it is off the side of its row
+function seeChip(id) { const box = $(id), on = box.querySelector('[aria-pressed=true]'); if (!on || !box.clientWidth) return; const a = on.offsetLeft - box.offsetLeft; if (a < box.scrollLeft || a + on.offsetWidth > box.scrollLeft + box.clientWidth) box.scrollLeft = Math.max(0, a - 24); }
 function renderCatSum() {
   const c = $('cat').value, s = $('sub').value, ok = !!(c && s && st.need);
   $('catTxt').textContent = `${c} › ${s} · ${st.need}`;
@@ -1632,47 +1688,57 @@ function clearForm(keepCtx) {
   st.need = ''; st.purpose = ''; st.catOpen = true;
   if (!keepCtx) { st.pay = ''; st.date = today(); st.src = ''; st.payday = nearestPayday(); st.dep = today(); }
   st.dayType = dayTypes()[0]; st.otPay = '';
-  $('more').open = false; $('err').textContent = '';
-  $('newActs').hidden = false; $('editActs').hidden = true;
+  $('more').open = false; showErr(''); LS.set('xlog.draft', null);
+  $('newActs').hidden = false; $('editActs').hidden = true; $('again').hidden = true; $('scanRow').hidden = kind !== 'exp';
   for (const b of $('kinds').children) b.disabled = false;
   render();
+}
+// say what is missing next to the Save button, and bring the field into view
+function showErr(msg, id) {
+  $('err').textContent = msg || ''; for (const x of document.querySelectorAll('.bad')) x.classList.remove('bad');
+  if (!msg || !id) return;
+  const x = $(id); if ($('more').contains(x)) $('more').open = true;
+  if (id === 'catBox') { st.catOpen = true; renderCatSum(); }
+  x.classList.add('bad'); buzz(40);
+  if (id === 'amtBox' || id === 'desc' || id === 'share') (id === 'amtBox' ? $('amt') : x).focus({ preventScroll: true });
+  const calm = matchMedia('(prefers-reduced-motion:reduce)').matches; x.scrollIntoView({ block: 'center', behavior: calm ? 'auto' : 'smooth' });
 }
 function readForm() {
   if (kind === 'ot') {
     const date = $('date').value || st.date, tin = $('tin').value, tout = $('tout').value;
     const e = { kind, date, dayType: st.dayType, tin, tout, payday: $('otpay').value || otAutoPay(date), total: otHours(tin, tout) };
-    if (!e.dayType) return [null, 'Tap the day type.'];
-    if (!tin || !tout) return [null, 'Type the time in and time out.'];
-    if (!e.date) return [null, 'Pick a date.'];
-    if (!e.payday) return [null, 'Pick the pay date.'];
+    if (!e.dayType) return [null, 'Tap the day type.', 'cDay'];
+    if (!tin || !tout) return [null, 'Type the time in and time out.', 'tin'];
+    if (!e.date) return [null, 'Pick a date.', 'date'];
+    if (!e.payday) return [null, 'Pick the pay date.', 'otpay'];
     return [e, ''];
   }
   const total = amtVal($('amt').value), rem = $('rem').value.trim();
-  if (!total || total <= 0) return [null, 'Type the amount.'];
+  if (!total || total <= 0) return [null, 'Type the amount.', 'amtBox'];
   if (kind === 'exp') {
     const share = num($('share').value);
     const e = { kind, date: $('date').value || st.date, desc: $('desc').value.trim(), total, pay: st.pay, cat: $('cat').value, sub: $('sub').value, need: st.need, split: $('split').value, share: share || null, remarks: rem };
-    if (!e.desc) return [null, 'Type a description.'];
-    if (!e.pay) return [null, 'Tap how you paid.'];
-    if (!e.cat || !e.sub) return [null, 'Pick a category and subcategory.'];
-    if (!e.need) return [null, 'Tap Need or Want.'];
-    if (!e.date) return [null, 'Pick a date.'];
-    if (e.share && e.share > e.total) return [null, 'Their share is more than the total.'];
-    if (e.share && !e.split) return [null, 'Pick who you split with.'];
-    if (e.split && !e.share && e.pay !== e.split) return [null, 'Type their share, or tap Half.'];
+    if (!e.desc) return [null, 'Type a description.', 'desc'];
+    if (!e.pay) return [null, 'Tap how you paid.', 'cPay'];
+    if (!e.cat || !e.sub) return [null, 'Pick a category and subcategory.', 'catBox'];
+    if (!e.need) return [null, 'Tap Need or Want.', 'cNeed'];
+    if (!e.date) return [null, 'Pick a date.', 'date'];
+    if (e.share && e.share > e.total) return [null, 'Their share is more than the total.', 'share'];
+    if (e.share && !e.split) return [null, 'Pick who you split with.', 'split'];
+    if (e.split && !e.share && e.pay !== e.split) return [null, 'Type their share, or tap Half.', 'share'];
     return [e, ''];
   }
   if (kind === 'tr') {
     const e = { kind, date: $('date').value || st.date, from: $('from').value, to: $('to').value, total, purpose: st.purpose, notes: rem };
-    if (!e.from || !e.to) return [null, 'Pick From and To.'];
-    if (e.from === e.to) return [null, 'From and To are the same.'];
-    if (!e.date) return [null, 'Pick a date.'];
+    if (!e.from || !e.to) return [null, 'Pick From and To.', 'from'];
+    if (e.from === e.to) return [null, 'From and To are the same.', 'to'];
+    if (!e.date) return [null, 'Pick a date.', 'date'];
     return [e, ''];
   }
   const e = { kind, date: $('payday').value || st.payday, source: st.src, deposited: $('dep').value || st.dep, total, notes: rem };
-  if (!e.source) return [null, 'Tap the source.'];
-  if (!e.date) return [null, 'Pick the pay date.'];
-  if (!e.deposited) return [null, 'Pick the day it arrived.'];
+  if (!e.source) return [null, 'Tap the source.', 'cSrc'];
+  if (!e.date) return [null, 'Pick the pay date.', 'payday'];
+  if (!e.deposited) return [null, 'Pick the day it arrived.', 'dep'];
   return [e, ''];
 }
 function loadForm(e) {
@@ -1688,17 +1754,20 @@ function loadForm(e) {
   else { st.src = e.source; st.payday = e.date; st.dep = e.deposited; $('more').open = !!e.notes; }
   editing = e.id;
   for (const b of $('kinds').children) b.disabled = true;
-  $('newActs').hidden = true; $('editActs').hidden = false; renderChips(); renderCatSum();
-  editFrom = curTab === 'add' ? 'hist' : curTab; tab('add'); $('scroll').scrollTop = 0; openLayer('edit');
+  $('newActs').hidden = true; $('editActs').hidden = false; $('again').hidden = !['exp', 'tr'].includes(kind); $('scanRow').hidden = true; $('toast').classList.remove('on', 'act'); renderChips(); renderCatSum();
+  editFrom = curTab === 'add' ? 'hist' : curTab; tab('add'); $('ttl').textContent = 'Edit entry'; renderSub(); $('scroll').scrollTop = 0; openLayer('edit');
 }
 const FIELDS = ['kind', 'date', 'desc', 'total', 'pay', 'cat', 'sub', 'need', 'split', 'share', 'remarks', 'from', 'to', 'purpose', 'notes', 'source', 'deposited', 'dayType', 'tin', 'tout', 'payday'];
 function submit() {
-  const [e, msg] = readForm(); $('err').textContent = msg; if (!e) return;
+  const [e, msg, bad] = readForm(); showErr(msg, bad); if (!e) return;
   const old = editing ? cache[editing] : null;
   const same = old && FIELDS.every(k => (old[k] ?? '') === (e[k] ?? ''));
+  const hadDel = old && dels['e:' + old.id];
   if (old && !same && old.exported) { const d = delFor(old); if (d) { d.label += ' (replaced by your edit)'; dels['e:' + old.id] = d; saveDels(); } }
   const rec = old ? { ...old, ...e, updated: Date.now(), exported: same ? old.exported || null : null } : { ...e, id: 'e' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), created: Date.now(), exported: null };
-  put(rec); buzz(12); toast(old ? 'Updated' : 'Saved ' + (kindOf(rec) === 'ot' ? `OT ${rec.total.toFixed(2)} hrs` : peso(rec.total))); clearForm(!old);
+  if (!put(rec, true)) { if (old && !hadDel) { delete dels['e:' + old.id]; saveDels(); } showErr(NOSPACE); return; }
+  buzz(12); clearForm(!old); $('scroll').scrollTop = $('cPre').scrollLeft = 0;
+  if (old) toast('Updated'); else toast('Saved ' + (kindOf(rec) === 'ot' ? `OT ${rec.total.toFixed(2)} hrs` : peso(rec.total)) + (kindOf(rec) !== 'pay' && rec.date !== today() ? ' for ' + short(rec.date) : ''), () => { drop(rec.id); toast('Removed'); });
   if (old) endEdit();
 }
 $('save').onclick = submit; $('upd').onclick = submit;
@@ -1709,6 +1778,8 @@ $('del').onclick = () => {
   b.dataset.sure = ''; b.textContent = 'Delete'; const id = editing, rec0 = cache[id] && JSON.parse(JSON.stringify(cache[id])); clearForm(); if (rec0) dropEntry(rec0); else drop(id); buzz(15); toast(rec0 && rec0.exported ? 'Deleted. Its workbook row goes on your next save.' : 'Deleted', rec0 ? () => { undoDrop(rec0); toast('Restored'); } : undefined); endEdit();
 };
 $('cancel').onclick = () => { clearForm(); endEdit(); };
+$('again').onclick = () => { const src = cache[editing]; clearForm(); endEdit(); if (src) logAgain(src); };
+for (const ev of ['input', 'change', 'click']) $('f').addEventListener(ev, e => { if ($('err').textContent && e.target.id !== 'favAdd') showErr(''); });
 function endEdit() { closeTop('edit'); tab(editFrom); }
 $('desc').addEventListener('change', () => fillFrom($('desc').value.trim()));
 $('desc').addEventListener('input', () => { const v = $('desc').value.trim(); if (lists.presets.some(p => p.d === v)) fillFrom(v); renderChips(); });
@@ -2130,7 +2201,8 @@ function renderPeople() {
 }
 function renderAcc() {
   renderPeople();
-  if (!acc) { $('accCard').hidden = $('debtCard').hidden = true; $('accTot').textContent = $('debtTot').textContent = '—'; $('accNote').textContent = 'Load your workbook on the Export tab once. After that, balances update here every time you log something.'; return; }
+  if (!acc) { $('accCard').hidden = $('debtCard').hidden = true; $('accTot').textContent = $('debtTot').textContent = '—'; $('accLoad').hidden = false; $('accNote').textContent = 'Load your workbook on the Export tab once. After that, balances update here every time you log something.'; return; }
+  $('accLoad').hidden = true;
   const t = today(), inR = (d, from) => d && d >= from && d <= t, r2 = n => Math.round(n * 100) / 100;
   const app = entries().filter(e => !e.exported);
   const led = [...acc.ledger.map(x => ({ ...x, app: 0 })), ...app.filter(e => kindOf(e) === 'exp').map(e => ({ d: e.date, a: acc.payMap[e.pay] || '', x: e.total, app: 1 }))];
@@ -2227,6 +2299,12 @@ function renderStmt(led, trs) {
         setCell('Checks', 'C' + s.row, n, `${s.name} statement balance (Checks C${s.row})`, s.bal); });
   }));
 }
+// a card whose bill is marked Paid shows the next due date, the same as on Accounts
+function dueSub(d, due) {
+  const b = forms.bills && forms.bills.find(x => String(x.F || '').trim() === d.name && !blank(x.B));
+  if (b && /paid/i.test(String(b.status || '')) && due && due.date && b.next && b.next > due.date) return 'this month paid ✓ · next due ' + short(b.next);
+  return due && due.date ? 'next due ' + short(due.date) : 'no due date';
+}
 function renderPlan() { renderGoals();
   const f = forms; $('noForms').hidden = !!f; $('billCard').hidden = !(f && f.hasBills); $('planCard').hidden = !(f && f.hasPlan); $('dueCard').hidden = !(f && f.debts.length); $('chkCard').hidden = !(f && f.checks.length);
   if (!f) return;
@@ -2246,7 +2324,7 @@ function renderPlan() { renderGoals();
   $('dueList').replaceChildren(...f.debts.map(d => {
     const due = cv('Accounts', 'E' + d.row, d.due ? { date: d.due } : null), mo = cv('Accounts', 'F' + d.row, d.monthly);
     const pend = isPend('Accounts', 'E' + d.row) || isPend('Accounts', 'F' + d.row);
-    return editor([d.name, typeof mo === 'number' && mo ? peso(mo) + '/mo' : ''], due && due.date ? 'next due ' + short(due.date) : 'no due date', pend,
+    return editor([d.name, typeof mo === 'number' && mo ? peso(mo) + '/mo' : ''], dueSub(d, due), pend,
       body => { const x = inp('date', due && due.date || ''), y = inp('number', mo ?? '', 'Monthly payment'); body.append(field('Next due date', x), field('Monthly payment', y)); return () => [x.value, y.value]; },
       ([dv, mv]) => { const n = mv.trim() === '' ? null : numOrNull(mv); if (mv.trim() !== '' && n == null) return 'Type a number.';
         setCell('Accounts', 'E' + d.row, dv ? { date: dv } : null, `${d.name} due date (Accounts E${d.row})`, d.due ? { date: d.due } : null);
@@ -2338,6 +2416,11 @@ function takeSnap(led) {
   const items = led.items.filter(it => it.date && it.total != null).map(it => [it.date, it.desc || '', it.cat || '', Math.round((it.my != null ? it.my : it.total - (it.share || 0)) * 100) / 100, it.need || '', it.pay || '', it.sub || '', it.rem || '']);
   snap = { at: Date.now(), file: bookName, months, items }; LS.set('xlog.snap', snap);
 }
+function logAgain(src) {
+  const rec = JSON.parse(JSON.stringify(src)); delete rec.updated;
+  Object.assign(rec, { id: 'e' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), date: today(), created: Date.now(), exported: null });
+  if (put(rec)) toast(`Logged again today: ${rec.desc || (rec.from + ' → ' + rec.to)} ${peso(rec.total)}`, () => { drop(rec.id); toast('Removed'); });
+}
 function swipe(li, btn, e) {
   let x0 = 0, y0 = 0, dx = 0, mode = null, id = null, lx = 0, lt = 0, vel = 0, armed = false;
   const canDup = ['exp', 'tr'].includes(kindOf(e));
@@ -2355,19 +2438,30 @@ function swipe(li, btn, e) {
   const reset = () => { btn.style.transition = 'transform .2s ease-out'; btn.style.transform = ''; li.classList.remove('arm'); setTimeout(() => { btn.style.transition = ''; li.classList.remove('sw', 'swr', 'swl'); }, 220); };
   const end = () => {
     if (mode !== 'x') { id = null; return; }
-    btn.dataset.swiped = '1'; setTimeout(() => delete btn.dataset.swiped, 400); id = null; mode = null;
+    btn.dataset.swiped = '1'; setTimeout(() => delete btn.dataset.swiped, 400); id = null; mode = null; LS.set('xlog.swHint', 1);
     const far = Math.abs(dx) > li.clientWidth * 0.35 || (Math.abs(dx) > 60 && Math.abs(vel) > 0.6 && Math.sign(vel) === Math.sign(dx));
     if (far && dx > 0) {
       btn.style.transition = 'transform .2s ease-out'; btn.style.transform = `translateX(${li.clientWidth}px)`; buzz(15);
       setTimeout(() => { const rec = JSON.parse(JSON.stringify(cache[e.id] || e)); dropEntry(rec); toast('Deleted ' + (e.desc || e.source || e.dayType || (e.from ? e.from + ' → ' + e.to : 'entry')) + (rec.exported ? ' (and from the workbook on your next save)' : ''), () => { undoDrop(rec); toast('Restored'); }); }, 180);
     } else if (far && dx < 0) {
       reset(); buzz(15);
-      const src = cache[e.id] || e, rec = JSON.parse(JSON.stringify(src)); delete rec.updated;
-      Object.assign(rec, { id: 'e' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), date: today(), created: Date.now(), exported: null });
-      put(rec); toast(`Logged again today: ${rec.desc || (rec.from + ' → ' + rec.to)} ${peso(rec.total)}`, () => { drop(rec.id); toast('Removed'); });
+      logAgain(cache[e.id] || e);
     } else reset();
   };
   btn.addEventListener('pointerup', end); btn.addEventListener('pointercancel', end);
+}
+$('swHintX').onclick = () => { LS.set('xlog.swHint', 1); $('swHint').hidden = true; };
+function pendUI(n) { $('nb').textContent = n; $('nb').hidden = !n; $('pendS').textContent = n ? 'waiting to go into your workbook.' : 'Nothing is waiting. Your workbook has everything you logged.'; $('tExp').setAttribute('aria-label', n ? `Export to workbook, ${n} waiting` : 'Export to workbook'); }
+// small line under the title: version, and on Add what was spent today
+function renderSub() {
+  const v = $('ttl').dataset.v; let x = '';
+  if (curTab === 'add' && !editing) { const t = today(), d = dayItems0(t); x = d ? ` · ${peso(d)} today` : ''; }
+  $('vsub').textContent = v + x;
+}
+function dayItems0(iso) {
+  let n = 0; if (snap && snap.items) for (const it of snap.items) if (it[0] === iso) n += Number(it[3]) || 0;
+  for (const e of entries()) if (kindOf(e) === 'exp' && !e.exported && e.date === iso) n += mine(e);
+  return Math.round(n * 100) / 100;
 }
 function renderHist() {
   const t = today(), mon = t.slice(0, 7), all = entries();
@@ -2377,7 +2471,8 @@ function renderHist() {
   stripOf($('hStrip'), [['all', 'All months'], ...monthsAvail().filter(k => all.some(e => e.date && e.date.slice(0, 7) === k)).reverse().map(k => [k, monChip(k)])], hMon, k => { hMon = k; renderHist(); });
   $('hStrip').hidden = $('hStrip').children.length <= 2 && hMon === 'all';
   if (hMon !== 'all') { const b2 = monthByCat(hMon); $('tMonth').textContent = peso(Object.values(b2.spent).reduce((s, v) => s + v, 0)); $('hMonL').textContent = 'Spent in ' + dt(hMon + '-01').toLocaleDateString('en-PH', { month: 'long' }); } else $('hMonL').textContent = 'Spent this month';
-  if (hSrc === 'book') { renderBook(); const pn = all.filter(e => !e.exported).length + Object.keys(cells).length + Object.keys(dels).length; $('pend').textContent = pn + (pn === 1 ? ' entry' : ' entries'); $('nb').textContent = pn; $('nb').hidden = !pn; renderAcc(); renderAttn(); return; }
+  renderSub(); $('swHint').hidden = hSrc === 'book' || !all.length || !!LS.get('xlog.swHint', 0);
+  if (hSrc === 'book') { renderBook(); const pn = all.filter(e => !e.exported).length + Object.keys(cells).length + Object.keys(dels).length; $('pend').textContent = pn + (pn === 1 ? ' entry' : ' entries'); pendUI(pn); renderAcc(); renderAttn(); return; }
   $('hFbtn').hidden = false; $('tCount').previousElementSibling.textContent = 'Entries shown';
   const q = ($('q').value || '').trim().toLowerCase();
   const hit = e => !q || [e.desc, e.cat, e.sub, e.pay, e.remarks, e.notes, e.from, e.to, e.purpose, e.source, e.dayType, e.split, String(e.total), peso(e.total)].some(v => v && String(v).toLowerCase().includes(q));
@@ -2410,7 +2505,7 @@ function renderHist() {
   }
   const pend = all.filter(e => !e.exported).length + Object.keys(cells).length + Object.keys(dels).length;
   $('pend').textContent = pend + (pend === 1 ? ' entry' : ' entries');
-  $('nb').textContent = pend; $('nb').hidden = !pend;
+  pendUI(pend);
   renderAcc(); renderAttn();
 }
 $('budMore').onclick = () => { budAll = !budAll; renderHist(); };
@@ -2539,15 +2634,16 @@ function bookEditor(x) {
 for (const b of $('filt').children) b.onclick = () => { filter = b.dataset.f; for (const x of $('filt').children) x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); renderHist(); };
 
 function tab(w) {
-  curTab = w; if (sub) showSub(null); $('ttl').textContent = { add: 'Expense log', hist: 'History', sum: 'Summary', acc: 'Accounts', plan: 'Plan', exp: 'Export' }[w];
-  for (const [id, k] of [['tAdd', 'add'], ['tHist', 'hist'], ['tSum', 'sum'], ['tAcc', 'acc'], ['tPlan', 'plan'], ['tExp', 'exp']]) $(id).setAttribute('aria-selected', w === k ? 'true' : 'false');
-  $('pAdd').hidden = w !== 'add'; $('pHist').hidden = w !== 'hist'; $('pSum').hidden = w !== 'sum'; $('pAcc').hidden = w !== 'acc'; $('pPlan').hidden = w !== 'plan'; $('pExp').hidden = w !== 'exp';
+  curTab = w; if (sub) showSub(null); $('ttl').textContent = { add: 'Expense log', hist: 'History', sum: 'Summary', acc: 'Accounts', plan: 'Plan', exp: 'Export', set: 'Settings' }[w];
+  for (const [id, k] of [['tAdd', 'add'], ['tHist', 'hist'], ['tSum', 'sum'], ['tAcc', 'acc'], ['tPlan', 'plan'], ['tExp', 'exp'], ['tSet', 'set']]) $(id).setAttribute('aria-selected', w === k ? 'true' : 'false');
+  $('pAdd').hidden = w !== 'add'; $('pHist').hidden = w !== 'hist'; $('pSum').hidden = w !== 'sum'; $('pAcc').hidden = w !== 'acc'; $('pPlan').hidden = w !== 'plan'; $('pExp').hidden = w !== 'exp'; $('pSet').hidden = w !== 'set'; renderSub();
   if (w === 'sum') renderSum(); if (w === 'acc') renderAcc(); if (w === 'plan') renderPlan(); $('bar').hidden = w !== 'add';
   if (w === 'exp' && book) planExport();
   $('scroll').scrollTop = 0;
 }
 $('scroll').addEventListener('scroll', () => $('scroll').classList.toggle('scrolled', $('scroll').scrollTop > 4), { passive: true });
-$('tAdd').onclick = () => goTab('add'); $('tHist').onclick = () => goTab('hist'); $('tSum').onclick = () => goTab('sum'); $('tExp').onclick = () => goTab('exp'); $('tAcc').onclick = () => goTab('acc'); $('tPlan').onclick = () => goTab('plan');
+$('tAdd').onclick = () => goTab('add'); $('tHist').onclick = () => goTab('hist'); $('tSum').onclick = () => goTab('sum'); $('tExp').onclick = () => goTab('exp'); $('tAcc').onclick = () => goTab('acc'); $('tPlan').onclick = () => goTab('plan'); $('tSet').onclick = () => goTab('set');
+for (const b of document.querySelectorAll('[data-load]')) b.onclick = () => goTab('exp');
 
 // ---------- phone Back button: closes an open item, then an entry being edited, then goes back to Add, before leaving the app ----------
 const layers = [], closingByNav = new WeakSet(); let ignorePop = 0, pendingPush = null;
@@ -2556,8 +2652,8 @@ function closeTop(t) { if (layers.length && layers[layers.length - 1] === t) { l
 function shut(d) { if (d.open) { closingByNav.add(d); d.open = false; } }
 // ---------- sub-pages: a section shows a menu; tapping a row opens one card as its own page (Back returns) ----------
 let sub = null;
-const TITLES = { add: 'Expense log', hist: 'History', sum: 'Summary', acc: 'Accounts', plan: 'Plan', exp: 'Export' };
-const SUBT = { bank: 'Bank check', stmt: 'Statement check', bills: 'Bills', due: 'Due dates', plan: 'Payoff plan', chk: 'Checks to review', bak: 'Backup and restore', tidy: 'Tidy up', bud: 'Budget', brk: 'Where it went', days: 'Each day', yr: 'Year so far', car: 'Drove to work', goals: 'Savings goals', nw: 'Net worth', inc: 'Pay coming in', pos: 'Debt outlook' };
+const TITLES = { add: 'Expense log', hist: 'History', sum: 'Summary', acc: 'Accounts', plan: 'Plan', exp: 'Export', set: 'Settings' };
+const SUBT = { bank: 'Bank check', stmt: 'Statement check', bills: 'Bills', due: 'Due dates', plan: 'Payoff plan', chk: 'Checks to review', bak: 'Backup and restore', tidy: 'Tidy up', bud: 'Budget', brk: 'Where it went', days: 'Each day', yr: 'Year so far', car: 'Drove to work', goals: 'Savings goals', nw: 'Net worth', inc: 'Pay coming in', pos: 'Debt outlook', lock: 'App lock', help: 'How to use', news: 'What’s new', priv: 'Your privacy' };
 function secOf(k) { const c = document.querySelector(`[data-sub="${k}"]`); return c && c.closest('section'); }
 function showSub(k) {
   for (const x of document.querySelectorAll('section.insub')) x.classList.remove('insub');
@@ -2573,7 +2669,7 @@ function showSub(k) {
 function openSub(k) { if (sub) return; openLayer('sub'); showSub(k); }
 function closeSub() { if (sub) showSub(null); }
 $('back').onclick = () => { if (sub && layers[layers.length - 1] === 'sub') { layers.pop(); ignorePop++; history.back(); } closeSub(); };
-for (const b of document.querySelectorAll('.mrow')) b.onclick = () => openSub(b.dataset.go);
+for (const b of document.querySelectorAll('.mrow[data-go]')) b.onclick = () => openSub(b.dataset.go);
 function updateMenus() {
   const txt = {
     bank: c => { const n = c.querySelectorAll('input').length; return n ? `${n} accounts` : ''; },
@@ -2583,12 +2679,12 @@ function updateMenus() {
     plan: c => `${c.querySelectorAll('details.ed').length} items`,
     chk: c => { const all = [...c.querySelectorAll('details.ed')], n = all.filter(d => !/Reviewed/.test(d.textContent)).length; return all.length ? (n ? `${n} to look at` : 'All reviewed ✓') : 'All clear'; },
     bak: () => { const lb = LS.get('xlog.lastBackup', null); return lb ? 'Last backup ' + short(lb) : 'No backup yet'; },
-    tidy: () => { const n = entries().filter(e => e.exported).length; return n ? `${n} exported entries can be cleared` : 'Nothing to clear'; },
-    lock: () => lockCfg() ? 'On' : 'Off',
+    tidy: () => { const n = entries().filter(tidyable).length; return n ? `${n} exported ${n === 1 ? 'entry' : 'entries'} can be cleared` : 'Nothing to clear'; },
+    lock: () => lockCfg() ? 'On' : 'Off', help: () => 'Logging, fixing, saving to Excel', news: () => 'Version ' + $('ttl').dataset.v.slice(1), priv: () => 'Where your entries are kept',
     car: c => c.dataset.st || '', goals: c => c.dataset.st || '', nw: c => c.dataset.st || '', brk: c => c.dataset.st || '', days: c => c.dataset.st || '', yr: c => c.dataset.st || '', inc: c => c.dataset.st || '', pos: c => c.dataset.st || '',
     bud: c => { const o = c.querySelectorAll('li.over').length; return o ? `${o} over budget` : 'All within budget'; }
   };
-  for (const r of document.querySelectorAll('.mrow')) {
+  for (const r of document.querySelectorAll('.mrow[data-go]')) {
     const k = r.dataset.go, c = document.querySelector(`[data-sub="${k}"]`); r.hidden = c.hidden;
     try { r.querySelector('small').textContent = txt[k](c) || ''; } catch (e) { r.querySelector('small').textContent = ''; }
     const nc = c.querySelectorAll('.crit, li.over').length; let bd = r.querySelector('.cnt'); if (!bd) { bd = el('span', 'cnt'); r.insertBefore(bd, r.querySelector('.chev')); } bd.textContent = nc || ''; bd.hidden = !nc;
@@ -2626,8 +2722,24 @@ document.addEventListener('toggle', e => {
 // ---------- storage: everything stays on this phone ----------
 let lsOK = true;
 try { localStorage.setItem('xlog.t', '1'); localStorage.removeItem('xlog.t'); } catch (e) { lsOK = false; }
-function persist() { LS.set('xlog.v2.cache', cache); }
-function put(e) { cache[e.id] = e; persist(); refresh(); }
+// Entries come first: if the phone is out of space, drop the re-loadable copy of the workbook rows and try again. False = not saved.
+function persist() {
+  if (LS.set('xlog.v2.cache', cache)) return true;
+  try { localStorage.removeItem('xlog.rows'); } catch (e) {}
+  return LS.set('xlog.v2.cache', cache);
+}
+const NOSPACE = 'Not saved: this phone is out of space for the app. Free some space, or save to your workbook and use Settings › Tidy up, then try again.';
+function put(e, quiet) {
+  const had = cache[e.id]; cache[e.id] = e;
+  if (!persist()) { if (had) cache[e.id] = had; else delete cache[e.id]; refresh(); if (!quiet) toast(NOSPACE); return false; }
+  refresh(); return true;
+}
+// the app can be open twice (home screen and a Chrome tab): take what the other one saved, so neither writes over it
+function syncFromDisk() {
+  const c = LS.get('xlog.v2.cache', null); if (!c || JSON.stringify(c) === JSON.stringify(cache)) return;
+  cache = c; cells = LS.get('xlog.cells', cells); dels = LS.get('xlog.dels', dels); refresh();
+}
+window.addEventListener('storage', e => { if (e.key === 'xlog.v2.cache') syncFromDisk(); else if (e.key === 'xlog.cells') { cells = LS.get('xlog.cells', {}); refresh(); } else if (e.key === 'xlog.dels') { dels = LS.get('xlog.dels', {}); refresh(); } });
 function drop(id) { delete cache[id]; persist(); refresh(); }
 function refresh() { renderHist(); if (!$('pPlan').hidden) renderPlan(); if (!editing && !$('pAdd').hidden && !(document.activeElement && document.activeElement.closest && document.activeElement.closest('form'))) renderChips(); setStatus(); }
 function setStatus() {
@@ -2643,7 +2755,7 @@ function setStatus() {
   $('nudge').hidden = !show;
   if (show) {
     $('nudgeT').textContent = `${risky.length} ${risky.length === 1 ? 'entry is' : 'entries are'} only on this phone`;
-    $('nudgeP').textContent = `The oldest was logged on ${short(isoOf(new Date(oldest)))}. Export to your workbook or save a backup, so clearing Chrome or losing the phone can't wipe them.`;
+    $('nudgeP').textContent = `The oldest was logged on ${short(isoOf(new Date(oldest)))}. Export to your workbook, or save a backup in Settings, so clearing Chrome or losing the phone can't wipe them.`;
   }
 }
 $('nudgeGo').onclick = () => goTab('exp');
@@ -2770,11 +2882,11 @@ async function finishExport(b, how) {
   if (nRev) parts.push(`set ${nRev} pay ${nRev === 1 ? 'row' : 'rows'} back to Expected`);
   for (const d of [...(p.delFound || []), ...(p.delMissing || [])]) delete dels[d.id]; saveDels();
   if (!parts.length) parts.push('nothing changed');
-  const where = how === 'drive' || how === 'drivenew' ? `Saved to Google Drive.` : how === 'share' ? `Shared ${bookName}` : how === 'fallback' ? `Chrome on this phone can't share Excel files, so ${bookName} was saved to Downloads instead (the Share button is now hidden). To put it in OneDrive: open the OneDrive app, go to your EXPENSES folder, tap + then Upload, pick it from Downloads, and replace the old copy. Then delete it from Downloads, or Chrome will add (1), (2)… to the next one` : `Saved ${bookName} to Downloads`;
-  $('expInfo').textContent = $('gdMsg').textContent = how === 'drive' || how === 'drivenew' ? `${where} ${parts.join('; ').replace(/^./, c => c.toUpperCase())}.` : `${where}. ${parts.join('; ').replace(/^./, c => c.toUpperCase())}.${how === 'share' ? ' If you picked OneDrive, save it in your EXPENSES folder in place of the old copy.' : how === 'download' ? ' Put it in your EXPENSES folder in place of the old copy.' : ''} Excel updates every total when it opens it.`;
+  const where = how === 'drive' || how === 'drivenew' ? `Saved to Google Drive.` : how === 'share' ? `Shared ${bookName}` : how === 'fallback' ? `Chrome on this phone can't share Excel files, so ${bookName} was saved to Downloads instead (the Share button is now hidden). Move it over your old copy. Then delete it from Downloads, or Chrome will add (1), (2)… to the next one` : `Saved ${bookName} to Downloads`;
+  $('expInfo').textContent = $('gdMsg').textContent = how === 'drive' || how === 'drivenew' ? `${where} ${parts.join('; ').replace(/^./, c => c.toUpperCase())}.` : `${where}. ${parts.join('; ').replace(/^./, c => c.toUpperCase())}.${how === 'share' ? ' Save it in place of your old copy.' : how === 'download' ? ' Put it in place of your old copy.' : ''} Excel updates every total when it opens it.`;
   srcBuf = await blob.arrayBuffer(); book = await XL.open(JSZip, srcBuf.slice(0)); takeSnap(await XL.readLedger(book)); await takeAcc(book); await takeForms(book); await takeHead(book); await takeRows(book); renderHist(); await planExport();
 }
-function resetShare() { $('expShare').textContent = 'Share to OneDrive or another app'; $('expShare').classList.add('alt'); }
+function resetShare() { $('expShare').textContent = 'Share to another app'; $('expShare').classList.add('alt'); }
 async function doExport(share) {
   if (!book || !pl) return;
   // second tap on Share: the file is ready, share it straight away
@@ -2794,7 +2906,7 @@ async function doExport(share) {
     if (share) {
       prepared = b; $('exp').disabled = $('expShare').disabled = false;
       $('expShare').textContent = 'Share now'; $('expShare').classList.remove('alt');
-      $('expInfo').textContent = 'The updated workbook is ready. Tap Share now, then pick OneDrive.';
+      $('expInfo').textContent = 'The updated workbook is ready. Tap Share now, then pick an app.';
       return;
     }
     if (gd.id && bookFromDrive && !localOpen) { await driveSave(b); return; }
@@ -2986,6 +3098,7 @@ renderDrive();
 $('expShare').onclick = () => doExport(true);
 $('expShare').hidden = !canShareFiles() || LS.get('xlog.noShare', false);
 $('goSetup').onclick = () => goTab('exp');
+$('goRestore').onclick = () => { goTab('set'); openSub('bak'); };
 $('bak').onclick = () => {
   const data = { app: 'expense-log', version: 1, saved: new Date().toISOString(), entries: entries(), lists, hist, favs, cells, dels, plan27 };
   download(new Blob([JSON.stringify(data)], { type: 'application/json' }), `expense-log-backup-${today()}.json`);
@@ -3009,9 +3122,11 @@ $('restore').onchange = async () => {
   } catch (er) { $('bakInfo').textContent = 'Could not restore. ' + (er && er.message || ''); }
   $('restore').value = '';
 };
+// the last week stays: the app needs it to tell a repeat (the same fare twice in a day) from an entry already in the workbook
+const tidyable = e => e.exported && e.date < shift(today(), -7) && (e.created || 0) < Date.now() - 7 * 864e5;
 $('clean').onclick = () => {
-  const b = $('clean'), done = entries().filter(e => e.exported);
-  if (!done.length) { $('cleanInfo').textContent = 'No exported entries to clear.'; return; }
+  const b = $('clean'), done = entries().filter(tidyable);
+  if (!done.length) { $('cleanInfo').textContent = 'No exported entries older than a week.'; return; }
   if (b.dataset.sure !== '1') { b.dataset.sure = '1'; b.textContent = `Clear ${done.length}? Tap again`; setTimeout(() => { b.dataset.sure = ''; b.textContent = 'Clear exported entries'; }, 4000); return; }
   b.dataset.sure = ''; b.textContent = 'Clear exported entries';
   for (const e of done) drop(e.id);
@@ -3102,6 +3217,7 @@ $('q').addEventListener('input', () => renderHist());
 // ---------- app lock (PIN) ----------
 const lockState = { mode: 'unlock', buf: '', first: '', fails: 0, until: 0, hiddenAt: 0 };
 async function pinHash(pin, salt) { const d = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(salt + ':' + pin)); return [...new Uint8Array(d)].map(b => b.toString(16).padStart(2, '0')).join(''); }
+[lockState.fails, lockState.until] = LS.get('xlog.lockTry', null) || [0, 0];
 const lockCfg = () => LS.get('xlog.lock', null);
 function showLock(mode) {
   lockState.mode = mode; lockState.buf = ''; lockState.first = '';
@@ -3121,11 +3237,12 @@ async function lockDigit(d) {
     const salt = Math.random().toString(36).slice(2); LS.set('xlog.lock', { salt, h: await pinHash(pin, salt) }); $('lock').hidden = true; renderLock(); toast('App lock is on'); return;
   }
   if (cfg && await pinHash(pin, cfg.salt) === cfg.h) {
-    lockState.fails = 0; $('lock').hidden = true;
+    lockState.fails = 0; LS.set('xlog.lockTry', null); $('lock').hidden = true;
     if (lockState.mode === 'off') { LS.set('xlog.lock', null); renderLock(); toast('App lock is off'); }
     return;
   }
   lockState.fails++; if (lockState.fails >= 5) { lockState.until = Date.now() + 30000; lockState.fails = 0; }
+  LS.set('xlog.lockTry', [lockState.fails, lockState.until]);
   lockFail('Wrong PIN');
 }
 for (const b of $('pad').querySelectorAll('button')) if (!b.classList.contains('txt')) b.onclick = () => lockDigit(b.textContent);
@@ -3142,18 +3259,64 @@ document.addEventListener('visibilitychange', () => {
   if (document.hidden) lockState.hiddenAt = Date.now();
   else if (lockCfg() && lockState.hiddenAt && Date.now() - lockState.hiddenAt > 60000 && $('lock').hidden) showLock('unlock');
 });
+// ---------- settings ----------
+$('verL').textContent = `Expense log ${$('ttl').dataset.v} · works offline`;
+$('setUpdS').textContent = 'You have ' + $('ttl').dataset.v;
+function drawVib() { $('setVib').setAttribute('aria-checked', LS.get('xlog.noBuzz', false) ? 'false' : 'true'); }
+$('setVib').onclick = () => { LS.set('xlog.noBuzz', !LS.get('xlog.noBuzz', false)); drawVib(); buzz(15); };
+let instEv = null;
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); instEv = e; $('setInst').hidden = false; });
+window.addEventListener('appinstalled', () => { instEv = null; $('setInst').hidden = true; });
+$('setInst').onclick = async () => { if (!instEv) return; instEv.prompt(); await instEv.userChoice; instEv = null; $('setInst').hidden = true; };
+let swReg = null;
+$('setUpd').onclick = async () => {
+  const t = $('setUpdS'); if (!navigator.onLine) { t.textContent = 'No internet. Try again later.'; return; }
+  if (!swReg) { t.textContent = 'Updates come in on their own when you open the app.'; return; }
+  t.textContent = 'Checking…';
+  try { await swReg.update(); t.textContent = swReg.installing || swReg.waiting ? 'Updating… the app reloads by itself.' : `You have the latest, ${$('ttl').dataset.v}`; } catch (e) { t.textContent = 'Could not check. Try again later.'; }
+};
+// ---------- an entry being typed survives Android closing the app ----------
+const DRAFT = ['amt', 'desc', 'cat', 'sub', 'split', 'share', 'rem', 'from', 'to', 'tin', 'tout'];
+function keepDraft() {
+  if (editing) return;
+  const typed = ['amt', 'desc', 'share', 'rem', 'tin', 'tout'].some(k => $(k).value.trim());
+  LS.set('xlog.draft', typed ? { at: Date.now(), kind, st: { ...st }, v: Object.fromEntries(DRAFT.map(k => [k, $(k).value])) } : null);
+}
+function takeDraft() {
+  const d = LS.get('xlog.draft', null); LS.set('xlog.draft', null);
+  if (!d || !d.v || Date.now() - d.at > 12 * 3600e3) return;
+  setKind(d.kind); Object.assign(st, d.st);
+  $('cat').value = d.v.cat; opts($('sub'), subGroups(d.v.cat));
+  for (const k of DRAFT) $(k).value = d.v[k];
+  $('more').open = !!(d.v.split || d.v.share || d.v.rem); renderChips(); renderCatSum();
+  toast('Your unfinished entry is still here.', () => clearForm(), 'Clear');
+}
+// ---------- left open overnight: "today" moves on, unless another date was picked ----------
+let dayNow = today();
+function newDay() {
+  const t = today(); if (t === dayNow) return; const was = dayNow; dayNow = t;
+  if (!editing) { if (st.date === was) st.date = t; if (st.dep === was) st.dep = t; if (!$('amt').value) st.payday = nearestPayday(); }
+  if (sumDay === was) sumDay = t; if (sumMon === was.slice(0, 7)) sumMon = t.slice(0, 7);
+  if (editing) renderHist(); else { renderChips(); refresh(); }
+}
+document.addEventListener('visibilitychange', () => { if (document.hidden) keepDraft(); else { syncFromDisk(); newDay(); } });
+window.addEventListener('pagehide', keepDraft);
+setInterval(newDay, 60000);
+// ---------- keyboard open: hide the tabs so Save sits right above it ----------
+{ let full = innerHeight, w = innerWidth; window.addEventListener('resize', () => { if (innerWidth !== w) { w = innerWidth; full = innerHeight; } full = Math.max(full, innerHeight); const a = document.activeElement; document.body.classList.toggle('kb', full - innerHeight > 150 && !!a && /^(INPUT|TEXTAREA)$/.test(a.tagName)); }); }
 // ---------- start ----------
 st.payday = nearestPayday();
-persist(); render(); renderHist(); setStatus(); renderLock();
+persist(); render(); renderHist(); setStatus(); renderLock(); drawVib();
+if (!/[?&](text|title|url)=/.test(location.search)) takeDraft();
 if (lockCfg()) showLock('unlock');
 { const sp = new URLSearchParams(location.search), shared = [sp.get('title'), sp.get('text'), sp.get('url')].filter(Boolean).join('\n'); if (shared) { history.replaceState(null, '', location.pathname); setTimeout(() => applyScan(parseMoneyText(shared), 'message'), 300); } }
-{ const go = new URLSearchParams(location.search).get('go'); if (go) { history.replaceState(null, '', location.pathname); if (['hist', 'sum', 'acc', 'plan', 'exp'].includes(go)) goTab(go); } }
+{ const go = new URLSearchParams(location.search).get('go'); if (go) { history.replaceState(null, '', location.pathname); if (['hist', 'sum', 'acc', 'plan', 'exp', 'set'].includes(go)) goTab(go); } }
 if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
   // new version: the waiting worker takes over at once; reload so the new screens show, unless something is being typed
   const had = !!navigator.serviceWorker.controller; let done = false;
-  navigator.serviceWorker.addEventListener('controllerchange', () => { if (!had || done) return; done = true; const busy = ($('amt') && $('amt').value) || editing; if (!busy) location.reload(); else toast('App updated. It will show the new version next time you open it.'); });
-  navigator.serviceWorker.register('sw.js').then(r => { document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') r.update().catch(() => {}); }); }).catch(() => {});
+  navigator.serviceWorker.addEventListener('controllerchange', () => { if (!had || done) return; done = true; const busy = ($('amt') && $('amt').value) || editing; if (!busy) location.reload(); else toast('A new version is ready.', () => { keepDraft(); location.reload(); }, 'Reload'); });
+  navigator.serviceWorker.register('sw.js').then(r => { if (!r) return; swReg = r; document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') r.update().catch(() => {}); }); }).catch(() => {});
 }
 }
 </script>

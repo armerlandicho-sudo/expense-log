@@ -1,4 +1,5 @@
 {
+  "id": "/expense-log/",
   "name": "Expense log",
   "short_name": "Expenses",
   "description": "Log expenses, transfers and pay on your phone, then export them into your Excel workbook.",
@@ -85,5 +86,12 @@
       "text": "text",
       "url": "url"
     }
-  }
+  },
+  "lang": "en-PH",
+  "dir": "ltr",
+  "orientation": "portrait",
+  "categories": [
+    "finance",
+    "productivity"
+  ]
 }
