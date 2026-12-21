@@ -4,6 +4,7 @@ Each version is a commit on `main`. To see or restore one, open the commit link.
 
 | Version | Date | Commit | What changed |
 |---|---|---|---|
+| 2.14.1 | 21 Dec 2026 | see next commit | One folder: Export › Where is my file? now says the app's Google Drive file is the same file you open on the laptop from My Drive › Expense log, so the phone and Excel use one copy. Unlock before editing in Excel, close Excel before saving from the phone |
 | 2.14.0 | 21 Dec 2026 | see next commit | Blank entry row: with workbook v9.1.0 or later, every save keeps a blank row 5 at the top of Ledger, Transfers, Income and OT Log (adding one where it is missing) and puts new entries under it. Blank rows are not read as entries anywhere in the app. Older workbooks work as before |
 | 2.13.2 | 21 Dec 2026 | see next commit | Saving no longer stops when a cell you changed in the app now holds a formula in the workbook (for example a Payoff plan amount typed as =12500-2000-3500). That cell is left as it is, everything else is saved, and the message names the cell and the value you had typed. The Export page shows such cells before you save. Also puts back the 2.12.1 fix that 2.13.0 lost: saved workbooks have no empty folder entries in the zip again |
 | 2.13.1 | 21 Dec 2026 | see next commit | Payment method colours now come from your workbook (the Ledger's Payment method colours), so no account or people names are kept in the app's code. Colours show after the app next loads or saves the workbook |
