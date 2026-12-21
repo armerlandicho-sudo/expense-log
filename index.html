@@ -550,7 +550,7 @@ nav.tabs button.alert .ic::after{content:"";position:absolute;top:1px;right:-5px
 </head>
 <body>
 <div id="scroll"><main>
-<header><button type="button" class="back" id="back" hidden><span aria-hidden="true">‹</span><span id="backL">Back</span></button><h1 id="ttl" data-v="v2.13.1">Expense log</h1><div class="hacts"><button type="button" class="hbtn bell" id="bell" aria-label="Needs attention" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span class="badge" id="bellN" hidden>0</span></button><button type="button" class="hbtn" role="tab" id="tExp" aria-selected="false" aria-label="Export to workbook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5"/><path d="M4 14v4.5A2.5 2.5 0 0 0 6.5 21h11a2.5 2.5 0 0 0 2.5-2.5V14"/></svg><span>Export</span><span class="badge" id="nb" hidden>0</span></button></div></header>
+<header><button type="button" class="back" id="back" hidden><span aria-hidden="true">‹</span><span id="backL">Back</span></button><h1 id="ttl" data-v="v2.13.2">Expense log</h1><div class="hacts"><button type="button" class="hbtn bell" id="bell" aria-label="Needs attention" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span class="badge" id="bellN" hidden>0</span></button><button type="button" class="hbtn" role="tab" id="tExp" aria-selected="false" aria-label="Export to workbook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5"/><path d="M4 14v4.5A2.5 2.5 0 0 0 6.5 21h11a2.5 2.5 0 0 0 2.5-2.5V14"/></svg><span>Export</span><span class="badge" id="nb" hidden>0</span></button></div></header>
 
 <section id="pAdd">
   <div class="card nudge" id="nudge" hidden style="margin:0 0 12px"><h3 id="nudgeT"></h3><p class="note" id="nudgeP"></p><button class="btn alt" type="button" id="nudgeGo">Go to Export</button></div>
@@ -732,7 +732,7 @@ nav.tabs button.alert .ic::after{content:"";position:absolute;top:1px;right:-5px
     <button class="btn alt" type="button" id="lockOff" style="margin-top:8px" hidden>Turn off app lock</button>
     <p class="note" style="margin:12px 0 0">The PIN keeps others from opening the app on your phone. It doesn't encrypt your entries. If you forget it, you'd have to clear this site's data in Chrome and restore your latest backup, so keep backups.</p>
   </div>
-  <p class="ver">Expense log v2.13.1 · works offline</p>
+  <p class="ver">Expense log v2.13.2 · works offline</p>
 </section>
 </main></div>
 <div class="scrim" id="scrim" hidden></div>
@@ -931,14 +931,16 @@ const XL = (() => {
     const ptr = T.rows.filter(o => typeof o.E === 'number' && LENDP.includes(o.F) && (PP.has(o.C) || PP.has(o.D))).map(o => ({ d: o.date || '', c: o.C || '', t: o.D || '', x: o.E, f: o.F, note: o.G || '', row: o.row }));
     return { start, accounts, debts, payMap, payAcct, ledger, transfers, income, upcoming, people, pled, ptr };
   }
-  // Set typed (non-formula) cells in place, keeping each cell's style. Refuses to overwrite a formula.
+  // Set typed (non-formula) cells in place, keeping each cell's style. A cell that holds a formula is never overwritten:
+  // it is left as it is and returned in the skipped list, and every other edit is still written.
   // edits: [{ref:'H17', v: number | string | {date:'YYYY-MM-DD'} | null}]
   async function setCells(book, sheet, edits) {
+    const skipped = [];
     const path = book.sheets[sheet]; if (!path) throw new Error(`This file has no ${sheet} sheet.`);
     let xml = await book.zip.file(path).async('string');
     const CELL = /<c r="([A-Z]+)(\d+)"((?:\s+[\w:]+="[^"]*")*)\s*(?:\/>|>([\s\S]*?)<\/c>)/g;
     const byRow = {};
-    for (const e of edits) { const m = /^([A-Z]+)(\d+)$/.exec(e.ref); if (!m) throw new Error('Bad cell ' + e.ref); (byRow[+m[2]] = byRow[+m[2]] || []).push({ col: m[1], v: e.v }); }
+    for (const e of edits) { const m = /^([A-Z]+)(\d+)$/.exec(e.ref); if (!m) throw new Error('Bad cell ' + e.ref); (byRow[+m[2]] = byRow[+m[2]] || []).push({ col: m[1], v: e.v, label: e.label }); }
     const styleAbove = (col, r) => {
       for (let k = r - 1; k >= Math.max(1, r - 30); k--) {
         const rm = new RegExp(`<row r="${k}"[^>]*?>([\\s\\S]*?)</row>`).exec(xml); if (!rm) continue;
@@ -952,7 +954,7 @@ const XL = (() => {
       const cells = [...(rm[3] || '').matchAll(CELL)].map(m => ({ col: m[1], xml: m[0], attrs: m[3], inner: m[4] || '' }));
       for (const e of list) {
         const i = cells.findIndex(c => c.col === e.col), cur = cells[i];
-        if (cur && /<f[ >\/]/.test(cur.inner)) throw new Error(`${sheet} ${e.col}${r} has a formula, so the app won't overwrite it.`);
+        if (cur && /<f[ >\/]/.test(cur.inner)) { skipped.push({ ref: e.col + r, v: e.v, label: e.label }); continue; }
         const s = cur ? (/ s="(\d+)"/.exec(cur.attrs) || [])[1] : styleAbove(e.col, +r);
         let v = e.v; if (v && typeof v === 'object' && v.date) v = isoToSerial(v.date);
         const x = blank(v) ? cellXml(e.col, r, s) : valCell(e.col, r, s, v);
@@ -963,6 +965,13 @@ const XL = (() => {
       xml = xml.replace(rm[0], `<row r="${r}"${attrs}>${cells.map(c => c.xml).join('')}</row>`);
     }
     book.zip.file(path, xml);
+    return skipped;
+  }
+  // Which of these cells (e.g. ['C10']) hold a formula in this file.
+  async function formulaRefs(book, sheet, refs) {
+    const g = await readSheetGrid(book, sheet), out = new Set(); if (!g) return out;
+    for (const ref of refs) { const m = /^([A-Z]+)(\d+)$/.exec(ref); const c = m && (g[+m[2]] || {})[m[1]]; if (c && c.f !== undefined) out.add(ref); }
+    return out;
   }
   // The typed cells on Accounts, Checks, Bills and Payoff plan that the app can show and change.
   // Headline numbers as Excel last calculated them: 2026 in review, Accounts position, Bills safe-to-spend + cash flow, Summary people.
@@ -1321,9 +1330,10 @@ const XL = (() => {
     return out;
   }
 
-  async function save(book) { return book.zip.generateAsync({ type: 'blob', compression: 'DEFLATE', mimeType: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }); }
+  // No folder entries ("xl/", "xl/worksheets/") in the saved zip: Excel files never have them, and Excel can refuse a file that does.
+  async function save(book) { for (const k of Object.keys(book.zip.files)) if (book.zip.files[k].dir) delete book.zip.files[k]; return book.zip.generateAsync({ type: 'blob', compression: 'DEFLATE', mimeType: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }); }
 
-  return { setCells, readRows, findRow, findRows, readForms, readHeadline, readDayTypes, readAccounts, open, readLists, readLedger, readTable, plan, exportAll, save, shiftFormula, serialToISO, isoToSerial };
+  return { setCells, formulaRefs, readRows, findRow, findRows, readForms, readHeadline, readDayTypes, readAccounts, open, readLists, readLedger, readTable, plan, exportAll, save, shiftFormula, serialToISO, isoToSerial };
 })();
 
 
@@ -2671,9 +2681,11 @@ async function planExport() {
   sec('Income', [...pl.payUpd.map(u => line(`Fills row ${u.row}: ${short(u.e.date)} ${u.e.source} (now ${u.was.D || 'blank'}) → Received, arrived ${short(u.e.deposited)}`, peso(u.e.total))),
     ...pl.payAdd.map(e => line(`New row: ${short(e.date)} ${e.source}, Received, arrived ${short(e.deposited)}`, peso(e.total)))]);
   sec('OT Log: ' + rows(pl.ot.length), pl.ot.map(e => line(`${short(e.date)} · ${e.dayType} · ${e.tin}–${e.tout}, paid ${short(e.payday)}`, `${Number(e.total).toFixed(2)} hrs`)));
-  const cl = cellPlan();
+  const cl = cellPlan(), fx = {};
+  for (const sh of new Set(cl.todo.map(c => c.sheet))) { try { fx[sh] = await XL.formulaRefs(book, sh, cl.todo.filter(c => c.sheet === sh).map(c => c.ref)); } catch (e) { fx[sh] = new Set(); } }
+  const isFx = c => !!(fx[c.sheet] && fx[c.sheet].has(c.ref));
   sec(`Removed from the workbook: ${pl.delFound.length === 1 ? '1 row' : pl.delFound.length + ' rows'}`, pl.delFound.map(d => line(`${d.sheet} row ${d.row} · ${d.label}`, d.revert ? 'reset' : 'remove')));
-  sec('Other cells: ' + cl.todo.length, cl.todo.map(c => line(c.label, `${showV(c.was, c.label)} → ${showV(c.v, c.label)}`)));
+  sec('Other cells: ' + cl.todo.length, cl.todo.map(c => line(c.label, isFx(c) ? `has a formula, left as it is (your change: ${showV(c.v, c.label)})` : `${showV(c.was, c.label)} → ${showV(c.v, c.label)}`)));
   const n = pl.exp.length + pl.tr.length + pl.payAdd.length + pl.payUpd.length + pl.ot.length + cl.todo.length + pl.delFound.length + pl.delMissing.length;
   const lastO = pl.info['OT Log'] ? pl.info['OT Log'].lastDate : '';
   const lastL = pl.info.Ledger.lastDate, lastT = pl.info.Transfers.lastDate, lastI = pl.info.Income.lastDate;
@@ -2717,26 +2729,28 @@ async function buildExport() {
   const rd = await resolveDels(fresh);
   const p = await XL.plan(fresh, entries(), lists, rd.skip);
   p.dels = rd.dels; p.reverts = rd.revert.filter(r => !p.payUpd.some(u => u.row === r)); p.delFound = rd.found; p.delMissing = rd.missing;
-  const groups = {}; for (const c of Object.values(cells)) (groups[c.sheet] = groups[c.sheet] || []).push({ ref: c.ref, v: c.v });
+  const groups = {}; for (const c of Object.values(cells)) (groups[c.sheet] = groups[c.sheet] || []).push({ ref: c.ref, v: c.v, label: c.label });
   for (const c of Object.values(cells)) if (c.key) {
     const r0 = +c.ref.replace(/^[A-Z]+/, ''), r = await XL.findRow(fresh, c.sheet, c.key.row || r0, c.key.vals);
     if (!r) throw new Error(`${c.label}: that row isn't in ${bookName} any more (it may have been changed or deleted in Excel). Open the row in History > In workbook and check it, or remove the edit.`);
     if (r !== r0) for (const g of groups[c.sheet]) if (g.ref === c.ref) g.ref = c.ref.replace(/\d+$/, r);
   }
-  for (const [sh, eds] of Object.entries(groups)) await XL.setCells(fresh, sh, eds);
+  const skipped = [];
+  for (const [sh, eds] of Object.entries(groups)) for (const k of await XL.setCells(fresh, sh, eds)) skipped.push({ sheet: sh, ...k });
   const res = await XL.exportAll(fresh, p, lists);
   const blob = await XL.save(fresh);
-  return { p, res, groups, blob, sig: exportSig() };
+  return { p, res, groups, skipped, blob, sig: exportSig() };
 }
 const exportSig = () => bookName + '|' + entries().filter(e => !e.exported).map(e => e.id + (e.updated || '')).join(',') + '|' + JSON.stringify(cells) + '|' + Object.keys(dels).join(',');
 async function finishExport(b, how) {
-  const { p, res, groups, blob } = b; prepared = null; resetShare();
+  const { p, res, groups, skipped = [], blob } = b; prepared = null; resetShare();
   for (const e of [...p.exp, ...p.tr, ...p.payAdd, ...p.ot, ...p.payUpd.map(u => u.e)]) if (cache[e.id]) put({ ...cache[e.id], exported: bookName });
-  const nCells = Object.keys(groups).reduce((t, k) => t + groups[k].length, 0); cells = {}; LS.set('xlog.cells', cells);
+  const nCells = Object.keys(groups).reduce((t, k) => t + groups[k].length, 0) - skipped.length; cells = {}; LS.set('xlog.cells', cells);
   const parts = [], addP = (n, r) => { if (r && r.added.length) parts.push(`added ${n} ${r.added.length === 1 ? 'row' : 'rows'} ${r.added.join(', ')}`); };
   addP('Ledger', res.Ledger); addP('Transfers', res.Transfers); addP('OT Log', res['OT Log']);
   if (res.Income && (res.Income.added.length || p.payUpd.length)) parts.push('Income: ' + [res.Income.added.length ? (res.Income.added.length === 1 ? 'new row ' : 'new rows ') + res.Income.added.join(', ') : '', p.payUpd.length ? 'filled the expected pay' : ''].filter(Boolean).join(' and '));
   if (nCells) parts.push(`${nCells} other ${nCells === 1 ? 'cell' : 'cells'} updated`);
+  if (skipped.length) parts.push(`left ${skipped.map(k => `${k.sheet} ${k.ref} (your change: ${showV(k.v, k.label)})`).join(', ')} as ${skipped.length === 1 ? 'it is: it has' : 'they are: they have'} a formula in the workbook. Change ${skipped.length === 1 ? 'it' : 'them'} in Excel if you still want to`);
   const nDel = (p.delFound || []).filter(d => !d.revert).length, nRev = (p.reverts || []).length;
   if (nDel) parts.push(`removed ${nDel} ${nDel === 1 ? 'row' : 'rows'} you deleted`);
   if (nRev) parts.push(`set ${nRev} pay ${nRev === 1 ? 'row' : 'rows'} back to Expected`);
