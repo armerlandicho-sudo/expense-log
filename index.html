@@ -550,7 +550,7 @@ nav.tabs button.alert .ic::after{content:"";position:absolute;top:1px;right:-5px
 </head>
 <body>
 <div id="scroll"><main>
-<header><button type="button" class="back" id="back" hidden><span aria-hidden="true">‹</span><span id="backL">Back</span></button><h1 id="ttl" data-v="v2.13.0">Expense log</h1><div class="hacts"><button type="button" class="hbtn bell" id="bell" aria-label="Needs attention" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span class="badge" id="bellN" hidden>0</span></button><button type="button" class="hbtn" role="tab" id="tExp" aria-selected="false" aria-label="Export to workbook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5"/><path d="M4 14v4.5A2.5 2.5 0 0 0 6.5 21h11a2.5 2.5 0 0 0 2.5-2.5V14"/></svg><span>Export</span><span class="badge" id="nb" hidden>0</span></button></div></header>
+<header><button type="button" class="back" id="back" hidden><span aria-hidden="true">‹</span><span id="backL">Back</span></button><h1 id="ttl" data-v="v2.13.1">Expense log</h1><div class="hacts"><button type="button" class="hbtn bell" id="bell" aria-label="Needs attention" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span class="badge" id="bellN" hidden>0</span></button><button type="button" class="hbtn" role="tab" id="tExp" aria-selected="false" aria-label="Export to workbook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5"/><path d="M4 14v4.5A2.5 2.5 0 0 0 6.5 21h11a2.5 2.5 0 0 0 2.5-2.5V14"/></svg><span>Export</span><span class="badge" id="nb" hidden>0</span></button></div></header>
 
 <section id="pAdd">
   <div class="card nudge" id="nudge" hidden style="margin:0 0 12px"><h3 id="nudgeT"></h3><p class="note" id="nudgeP"></p><button class="btn alt" type="button" id="nudgeGo">Go to Export</button></div>
@@ -683,7 +683,7 @@ nav.tabs button.alert .ic::after{content:"";position:absolute;top:1px;right:-5px
   <div class="menu"><h4>Coming up</h4><div class="mlist"><button type="button" class="mrow" data-go="inc"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V6M6 12l6-6 6 6"/><path d="M4 21h16"/></svg></span><span class="mt">Pay coming in<small data-subt="inc"></small></span><span class="chev" aria-hidden="true">›</span></button><button type="button" class="mrow" data-go="bills"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg></span><span class="mt">Bills<small data-subt="bills"></small></span><span class="chev" aria-hidden="true">›</span></button><button type="button" class="mrow" data-go="due"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16" rx="2.5"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4M12 13v3l2 1"/></svg></span><span class="mt">Card and loan due dates<small data-subt="due"></small></span><span class="chev" aria-hidden="true">›</span></button></div></div>
   <div class="menu"><h4>Paying off debt</h4><div class="mlist"><button type="button" class="mrow" data-go="pos"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19l5-6 4 3 7-9"/><path d="M4 4v15h16"/></svg></span><span class="mt">Debt outlook<small data-subt="pos"></small></span><span class="chev" aria-hidden="true">›</span></button><button type="button" class="mrow" data-go="plan"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19l5-6 4 3 7-9"/><path d="M15 7h5v5"/></svg></span><span class="mt">Payoff plan<small data-subt="plan"></small></span><span class="chev" aria-hidden="true">›</span></button></div></div>
   <div class="menu"><h4>Saving</h4><div class="mlist"><button type="button" class="mrow" data-go="goals"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg></span><span class="mt">Savings goals<small data-subt="goals"></small></span><span class="chev" aria-hidden="true">›</span></button><button type="button" class="mrow" data-go="nw"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16"/><path d="M6 16l4-5 3 3 5-7"/></svg></span><span class="mt">Net worth<small data-subt="nw"></small></span><span class="chev" aria-hidden="true">›</span></button></div></div>
-  <div class="card" id="goalCard" data-sub="goals"><h3>Savings goals</h3><div id="goalList"></div><button class="add" type="button" id="goalAdd">+ Add a goal</button><p class="note" style="margin:10px 0 0">A goal can follow an account’s balance (like Maya Savings) or an amount you type. Saved in backups.</p></div>
+  <div class="card" id="goalCard" data-sub="goals"><h3>Savings goals</h3><div id="goalList"></div><button class="add" type="button" id="goalAdd">+ Add a goal</button><p class="note" style="margin:10px 0 0">A goal can follow an account’s balance (like a savings account) or an amount you type. Saved in backups.</p></div>
   <div class="card" id="nwCard" data-sub="nw"><h3>Net worth</h3><div class="safe"><div><span class="tl">Now: accounts minus debt</span><b id="nwNow"></b></div><div class="r"><span class="tl">vs last month</span><b id="nwChg"></b></div></div><ul class="kv" id="nwList"></ul><p class="note" id="nwNote"></p></div>
   <div class="card" id="billCard" data-sub="bills" hidden><h3>Bills</h3><div id="billList"></div><button class="add" type="button" id="billAdd">+ Add a bill</button></div>
   <div class="card" id="dueCard" data-sub="due" hidden><h3>Card and loan due dates</h3><div id="dueList"></div></div>
@@ -732,7 +732,7 @@ nav.tabs button.alert .ic::after{content:"";position:absolute;top:1px;right:-5px
     <button class="btn alt" type="button" id="lockOff" style="margin-top:8px" hidden>Turn off app lock</button>
     <p class="note" style="margin:12px 0 0">The PIN keeps others from opening the app on your phone. It doesn't encrypt your entries. If you forget it, you'd have to clear this site's data in Chrome and restore your latest backup, so keep backups.</p>
   </div>
-  <p class="ver">Expense log v2.13.0 · works offline</p>
+  <p class="ver">Expense log v2.13.1 · works offline</p>
 </section>
 </main></div>
 <div class="scrim" id="scrim" hidden></div>
@@ -880,7 +880,23 @@ const XL = (() => {
       presets.push({ d: String(d), pay: String(val('X', r)), amt: val('Y', r) === '' ? null : Number(val('Y', r)), mode: String(val('Z', r)), cat: String(val('AA', r)), sub: String(val('AB', r)), need: String(val('AC', r)) });
     }
     const budgets = {}; for (let r = 5; r < 85; r++) { const a = val('A', r); if (a === '') break; const b = val('B', r); if (typeof b === 'number' && b > 0) budgets[String(a)] = b; }
-    return { budgets, cats: column('A'), subs: column('D'), needs: column('F'), pays: column('H', 5, 12), people: column('M'), parties: column('K'), purposes: column('AG', 5, 20), sources: column('Q'), presets };
+    return { budgets, cats: column('A'), subs: column('D'), needs: column('F'), pays: column('H', 5, 12), people: column('M'), parties: column('K'), purposes: column('AG', 5, 20), sources: column('Q'), presets, payc: await readPayColors(book) };
+  }
+  // Payment method colours come from the workbook itself: Ledger rules like $G4="Name" and the font colour of their format.
+  async function readPayColors(book) {
+    try {
+      const st = book.zip.file('xl/styles.xml'); if (!st || !book.sheets.Ledger) return {};
+      const sx = await st.async('string'), dx = (/<dxfs[^>]*>([\s\S]*?)<\/dxfs>/.exec(sx) || [])[1] || '';
+      const dxfs = [...dx.matchAll(/<dxf>([\s\S]*?)<\/dxf>|<dxf\/>/g)].map(m => m[1] || '');
+      const xml = await book.zip.file(book.sheets.Ledger).async('string'), out = {};
+      for (const cf of xml.matchAll(/<conditionalFormatting [^>]*sqref="G[^"]*"[^>]*>([\s\S]*?)<\/conditionalFormatting>/g))
+        for (const r of cf[1].matchAll(/<cfRule [^>]*dxfId="(\d+)"[^>]*>[\s\S]*?<formula>([\s\S]*?)<\/formula>/g)) {
+          const fx = unesc(r[2]).trim(), name = (/^AND\(ROW\(\)>\d+,\$G\d+="(.+?)"\)$|^\$G\d+="(.+?)"$/.exec(fx) || []).slice(1).find(Boolean);
+          const font = (/<font>([\s\S]*?)<\/font>/.exec(dxfs[+r[1]] || '') || [])[1] || '', rgb = (/<color rgb="(?:[0-9A-Fa-f]{2})?([0-9A-Fa-f]{6})"/.exec(font) || [])[1];
+          if (name && rgb && !(name.toLowerCase() in out)) out[name.toLowerCase()] = '#' + rgb.toUpperCase();
+        }
+      return out;
+    } catch (e) { return {}; }
   }
 
   async function readSheetGrid(book, name) { if (!book.sheets[name] || !book.zip.file(book.sheets[name])) return null; return readGrid(await book.zip.file(book.sheets[name]).async('string')); }
@@ -1395,9 +1411,10 @@ function opts(sel, groups, keep) {
   if (keep) sel.value = v;
   if (sel.selectedIndex < 0) sel.value = '';
 }
-// payment method colours (armer, 21 Dec): brand colours lightened for the dark theme
-const PAYC = [[/^cash$/i, '#85BB65'], [/^(debit bpi|bpi)$/i, '#C9505F'], [/^(cc bpi petron|bpi petron( \(credit\))?|petron)$/i, '#3F7FE6'], [/^(cc bpi omni|bpi omni( \(credit\))?|omni)$/i, '#D5B527'], [/^maya( \(savings\))?$/i, '#2EE08F'], [/^beep ?card$/i, '#5CC8F5'], [/^aika$/i, '#F6A8C8']];
-const payColor = n => { n = String(n || '').trim(); for (const [r, c] of PAYC) if (r.test(n)) return c; return null; };
+// payment method colours: read from the workbook's Ledger formatting (Payment method column), kept with the lists
+const payBase = n => n.replace(/\s*\([^)]*\)\s*$/, '').replace(/^(cc|debit|credit card)\s+/, '').trim();
+const payColor = n => { n = String(n || '').trim().toLowerCase(); const pc = lists.payc || {}; if (!n) return null; if (pc[n]) return pc[n];
+  const b = payBase(n); for (const k in pc) if (payBase(k) === b) return pc[k]; return null; };
 const payEl = n => { const s = el('span', 'pm', n); const c = payColor(n); if (c) s.style.color = c; return s; };
 // meta line: parts joined by " · ", the payment method part in its colour
 function metaEl(cls, parts, pay) { const m = cls === 'small' ? el('small', '') : el(cls === 'div' ? 'div' : 'span', cls === 'div' ? '' : cls); parts = parts.filter(Boolean); if (!parts.length) { m.textContent = ' '; return m; } parts.forEach((x, i) => { if (i) m.append(document.createTextNode(' · ')); m.append(pay && x === pay && payColor(x) ? payEl(x) : document.createTextNode(x)); }); return m; }
@@ -1799,7 +1816,7 @@ function carDays() {
     const txt = `${desc} ${rem}`, lkg = /\blkg\b/i.test(txt);
     const plain = !lkg && String(desc).trim().toLowerCase() === 'parking' && Math.round(v) === 200 && !String(rem).replace(/from old tracker\.?|old note:[^.]*\.?|paid by \w+\.?/gi, '').trim();
     if (!lkg && !plain) return;
-    const known = plain && /from old tracker/i.test(rem); // armer confirmed the old-tracker plain Parking 200 rows (May) were office parking
+    const known = plain && /from old tracker/i.test(rem); // the old-tracker plain Parking 200 rows (May) were confirmed office parking
     const o = out[d] || (out[d] = { v: 0, sure: false, app: false }); o.v += v; o.sure = o.sure || lkg || known; o.app = o.app || app;
   };
   if (snap && snap.items) for (const it of snap.items) add(it[0], it[1], it[6], it[7], it[3], false);
@@ -1947,7 +1964,7 @@ function renderHeadSum(mon, spentLive) {
     if (fin) rows.push(kvRow('Finance charges', '−' + peso(fin)));
     rows.push(kvRow('Left', peso(left), 'tot' + (left < 0 ? ' neg' : '')));
     if (exp) rows.push(kvRow('Left once expected pay arrives', peso(r2(left + exp)), 'mute'));
-    const side = [mr && mr.cards ? `${peso(mr.cards)} paid to cards and loans` : '', mr && mr.saved ? `${peso(mr.saved)} saved to Maya` : ''].filter(Boolean);
+    const side = [mr && mr.cards ? `${peso(mr.cards)} paid to cards and loans` : '', mr && mr.saved ? `${peso(mr.saved)} saved` : ''].filter(Boolean);
     if (side.length) rows.push(kvRow('Also moved', side.join(' · '), 'side'));
     $('monList').replaceChildren(...rows);
     $('monN').textContent = 'Left = pay received − spent − house − finance charges, the same as your 2026 in review sheet. Card payments and savings are shown, not subtracted.' + (src ? ` From ${src}, plus entries not yet in it.` : '');
@@ -1972,7 +1989,7 @@ function renderHeadSum(mon, spentLive) {
       kvRow('Pay received', '+' + peso(pay)), kvRow('Spent (your share)', '−' + peso(sp)),
       kvRow('House contribution', '−' + peso(yr.house || 0)), kvRow('Finance charges', '−' + peso(yr.fin || 0)),
       kvRow('Left', peso(left), 'tot' + (left < 0 ? ' neg' : '')),
-      kvRow('Paid to cards and loans', peso(yr.cards || 0), 'side'), kvRow('Saved to Maya', peso(yr.saved || 0), 'side'),
+      kvRow('Paid to cards and loans', peso(yr.cards || 0), 'side'), kvRow('Saved', peso(yr.saved || 0), 'side'),
       yr.est ? kvRow('Estimated spending included', peso(yr.est), 'side') : null,
       av ? kvRow(`Pay a month, average ${avl}`, peso(av.pay || 0), 'side') : null,
       av ? kvRow(`Spent a month, average ${avl}`, peso(av.spent || 0), 'side') : null].filter(Boolean));
