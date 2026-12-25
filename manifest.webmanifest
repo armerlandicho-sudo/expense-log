@@ -89,7 +89,7 @@
   },
   "lang": "en-PH",
   "dir": "ltr",
-  "orientation": "portrait",
+  "orientation": "any",
   "categories": [
     "finance",
     "productivity"
