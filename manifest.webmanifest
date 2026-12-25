@@ -6,8 +6,8 @@
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#1F1F1F",
-  "theme_color": "#1F1F1F",
+  "background_color": "#101116",
+  "theme_color": "#101116",
   "icons": [
     {
       "src": "icon-192.png",
@@ -30,7 +30,7 @@
   ],
   "shortcuts": [
     {
-      "name": "Add expense",
+      "name": "Add an entry",
       "short_name": "Add",
       "url": "./?go=add",
       "icons": [
@@ -42,9 +42,9 @@
       ]
     },
     {
-      "name": "Summary",
-      "short_name": "Summary",
-      "url": "./?go=sum",
+      "name": "Type or say it",
+      "short_name": "Type or say",
+      "url": "./?go=write",
       "icons": [
         {
           "src": "icon-192.png",
@@ -54,9 +54,9 @@
       ]
     },
     {
-      "name": "History",
-      "short_name": "History",
-      "url": "./?go=hist",
+      "name": "Payoff plan",
+      "short_name": "Payoff",
+      "url": "./?go=plan",
       "icons": [
         {
           "src": "icon-192.png",
@@ -66,8 +66,8 @@
       ]
     },
     {
-      "name": "Export to workbook",
-      "short_name": "Export",
+      "name": "Save to workbook",
+      "short_name": "Save",
       "url": "./?go=exp",
       "icons": [
         {
