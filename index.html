@@ -741,7 +741,7 @@ nav.tabs{background:var(--nav)}
 :root{--glass:rgba(44,47,58,.78);--hair:rgba(255,255,255,.09);--ease:cubic-bezier(.2,.8,.2,1)}
 /* title bar: the big title scrolls away, a small one takes its place */
 header,header.sub{display:flex;flex-wrap:nowrap;align-items:center;gap:8px;position:sticky;top:0;z-index:5;margin:0 calc(-1*var(--s4));padding:calc(6px + env(safe-area-inset-top)) var(--s4) 6px;min-height:56px;box-sizing:border-box;background:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border:0!important;pointer-events:none}
-header>*{pointer-events:auto}
+header>*,header>.back{pointer-events:auto}
 header::before{content:"";position:absolute;inset:0 0 -18px;z-index:-1;pointer-events:none;background:linear-gradient(var(--bg) 66%,transparent);opacity:var(--hb,0)}
 .ttlS{position:absolute;left:112px;right:112px;bottom:6px;height:44px;line-height:44px;text-align:center;font-size:17px;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:var(--ht,0);pointer-events:none}
 .ttlb{margin:-50px 4px 14px;padding-right:112px;min-height:50px}
@@ -949,12 +949,13 @@ nav.tabs{touch-action:none}nav.tabs button{color:#E4E7EE;-webkit-user-select:non
 <body>
 <div id="scroll"><main>
 <header><button type="button" class="back" id="back" hidden><span aria-hidden="true">‹</span><span id="backL">Back</span></button><span class="ttlS" id="ttlS" aria-hidden="true"></span><div class="hmon" id="hmon" hidden><button type="button" id="hPrev" aria-label="Previous month"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h1 id="hMonT"></h1><button type="button" id="hNext" aria-label="Next month"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div><div class="hacts" id="hactsH" hidden><button type="button" class="hbtn" id="hSeek" aria-label="Search" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button><button type="button" class="hbtn" id="hFbtn" aria-label="Filter"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18l-7 8v6l-4 2v-8z"/></svg><b class="fcount" hidden></b></button></div><div class="hacts" id="hactsM"><button type="button" class="hbtn bell" id="bell" aria-label="Needs attention" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span class="badge" id="bellN" hidden>0</span></button><button type="button" class="hbtn gear" id="tSet" role="tab" aria-selected="false" aria-label="Settings and help"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.9 1.2V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-2.9-1.2l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.7 1.7 0 0 0 3.1 14H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.2-2.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1A1.7 1.7 0 0 0 10 3.1V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 2.9 1.2l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0 1.2 2.9h.1a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div></header>
-<div class="ttlb"><h1 id="ttl" data-v="v4.2.0">Home</h1><span class="vsub" id="vsub">v4.2.0</span></div>
+<div class="ttlb"><h1 id="ttl" data-v="v4.2.1">Home</h1><span class="vsub" id="vsub">v4.2.1</span></div>
 
 <section id="pHome">
   <div class="card nudge" id="nudge" hidden style="margin:0 0 14px"><h3 id="nudgeT"></h3><p class="note" id="nudgeP"></p><button class="btn alt" type="button" id="nudgeGo">Save to my workbook</button></div>
   <div class="card" id="setup" hidden style="margin:0 0 14px"><h3>First, load your workbook</h3><p class="note">This copies your categories, payment methods, people and transport presets from its Lists sheet. Do it once; nothing leaves your phone.</p><button class="btn" type="button" id="goSetup">Load my workbook</button><button class="btn alt" type="button" id="goRestore" style="margin-top:8px">New phone? Restore a backup</button></div>
   <button type="button" class="hhero" id="hmHero"><span class="hhl"><span id="hmL"></span><em id="hmPace"></em></span><b id="hmV"></b><small id="hmD"></small><div id="hmBox"><span class="hch" id="hmChart"></span><div class="hbar"><i id="hmFill"></i><span id="hmNow" aria-hidden="true"></span></div><div class="hends"><span id="hmSp"></span><span id="hmOf"></span></div></div></button>
+  <div class="hsync" id="hmNoPay" hidden><span id="hmNoPayT"></span><button type="button" id="hmNoPayB">Log pay</button></div>
   <div class="qk" id="hmQ" hidden><div class="hh"><h3>Quick log</h3><button type="button" id="qEditB">Edit</button></div>
     <button type="button" class="qtype" id="qType"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3"/></svg><span>Type or say it: <b>lunch 185, coffee 160</b></span></button>
     <div class="qdays" id="qDays" role="group" aria-label="Day to log for"></div><p class="qfor" id="qFor" hidden></p>
@@ -1077,6 +1078,7 @@ nav.tabs{touch-action:none}nav.tabs button{color:#E4E7EE;-webkit-user-select:non
     <h4>Save to your workbook</h4><ul><li><b>Home</b> shows how many changes are not in your Excel file yet.</li><li>Tap Save now, then Save to Google Drive. The app gets the latest copy, adds your entries and saves it back.</li><li>Before you edit in Excel, tap Unlock to edit. Close Excel before you save from the phone.</li></ul>
     <h4>See where you stand</h4><ul><li><b>Home</b> shows what is safe to spend. The solid line is your spending, the dashed line is your budget. Slide a finger along it to see any day, or tap it for the charts.</li><li><b>Accounts</b> is what you have and owe now. Tap one to see what moved, log an expense from it, or pay it.</li><li><b>Payoff</b> is your plan to be debt-free: what is still owed, when it ends, and what the next payment is. Slide to see what paying more a month does.</li><li>Turn on <b>When one is paid off, add its payment to the next</b> to compare paying the highest interest first with the smallest balance first.</li><li>The bell lists only what needs action, such as a bill due or a category over budget.</li></ul></div>
   <div class="card help" id="newsCard" data-sub="news"><h3>What’s new</h3>
+    <h4>4.2.1</h4><ul><li>The ‹ Home link at the top of Settings, Summary and the other pages works again when you tap it.</li><li>From January, Home shows what is left in your budget until your first pay is logged, and the year page names the year it shows.</li><li>The app now refuses an amount below zero and an OT with the same time in and out, and asks first when a day is far away.</li><li>A quick tap on a Quick log tile logs it, even while the app is still opening.</li><li>Search finds every word you type and is much faster with a long history.</li><li>A damaged backup or a damaged entry can no longer keep the app from opening.</li><li>Changing your PIN asks for the old one first.</li><li>Payoff steps whose day has passed are no longer counted.</li><li>Problems with files, internet and Google Drive are explained in plain words.</li></ul>
     <h4>4.2.0</h4><ul><li>The bottom bar, the + button, the top buttons, menus and messages now look like clear glass: your page shows through and bends at their edges.</li><li>Slide your finger along the bottom bar to change tabs.</li><li>Menus open out of the thing you touched.</li><li>If the phone cannot keep up, the app switches to a simpler frosted look by itself.</li></ul>
     <h4>4.1.0</h4><ul><li>Works with the phone turned sideways. Add shows your categories and the keypad side by side.</li><li>Undo stays on screen until you do something else.</li><li>Questions like “Stop using Google Drive?” open at the bottom and wait for your answer. Deleting an entry no longer asks, because you can undo it.</li><li>Save buttons show that they are working.</li><li>Slide a finger along the day and year charts to read them.</li><li>Lists scroll on the first swipe, even when your finger dips a little first. Pulling down at the top no longer reloads the app.</li><li>Text sizes, tap areas and buttons now follow Apple’s design rules.</li></ul>
     <h4>4.0.1</h4><ul><li>Safe to spend, money left this month, lowest cash ahead and bill reminders now stay right after you save from the phone. Before, they waited for Excel to open the file.</li><li>Fixed: after a big Ledger save, Excel could ask to repair the workbook. The next save puts such a file right.</li></ul>
@@ -1783,10 +1785,11 @@ const today = () => isoOf(new Date());
 const shift = (iso, k) => { const [y, m, d] = iso.split('-').map(Number); return isoOf(new Date(y, m - 1, d + k)); };
 const dt = iso => { const [y, m, d] = iso.split('-').map(Number); return new Date(y, m - 1, d); };
 const short = iso => iso ? dt(iso).toLocaleDateString('en-PH', { day: 'numeric', month: 'short' }) : '';
+const shortY = iso => short(iso) + (iso && iso.slice(0, 4) !== today().slice(0, 4) ? ' ' + iso.slice(0, 4) : ''); // with the year when it is not this one
 const dayLbl = iso => { const t = today(); const w = iso === t ? 'Today' : iso === shift(t, -1) ? 'Yesterday' : iso === shift(t, 1) ? 'Tomorrow' : dt(iso).toLocaleDateString('en-PH', { weekday: 'short' }); return `${w} · ${short(iso)}`; };
 const amtVal = v => {
   const t = String(v || '').replace(/,/g, '').replace(/×|x/gi, '*').replace(/÷/g, '/').replace(/−/g, '-').replace(/\s/g, '');
-  if (!/[-+*/]/.test(t.slice(1))) return num(t);
+  if (/\de\d/i.test(t)) return null; if (!/[-+*/]/.test(t.slice(1))) return t[0] === '-' && num(t) ? -num(t) : num(t);
   if (!/^[-+]?[0-9.]+([-+*/][0-9.]+)*$/.test(t)) return null;
   const toks = t.match(/[-+]?[0-9.]+|[-+*/]/g); // left-to-right with × ÷ first
   const nums = [], ops = []; let i = 0; nums.push(parseFloat(toks[i++]));
@@ -1795,16 +1798,25 @@ const amtVal = v => {
   const r = nums.reduce((a, b) => a + b, 0); return isFinite(r) ? Math.round(r * 100) / 100 : null;
 };
 const num = v => { const n = parseFloat(String(v).replace(/,/g, '').replace(/[^0-9.]/g, '')); return isNaN(n) ? null : Math.round(n * 100) / 100; };
-const LS = { get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } } };
+// a saved record with the wrong shape counts as not there, so one damaged record can never keep the app from opening
+const isObj = v => !!v && typeof v === 'object' && !Array.isArray(v), isArr = Array.isArray, SHAPE = {
+  'xlog.lists': isObj, 'xlog.aside': isArr, 'xlog.hist': isObj, 'xlog.v2.cache': isObj, 'xlog.v2.outbox': isArr, 'xlog.favs': isArr, 'xlog.cells': isObj, 'xlog.dels': isObj, 'xlog.gdrive': isObj, 'xlog.plan27': isObj, 'xlog.draft': isObj,
+  'xlog.tiles': v => isArr(v) && v.every(x => typeof x === 'string'), 'xlog.qhide': isArr, 'xlog.snap': v => isObj(v) && isObj(v.months) && (v.items == null || isArr(v.items)),
+  'xlog.acc': v => isObj(v) && isArr(v.accounts) && isArr(v.debts), 'xlog.head': v => isObj(v) && isArr(v.months), 'xlog.forms': v => isObj(v) && ['bills', 'debts', 'plan', 'checks'].every(k => isArr(v[k])),
+  'xlog.rows': v => isObj(v) && ['Ledger', 'Transfers', 'Income', 'OT Log'].every(k => v[k] == null || isArr(v[k].rows)), 'xlog.lock': v => isObj(v) && typeof v.h === 'string' && typeof v.salt === 'string', 'xlog.lockTry': isArr,
+  'xlog.lastBackup': v => typeof v === 'string' && /^\d{4}-\d\d-\d\d$/.test(v), 'xlog.lastBackupAt': v => typeof v === 'number', 'xlog.extra': v => typeof v === 'number', 'xlog.wr': v => typeof v === 'string',
+};
+const LS = { get(k, d) { try { const v = localStorage.getItem(k), x = v ? JSON.parse(v) : null; return x == null || SHAPE[k] && !SHAPE[k](x) ? d : x; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } } };
 // entries that can't be read are set aside, never written over
-try { const raw = localStorage.getItem('xlog.v2.cache'); if (raw) JSON.parse(raw); } catch (e) { try { localStorage.setItem('xlog.v2.cache.damaged', localStorage.getItem('xlog.v2.cache')); } catch (e2) {} }
+try { const raw = localStorage.getItem('xlog.v2.cache'); if (raw && raw !== 'null' && !isObj(JSON.parse(raw))) throw 0; } catch (e) { try { localStorage.setItem('xlog.v2.cache.damaged', localStorage.getItem('xlog.v2.cache')); } catch (e2) {} }
 const kindOf = e => e.kind || 'exp';
 const mine = e => kindOf(e) === 'exp' ? e.total - (e.share || 0) : 0;
 const el = (tag, cls, text) => { const x = document.createElement(tag); if (cls) x.className = cls; if (text != null) x.textContent = text; return x; };
 const idOf = o => o.e ? o.e.id : o.id;
 const blank = v => v == null || (typeof v === 'string' && v.trim() === '');
 
-let lists = Object.assign({}, DEFAULT_LISTS, LS.get('xlog.lists', {}));
+const listsOf = o => { const L = Object.assign({}, DEFAULT_LISTS, o); for (const k in DEFAULT_LISTS) if (isArr(L[k]) !== isArr(DEFAULT_LISTS[k]) || !L[k]) L[k] = DEFAULT_LISTS[k]; if (L.budgets != null && !isObj(L.budgets)) delete L.budgets; return L; };
+let lists = listsOf(LS.get('xlog.lists', {}));
 let hist = LS.get('xlog.hist', {});
 let cache = LS.get('xlog.v2.cache', null);
 let outbox = LS.get('xlog.v2.outbox', []);
@@ -1827,9 +1839,19 @@ function delFor(e) {
 }
 const hmin = t => { const [h, m] = String(t || '').split(':').map(Number); return isNaN(h) ? 0 : h * 60 + (m || 0); };
 // delete an entry in the app; if it is already in the workbook, its row goes too on the next export
-function dropEntry(e) { if (e.exported) { const d = delFor(e); if (d) { dels['e:' + e.id] = d; saveDels(); } } drop(e.id); }
+function dropEntry(e) { const k = 'e:' + e.id, d = e.exported && delFor(e); if (d) { dels[k] = d; saveDels(); } const ok = drop(e.id); if (!ok && d) { delete dels[k]; saveDels(); refresh(); } return ok; }
 function undoDrop(rec) { delete dels['e:' + rec.id]; saveDels(); put(rec); }
-if (!cache) cache = {};
+// an entry needs a real day and a real amount; one without them is set aside (kept, and part of every backup), not shown
+const dayOk = d => typeof d === 'string' && /^\d{4}-\d\d-\d\d$/.test(d) && !isNaN(dt(d)) && isoOf(dt(d)) === d;
+function okEntry(e) {
+  if (!isObj(e) || typeof e.id !== 'string' || !e.id || !dayOk(e.date) || !['exp', 'tr', 'pay', 'ot'].includes(e.kind || 'exp')) return false;
+  if (e.kind === 'ot' && !Number.isFinite(e.total) && e.tin && e.tout) e.total = otHours(e.tin, e.tout); if (!Number.isFinite(e.total)) return false;
+  for (const k of ['desc', 'pay', 'cat', 'sub', 'need', 'split', 'remarks', 'from', 'to', 'purpose', 'notes', 'source', 'dayType', 'tin', 'tout']) if (e[k] != null && typeof e[k] !== 'string') e[k] = typeof e[k] === 'object' ? '' : String(e[k]);
+  if (e.share != null && !Number.isFinite(e.share)) e.share = null; return true;
+}
+let aside = LS.get('xlog.aside', []);
+function sortOut(c) { const bad = Object.keys(c).filter(k => !okEntry(c[k])); if (!bad.length) return c; const more = aside.concat(bad.map(k => c[k])).slice(-200); if (!LS.set('xlog.aside', more)) return Object.fromEntries(Object.entries(c).filter(([k]) => !bad.includes(k))); aside = more; for (const k of bad) delete c[k]; LS.set('xlog.v2.cache', c); setTimeout(() => toast(`${bad.length} damaged ${bad.length === 1 ? 'entry was' : 'entries were'} set aside. Your backup keeps ${bad.length === 1 ? 'it' : 'them'}.`), 900); return c; }
+cache = sortOut(cache || {});
 const entries = () => Object.values(cache);
 
 let kind = 'exp', editing = null, curTab = 'home';
@@ -1837,7 +1859,7 @@ const st = { pay: '', need: '', date: today(), purpose: '', src: '', payday: '',
 const dayTypes = () => lists.dayTypes && lists.dayTypes.length ? lists.dayTypes : ['Workday OT'];
 // OT worked on the 1st-15th is paid on the 28th; 16th to month end on the 13th of next month
 const otAutoPay = iso => { const d = dt(iso); return d.getDate() <= 15 ? isoOf(new Date(d.getFullYear(), d.getMonth(), 28)) : isoOf(new Date(d.getFullYear(), d.getMonth() + 1, 13)); };
-const otHours = (a, b) => { if (!a || !b) return null; const m = t => { const [h, mi] = t.split(':').map(Number); return h * 60 + mi; }; let x = m(b) - m(a); if (x <= 0) x += 1440; return Math.round(x / 60 * 100) / 100; };
+const otHours = (a, b) => { if (!a || !b) return null; const m = t => { const [h, mi] = t.split(':').map(Number); return h * 60 + mi; }; let x = m(b) - m(a); if (x < 0) x += 1440; return Math.round(x / 60 * 100) / 100; };
 let book = null, bookName = '', srcBuf = null, pl = null;
 
 const buzz = ms => { try { if (navigator.vibrate && !LS.get('xlog.noBuzz', false)) navigator.vibrate(ms || 12); } catch (e) { } };
@@ -2383,15 +2405,17 @@ function readForm() {
     const e = { kind, date, dayType: st.dayType, tin, tout, payday: $('otpay').value || otAutoPay(date), total: otHours(tin, tout) };
     if (!e.dayType) return [null, 'Tap the day type.', 'cDay'];
     if (!tin || !tout) return [null, 'Type the time in and time out.', 'tin'];
+    if (tin === tout) return [null, 'Time in and time out are the same.', 'tout'];
     if (!e.date) return [null, 'Pick a date.', 'date'];
     if (!e.payday) return [null, 'Pick the pay date.', 'otpay'];
     return [e, ''];
   }
   const total = amtVal($('amt').value), rem = $('rem').value.trim();
-  if (!total || total <= 0) return [null, 'Type the amount.', 'amtBox'];
+  if (total < 0) return [null, 'Type an amount above zero.', 'amtBox']; if (!total) return [null, 'Type the amount.', 'amtBox']; if (total > 99999999.99) return [null, 'That amount is too large.', 'amtBox'];
   if (kind === 'exp') {
     const share = num($('share').value);
     const e = { kind, date: $('date').value || st.date, desc: $('desc').value.trim() || $('sub').value, total, pay: st.pay, cat: $('cat').value, sub: $('sub').value, need: st.need, split: $('split').value, share: share || null, remarks: rem };
+    if (/^\s*[-−]/.test($('share').value)) return [null, 'Their share can’t be below zero.', 'share'];
     if (!e.cat) return [null, 'Tap what it was.', 'cTile'];
     if (!e.sub) return [null, 'Pick a subcategory.', 'cSub'];
     if (!e.pay) return [null, 'Tap how you paid.', 'payB'];
@@ -2435,18 +2459,20 @@ const FIELDS = ['kind', 'date', 'desc', 'total', 'pay', 'cat', 'sub', 'need', 's
 function submit(next) {
   const [e, msg, bad] = readForm(); showErr(msg, bad); if (!e) { $('err').textContent = ''; return; } // the button already says what is missing
   const old = editing ? cache[editing] : null;
+  // a day more than a month ahead or a year back is mostly a slip of the finger: ask once
+  if (submit.far !== e.date && !(old && old.date === e.date) && (e.date > shift(today(), 31) || e.date < shift(today(), -366))) { const d = e.date, n = Math.round((dt(d) - dt(today())) / 864e5), far = Math.abs(n) < 700 ? `${Math.round(Math.abs(n) / 30.4)} months` : `${Math.round(Math.abs(n) / 365.25)} years`; ask(`Save it for ${dt(d).toLocaleDateString('en-PH', { day: 'numeric', month: 'long', year: 'numeric' })}?`, `That is about ${far} ${n > 0 ? 'from now' : 'ago'}.`, 'Save it', () => { submit.far = d; submit(next); submit.far = ''; }, false); return; }
   const same = old && FIELDS.every(k => (old[k] ?? '') === (e[k] ?? ''));
   const hadDel = old && dels['e:' + old.id];
   if (old && !same && old.exported) { const d = delFor(old); if (d) { d.label += ' (replaced by your edit)'; dels['e:' + old.id] = d; saveDels(); } }
   const rec = old ? { ...old, ...e, updated: Date.now(), exported: same ? old.exported || null : null } : { ...e, id: 'e' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), created: Date.now(), exported: null };
   if (!put(rec, true)) { if (old && !hadDel) { delete dels['e:' + old.id]; saveDels(); } showErr(NOSPACE); return; }
   buzz(12); if (!old && !next) closeTop('add'); const keep = st.date; clearForm(); if (next) { st.date = keep; renderChips(); $('cQuick').scrollLeft = 0; $('amtEq').textContent = `Saved ${rec.desc} ${peso(rec.total)}`; $('amtEq').classList.add('ok'); $('amt').focus({ preventScroll: true }); return; } if (old) endEdit(); else if (!next) hideAdd();
-  if (old) toast('Changes saved'); else toast('Saved ' + (kindOf(rec) === 'exp' ? rec.desc + ' ' : '') + (kindOf(rec) === 'ot' ? `OT ${rec.total.toFixed(2)} hrs` : peso(rec.total)) + (kindOf(rec) !== 'pay' && rec.date !== today() ? ' for ' + short(rec.date) : ''), () => { drop(rec.id); toast('Removed'); });
+  if (old) toast('Changes saved'); else toast('Saved ' + (kindOf(rec) === 'exp' ? rec.desc + ' ' : '') + (kindOf(rec) === 'ot' ? `OT ${rec.total.toFixed(2)} hrs` : peso(rec.total)) + (kindOf(rec) !== 'pay' && rec.date !== today() ? ' for ' + shortY(rec.date) : ''), () => toast(drop(rec.id) ? 'Removed' : NODEL));
 }
 $('save').onclick = $('upd').onclick = () => submit(); $('saveNx').onclick = () => submit(true);
 $('f').onsubmit = ev => { ev.preventDefault(); submit(); };
 $('del').onclick = () => {
-  const id = editing, rec0 = cache[id] && JSON.parse(JSON.stringify(cache[id])); clearForm(); if (rec0) dropEntry(rec0); else drop(id); buzz(15); toast(rec0 && rec0.exported ? 'Deleted. Its workbook row goes on your next save.' : 'Deleted', rec0 ? () => { undoDrop(rec0); toast('Restored'); } : undefined); endEdit();
+  const id = editing, rec0 = cache[id] && JSON.parse(JSON.stringify(cache[id])); clearForm(); if (!(rec0 ? dropEntry(rec0) : drop(id))) { endEdit(); toast(NODEL); return; } buzz(15); toast(rec0 && rec0.exported ? 'Deleted. Its workbook row goes on your next save.' : 'Deleted', rec0 ? () => { undoDrop(rec0); toast('Restored'); } : undefined); endEdit();
 };
 $('again').onclick = () => { const src = cache[editing]; clearForm(); endEdit(); if (src) logAgain(src); };
 for (const ev of ['input', 'change', 'click']) $('f').addEventListener(ev, e => { if (($('err').textContent || document.querySelector('.addsh .bad')) && !['favAdd', 'save', 'upd', 'saveNx'].includes(e.target.id)) showErr(''); });
@@ -2622,11 +2648,12 @@ $('dPrev').onclick = () => { if (sumDay) { sumDay = shift(sumDay, -1); renderSum
 $('dNext').onclick = () => { if (sumDay) { sumDay = shift(sumDay, 1); renderSum(); } };
 let budAll = false;
 // ---------- 2027 tools: budget rollover, fixed vs flexible, savings goals, net worth (kept on this phone, saved in backups) ----------
-let plan27 = Object.assign({ goals: [], fixed: [], rollover: false, nw: {} }, LS.get('xlog.plan27', {})), lastBal = {};
+const planOf = o => { const p = Object.assign({ goals: [], fixed: [], rollover: false, nw: {} }, o); if (!isArr(p.goals)) p.goals = []; p.goals = p.goals.filter(isObj); if (!isArr(p.fixed)) p.fixed = []; if (!isObj(p.nw)) p.nw = {}; return p; };
+let plan27 = planOf(LS.get('xlog.plan27', {})), lastBal = {};
 const save27 = () => LS.set('xlog.plan27', plan27);
 function budgetFor(mon) {
   const base = lists.budgets || {}; if (!plan27.rollover) return base;
-  const prev = shift(mon + '-01', -1).slice(0, 7), ps = monthByCat(prev).spent, out = {};
+  const prev = shift(mon + '-01', -1).slice(0, 7), ps = monthByCat(prev).spent, out = {}; if (!Object.keys(ps).length) return base;
   for (const [c, b] of Object.entries(base)) out[c] = Math.round((b + (b - (ps[c] || 0))) * 100) / 100;
   return out;
 }
@@ -2729,13 +2756,13 @@ function renderHeadSum(mon, spentLive) {
   }
   // year (its own page)
   const yr = head && head.year, ms = head ? head.months : [];
-  $('yrCard').hidden = !yr || fActive(fS);
-  const yrow = document.querySelector('.mrow[data-go="yr"] .mt'); if (yrow && yrow.firstChild) yrow.firstChild.textContent = `${cur.slice(0, 4)} so far`;
+  const yy = ms.length ? ms[ms.length - 1].mon.slice(0, 4) : cur.slice(0, 4), yn = yy === cur.slice(0, 4) ? `${yy} so far` : `All of ${yy}`; $('yrCard').hidden = !yr || fActive(fS);
+  const yrow = document.querySelector('.mrow[data-go="yr"] .mt'); if (yrow && yrow.firstChild) yrow.firstChild.textContent = yn;
   if (yr) {
-    const unexpSpent = entries().filter(e => kindOf(e) === 'exp' && !e.exported && (e.date || '').slice(0, 4) === cur.slice(0, 4)).reduce((a, e) => a + mine(e), 0);
-    const unexpPay = entries().filter(e => kindOf(e) === 'pay' && !e.exported && (e.date || '').slice(0, 4) === cur.slice(0, 4)).reduce((a, e) => a + (e.total || 0), 0);
+    const unexpSpent = entries().filter(e => kindOf(e) === 'exp' && !e.exported && (e.date || '').slice(0, 4) === yy).reduce((a, e) => a + mine(e), 0);
+    const unexpPay = entries().filter(e => kindOf(e) === 'pay' && !e.exported && (e.date || '').slice(0, 4) === yy).reduce((a, e) => a + (e.total || 0), 0);
     const pay = r2((yr.pay || 0) + unexpPay), sp = r2((yr.spent || 0) + unexpSpent), left = r2(pay - sp - (yr.house || 0) - (yr.fin || 0));
-    $('yrT').textContent = `${cur.slice(0, 4)} so far`; SUBT.yr = `${cur.slice(0, 4)} so far`;
+    $('yrT').textContent = SUBT.yr = yn;
     $('yrCard').dataset.st = `Pay ${peso(pay)} · left ${peso(left)}`;
     const mx = Math.max(1, ...ms.map(x => Math.max(x.pay || 0, x.spent || 0)));
     $('mbars').setAttribute('aria-label', 'Pay received and spent per month');
@@ -3005,7 +3032,7 @@ function renderPlan() { renderGoals(); renderPayoff();
   const run = planRun(items, pv); planHead(items, run);
   $('planList').replaceChildren(...items.map(o => {
     const pend = [...'ABCDE'].some(c => isPend('Payoff plan', c + o.row)), d = pv(o, 'D'), amt = pv(o, 'C');
-    const w = run.out[o.row], past = d && d.date && d.date < today(), ed = editor([String(pv(o, 'A') || '(no name)'), typeof amt === 'number' ? (pv(o, 'B') === 'Money in' ? '+' : '−') + peso(amt) : ''], [d && d.date ? short(d.date) + (past ? ' (passed)' : '') : 'no date', w ? (w.done ? w.to + ' is cleared here' : w.left > 0 ? `${peso0(w.left)} left on ${w.to}` : `${w.to} stays cleared`) : pv(o, 'E') ? 'toward ' + pv(o, 'E') : ''].filter(Boolean).join(' · '), pend,
+    const w = run.out[o.row], past = d && d.date && d.date < today(), ed = editor([String(pv(o, 'A') || '(no name)'), typeof amt === 'number' ? (pv(o, 'B') === 'Money in' ? '+' : '−') + peso(amt) : ''], [d && d.date ? short(d.date) + (past ? ' has passed, not counted' : '') : 'no date', w ? (w.done ? w.to + ' is cleared here' : w.left > 0 ? `${peso0(w.left)} left on ${w.to}` : `${w.to} stays cleared`) : pv(o, 'E') ? 'toward ' + pv(o, 'E') : ''].filter(Boolean).join(' · '), pend,
       body => planForm(body, o, pv), v => savePlan(o, v), () => { for (const c of 'ABCDE') if (!o['f' + c]) setCell('Payoff plan', c + o.row, null, `Payoff plan ${c}${o.row} cleared`, o[c] && c === 'D' ? { date: o[c] } : o[c]); toast('Removed. It clears from the workbook on your next save.'); });
     ed.classList.add('pst'); ed.style.setProperty('--c', payColor(pv(o, 'E')) || '#46E3A4'); if (pv(o, 'B') !== 'Money in') ed.classList.add('outg'); if (past) ed.classList.add('past'); if (w && w.done) ed.classList.add('win'); return ed;
   }));
@@ -3088,10 +3115,10 @@ function takeSnap(led) {
 function logAgain(src) {
   const rec = JSON.parse(JSON.stringify(src)); delete rec.updated;
   Object.assign(rec, { id: 'e' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), date: today(), created: Date.now(), exported: null });
-  if (put(rec)) toast(`Logged again today: ${rec.desc || (rec.from + ' → ' + rec.to)} ${peso(rec.total)}`, () => { drop(rec.id); toast('Removed'); });
+  if (put(rec)) toast(`Logged again today: ${rec.desc || (rec.from + ' → ' + rec.to)} ${peso(rec.total)}`, () => toast(drop(rec.id) ? 'Removed' : NODEL));
 }
 function swipe(li, btn, e) {
-  rowSwipe(li, btn, btn, () => { const rec = JSON.parse(JSON.stringify(cache[e.id] || e)); dropEntry(rec); toast('Deleted ' + (e.desc || e.source || e.dayType || (e.from ? e.from + ' → ' + e.to : 'entry')) + (rec.exported ? ' (and from the workbook on your next save)' : ''), () => { undoDrop(rec); toast('Restored'); }); }, ['exp', 'tr'].includes(kindOf(e)) ? () => logAgain(cache[e.id] || e) : null);
+  rowSwipe(li, btn, btn, () => { const rec = JSON.parse(JSON.stringify(cache[e.id] || e)); if (!dropEntry(rec)) return toast(NODEL); toast('Deleted ' + (e.desc || e.source || e.dayType || (e.from ? e.from + ' → ' + e.to : 'entry')) + (rec.exported ? ' (and from the workbook on your next save)' : ''), () => { undoDrop(rec); toast('Restored'); }); }, ['exp', 'tr'].includes(kindOf(e)) ? () => logAgain(cache[e.id] || e) : null);
 }
 $('swHintX').onclick = () => { LS.set('xlog.swHint', 1); $('swHint').hidden = true; };
 function pendUI(n) { $('pendS').textContent = n ? 'waiting to go into your workbook.' : 'Nothing is waiting. Your workbook has everything you logged.'; renderHome(); }
@@ -3122,18 +3149,26 @@ function renderHistTop() {
 }
 $('hTot').onclick = () => openSum(null, hMon);
 $('hSeek').onclick = () => { const on = $('qBox').hidden; $('qBox').hidden = !on; $('hSeek').setAttribute('aria-expanded', on ? 'true' : 'false'); if (on) $('q').focus(); else if ($('q').value) { $('q').value = ''; renderHist(); } };
-function renderHist() {
+// the newest 120 rows first, the next lot when you get near the end: a long list opens at once
+let hLot = null; const hSee = 'IntersectionObserver' in window ? new IntersectionObserver(L => { if (hLot && L.some(x => x.isIntersecting)) hLot(); }, { root: $('scroll'), rootMargin: '900px 0px' }) : null;
+function drawLots(box, ks, one, size, key) {
+  let i = 0, n = 0; const want = drawLots.key === key ? Math.max(120, drawLots.n || 0) : 120, more = el('button', 'btn alt', 'Show older entries'); more.type = 'button'; more.style.marginTop = '16px'; if (hSee) hSee.disconnect();
+  const lot = upto => { const f = document.createDocumentFragment(); while (i < ks.length && n < upto) { n += size(ks[i]); f.append(...one(ks[i++])); } more.remove(); box.append(f); drawLots.key = key; drawLots.n = n; if (i >= ks.length) { hLot = null; return; } box.append(more); if (hSee) { hSee.unobserve(more); hSee.observe(more); } };
+  hLot = () => lot(n + 120); more.onclick = hLot; lot(want);
+}
+const words = q => q.split(/\s+/).filter(Boolean);
+function renderHist(typing) {
   const all = entries(), pend = pendCount();
   $('pend').textContent = pend + (pend === 1 ? ' entry' : ' entries');
-  renderSum(); renderSub(); renderHistTop(); $('swHint').hidden = hSrc === 'book' || !all.length || !!LS.get('xlog.swHint', 0);
-  if (hSrc === 'book') { renderBook(); renderAcc(); renderAttn(); pendUI(pend); return; }
+  if (typing !== true) { renderSum(); renderSub(); } renderHistTop(); $('swHint').hidden = hSrc === 'book' || !all.length || !!LS.get('xlog.swHint', 0);
+  if (hSrc === 'book') { renderBook(); if (typing !== true) { renderAcc(); renderAttn(); pendUI(pend); } return; }
   const q = ($('q').value || '').trim().toLowerCase();
-  const hit = e => !q || [e.desc, e.cat, e.sub, e.pay, e.remarks, e.notes, e.from, e.to, e.purpose, e.source, e.dayType, e.split, String(e.total), peso(e.total)].some(v => v && String(v).toLowerCase().includes(q));
+  const W = words(q), hit = e => !W.length || (F => W.every(w => F.some(v => v && String(v).toLowerCase().includes(w))))([e.desc, e.cat, e.sub, e.pay, e.remarks, e.notes, e.from, e.to, e.purpose, e.source, e.dayType, e.split, String(e.total), peso(e.total)]);
   const shown = all.filter(e => (histAll() || (e.date || '').slice(0, 7) === hMon) && hit(e) && fMatchEntry(fH, e));
   const box = $('list'); box.replaceChildren();
   if (!shown.length) box.append(el('p', 'empty', q ? `No entries match “${$('q').value.trim()}”.` : !all.length ? 'Nothing logged yet. Saved entries show here by day.' : fActive(fH) ? 'Nothing matches this filter.' : 'Nothing logged in this month on this phone.'));
   const days = {}; for (const e of shown) (days[e.date] = days[e.date] || []).push(e);
-  for (const d of Object.keys(days).sort().reverse()) {
+  drawLots(box, Object.keys(days).sort().reverse(), d => {
     const h = el('h2', 'dh'); h.append(el('span', '', dayLbl(d)));
     const sp = days[d].reduce((s, e) => s + mine(e), 0); h.append(el('span', '', sp ? peso(sp) : ''));
     const ul = el('ul');
@@ -3141,9 +3176,9 @@ function renderHist() {
       const li = el('li'), btn = entryRow(e);
       btn.onclick = () => { if (btn.dataset.swiped) { delete btn.dataset.swiped; return; } loadForm(e); }; li.append(el('span', 'swdel', 'Delete'), el('span', 'swdup', 'Log again today'), btn); swipe(li, btn, e); ul.append(li);
     }
-    box.append(h, ul);
-  }
-  renderAcc(); renderAttn(); pendUI(pend);
+    return [h, ul];
+  }, d => days[d].length, [hMon, q, JSON.stringify(fH)].join());
+  if (typing !== true) { renderAcc(); renderAttn(); pendUI(pend); }
 }
 $('budMore').onclick = () => { budAll = !budAll; renderHist(); };
 // ---------- workbook rows: view and edit typed cells of Ledger, Transfers, Income and OT Log rows; written on export ----------
@@ -3169,7 +3204,7 @@ function bookList() {
 function renderBook() {
   const box = $('list'), all = bookList(), q = ($('q').value || '').trim().toLowerCase();
   const cur = (cfg, row, col) => cv(cfg.sheet, col + row.r, row.v[col]);
-  const shown = all.filter(x => (histAll() || (x.d || '').slice(0, 7) === hMon) && (!q || Object.values(x.row.v).some(v => v != null && String(v).toLowerCase().includes(q)))).sort((a, b) => (b.d || '').localeCompare(a.d || '') || b.row.r - a.row.r);
+  const shown = all.filter(x => (histAll() || (x.d || '').slice(0, 7) === hMon) && words(q).every(w => Object.values(x.row.v).some(v => v != null && String(v).toLowerCase().includes(w)))).sort((a, b) => (b.d || '').localeCompare(a.d || '') || b.row.r - a.row.r);
   if (!bookRows) { box.replaceChildren(el('p', 'empty', 'Load your workbook to see and edit its rows here.')); return; }
   const cap = 120, list = shown.slice(0, cap), groups = [];
   let lastD, card = null;
@@ -3354,6 +3389,16 @@ function persist() {
   try { localStorage.removeItem('xlog.rows'); } catch (e) {}
   return LS.set('xlog.v2.cache', cache);
 }
+// what went wrong, in words a person can use; our own messages pass through
+function plainErr(e, odd) {
+  const m = String(e && e.message || e || ''), n = e && e.name || '';
+  if (/failed to fetch|networkerror|load failed|network request/i.test(m) || !navigator.onLine && (n === 'TypeError' || n === 'NetworkError')) return 'There is no internet right now. Nothing was lost; try again when you are online.';
+  if (/central directory|zip|corrupt|is not a function|undefined|null/i.test(m) && /central|zip|corrupt/i.test(m)) return 'It isn’t an Excel workbook, or it is damaged. Pick your .xlsx workbook.';
+  if (n === 'SyntaxError' || /JSON/.test(m)) return 'The file is damaged or incomplete. Pick another one.';
+  if (n === 'QuotaExceededError') return 'This phone is out of space for the app. Free some space, then try again.';
+  if (['TypeError', 'ReferenceError', 'RangeError', 'InvalidStateError', 'NotReadableError', 'AbortError', 'UnknownError'].includes(n) || !m) return odd || 'Something went wrong. Nothing was changed; try again.';
+  return m;
+}
 const NOSPACE = 'Not saved: this phone is out of space for the app. Free some space, or save to your workbook and use Settings › Tidy up, then try again.';
 function put(e, quiet) {
   const had = cache[e.id]; cache[e.id] = e;
@@ -3363,10 +3408,11 @@ function put(e, quiet) {
 // the app can be open twice (home screen and a Chrome tab): take what the other one saved, so neither writes over it
 function syncFromDisk() {
   const c = LS.get('xlog.v2.cache', null); if (!c || JSON.stringify(c) === JSON.stringify(cache)) return;
-  cache = c; cells = LS.get('xlog.cells', cells); dels = LS.get('xlog.dels', dels); refresh();
+  cache = sortOut(c); cells = LS.get('xlog.cells', cells); dels = LS.get('xlog.dels', dels); refresh();
 }
 window.addEventListener('storage', e => { if (e.key === 'xlog.v2.cache') syncFromDisk(); else if (e.key === 'xlog.cells') { cells = LS.get('xlog.cells', {}); refresh(); } else if (e.key === 'xlog.dels') { dels = LS.get('xlog.dels', {}); refresh(); } });
-function drop(id) { delete cache[id]; persist(); refresh(); }
+function drop(id) { const had = cache[id]; delete cache[id]; const ok = persist(); if (!ok && had) cache[id] = had; refresh(); return ok; }
+const NODEL = 'Not deleted: this phone is out of space for the app. Free some space, then try again.';
 function refresh() { renderHist(); if (!$('pPlan').hidden) renderPlan(); if (addUp && !editing && !(document.activeElement && document.activeElement.closest && document.activeElement.closest('form') && document.activeElement !== $('amt'))) renderChips(); setStatus(); }
 function setStatus() {
   const d = $('dot'), lb = LS.get('xlog.lastBackup', null);
@@ -3401,7 +3447,7 @@ async function loadBook(buf, fname, fromDrive) {
         if (!editing) render(); setStatus();
     $('fileInfo').textContent = `${fromDrive ? 'Loaded from Google Drive: ' : ''}${bookName} is ready. Latest Ledger entry: ${led.lastDate ? dayLbl(led.lastDate) : 'none'}. Your dropdowns now match its Lists sheet.`;
     await planExport(); renderDrive(); return true;
-  } catch (er) { book = null; $('fileInfo').textContent = 'That file could not be read. ' + (er && er.message || ''); renderDrive(); return false; }
+  } catch (er) { book = null; $('fileInfo').textContent = 'That file could not be read. ' + plainErr(er, 'It isn’t your expense workbook, or it is damaged. Pick your .xlsx workbook.'); renderDrive(); return false; }
 }
 // pending cell edits checked against the file: unchanged ones are dropped, the rest are listed with their current value
 function cellPlan() {
@@ -3423,7 +3469,7 @@ function cellPlan() {
 async function planExport() {
   if (!book) return;
   let rd = null;
-  try { rd = await resolveDels(book); pl = await XL.plan(book, entries(), lists, rd.skip); pl.delFound = rd.found; pl.delMissing = rd.missing; } catch (er) { $('fileInfo').textContent = 'Could not check the file. ' + (er && er.message || ''); return; }
+  try { rd = await resolveDels(book); pl = await XL.plan(book, entries(), lists, rd.skip); pl.delFound = rd.found; pl.delMissing = rd.missing; } catch (er) { $('fileInfo').textContent = 'Could not check the file. ' + plainErr(er); return; }
   for (const e of pl.already) if (!e.exported && cache[e.id]) put({ ...cache[e.id], exported: bookName });
   const box = $('plan'); box.replaceChildren();
   const line = (a, b) => { const li = el('li'); li.append(el('span', '', a), el('span', '', b)); return li; };
@@ -3540,7 +3586,7 @@ async function doExport(share) {
     if (gd.id && bookFromDrive && !localOpen) { await driveSave(b); return; }
     download(b.blob, bookName); await finishExport(b, 'download');
   } catch (er) {
-    $('expInfo').textContent = 'Could not save. ' + (er && (er.message || er.name) || '');
+    $('expInfo').textContent = 'Could not save. ' + plainErr(er);
     $('exp').disabled = $('expShare').disabled = false;
   } finally { done(); renderDrive(); }
 }
@@ -3564,7 +3610,7 @@ async function gdFetch(url, opt = {}) {
   const t = await gdAuth(); const r = await fetch(url, { ...opt, headers: { ...(opt.headers || {}), Authorization: 'Bearer ' + t } });
   if (r.status === 401) { gdToken = null; throw new Error('Google sign-in expired. Tap again.'); }
   if (r.status === 404) throw Object.assign(new Error('not found'), { code: 404 });
-  if (!r.ok) throw new Error('Google Drive said ' + r.status + '.');
+  if (!r.ok) throw Object.assign(new Error(r.status === 403 ? 'Google Drive didn’t allow it. Check that you signed in with the Google account that has the workbook, then try again.' : r.status === 429 || r.status >= 500 ? 'Google Drive is busy or down right now. Nothing was lost; try again in a few minutes.' : 'Google Drive didn’t accept it. Try again.'), { status: r.status });
   return r;
 }
 // the app's own workbook in Drive always ends in " (app)", so it stands apart from copies in Archive or Downloads
@@ -3647,13 +3693,13 @@ $('gdChgGo').onclick = async () => {
     gd.mod = r.modifiedTime; gd.name = r.name; gd.signed = true; saveGd();
     await loadBook(chg.buf, r.name, true); chg = null; $('gdChgBox').hidden = true;
     gdSay(`Done. The app now uses ${gd.name}.`);
-  } catch (e) { if (e.code === 404) { gd.id = ''; saveGd(); gdSay('The Drive file is gone. Pick the workbook below and save it to Drive again.'); } else gdSay('Could not replace it. ' + (e.message || e)); }
+  } catch (e) { if (e.code === 404) { gd.id = ''; saveGd(); gdSay('The Drive file is gone. Pick the workbook below and save it to Drive again.'); } else gdSay('Could not replace it. ' + plainErr(e)); }
   $('gdChgGo').disabled = false; renderDrive();
 };
 $('gdLockB').onclick = async () => {
   const b = $('gdLockB'), unlock = gd.locked === true; b.disabled = true;
   try { await gdAuth(); await gdLock(!unlock); gd.unlockedAt = unlock ? Date.now() : 0; saveGd(); gdSay(unlock ? 'Unlocked. Edit it in Excel, then save it. The app locks it again on your next save, or after 6 hours.' : 'Locked. Other apps can only view it now.'); }
-  catch (e) { gdSay((unlock ? 'Could not unlock. ' : 'Could not lock. ') + (e.message || e)); }
+  catch (e) { gdSay((unlock ? 'Could not unlock. ' : 'Could not lock. ') + plainErr(e)); }
   b.disabled = false; renderDrive();
 };
 // relock after 6 hours unlocked: quietly when the app already has a Google sign-in, else on the next tap of any Drive button
@@ -3679,7 +3725,7 @@ async function gdSaveTap(dl) {
     if (dl) { download(new Blob([srcBuf], { type: XLSX_TYPE }), bookName); $('gdMsg').textContent += ' A copy is in your phone’s Downloads.'; }
   } catch (e) {
     if (e.code === 404) { gd.id = ''; saveGd(); gdSay('The workbook is no longer in Google Drive. Pick it below and save it to Drive again.'); }
-    else gdSay('Could not save. ' + (e.message || e));
+    else gdSay('Could not save. ' + plainErr(e));
   } finally { done(); btn.disabled = btn2.disabled = false; renderDrive(); }
 }
 $('gdSave').onclick = () => gdSaveTap(false); $('gdSaveDl').onclick = () => gdSaveTap(true);
@@ -3695,7 +3741,7 @@ $('expDrive').onclick = async () => {
     try { await gdLock(true); gd.unlockedAt = 0; } catch (e) { gd.locked = false; } saveGd();
     if (b) await finishExport(b, 'drivenew'); else $('gdMsg').textContent = `Saved ${bookName} to Google Drive (${gd.folderName}).`;
     await gdBackup(); toast('Your workbook is in Google Drive. Next time, just tap Save to Google Drive.');
-  } catch (e) { $('expInfo').textContent = 'Could not save to Google Drive. ' + (e.message || e); }
+  } catch (e) { $('expInfo').textContent = 'Could not save to Google Drive. ' + plainErr(e); }
   done(); $('expDrive').disabled = false; if (pl) $('exp').disabled = !pl.n; renderDrive(); $('scroll').scrollTo({ top: 0, behavior: 'smooth' });
 };
 $('gdOff').onclick = () => ask('Stop using Google Drive?', 'Your workbook stays in your Drive. The app just stops saving to it.', 'Stop using Drive', () => { gd = Object.assign(gd, { id: '', name: '', mod: '' }); saveGd(); bookFromDrive = false; localOpen = false; renderDrive(); toast('The app no longer saves to Google Drive. The file stays in your Drive.'); });
@@ -3716,7 +3762,7 @@ async function driveSave(b) {
 // a backup of the entries in the same Drive folder, updated on every Drive save
 async function gdBackup() {
   try {
-    const blob = new Blob([JSON.stringify({ app: 'expense-log', version: 1, saved: new Date().toISOString(), entries: entries(), lists, hist, favs, cells, dels, plan27 })], { type: 'application/json' });
+    const blob = new Blob([JSON.stringify({ app: 'expense-log', version: 1, saved: new Date().toISOString(), entries: entries(), lists, hist, favs, cells, dels, plan27, ...(aside.length ? { aside } : {}) })], { type: 'application/json' });
     if (gd.bak) { try { await gdUpdate(gd.bak, blob); } catch (e) { if (e.code === 404) gd.bak = ''; else throw e; } }
     if (!gd.bak) { const f = await gdCreate('expense-log-backup.json', 'application/json', blob, await gdFolder()); gd.bak = f.id; }
     saveGd(); LS.set('xlog.lastBackup', today()); LS.set('xlog.lastBackupAt', Date.now()); setStatus();
@@ -3728,7 +3774,7 @@ $('expShare').hidden = !canShareFiles() || LS.get('xlog.noShare', false);
 $('goSetup').onclick = () => goTab('exp');
 $('goRestore').onclick = () => { goTab('set'); openSub('bak'); };
 $('bak').onclick = () => {
-  const data = { app: 'expense-log', version: 1, saved: new Date().toISOString(), entries: entries(), lists, hist, favs, cells, dels, plan27 };
+  const data = { app: 'expense-log', version: 1, saved: new Date().toISOString(), entries: entries(), lists, hist, favs, cells, dels, plan27, ...(aside.length ? { aside } : {}) };
   download(new Blob([JSON.stringify(data)], { type: 'application/json' }), `expense-log-backup-${today()}.json`);
   LS.set('xlog.lastBackup', today()); LS.set('xlog.lastBackupAt', Date.now()); setStatus(); $('bakInfo').textContent = `Saved expense-log-backup-${today()}.json to Downloads (${entries().length} entries).`;
 };
@@ -3737,17 +3783,18 @@ $('restore').onchange = async () => {
   try {
     const d = JSON.parse(await f.text());
     if (!d || d.app !== 'expense-log' || !Array.isArray(d.entries)) throw new Error('That isn’t an Expense log backup.');
-    let added = 0, kept = 0;
-    for (const e of d.entries) { if (!e || !e.id || !e.date || typeof e.total !== 'number') continue; if (cache[e.id]) { kept++; continue; } cache[e.id] = e; added++; }
-    if (d.lists && d.lists.cats && d.lists.cats.length && !lists.cats.length) { lists = Object.assign({}, DEFAULT_LISTS, d.lists); LS.set('xlog.lists', lists); }
-    if (d.hist && !Object.keys(hist).length) { hist = d.hist; LS.set('xlog.hist', hist); }
+    let added = 0, kept = 0, bad = 0; const fresh = [];
+    for (const e of d.entries) { if (!okEntry(e)) { bad++; continue; } if (cache[e.id]) { kept++; continue; } cache[e.id] = e; fresh.push(e.id); added++; }
+    if (added && !persist()) { for (const k of fresh) delete cache[k]; refresh(); throw new Error('This phone is out of space for the app. Free some space, then try again.'); }
+    if (isObj(d.lists) && isArr(d.lists.cats) && d.lists.cats.length && !lists.cats.length) { lists = listsOf(d.lists); LS.set('xlog.lists', lists); }
+    if (isObj(d.hist) && !Object.keys(hist).length) { hist = d.hist; LS.set('xlog.hist', hist); }
     if (Array.isArray(d.favs) && !favs.length) { favs = d.favs; LS.set('xlog.favs', favs); }
-    if (d.plan27 && typeof d.plan27 === 'object' && !plan27.goals.length && !plan27.fixed.length) { plan27 = Object.assign({ goals: [], fixed: [], rollover: false, nw: {} }, d.plan27); save27(); }
-    if (d.cells && typeof d.cells === 'object' && !Object.keys(cells).length) { cells = d.cells; LS.set('xlog.cells', cells); }
-    if (d.dels && typeof d.dels === 'object' && !Object.keys(dels).length) { dels = d.dels; saveDels(); }
+    if (d.plan27 && typeof d.plan27 === 'object' && !plan27.goals.length && !plan27.fixed.length) { plan27 = planOf(d.plan27); save27(); }
+    if (isObj(d.cells) && !Object.keys(cells).length) { cells = d.cells; LS.set('xlog.cells', cells); }
+    if (isObj(d.dels) && !Object.keys(dels).length) { dels = d.dels; saveDels(); }
     persist(); render(); refresh();
-    $('bakInfo').textContent = `Restored ${added} ${added === 1 ? 'entry' : 'entries'}${kept ? `; ${kept} were already here` : ''}.`;
-  } catch (er) { $('bakInfo').textContent = 'Could not restore. ' + (er && er.message || ''); }
+    $('bakInfo').textContent = `Restored ${added} ${added === 1 ? 'entry' : 'entries'}${kept ? `; ${kept} were already here` : ''}${bad ? `; ${bad} could not be read and ${bad === 1 ? 'was' : 'were'} left out` : ''}.`;
+  } catch (er) { $('bakInfo').textContent = 'Could not restore. ' + plainErr(er); }
   $('restore').value = '';
 };
 // the last week stays: the app needs it to tell a repeat (the same fare twice in a day) from an entry already in the workbook
@@ -3921,7 +3968,7 @@ $('poX').addEventListener('input', () => { const a = $('poD').textContent; xtra 
 // the plan's own list, in order: what is still owed after each step (money in lowers it, money out raises it)
 function planRun(items, pv) {
   const left = Object.fromEntries(debtList().map(d => [d.name, d.rem])), out = {}, clear = {};
-  for (const o of items) { const to = String(pv(o, 'E') || ''), v = pv(o, 'C'); if (!(to in left) || typeof v !== 'number') continue; const was = left[to]; left[to] = r2c(left[to] + (pv(o, 'B') === 'Money in' ? -v : v)); out[o.row] = { to, left: left[to], done: left[to] <= 0 && was > 0 }; if (left[to] <= 0 && was > 0) clear[to] = pv(o, 'D'); if (left[to] > 0) delete clear[to]; }
+  for (const o of items) { const to = String(pv(o, 'E') || ''), v = pv(o, 'C'); const dy = pv(o, 'D'); if (!(to in left) || typeof v !== 'number' || dy && dy.date && dy.date < today()) continue; const was = left[to]; left[to] = r2c(left[to] + (pv(o, 'B') === 'Money in' ? -v : v)); out[o.row] = { to, left: left[to], done: left[to] <= 0 && was > 0 }; if (left[to] <= 0 && was > 0) clear[to] = pv(o, 'D'); if (left[to] > 0) delete clear[to]; }
   return { out, left, clear, used: new Set(Object.values(out).map(x => x.to)) };
 }
 function planHead(items, run) {
@@ -3998,9 +4045,10 @@ function cashAhead() {
 }
 // safe to spend this month: pay (received and expected) minus spent, house, card payments and bills still to pay
 function safeNow() {
+  safeNow.wait = false; // true: no pay in this month yet, where the budget says more than a big minus
   const t = today(), cur = t.slice(0, 7), left = new Date(+t.slice(0, 4), +t.slice(5, 7), 0).getDate() - +t.slice(8) + 1, out = (safe, x) => ({ safe, left, day: left ? safe / left : 0, ...x });
   const k = head && head.bills && moneyIn(cur), L = k && billsNow();
-  if (L) { const bl = sumOf(L, b => b.left), pay = cents(k.rec + k.exp); return out(cents(pay - k.spent - k.house - k.cards - bl), { pay, billsLeft: bl, spent: 0 }); }
+  if (L) { const bl = sumOf(L, b => b.left), pay = cents(k.rec + k.exp); if (!pay) { safeNow.wait = true; return null; } return out(cents(pay - k.spent - k.house - k.cards - bl), { pay, billsLeft: bl, spent: 0 }); }
   const b = head && head.bills; if (!b || b.safe == null || !(b.month || '').includes(dt(t).toLocaleDateString('en-US', { month: 'long', year: 'numeric' }))) return null;
   const spent = entries().filter(e => kindOf(e) === 'exp' && !e.exported && (e.date || '').slice(0, 7) === cur).reduce((a, e) => a + mine(e), 0);
   return out(cents(b.safe - spent), { pay: b.pay, billsLeft: b.billsLeft, spent });
@@ -4018,7 +4066,7 @@ function renderHome() {
   $('hmL').textContent = s ? 'Safe to spend' : total ? 'Left in your budget' : 'Spent this month';
   $('hmV').textContent = n == null ? peso0(spent) : peso0(n); $('hmV').classList.toggle('neg', n != null && n < 0);
   $('hmD').textContent = n == null ? 'Load your workbook to see what is left.' : n < 0 ? 'Nothing left for this month' : left === 1 ? 'for today, the last day of the month' : `${peso0(n / left)} a day for the next ${left} days`;
-  $('hmBox').hidden = !total;
+  $('hmBox').hidden = !total; $('hmNoPay').hidden = !safeNow.wait; $('hmNoPayT').textContent = `No pay logged for ${dt(t).toLocaleDateString('en-PH', { month: 'long' })} yet`;
   if (total) { const f = $('hmFill'); f.style.width = Math.min(100, spent / total * 100) + '%'; f.classList.toggle('near', spent > total); $('hmNow').style.left = Math.max(1, Math.min(99, dd / nDays * 100)) + '%'; $('hmSp').textContent = `${peso0(spent)} spent`; $('hmOf').textContent = `${peso0(total)} budget`; } drawPace(mon, nDays, dd, total);
   renderQuick(); renderHomePay();
   // waiting for the workbook
@@ -4039,9 +4087,9 @@ function renderHome() {
 }
 function openSum(f, mon) { fS = { ...fNew(), ...(f || {}) }; sumMon = mon || today().slice(0, 7); sumDay = sumMon === today().slice(0, 7) && !f ? today() : null; goTab('sum'); }
 $('hmHero').onclick = $('hmSum').onclick = () => openSum(); $('hmHist').onclick = () => goTab('hist'); $('hmAccAll').onclick = () => goTab('acc'); $('hmSyncB').onclick = () => goTab('exp');
-$('hmBudAll').onclick = () => { openSum(); openSub('bud'); };
+$('hmNoPayB').onclick = () => openAdd('pay'); $('hmBudAll').onclick = () => { openSum(); openSub('bud'); };
 // ---------- search ----------
-$('q').addEventListener('input', () => renderHist());
+let qT; $('q').addEventListener('input', () => { clearTimeout(qT); qT = setTimeout(() => renderHist(true), 170); });
 // ---------- app lock (PIN) ----------
 const lockState = { mode: 'unlock', buf: '', first: '', fails: 0, until: 0, hiddenAt: 0 };
 async function pinHash(pin, salt) { const d = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(salt + ':' + pin)); return [...new Uint8Array(d)].map(b => b.toString(16).padStart(2, '0')).join(''); }
@@ -4049,7 +4097,7 @@ async function pinHash(pin, salt) { const d = await crypto.subtle.digest('SHA-25
 const lockCfg = () => LS.get('xlog.lock', null);
 function showLock(mode) {
   lockState.mode = mode; lockState.buf = ''; lockState.first = '';
-  $('lockT').textContent = mode === 'unlock' ? 'Enter your PIN' : mode === 'off' ? 'Enter your PIN to turn off' : 'Choose a 4-digit PIN';
+  $('lockT').textContent = mode === 'unlock' ? 'Enter your PIN' : mode === 'off' ? 'Enter your PIN to turn off' : mode === 'old' ? 'Enter your PIN now, then the new one' : mode === 'new' ? 'Choose a new 4-digit PIN' : 'Choose a 4-digit PIN';
   $('lockMsg').textContent = ''; $('lockCancel').hidden = mode === 'unlock'; drawPins(); $('lock').hidden = false;
 }
 function drawPins() { [...$('pins').children].forEach((x, i) => x.classList.toggle('on', i < lockState.buf.length)); }
@@ -4059,13 +4107,14 @@ async function lockDigit(d) {
   if (lockState.buf.length >= 4) return; lockState.buf += d; drawPins(); buzz(5);
   if (lockState.buf.length < 4) return;
   const pin = lockState.buf, cfg = lockCfg();
-  if (lockState.mode === 'set') { lockState.first = pin; lockState.mode = 'confirm'; lockState.buf = ''; $('lockT').textContent = 'Type the same PIN again'; setTimeout(drawPins, 120); return; }
+  if (lockState.mode === 'set' || lockState.mode === 'new') { lockState.first = pin; lockState.mode = 'confirm'; lockState.buf = ''; $('lockT').textContent = 'Type the same PIN again'; setTimeout(drawPins, 120); return; }
   if (lockState.mode === 'confirm') {
     if (pin !== lockState.first) { lockState.mode = 'set'; $('lockT').textContent = 'Choose a 4-digit PIN'; lockFail("Those didn't match. Start again."); return; }
     const salt = Math.random().toString(36).slice(2); LS.set('xlog.lock', { salt, h: await pinHash(pin, salt) }); $('lock').hidden = true; renderLock(); toast('App lock is on'); return;
   }
   if (cfg && await pinHash(pin, cfg.salt) === cfg.h) {
     lockState.fails = 0; LS.set('xlog.lockTry', null); $('lock').hidden = true;
+    if (lockState.mode === 'old') { showLock('new'); return; }
     if (lockState.mode === 'off') { LS.set('xlog.lock', null); renderLock(); toast('App lock is off'); }
     return;
   }
@@ -4081,7 +4130,7 @@ function renderLock() {
   $('lockSet').textContent = on ? 'Change PIN' : 'Set a PIN'; $('lockOff').hidden = !on;
   const sm = document.querySelector('[data-subt="lock"]'); if (sm) sm.textContent = on ? 'On' : 'Off';
 }
-$('lockSet').onclick = () => showLock('set');
+$('lockSet').onclick = () => showLock(lockCfg() ? 'old' : 'set');
 $('lockOff').onclick = () => showLock('off');
 document.addEventListener('visibilitychange', () => {
   if (document.hidden) lockState.hiddenAt = Date.now();
@@ -4290,8 +4339,10 @@ function openCtx(b, title, items) {
 function hideCtx() { if (!cxUp) return; cxUp = false; liftOff(); $('ctx').classList.remove('on'); $('ctxs').classList.remove('on'); setTimeout(() => { if (!cxUp) $('ctx').hidden = $('ctxs').hidden = true; }, 150); }
 function closeCtx() { if (!cxUp) return; closeTop('ctx'); hideCtx(); }
 $('ctxs').onclick = closeCtx;
+let cxFrom = null;
+document.addEventListener('pointerup', ev => { const o = cxFrom; cxFrom = null; if (!o || !cxUp || !o.at || ev.timeStamp - o.at > 400) return; cxHold = false; const no = e => { if (e.isTrusted) { e.stopImmediatePropagation(); e.preventDefault(); } }; window.addEventListener('click', no, true); setTimeout(() => window.removeEventListener('click', no, true), 350); closeCtx(); if (o.b.isConnected) o.b.click(); }, true);
 const cxStop = () => { if (cxPress) { clearTimeout(cxPress.t); cxPress.b.classList.remove('held'); cxPress = null; } };
-document.addEventListener('pointerdown', ev => { cxStop(); cxHold = false; const b = ev.target.closest && ev.target.closest('.er,.qt'), f = b && ctxOf.get(b); if (!f || ev.pointerType === 'mouse' && ev.button !== 0) return; cxPress = { b, x: ev.clientX, y: ev.clientY, t: setTimeout(() => { cxPress = null; const m = f(); if (m) { cxHold = true; openCtx(b, ...m); } }, 430) }; setTimeout(() => { if (cxPress && cxPress.b === b) b.classList.add('held'); }, 160); }, true);
+document.addEventListener('pointerdown', ev => { cxStop(); cxHold = false; const b = ev.target.closest && ev.target.closest('.er,.qt'), f = b && ctxOf.get(b); if (!f || ev.pointerType === 'mouse' && ev.button !== 0) return; cxPress = { b, x: ev.clientX, y: ev.clientY, at: ev.timeStamp, t: 0 }; const go = () => { const at = cxPress ? cxPress.at : 0; cxPress = null; const m = f(); if (m) { cxHold = true; cxFrom = { b, at }; openCtx(b, ...m); } }, t0 = performance.now(); cxPress.t = setTimeout(() => { if (performance.now() - t0 > 560 && cxPress) cxPress.t = setTimeout(go, 140); else go(); }, 430); setTimeout(() => { if (cxPress && cxPress.b === b) b.classList.add('held'); }, 160); }, true);
 document.addEventListener('pointermove', ev => { if (cxPress && Math.hypot(ev.clientX - cxPress.x, ev.clientY - cxPress.y) > 9) cxStop(); }, true);
 for (const t of ['pointerup', 'pointercancel']) document.addEventListener(t, cxStop, true); $('scroll').addEventListener('scroll', cxStop, { passive: true });
 document.addEventListener('contextmenu', ev => { const b = ev.target.closest && ev.target.closest('.er,.qt'), f = b && ctxOf.get(b); if (!f) return; ev.preventDefault(); if (cxUp) return; cxStop(); const m = f(); if (m) openCtx(b, ...m); });
@@ -4300,7 +4351,7 @@ function entryMenu(e) {
   const k = kindOf(e), now = () => cache[e.id] || e, L = [['Edit', 'pen', () => loadForm(now())]];
   if (k === 'exp' || k === 'tr') L.push(['Log again today', 'loop', () => logAgain(now())]);
   if (k === 'exp') L.push(['Again, new amount', 'cash', () => { openAdd(); pickPast({ n: e.desc, c: e.cat, s: e.sub, need: e.need, pay: e.pay, x: '' }); renderChips(); renderStep(); }]);
-  L.push(['Delete', 'trash', () => { const rec = JSON.parse(JSON.stringify(now())); dropEntry(rec); buzz(15); toast('Deleted ' + (k === 'exp' ? e.desc : 'entry') + (rec.exported ? ' (and from the workbook on your next save)' : ''), () => { undoDrop(rec); toast('Restored'); }); }, 1]);
+  L.push(['Delete', 'trash', () => { const rec = JSON.parse(JSON.stringify(now())); if (!dropEntry(rec)) return toast(NODEL); buzz(15); toast('Deleted ' + (k === 'exp' ? e.desc : 'entry') + (rec.exported ? ' (and from the workbook on your next save)' : ''), () => { undoDrop(rec); toast('Restored'); }); }, 1]);
   return [`${k === 'exp' ? e.desc : k === 'tr' ? 'To ' + e.to : k === 'ot' ? e.dayType : e.source}${k === 'ot' ? '' : ' · ' + peso(e.total)}`, L];
 }
 function tileMenu(r, mineToday, hide) {
