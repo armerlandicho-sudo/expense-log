@@ -899,6 +899,7 @@ body .three:active,body .hhero:active{transform:scale(.985);opacity:.92;transiti
 .chart,.mbars{touch-action:pan-y;cursor:pointer}
 .mbp{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:12px 0 0;padding:8px 8px 8px 16px;min-height:44px;background:var(--key);border-radius:14px}.mbp b{display:block;font-size:16px;line-height:21px;font-weight:600}.mbp small{display:block;font-size:13px;line-height:18px;color:#B9BECB;font-variant-numeric:tabular-nums}.mbp button{all:unset;box-sizing:border-box;flex:none;min-height:44px;display:grid;place-items:center;padding:0 12px;color:#8DB6FF;font-size:15px;font-weight:600;cursor:pointer}
 .tg{justify-content:space-between;gap:16px;flex-direction:row-reverse}.tg input[type=checkbox]{min-height:0;padding:0;box-shadow:none;appearance:none;-webkit-appearance:none;position:relative;flex:none;width:52px;height:32px;margin:0;border:0;border-radius:16px;background:#4A4F5E;cursor:pointer;transition:background .15s}.tg input[type=checkbox]::after{content:"";position:absolute;top:2px;left:2px;width:28px;height:28px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.4);transition:transform .15s}.tg input[type=checkbox]:checked{background:var(--sky)}.tg input[type=checkbox]:checked::after{transform:translateX(20px)}.tg input:focus-visible{outline:2px solid #fff;outline-offset:2px}
+html,body{overscroll-behavior:none}#scroll,.abody,.pkb,.wrb,.shb,.acb,.panel{overscroll-behavior-y:contain}
 /* phone turned sideways */
 @media(orientation:landscape) and (max-height:500px) and (min-width:560px){
 main{max-width:680px;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
@@ -1048,7 +1049,7 @@ nav.tabs>div{padding:3px}nav.tabs button{min-height:46px;flex-direction:row;gap:
     <h4>Save to your workbook</h4><ul><li><b>Home</b> shows how many changes are not in your Excel file yet.</li><li>Tap Save now, then Save to Google Drive. The app gets the latest copy, adds your entries and saves it back.</li><li>Before you edit in Excel, tap Unlock to edit. Close Excel before you save from the phone.</li></ul>
     <h4>See where you stand</h4><ul><li><b>Home</b> shows what is safe to spend. The solid line is your spending, the dashed line is your budget. Slide a finger along it to see any day, or tap it for the charts.</li><li><b>Accounts</b> is what you have and owe now. Tap one to see what moved, log an expense from it, or pay it.</li><li><b>Payoff</b> is your plan to be debt-free: what is still owed, when it ends, and what the next payment is. Slide to see what paying more a month does.</li><li>Turn on <b>When one is paid off, add its payment to the next</b> to compare paying the highest interest first with the smallest balance first.</li><li>The bell lists only what needs action, such as a bill due or a category over budget.</li></ul></div>
   <div class="card help" id="newsCard" data-sub="news"><h3>What’s new</h3>
-    <h4>4.1.0</h4><ul><li>Works with the phone turned sideways. Add shows your categories and the keypad side by side.</li><li>Undo stays on screen until you do something else.</li><li>Questions like “Stop using Google Drive?” open at the bottom and wait for your answer. Deleting an entry no longer asks, because you can undo it.</li><li>Save buttons show that they are working.</li><li>Slide a finger along the day and year charts to read them.</li><li>Text sizes, tap areas and buttons now follow Apple’s design rules.</li></ul>
+    <h4>4.1.0</h4><ul><li>Works with the phone turned sideways. Add shows your categories and the keypad side by side.</li><li>Undo stays on screen until you do something else.</li><li>Questions like “Stop using Google Drive?” open at the bottom and wait for your answer. Deleting an entry no longer asks, because you can undo it.</li><li>Save buttons show that they are working.</li><li>Slide a finger along the day and year charts to read them.</li><li>Lists scroll on the first swipe, even when your finger dips a little first. Pulling down at the top no longer reloads the app.</li><li>Text sizes, tap areas and buttons now follow Apple’s design rules.</li></ul>
     <h4>4.0.1</h4><ul><li>Safe to spend, money left this month, lowest cash ahead and bill reminders now stay right after you save from the phone. Before, they waited for Excel to open the file.</li><li>Fixed: after a big Ledger save, Excel could ask to repair the workbook. The next save puts such a file right.</li></ul>
     <h4>4.0.0</h4><ul><li>Quick log on Home: one tap for the things you log all the time, and one tap for a whole commute.</li><li>Type or say several expenses in one go.</li><li>Add is one screen: amount, what it was, Save. One tap picks the category and subcategory together.</li><li>Payoff has its own tab: a chart of your debt, milestones, a slider for paying more, which debt to clear first, and one-tap payments.</li><li>Home shows what is safe to spend, with your spending drawn against your budget.</li><li>Tap an account to open its own page. Press and hold an entry or a Quick log button for more choices.</li><li>Pull any sheet down to close it. The tab bar floats, with + always in the same corner.</li><li>History shows one month at a time, with money in, out and left.</li><li>Sheets and entries follow your finger and stop cleanly. On a list that is at its top, pull down to close it.</li><li>Back returns you to where you were on the page. Tap the tab you are on to go to the top.</li><li>With larger text, Add still shows how you paid, Need or Want, and the date.</li></ul>
     <h4>3.0.0</h4><ul><li>Settings: backup, tidy up, app lock and help are now in one place, behind the gear.</li><li>If something is missing when you save, the app says so next to the Save button and shows you the field.</li><li>Undo after every save.</li><li>An entry you were typing is still there if Android closes the app.</li><li>If the app stays open overnight, the date moves on to today.</li><li>The Save button stays in view above the keyboard.</li><li>You are told if the phone is out of space, instead of an entry getting lost.</li></ul>
@@ -3229,7 +3230,7 @@ function tab(w) {
   const h = w === 'hist'; $('hmon').hidden = $('hactsH').hidden = !h; $('hactsM').hidden = document.querySelector('.ttlb').hidden = h; drawBack(); renderSub();
   if (h) renderHist(); if (w === 'home') renderHome(); if (w === 'sum') renderSum(); if (w === 'acc') renderAcc(); if (w === 'plan') renderPlan();
   if (w === 'exp' && book) planExport();
-  $('scroll').scrollTop = way === -1 ? keepY[w] || 0 : 0; if (way === -1) keepY = {}; if (way) slidePage(way); const ti = ['home', 'hist', 'acc', 'plan'].indexOf(w === 'sum' || w === 'exp' ? 'home' : w); $('tSel').classList.toggle('off', ti < 0); if (ti >= 0) $('tSel').style.setProperty('--i', ti); drawTop();
+  $('scroll').scrollTop = way === -1 ? keepY[w] || 0 : 0; if (way === -1) keepY = {}; if (way) slidePage(way); const ti = ['home', 'hist', 'acc', 'plan'].indexOf(w === 'sum' || w === 'exp' ? 'home' : w); $('tSel').classList.toggle('off', ti < 0); if (ti >= 0) $('tSel').style.setProperty('--i', ti); drawTop(); updateMenus();
 }
 // Summary, Save to workbook and Settings open from Home, so they get a Back link; so does a card opened as its own page
 function drawBack() {
@@ -3259,13 +3260,15 @@ function showSub(k) {
   if (sub) { const c = document.querySelector(`[data-sub="${sub}"]`); c.classList.add('on'); c.closest('section').classList.add('insub'); }
   drawBack(); $('ttl').textContent = sub ? SUBT[sub] : titleOf(curTab);
   if (sub === 'bud' || (!sub && budAll)) { budAll = sub === 'bud'; renderHist(); }
-  $('scroll').scrollTop = k ? 0 : subY; slidePage(k ? 1 : -1); drawTop();
+  $('scroll').scrollTop = k ? 0 : subY; slidePage(k ? 1 : -1); drawTop(); updateMenus();
 }
 function openSub(k) { if (sub) return; openLayer('sub'); showSub(k); }
 function closeSub() { if (sub) showSub(null); }
 $('back').onclick = () => { if (!sub) { goTab('home'); return; } if (sub && layers[layers.length - 1] === 'sub') { layers.pop(); ignorePop++; history.back(); } closeSub(); };
 for (const b of document.querySelectorAll('.mrow[data-go]')) b.onclick = () => openSub(b.dataset.go);
+// writes only what changed: this runs after every change on the page, so writing the same thing again would start it over, forever
 function updateMenus() {
+  const say = (e, x) => { if (e.textContent !== x) e.textContent = x; }, hide = (e, h) => { if (e.hidden !== h) e.hidden = h; };
   const txt = {
     bank: c => { const n = c.querySelectorAll('input').length; return n ? `${n} accounts` : ''; },
     stmt: c => { const n = c.querySelectorAll('input[type=date]').length; return n ? `${n} cards and loans` : ''; },
@@ -3279,11 +3282,11 @@ function updateMenus() {
     bud: c => { const o = c.querySelectorAll('li.over').length; return o ? `${o} over budget` : 'All within budget'; }
   };
   for (const r of document.querySelectorAll('.mrow[data-go]')) {
-    const k = r.dataset.go, c = document.querySelector(`[data-sub="${k}"]`); r.hidden = c.hidden;
-    try { r.querySelector('small').textContent = txt[k](c) || ''; } catch (e) { r.querySelector('small').textContent = ''; }
-    const nc = c.querySelectorAll('.crit, li.over').length; let bd = r.querySelector('.cnt'); if (!bd) { bd = el('span', 'cnt'); r.insertBefore(bd, r.querySelector('.chev')); } bd.textContent = nc || ''; bd.hidden = !nc;
+    const k = r.dataset.go, c = document.querySelector(`[data-sub="${k}"]`); hide(r, c.hidden);
+    let x = ''; try { x = txt[k](c) || ''; } catch (e) { } say(r.querySelector('small'), x);
+    const nc = c.querySelectorAll('.crit, li.over').length; let bd = r.querySelector('.cnt'); if (!bd) { bd = el('span', 'cnt'); r.insertBefore(bd, r.querySelector('.chev')); } say(bd, nc ? String(nc) : ''); hide(bd, !nc);
   }
-  for (const m of document.querySelectorAll('.menu')) m.hidden = ![...m.querySelectorAll('.mrow')].some(r => !r.hidden);
+  for (const m of document.querySelectorAll('.menu')) hide(m, ![...m.querySelectorAll('.mrow')].some(r => !r.hidden));
 }
 new MutationObserver(() => { clearTimeout(updateMenus.t); updateMenus.t = setTimeout(updateMenus, 30); }).observe(document.querySelector('main'), { subtree: true, childList: true, attributes: true, attributeFilter: ['hidden'] });
 function goTab(w) {
@@ -4166,10 +4169,14 @@ function sheetKit(sh, scrim, close, heads, bodies, behind) {
   }
   // the list itself: when it is already at the top, pulling down moves the sheet instead
   for (const b of bodies) {
-    let st = 0, x1 = 0, y1 = 0; const skip = 'input,textarea,select,.again,.chips,.mstrip';
-    b.addEventListener('touchstart', ev => { st = on && !held && ev.touches.length === 1 && b.scrollTop <= 0 && !ev.target.closest(skip) ? 1 : 0; if (st) { x1 = ev.touches[0].clientX; y1 = ev.touches[0].clientY; } }, { passive: true });
-    b.addEventListener('touchmove', ev => { if (!st) return; const t = ev.touches[0], dy = t.clientY - y1; if (st === 1) { if (!dy && t.clientX === x1) return; if (!ev.cancelable || dy <= 0 || dy < Math.abs(t.clientX - x1)) { st = 0; return; } st = 2; grab(t.clientY, ev.timeStamp); } if (ev.cancelable) ev.preventDefault(); drag(t.clientY, ev.timeStamp); }, { passive: false });
-    const end = ev => { if (st === 2) drop(ev.timeStamp, ev.type === 'touchcancel'); st = 0; }; b.addEventListener('touchend', end); b.addEventListener('touchcancel', end);
+    let st = 0, x1 = 0, y1 = 0, raf = 0, tl = null; const skip = 'input,textarea,select,.again,.chips,.mstrip';
+    // let go while the list is moving: it carries on and slows down, as the phone's own scrolling does
+    const coast = v => { let pos = b.scrollTop, t0 = performance.now(); const step = t => { const dt = Math.max(0, Math.min(40, t - t0)); t0 = t; pos -= v * dt; v *= Math.pow(.998, dt); b.scrollTop = pos; raf = Math.abs(v) > .03 && pos > 0 && pos < b.scrollHeight - b.clientHeight ? requestAnimationFrame(step) : 0; }; raf = requestAnimationFrame(step); };
+    b.addEventListener('touchstart', ev => { cancelAnimationFrame(raf); raf = 0; st = on && !held && ev.touches.length === 1 && b.scrollTop <= 0 && !ev.target.closest(skip) ? 1 : 0; if (st) { x1 = ev.touches[0].clientX; y1 = ev.touches[0].clientY; } }, { passive: true });
+    b.addEventListener('touchmove', ev => { if (!st) return; const t = ev.touches[0], dy = t.clientY - y1; if (st === 1) { if (!dy && t.clientX === x1) return; if (!ev.cancelable || dy <= 0 || dy < Math.abs(t.clientX - x1)) { st = 0; return; } st = 2; tl = track(); grab(t.clientY, ev.timeStamp); } if (ev.cancelable) ev.preventDefault(); tl.add(t.clientY, ev.timeStamp);
+      // the finger went back up past where the sheet rests: from there on it scrolls the list
+      const up = y0 - base - t.clientY, list = b.scrollHeight - b.clientHeight > 1; if (list) b.scrollTop = Math.max(0, up); drag(list && up > 0 ? y0 - base : t.clientY, ev.timeStamp); }, { passive: false });
+    const end = ev => { if (st === 2) { const v = tl.speed(ev.timeStamp), inList = b.scrollTop > 0; drop(ev.timeStamp, ev.type === 'touchcancel'); if (inList && Math.abs(v) > .05) coast(v); } st = 0; }; b.addEventListener('touchend', end); b.addEventListener('touchcancel', end);
   }
 }
 sheetKit($('addSh'), $('addScrim'), closeAdd, [$('addSh').querySelector('.abar')], [$('abody')]);
