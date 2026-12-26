@@ -891,6 +891,8 @@ body .three:active,body .hhero:active{transform:scale(.985);opacity:.92;transiti
 .askS{position:fixed;inset:0;z-index:20;background:rgba(4,5,8,.6);opacity:0;transition:opacity .2s}.askS.on{opacity:1}
 .ask{position:fixed;z-index:21;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom));max-width:480px;margin:0 auto;display:grid;gap:8px;transform:translateY(calc(100% + 24px));transition:transform .24s cubic-bezier(.2,.8,.2,1)}.ask.on{transform:none}
 .askc{background:var(--pop);border-radius:24px;overflow:hidden;box-shadow:inset 0 0 0 .5px var(--hair)}.askc>div{padding:18px 20px 16px;text-align:center;border-bottom:.5px solid var(--line)}
+.gone2{display:grid;gap:10px;margin:14px 0 18px}.plan .gone1{margin:14px 0 0}
+.askc>.askl{padding:4px 0;text-align:left}.askl{max-height:calc(100dvh - 300px);overflow:auto;overscroll-behavior:contain;border-bottom:.5px solid var(--line)}.ask .askr{display:grid;grid-template-columns:24px 36px 1fr auto;align-items:center;gap:12px;min-height:60px;padding:8px 20px;text-align:left;color:var(--ink);position:relative}.askr+.askr::before{content:'';position:absolute;top:0;right:0;left:104px;border-top:.5px solid var(--line)}.askk{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:#1D63F0;color:#fff}.askk svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}.askr[aria-checked=false] .askk{background:none;box-shadow:inset 0 0 0 1.5px var(--g3)}.askr[aria-checked=false] .askk svg{opacity:0}.aski{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--c);color:var(--i)}.aski svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}.askn{min-width:0}.askn b{display:block;font-size:17px;line-height:22px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.askn small{display:block;font-size:13px;line-height:18px;color:var(--g3)}.askr em{font-style:normal;font-size:17px;line-height:22px;font-variant-numeric:tabular-nums}.askr[aria-checked=false] .aski{opacity:.5}.askr[aria-checked=false] :is(.askn b,em){color:var(--g3);font-weight:400}.ask #askY:disabled{color:var(--g3)}
 .askc h3{margin:0;font-size:17px;line-height:22px;font-weight:600}.askc p{margin:4px 0 0;font-size:15px;line-height:20px;color:var(--g3)}
 .ask button{all:unset;box-sizing:border-box;display:block;width:100%;min-height:56px;text-align:center;font-size:17px;line-height:22px;padding:8px 20px;cursor:pointer;color:var(--link)}.ask #askY{font-weight:600}.ask #askY.bad{color:var(--bad)}.ask #askN{background:var(--pop);border-radius:20px;font-weight:600;box-shadow:inset 0 0 0 .5px var(--hair)}
 .ask button:focus-visible{outline:2px solid #8DB6FF;outline-offset:-4px;border-radius:18px}
@@ -1416,7 +1418,7 @@ details.pp summary{gap:12px;min-height:64px}details.pp .pn{flex:1;min-width:0}de
 <body>
 <div id="scroll"><main>
 <header><button type="button" class="back" id="back" hidden><span aria-hidden="true">‹</span><span id="backL">Back</span></button><span class="ttlS" id="ttlS" aria-hidden="true"></span><div class="hmon" id="hmon" hidden><button type="button" id="hPrev" aria-label="Previous month"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h1 id="hMonT"></h1><button type="button" id="hNext" aria-label="Next month"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div><div class="hacts" id="hactsH" hidden><button type="button" class="hbtn" id="hSeek" aria-label="Search" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button><button type="button" class="hbtn" id="hFbtn" aria-label="Filter"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18l-7 8v6l-4 2v-8z"/></svg><b class="fcount" hidden></b></button></div><div class="hacts" id="hactsM"><button type="button" class="hbtn bell" id="bell" aria-label="Needs attention" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span class="badge" id="bellN" hidden>0</span></button><button type="button" class="hbtn gear" id="tSet" role="tab" aria-selected="false" aria-label="Settings and help"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.9 1.2V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-2.9-1.2l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.7 1.7 0 0 0 3.1 14H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.2-2.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1A1.7 1.7 0 0 0 10 3.1V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 2.9 1.2l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0 1.2 2.9h.1a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div></header>
-<div class="ttlb"><h1 id="ttl" data-v="v4.3.0">Home</h1><span class="vsub" id="vsub">v4.3.0</span></div>
+<div class="ttlb"><h1 id="ttl" data-v="v4.3.1">Home</h1><span class="vsub" id="vsub">v4.3.1</span></div>
 
 <section id="pHome">
   <div class="card nudge" id="nudge" hidden style="margin:0 0 14px"><div><h3 id="nudgeT"></h3><p class="note" id="nudgeP"></p></div><button class="btn alt" type="button" id="nudgeGo">Save now</button></div>
@@ -1544,6 +1546,7 @@ details.pp summary{gap:12px;min-height:64px}details.pp .pn{flex:1;min-width:0}de
     <h4>Save to your workbook</h4><ul><li><b>Home</b> shows how many changes are not in your Excel file yet.</li><li>Tap Save now, then Save to Google Drive. The app gets the latest copy, adds your entries and saves it back.</li><li>Before you edit in Excel, tap Unlock to edit. Close Excel before you save from the phone.</li></ul>
     <h4>See where you stand</h4><ul><li><b>Home</b> shows what is safe to spend. The solid line is your spending, the dashed line is your budget. Slide a finger along it to see any day, or tap it for the charts.</li><li><b>Accounts</b> is what you have and owe now. Tap one to see what moved, log an expense from it, or pay it.</li><li><b>Payoff</b> is your plan to be debt-free: what is still owed, when it ends, and what the next payment is. Slide to see what paying more a month does.</li><li>Turn on <b>When one is paid off, add its payment to the next</b> to compare paying the highest interest first with the smallest balance first.</li><li>The bell lists only what needs action, such as a bill due or a category over budget.</li></ul></div>
   <div class="card help" id="newsCard" data-sub="news"><h3>What’s new</h3>
+    <h4>4.3.1</h4><ul><li>Deleting or changing an entry counts at once in Accounts, Payoff, budgets and safe to spend. Before, they only followed after your next save.</li><li><b>Log all</b> on Home shows the list first. Untick what did not happen, then log the rest.</li><li>Quick log buttons stay in place after a tap, so a second tap can’t log the next one by mistake.</li><li>An entry you change or delete in Excel stays that way. The app no longer adds the old one again on the next save.</li></ul>
     <h4>4.3.0</h4><ul><li>A new look, with a light and a dark theme that can follow your phone. Pick it, and a colourful or a plain background, in Settings.</li><li>Your accounts look like your real cards, and Cash is a peso card. Tap a card and swipe to see the next one. You can use your own picture of a card.</li><li>People have avatars. Tap <b>Avatars</b> in Accounts to give each one a face, an animal or a photo. Split with is now a row of faces to tap.</li><li>Swipe a card in Accounts or Payoff: left to log or pay, right for the other one.</li><li>Tap the microphone on Home and say it: “lunch one eighty five”.</li><li><b>Paid with</b> guesses better how you paid, and shows it as a card. Swipe it to change it.</li><li>Need and Want are one button, the calendar is bigger, and there is more room around icons and buttons.</li><li>A late bill says so once, in plain words.</li></ul>
     <h4>4.2.1</h4><ul><li>The ‹ Home link at the top of Settings, Summary and the other pages works again when you tap it.</li><li>From January, Home shows what is left in your budget until your first pay is logged, and the year page names the year it shows.</li><li>The app now refuses an amount below zero and an OT with the same time in and out, and asks first when a day is far away.</li><li>A quick tap on a Quick log tile logs it, even while the app is still opening.</li><li>Search finds every word you type and is much faster with a long history.</li><li>A damaged backup or a damaged entry can no longer keep the app from opening.</li><li>Changing your PIN asks for the old one first.</li><li>Payoff steps whose day has passed are no longer counted.</li><li>Problems with files, internet and Google Drive are explained in plain words.</li></ul>
     <h4>4.2.0</h4><ul><li>The bottom bar, the + button, the top buttons, menus and messages now look like clear glass: your page shows through and bends at their edges.</li><li>Slide your finger along the bottom bar to change tabs.</li><li>Menus open out of the thing you touched.</li><li>If the phone cannot keep up, the app switches to a simpler frosted look by itself.</li></ul>
@@ -2298,10 +2301,10 @@ let cells = LS.get('xlog.cells', {});
 // Workbook rows to remove on the next export: entries deleted (or changed) in the app after they went into the workbook, and rows deleted in History > In workbook.
 // id -> { sheet, row (0 = find by key), key: {col: value}, label, revert (Income: set back to Expected instead of removing) }
 let dels = LS.get('xlog.dels', {});
-const saveDels = () => LS.set('xlog.dels', dels);
+const saveDels = () => { trimBook(); return LS.set('xlog.dels', dels); }, saveCells = () => { trimBook(); return LS.set('xlog.cells', cells); };
 function delFor(e) {
   const k = kindOf(e), A = isoSerial(e.date);
-  if (k === 'exp') return { sheet: 'Ledger', key: { A, F: e.desc, H: Number(e.total) }, label: `${short(e.date)} · ${e.desc} · ${peso(e.total)}` };
+  if (k === 'exp') return { sheet: 'Ledger', key: { A, F: e.desc, H: Number(e.total) }, also: { G: e.pay }, label: `${short(e.date)} · ${e.desc} · ${peso(e.total)}` };
   if (k === 'tr') return { sheet: 'Transfers', key: { A, C: e.from, D: e.to, E: Number(e.total) }, label: `${short(e.date)} · ${e.from} → ${e.to} · ${peso(e.total)}` };
   if (k === 'ot') return { sheet: 'OT Log', key: { A, C: Math.round(hmin(e.tin) / 1440 * 1e6) / 1e6, D: Math.round(hmin(e.tout) / 1440 * 1e6) / 1e6 }, label: `${short(e.date)} · OT ${e.tin}–${e.tout}` };
   if (k === 'pay') return { sheet: 'Income', revert: true, key: { A, C: e.source, G: Number(e.total) }, label: `${short(e.date)} · ${e.source} pay ${peso(e.total)} (set back to Expected)` };
@@ -2456,10 +2459,10 @@ function renderSelects() {
 // bring the picked chip into view when it is off the side of its row
 function seeChip(id) { const box = $(id), on = box.querySelector('[aria-pressed=true]'); if (!on || !box.clientWidth) return; const a = on.offsetLeft - box.offsetLeft; if (a < box.scrollLeft || a + on.offsetWidth > box.scrollLeft + box.clientWidth) box.scrollLeft = Math.max(0, a - 24); }
 // ---------- habits: what you log again and again is offered as one tap ----------
-let pastC = [], pastK = '';
+let pastC = [], pastK = '', trimN = 0;
 // every expense this phone knows about, newest first: entries here, and rows from the workbook as last loaded
 function past() {
-  const ex = entries().filter(e => kindOf(e) === 'exp'), k = ex.length + '|' + ex.reduce((a, e) => Math.max(a, e.updated || 0, e.created || 0), 0) + '|' + ((snap && snap.at) || 0) + today(); if (k === pastK) return pastC;
+  const ex = entries().filter(e => kindOf(e) === 'exp'), k = ex.length + '|' + ex.reduce((a, e) => Math.max(a, e.updated || 0, e.created || 0), 0) + '|' + ((snap && snap.at) || 0) + '|' + trimN + today(); if (k === pastK) return pastC;
   const out = [], both = {};
   for (const e of ex) { out.push({ d: e.date, n: e.desc, c: e.cat, s: e.sub, need: e.need, pay: e.pay, x: e.total, at: e.created || 0, sp: !!e.share, id: e.id }); if (e.exported) { const q = e.date + '|' + e.desc; both[q] = (both[q] || 0) + 1; } }
   for (const i of (snap && snap.items) || []) { const q = i[0] + '|' + i[1]; if (both[q] > 0) { both[q]--; continue; } out.push({ d: i[0], n: i[1], c: i[2], s: i[6], need: i[4], pay: i[5], x: i[3], at: 0, sp: false }); }
@@ -2510,12 +2513,12 @@ function qTile(r, fav) {
 function renderQuick() {
   const t = today(), box = $('hmQ'); box.hidden = !lists.cats.length; if (box.hidden) return; if (qDay > t || qDay < shift(t, -6)) qDay = t; qMine = entries().filter(e => kindOf(e) === 'exp' && e.date === qDay); qPast = past().filter(p => p.d === qDay);
   const cnt = {}; for (const r of past()) { if (r.d < shift(t, -6)) break; cnt[r.d] = (cnt[r.d] || 0) + 1; }
-  $('qDays').replaceChildren(...[6, 5, 4, 3, 2, 1, 0].map(k => { const d = shift(t, -k), b = el('button', cnt[d] ? 'has' : ''); b.type = 'button'; b.setAttribute('aria-pressed', d === qDay ? 'true' : 'false'); b.setAttribute('aria-label', `${dayLbl(d)}, ${cnt[d] || 'nothing'} logged`); b.append(el('span', '', k ? dt(d).toLocaleDateString('en-PH', { weekday: 'short' }) : 'Today'), el('b', '', String(dt(d).getDate())), el('i')); b.onclick = () => { qDay = d; qSet = null; renderQuick(); }; return b; }));
+  $('qDays').replaceChildren(...[6, 5, 4, 3, 2, 1, 0].map(k => { const d = shift(t, -k), b = el('button', cnt[d] ? 'has' : ''); b.type = 'button'; b.setAttribute('aria-pressed', d === qDay ? 'true' : 'false'); b.setAttribute('aria-label', `${dayLbl(d)}, ${cnt[d] || 'nothing'} logged`); b.append(el('span', '', k ? dt(d).toLocaleDateString('en-PH', { weekday: 'short' }) : 'Today'), el('b', '', String(dt(d).getDate())), el('i')); b.onclick = () => { qDay = d; qSet = null; qFresh.clear(); renderQuick(); }; return b; }));
   const h = habits(), wd = dt(qDay).getDay(), score = s => [...s.days].filter(d => dt(d).getDay() === wd).length, sets = [...h.sets].sort((a, b) => score(b) - score(a)), s = sets.find(x => x.t === qSet) || sets[0];
-  $('qTabs').hidden = !s; $('qTabs').replaceChildren(...sets.map(x => { const b = el('button', '', x.t); b.type = 'button'; b.setAttribute('aria-pressed', x === s ? 'true' : 'false'); b.onclick = () => { qSet = x.t; renderQuick(); }; return b; }));
+  $('qTabs').hidden = !s; $('qTabs').replaceChildren(...sets.map(x => { const b = el('button', '', x.t); b.type = 'button'; b.setAttribute('aria-pressed', x === s ? 'true' : 'false'); b.onclick = () => { qSet = x.t; qFresh.clear(); renderQuick(); }; return b; }));
   const isDone = n => !qEdit && !qFresh.has(n) && past().some(p => p.d === qDay && p.n === n), done = s ? s.items.filter(x => isDone(x.n)).map(x => [x.last]) : [], open = s ? s.items.filter(x => !isDone(x.n)) : [];
   $('qGrid').hidden = !open.length; $('qGrid').replaceChildren(...open.map(x => qTile(x.last))); $('qClear').hidden = !(s && !open.length); if (s && !open.length) $('qClear').replaceChildren(svgOf('check'), `${s.t} is all logged`);
-  const todo = s ? s.items.filter(x => s.core.has(x.n) && !x.last.ask && !past().some(p => p.d === qDay && p.n === x.n)).map(x => x.last) : []; $('qAll').hidden = todo.length < 2 || qEdit; $('qAll').textContent = `Log all ${todo.length} · ${peso0(todo.reduce((a, r) => a + r.x, 0))}`; $('qAll').onclick = () => { justLogged(todo.map(r => r.n)); logMany(todo, qDay); };
+  const todo = s ? s.items.filter(x => s.core.has(x.n) && !x.last.ask && !past().some(p => p.d === qDay && p.n === x.n)).map(x => x.last) : []; const hold = !!s && !qEdit && s.items.some(x => qFresh.has(x.n)); $('qAll').hidden = todo.length < 2 && !hold || qEdit; $('qAll').style.visibility = todo.length < 2 ? 'hidden' : ''; $('qAll').textContent = `Log all ${todo.length} · ${peso0(todo.reduce((a, r) => a + r.x, 0))}`; $('qAll').onclick = () => askMany(todo, qDay);
   const fv = favs.filter(f => !(s && s.items.some(x => x.n === f.desc))).map(f => [{ n: f.desc, x: f.total, c: f.cat, s: f.sub, need: f.need, pay: f.pay, split: f.split, share: f.share }, f]), one = h.one.filter(x => !favs.some(f => f.desc === x.n)).map(x => [x.last]);
   const rest = [...fv, ...one], left = rest.filter(a => !isDone(a[0].n)), did = [...done, ...rest.filter(a => isDone(a[0].n))]; $('qOne').hidden = !left.length; $('qOne').replaceChildren(...left.map(a => qTile(...a))); $('qDone').hidden = !did.length; $('qDone').replaceChildren(...did.map(a => qTile(...a)));
   $('qEditB').hidden = !(sets.length + fv.length + one.length); $('qEditB').textContent = qEdit ? 'Done' : 'Edit'; $('qNone').hidden = !!(sets.length + fv.length + one.length);
@@ -3410,12 +3413,12 @@ function renderAcc() {
   const inc = [...acc.income.map(x => ({ ...x, app: 0 })), ...app.filter(e => kindOf(e) === 'pay').map(e => ({ d: e.deposited, x: e.total, app: 1 }))];
   flow = { led, trs };
   const sum = (arr, f) => arr.reduce((s, x) => f(x) ? [s[0] + x.x, s[1] + (x.app ? x.x : 0)] : s, [0, 0]);
-  let tot = 0; const balOf = {};
+  let tot = 0; const balOf = {}, cs = (L, f) => L.reduce((s, x) => f(x) ? s + x.x : s, 0);
   $('cdHint').hidden = !!LS.get('xlog.cdHint', 0) || !acc.accounts.length;
   $('accList').replaceChildren(...acc.accounts.map(a => {
     const tin = sum(trs, x => x.t === a.name && inR(x.d, acc.start)), tout = sum(trs, x => x.f === a.name && inR(x.d, acc.start));
     const pin = a.name === acc.payAcct ? sum(inc, x => inR(x.d, acc.start)) : [0, 0], sp = sum(led, x => x.a === a.name && inR(x.d, acc.start));
-    const bal = r2(a.opening + tin[0] + pin[0] - tout[0] - sp[0]), delta = r2(tin[1] + pin[1] - tout[1] - sp[1]); tot += bal; balOf[a.name] = bal;
+    const bal = r2(a.opening + tin[0] + pin[0] - tout[0] - sp[0]), from = x => inR(x.d, acc.start), delta = r2(tin[1] + pin[1] - tout[1] - sp[1] + cs(cut.trs, x => x.t === a.name && from(x)) - cs(cut.trs, x => x.f === a.name && from(x)) + (a.name === acc.payAcct ? cs(cut.inc, from) : 0) - cs(cut.led, x => x.a === a.name && from(x))); tot += bal; balOf[a.name] = bal;
     acDelta[a.name] = delta; const li = el('li'), w = el('div', 'csx'), cd = bankCard(a.name, peso(bal), '', bal < 0 ? 'neg' : ''); w.append(cd); li.append(w); cardActs(w, cd, a.name);
     return li;
   }));
@@ -3423,7 +3426,7 @@ function renderAcc() {
   $('debtList').replaceChildren(...acc.debts.map(dbt => {
     const ch = dbt.chargesFrom ? sum(led, x => x.a === dbt.name && inR(x.d, dbt.chargesFrom)) : [0, 0];
     const out = sum(trs, x => x.f === dbt.name && inR(x.d, dbt.paymentsFrom)), paid = sum(trs, x => x.t === dbt.name && inR(x.d, dbt.paymentsFrom));
-    const rem = r2(Math.max(dbt.opening + ch[0] + out[0] - paid[0], 0)), delta = r2(ch[1] + out[1] - paid[1]); dtot += rem;
+    const rem = r2(Math.max(dbt.opening + ch[0] + out[0] - paid[0], 0)), delta = r2(ch[1] + out[1] - paid[1] + (dbt.chargesFrom ? cs(cut.led, x => x.a === dbt.name && inR(x.d, dbt.chargesFrom)) : 0) + cs(cut.trs, x => x.f === dbt.name && inR(x.d, dbt.paymentsFrom)) - cs(cut.trs, x => x.t === dbt.name && inR(x.d, dbt.paymentsFrom))); dtot += rem;
     acDelta[dbt.name] = delta; const li = el('li'), bits = [];
     const bill = forms && forms.bills && forms.bills.find(b => String(b.F || '').trim() === dbt.name && !blank(b.B));
     const paidCycle = bill && /paid/i.test(String(bill.status || ''));
@@ -3437,7 +3440,7 @@ function renderAcc() {
   lastBal = balOf; renderBank(balOf); renderStmt(led, trs); renderIncoming(); renderGoals();
   money2('accTot', r2(tot)); money2('debtTot', r2(dtot)); $('hvo').hidden = !(tot > 0 || dtot > 0); $('hvo').children[0].style.flex = Math.max(0, tot) + ' 1 0'; $('hvo').children[1].style.flex = Math.max(0, dtot) + ' 1 0'; $('hvo').children[1].hidden = !(dtot > 0); renderHeadAcc(r2(tot), r2(dtot));
   const n = app.filter(e => kindOf(e) !== 'ot').length;
-  $('accNote').textContent = `Counted like your Accounts sheet: from ${short(acc.start)}, up to today. Uses ${acc.file} (loaded ${short(isoOf(new Date(acc.at)))})${n ? ` plus ${n} ${n === 1 ? 'entry' : 'entries'} not yet in it` : ''}. Entries dated in the future count on their date.`;
+  $('accNote').textContent = `Counted like your Accounts sheet: from ${short(acc.start)}, up to today. Uses ${acc.file} (loaded ${short(isoOf(new Date(acc.at)))})${n ? ` plus ${n} ${n === 1 ? 'entry' : 'entries'} not yet in it` : ''}${cut.rows ? `, with ${cut.rows} ${cut.rows === 1 ? 'row' : 'rows'} you deleted or changed` : ''}. Entries dated in the future count on their date.`;
 }
 // ---------- typed cells on Accounts / Checks / Bills / Payoff plan: saved here, written on export ----------
 const cellKey = (sheet, ref) => sheet + '!' + ref;
@@ -3446,7 +3449,7 @@ const isPend = (sheet, ref) => cellKey(sheet, ref) in cells;
 function setCell(sheet, ref, v, label, wbv) {
   const k = cellKey(sheet, ref), same = (a, b) => (a && a.date ? a.date : a ?? '') === (b && b.date ? b.date : b ?? '');
   if (same(v, wbv)) delete cells[k]; else cells[k] = { sheet, ref, v, label, at: Date.now() };
-  LS.set('xlog.cells', cells); refresh();
+  saveCells(); refresh();
 }
 const showV = (v, label) => v == null || v === '' ? 'blank' : v.date ? short(v.date) : typeof v === 'number' ? (/amount|balance|payment|total|share|net|basic|deduct|tax|reimburse|addition|tardi|hdmf|philhealth|sss/i.test(label || '') ? peso(v) : String(v)) : String(v);
 function field(label, input) { const l = el('label'); l.append(document.createTextNode(label), input); return l; }
@@ -3597,7 +3600,7 @@ $('planAdd').onclick = () => {
   const d = editor(['New step', ''], `Goes in row ${r}`, false, body => planForm(body, o, (x, c) => cv('Payoff plan', c + x.row, x[c])), v => savePlan(o, v)); d.open = true; $('planList').append(d);
 };
 let bookRows = LS.get('xlog.rows', null);
-async function takeRows(b) { try { const o = { file: bookName, at: Date.now() }; for (const n of ['Ledger', 'Transfers', 'Income', 'OT Log']) o[n] = await XL.readRows(b, n); o.pays = (await XL.readTable(b, 'Income')).rows.filter(x => x.date).map(x => ({ d: x.date, s: x.C, st: x.D, open: typeof x.G !== 'number', x: typeof x.G === 'number' ? x.G : typeof x.E === 'number' ? x.E : null })); bookRows = o; } catch (er) { bookRows = null; } LS.set('xlog.rows', bookRows); freshHead(); LS.set('xlog.head', head); }
+async function takeRows(b) { try { const o = { file: bookName, at: Date.now() }; for (const n of ['Ledger', 'Transfers', 'Income', 'OT Log']) o[n] = await XL.readRows(b, n); o.pays = (await XL.readTable(b, 'Income')).rows.filter(x => x.date).map(x => ({ d: x.date, s: x.C, st: x.D, open: typeof x.G !== 'number', x: typeof x.G === 'number' ? x.G : typeof x.E === 'number' ? x.E : null, e: typeof x.E === 'number' ? x.E : null })); bookRows = o; } catch (er) { bookRows = null; } LS.set('xlog.rows', bookRows); freshHead(); LS.set('xlog.head', head); keepBook(); }
 async function takeHead(b) { try { head = { ...(await XL.readHeadline(b)), file: bookName, at: Date.now() }; } catch (er) { head = null; } LS.set('xlog.head', head); }
 async function takeForms(b) {
   try { const fm = await XL.readForms(b); forms = { ...fm, file: bookName, at: Date.now() }; } catch (er) { forms = null; }
@@ -3703,8 +3706,8 @@ const serialISO = n => typeof n === 'number' ? new Date(Date.UTC(1899, 11, 30) +
 const isoSerial = d => Math.round((Date.parse(d + 'T00:00:00Z') - Date.UTC(1899, 11, 30)) / 864e5);
 const hhmm = x => { if (typeof x !== 'number') return ''; const m = Math.round((x % 1) * 1440); return String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0'); };
 function bookList() {
-  const out = []; if (!bookRows) return out;
-  for (const [k, cfg] of Object.entries(BK)) { if (fH.kind && fH.kind !== k) continue; const t = bookRows[cfg.sheet]; if (!t) continue; for (const row of t.rows) out.push({ k, cfg, t, row, d: serialISO(row.v.A) }); }
+  const out = [], raw = wb && wb.rows; if (!raw) return out;
+  for (const [k, cfg] of Object.entries(BK)) { if (fH.kind && fH.kind !== k) continue; const t = raw[cfg.sheet]; if (!t) continue; for (const row of t.rows) out.push({ k, cfg, t, row, d: serialISO(row.v.A) }); }
   return out;
 }
 function renderBook() {
@@ -3719,7 +3722,7 @@ function renderBook() {
     card.append(bookEditor(x));
   }
   box.replaceChildren(...groups, ...(shown.length > cap ? [el('p', 'note', `Showing the newest ${cap} of ${shown.length}. Use the month arrows or search to find others.`)] : []), ...(!shown.length ? [el('p', 'empty', q ? `No workbook rows match “${$('q').value.trim()}”.` : 'No workbook rows here.')] : []),
-    el('p', 'note', `From ${bookRows.file} (loaded ${short(isoOf(new Date(bookRows.at)))}). Edits go into the workbook on your next save, in the same row. Cells worked out by formulas stay as they are. Totals update after that save.`));
+    el('p', 'note', `From ${bookRows.file} (loaded ${short(isoOf(new Date(bookRows.at)))}). Edits go into the workbook on your next save, in the same row. Cells worked out by formulas stay as they are. The app’s totals count them already.`));
 }
 function swipeRow(box, h, mv, act) {
   rowSwipe(box, h, mv, act, null, () => true);
@@ -3758,7 +3761,7 @@ function bookEditor(x) {
       setCell(cfg.sheet, col + row.r, v2, `${cfg.sheet} row ${row.r} (${cfg.title(row.v)}) ${(t.head[col] || col).toLowerCase()}`, wbv);
       const k = cellKey(cfg.sheet, col + row.r); if (cells[k]) cells[k].key = key;
     }
-    LS.set('xlog.cells', cells); return '';
+    saveCells(); return '';
   });
   const pd = d.querySelector('.pend'); if (pd) pd.textContent = 'edited, not saved yet';
   // delete the whole row on the next export (and the matching app entry, so it isn't added back)
@@ -3785,7 +3788,7 @@ function bookEditor(x) {
   inn.append(...sm.childNodes); sm.append(lay, inn);
   swipeRow(d, sm, inn, () => marked ? keepRow() : delRow());
   acts.append(db);
-  if (pending) { const und = el('button', 'btn alt', 'Undo my edits'); und.type = 'button'; und.onclick = () => { for (const c of Object.keys(row.v)) delete cells[cellKey(cfg.sheet, c + row.r)]; LS.set('xlog.cells', cells); closeTop('ed'); shut(d); refresh(); toast('Edits removed.'); }; d.querySelector('.acts').append(und); }
+  if (pending) { const und = el('button', 'btn alt', 'Undo my edits'); und.type = 'button'; und.onclick = () => { for (const c of Object.keys(row.v)) delete cells[cellKey(cfg.sheet, c + row.r)]; saveCells(); closeTop('ed'); shut(d); refresh(); toast('Edits removed.'); }; d.querySelector('.acts').append(und); }
   if (x.k === 'tr') { const t0 = d.querySelector('summary .row > span'); if (t0 && t0.firstChild && t0.firstChild.nodeType === 3) t0.firstChild.replaceWith(partyEl(v.C || '?', v.D || '?')); }
   return d;
 }
@@ -3793,6 +3796,7 @@ function bookEditor(x) {
 
 const titleOf = w => w === 'home' ? dt(today()).toLocaleDateString('en-PH', { month: 'long' }) : TITLES[w];
 function tab(w) {
+  if (w !== 'home' && curTab === 'home') setTimeout(qLeave, 0);
   const was = curTab, y0 = $('scroll').scrollTop, way = deepPage(w) && !deepPage(was) ? 1 : deepPage(was) && !deepPage(w) ? -1 : 0; if (way === 1) keepY = { [was]: y0 };
   curTab = w; document.body.dataset.tab = w; qDay = today(); qEdit = false; if (sub) showSub(null); $('ttl').textContent = titleOf(w);
   for (const [id, k] of [['tHome', 'home'], ['tHist', 'hist'], ['tAcc', 'acc'], ['tPlan', 'plan'], ['tSet', 'set']]) $(id).setAttribute('aria-selected', w === k || k === 'home' && (w === 'sum' || w === 'exp') ? 'true' : 'false');
@@ -3914,9 +3918,9 @@ function put(e, quiet) {
 // the app can be open twice (home screen and a Chrome tab): take what the other one saved, so neither writes over it
 function syncFromDisk() {
   const c = LS.get('xlog.v2.cache', null); if (!c || JSON.stringify(c) === JSON.stringify(cache)) return;
-  cache = sortOut(c); cells = LS.get('xlog.cells', cells); dels = LS.get('xlog.dels', dels); refresh();
+  cache = sortOut(c); cells = LS.get('xlog.cells', cells); dels = LS.get('xlog.dels', dels); trimBook(); refresh();
 }
-window.addEventListener('storage', e => { if (e.key === 'xlog.v2.cache') syncFromDisk(); else if (e.key === 'xlog.cells') { cells = LS.get('xlog.cells', {}); refresh(); } else if (e.key === 'xlog.dels') { dels = LS.get('xlog.dels', {}); refresh(); } });
+window.addEventListener('storage', e => { if (e.key === 'xlog.v2.cache') syncFromDisk(); else if (e.key === 'xlog.cells') { cells = LS.get('xlog.cells', {}); trimBook(); refresh(); } else if (e.key === 'xlog.dels') { dels = LS.get('xlog.dels', {}); trimBook(); refresh(); } });
 function drop(id) { const had = cache[id]; delete cache[id]; const ok = persist(); if (!ok && had) cache[id] = had; refresh(); return ok; }
 const NODEL = 'Not deleted: this phone is out of space for the app. Free some space, then try again.';
 function refresh() { renderHist(); if (!$('pPlan').hidden) renderPlan(); if (addUp && !editing && !(document.activeElement && document.activeElement.closest && document.activeElement.closest('form') && document.activeElement !== $('amt'))) renderChips(); setStatus(); }
@@ -3965,18 +3969,33 @@ function cellPlan() {
     if (c.sheet === 'Checks' && col === 'E') return ((f.checks || []).find(x => x.row === r) || {}).reviewed;
     if (c.sheet === 'Checks') { const s = (f.stmt || []).find(x => x.row === r) || {}; return col === 'B' ? (s.date ? { date: s.date } : null) : s.bal; }
     if (c.sheet === 'Bills') return ((f.bills || []).find(x => x.row === r) || {})[col];
-    if (c.key && bookRows && bookRows[c.sheet]) { const o = bookRows[c.sheet].rows.find(x => x.r === r); if (!o) return null; const v = o.v[col]; const ty = (Object.values(BK).find(b => b.sheet === c.sheet) || { types: {} }).types[col]; return ty === 'date' && typeof v === 'number' ? { date: serialISO(v) } : ty === 'time' && typeof v === 'number' ? hhmm(v) : v; }
+    if (c.key && wb && wb.rows && wb.rows[c.sheet]) { const o = wb.rows[c.sheet].rows.find(x => x.r === r); if (!o) return null; const v = o.v[col]; const ty = (Object.values(BK).find(b => b.sheet === c.sheet) || { types: {} }).types[col]; return ty === 'date' && typeof v === 'number' ? { date: serialISO(v) } : ty === 'time' && typeof v === 'number' ? hhmm(v) : v; }
     if (c.sheet === 'Payoff plan') { const o = (f.plan || []).find(x => x.row === r) || {}; return col === 'D' && o.D ? { date: o.D } : o[col]; }
     return undefined;
   };
   for (const c of Object.values(cells)) { const was = wbOf(c); todo.push({ ...c, was: was ?? null }); }
   return { todo };
 }
+// An entry already saved to this workbook that is not there any more was changed or deleted in the workbook itself. It is not added again; the Save page says so.
+const inThis = e => typeof e.exported === 'string' && appName(e.exported) === appName(bookName);
+async function planFor(bk, skip) {
+  const p = await XL.plan(bk, entries(), lists, skip), ok = e => !inThis(e); p.gone = [...p.exp, ...p.tr, ...p.payAdd, ...p.payUpd.map(u => u.e), ...p.ot].filter(inThis);
+  for (const k of ['exp', 'tr', 'payAdd', 'ot']) p[k] = p[k].filter(ok); p.payUpd = p.payUpd.filter(u => ok(u.e)); return p;
+}
+// after a save: an entry whose workbook row you changed in History › In workbook gets the same change
+function twinUp() {
+  if (!wb || !wb.rows) return; const nz = x => typeof x === 'number' ? Math.round(x * 100) / 100 : String(x ?? '').trim(), s = x => x == null ? '' : String(x), hit = new Set(Object.values(cells).filter(c => c.key).map(c => c.sheet + c.ref.replace(/^[A-Z]+/, '!'))); let n = 0;
+  const to = { Ledger: ['exp', v => ({ date: serialISO(v.A), cat: s(v.C), sub: s(v.D), need: s(v.E), desc: s(v.F), pay: s(v.G), total: v.H, share: v.I || null, split: s(v.J), remarks: s(v.N) })], Transfers: ['tr', v => ({ date: serialISO(v.A), from: s(v.C), to: s(v.D), total: v.E, purpose: s(v.F), notes: s(v.G) })], Income: ['pay', v => ({ date: serialISO(v.A), source: s(v.C), total: v.G, deposited: serialISO(v.F), notes: s(v.X) })] };
+  for (const [sh, [kind, f]] of Object.entries(to)) for (const o of (wb.rows[sh] || { rows: [] }).rows) { if (!hit.has(sh + '!' + o.r)) continue; const q = bookRows[sh].rows.find(x => x.r === o.r); if (!q) continue;
+    const e = entries().find(e => e.exported && kindOf(e) === kind && Object.entries(delFor(e).key).every(([c, w]) => nz(o.v[c]) === nz(w))), x = e && { ...e, ...f(q.v), updated: Date.now() }; if (x && okEntry(x)) { cache[e.id] = x; n++; } }
+  if (n) persist();
+}
 async function planExport() {
   if (!book) return;
   let rd = null;
-  try { rd = await resolveDels(book); pl = await XL.plan(book, entries(), lists, rd.skip); pl.delFound = rd.found; pl.delMissing = rd.missing; } catch (er) { $('fileInfo').textContent = 'Could not check the file. ' + plainErr(er); return; }
+  try { rd = await resolveDels(book); pl = await planFor(book, rd.skip); pl.delFound = rd.found; pl.delMissing = rd.missing; } catch (er) { $('fileInfo').textContent = 'Could not check the file. ' + plainErr(er); return; }
   for (const e of pl.already) if (!e.exported && cache[e.id]) put({ ...cache[e.id], exported: bookName });
+  { const old = pl.already.filter(e => e.exported && !inThis(e) && cache[e.id]); for (const e of old) cache[e.id] = { ...cache[e.id], exported: bookName }; if (old.length) persist(); } // seen in this workbook
   const box = $('plan'); box.replaceChildren();
   const line = (a, b) => { const li = el('li'); li.append(el('span', '', a), el('span', '', b)); return li; };
   const sec = (title, items) => { if (!items.length) return; box.append(el('h4', '', title)); const ul = el('ul'); ul.append(...items); box.append(ul); };
@@ -3991,12 +4010,19 @@ async function planExport() {
   const isFx = c => !!(fx[c.sheet] && fx[c.sheet].has(c.ref));
   sec(`Removed from the workbook: ${pl.delFound.length === 1 ? '1 row' : pl.delFound.length + ' rows'}`, pl.delFound.map(d => line(`${d.sheet} row ${d.row} · ${d.label}`, d.revert ? 'reset' : 'remove')));
   sec('Other cells: ' + cl.todo.length, cl.todo.map(c => line(c.label, isFx(c) ? `has a formula, left as it is (your change: ${showV(c.v, c.label)})` : `${showV(c.was, c.label)} → ${showV(c.v, c.label)}`)));
+  if (pl.gone.length) {
+    const one = pl.gone.length === 1, G = pl.gone.map(e => JSON.parse(JSON.stringify(e))), two = el('div', 'gone2'), b1 = el('button', 'btn alt', one ? 'Add it again' : 'Add them again'), b2 = el('button', 'btn alt', one ? 'Clear it from the app' : 'Clear them from the app'); b1.type = b2.type = 'button';
+    sec(`Changed or deleted in the workbook: ${G.length}`, G.map(e => line(`${short(e.date)} · ${kindOf(e) === 'tr' ? e.from + ' → ' + e.to : e.desc || e.source || e.dayType}`, kindOf(e) === 'ot' ? `${Number(e.total).toFixed(2)} hrs` : peso(e.total))));
+    b1.onclick = () => { for (const e of G) if (cache[e.id]) cache[e.id] = { ...cache[e.id], exported: null }; persist(); refresh(); planExport(); toast(`${one ? 'It goes' : 'They go'} into the workbook on your next save`, () => { for (const e of G) if (cache[e.id]) cache[e.id] = e; persist(); refresh(); planExport(); }); };
+    b2.onclick = () => { for (const e of G) delete cache[e.id]; persist(); refresh(); planExport(); toast(`Cleared ${one ? 'it' : G.length} from the app`, () => { for (const e of G) cache[e.id] = e; persist(); refresh(); planExport(); }); };
+    two.append(b1, b2); box.append(el('p', 'note gone1', `You saved ${one ? 'this' : 'these'} before, but the workbook does not have ${one ? 'it' : 'them'} like this any more. ${one ? 'It is' : 'They are'} not added again unless you ask.`), two);
+  }
   const n = pl.exp.length + pl.tr.length + pl.payAdd.length + pl.payUpd.length + pl.ot.length + cl.todo.length + pl.delFound.length + pl.delMissing.length;
   const lastO = pl.info['OT Log'] ? pl.info['OT Log'].lastDate : '';
   const lastL = pl.info.Ledger.lastDate, lastT = pl.info.Transfers.lastDate, lastI = pl.info.Income.lastDate;
   const early = pl.exp.filter(e => lastL && e.date < lastL).length + pl.tr.filter(e => lastT && e.date < lastT).length + pl.payAdd.filter(e => lastI && e.date < lastI).length + pl.ot.filter(e => lastO && e.date < lastO).length;
   const notes = [];
-  if (!n) notes.push(pl.already.length ? `Everything logged here is already in ${bookName}.` : 'Nothing logged yet.');
+  if (!n) notes.push(pl.gone.length ? 'Nothing else to save.' : pl.already.length ? `Everything logged here is already in ${bookName}.` : 'Nothing logged yet.');
   if (n && pl.already.length) notes.push(`${pl.already.length} already in this file, skipped.`);
   if (early) notes.push(`${early === 1 ? '1 row is' : early + ' rows are'} dated before the newest row, so ${early === 1 ? 'it goes' : 'they go'} in at ${early === 1 ? 'its' : 'their'} date, not at the top.`);
   if (pl.delMissing.length) notes.push(`${pl.delMissing.length === 1 ? '1 deleted entry is' : pl.delMissing.length + ' deleted entries are'} not in this file, so there's nothing to remove for ${pl.delMissing.length === 1 ? 'it' : 'them'}.`);
@@ -4021,7 +4047,7 @@ async function resolveDels(bk) {
   for (const [id, d] of Object.entries(dels)) {
     if (!bk.sheets[d.sheet]) { out.missing.push({ id, ...d }); continue; }
     const hits = (await XL.findRows(bk, d.sheet, d.key)).filter(r => !(used[d.sheet] || new Set()).has(r));
-    const row = hits.includes(d.row) ? d.row : hits[hits.length - 1];
+    const same = d.also ? (await XL.findRows(bk, d.sheet, { ...d.key, ...d.also })).filter(r => hits.includes(r)) : [], P = same.length ? same : hits, row = P.includes(d.row) ? d.row : P[P.length - 1];
     if (!row) { out.missing.push({ id, ...d }); continue; }
     (used[d.sheet] = used[d.sheet] || new Set()).add(row); (out.skip[d.sheet] = out.skip[d.sheet] || new Set()).add(row);
     if (d.revert) out.revert.push(row); else (out.dels[d.sheet] = out.dels[d.sheet] || []).push(row);
@@ -4032,7 +4058,7 @@ async function resolveDels(bk) {
 async function buildExport() {
   const fresh = await XL.open(JSZip, srcBuf.slice(0));
   const rd = await resolveDels(fresh);
-  const p = await XL.plan(fresh, entries(), lists, rd.skip);
+  const p = await planFor(fresh, rd.skip);
   p.dels = rd.dels; p.reverts = rd.revert.filter(r => !p.payUpd.some(u => u.row === r)); p.delFound = rd.found; p.delMissing = rd.missing;
   const groups = {}; for (const c of Object.values(cells)) (groups[c.sheet] = groups[c.sheet] || []).push({ ref: c.ref, v: c.v, label: c.label });
   for (const c of Object.values(cells)) if (c.key) {
@@ -4050,7 +4076,7 @@ const exportSig = () => bookName + '|' + entries().filter(e => !e.exported).map(
 async function finishExport(b, how) {
   const { p, res, groups, skipped = [], blob } = b; prepared = null; resetShare();
   for (const e of [...p.exp, ...p.tr, ...p.payAdd, ...p.ot, ...p.payUpd.map(u => u.e)]) if (cache[e.id]) put({ ...cache[e.id], exported: bookName });
-  const nCells = Object.keys(groups).reduce((t, k) => t + groups[k].length, 0) - skipped.length; cells = {}; LS.set('xlog.cells', cells);
+  twinUp(); const nCells = Object.keys(groups).reduce((t, k) => t + groups[k].length, 0) - skipped.length; cells = {}; saveCells();
   const parts = [], addP = (n, r) => { if (r && r.added.length) parts.push(`added ${n} ${r.added.length === 1 ? 'row' : 'rows'} ${r.added.join(', ')}`); };
   addP('Ledger', res.Ledger); addP('Transfers', res.Transfers); addP('OT Log', res['OT Log']);
   if (res.Income && (res.Income.added.length || p.payUpd.length)) parts.push('Income: ' + [res.Income.added.length ? (res.Income.added.length === 1 ? 'new row ' : 'new rows ') + res.Income.added.join(', ') : '', p.payUpd.length ? 'filled the expected pay' : ''].filter(Boolean).join(' and '));
@@ -4296,7 +4322,7 @@ $('restore').onchange = async () => {
     if (isObj(d.hist) && !Object.keys(hist).length) { hist = d.hist; LS.set('xlog.hist', hist); }
     if (Array.isArray(d.favs) && !favs.length) { favs = d.favs; LS.set('xlog.favs', favs); }
     if (d.plan27 && typeof d.plan27 === 'object' && !plan27.goals.length && !plan27.fixed.length) { plan27 = planOf(d.plan27); save27(); }
-    if (isObj(d.cells) && !Object.keys(cells).length) { cells = d.cells; LS.set('xlog.cells', cells); }
+    if (isObj(d.cells) && !Object.keys(cells).length) { cells = d.cells; saveCells(); }
     if (isObj(d.dels) && !Object.keys(dels).length) { dels = d.dels; saveDels(); }
     if (isObj(d.faces) && !Object.keys(faces).length) { faces = facesOk(d.faces); LS.set('xlog.faces', faces); }
     persist(); render(); refresh();
@@ -4419,13 +4445,18 @@ function rollTo(e, tx) {
   const up = parseFloat(tx.replace(/[^\d.]/g, '')) > parseFloat(was.replace(/[^\d.]/g, '')) ? 1 : -1, L = [...tx].map(c => { const s = el('span', '', c); s.style.display = 'inline-block'; return s; }), k = tx.length - was.length; e.replaceChildren(...L); let last = null, n = 0;
   L.forEach((s, i) => { if (was[i - k] !== tx[i]) last = s.animate([{ transform: `translateY(${up * 45}%)`, opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 230, delay: 14 * n++, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'backwards' }); }); const done = () => { if (e.dataset.v === tx) e.textContent = tx; }; if (last) last.onfinish = done; else done();
 }
-// Quick log: a tile you just logged keeps its place with a tick for a moment, so a second tap can't hit the one that moves up; then it joins the logged ones below
-const qFresh = new Map(); let qTidy = 0;
-function justLogged(names) { const t = Date.now(); for (const n of names) qFresh.set(n, t); clearTimeout(qTidy); qTidy = setTimeout(settleQuick, 1500); }
-function settleQuick() {
-  if (cxPress || cxUp) { qTidy = setTimeout(settleQuick, 400); return; } qFresh.clear(); if ($('pHome').hidden || calm()) { renderQuick(); return; }
-  const at = new Map([...document.querySelectorAll('#hmQ .qt')].map(b => [b.dataset.n, b.getBoundingClientRect()])), y0 = $('scroll').scrollTop; renderQuick(); const dy = $('scroll').scrollTop - y0;
-  for (const b of document.querySelectorAll('#hmQ .qt')) { const o = at.get(b.dataset.n), r = b.getBoundingClientRect(); if (!o || !r.width) continue; const x = o.left - r.left, y = o.top - r.top - dy; if (Math.abs(x) + Math.abs(y) < 1) continue; const same = Math.abs(o.height - r.height) < 8; b.animate([{ transform: `translate(${x}px,${y}px)`, opacity: same ? 1 : 0 }, { transform: 'none', opacity: 1 }], { duration: 240, easing: 'cubic-bezier(.2,.8,.2,1)' }); }
+// Quick log: a tile you logged keeps its place, ticked, for as long as you stay on Home, so nothing slides under your finger. It joins the logged ones when you leave.
+const qFresh = new Map();
+function justLogged(names) { const t = Date.now(); for (const n of names) qFresh.set(n, t); }
+function qLeave() { if (!qFresh.size) return; qFresh.clear(); renderQuick(); }
+document.addEventListener('visibilitychange', () => { if (document.hidden) qLeave(); });
+// several entries at once: see them first, leave out what did not happen
+function askMany(rs, d) {
+  if (askUp) return; const no = new Set(), at = Date.now(), ul = el('div', 'askl'), Y = $('askY'), pick = () => rs.filter(r => !no.has(r.n)), sum = () => { const L = pick(); Y.disabled = !L.length; Y.textContent = L.length ? `Log ${L.length} · ${peso0(L.reduce((a, r) => a + r.x, 0))}` : 'Pick at least one'; };
+  ask(`Log all ${rs.length} for ${d === today() ? 'today' : dt(d).toLocaleDateString('en-PH', { weekday: 'long', day: 'numeric', month: 'short' })}?`, 'Tap one to leave it out.', '', () => { const L = pick(); justLogged(L.map(r => r.n)); logMany(L, d); }, false);
+  for (const r of rs) { const b = el('button', 'askr'), t = el('span', 'askn'), ic = svgOf(subIcon(r.c, r.s)), i = el('i', 'aski'), k = el('i', 'askk'); b.type = 'button'; b.setAttribute('role', 'checkbox'); b.setAttribute('aria-checked', 'true'); b.style.setProperty('--c', catLook(r.c)[1]); b.style.setProperty('--i', gly(catLook(r.c)[1])); i.append(ic); k.append(svgOf('check')); t.append(el('b', '', r.n), el('small', '', r.pay)); b.append(k, i, t, el('em', '', peso0(r.x)));
+    b.onclick = () => { if (Date.now() - at < 350) return; if (no.has(r.n)) no.delete(r.n); else no.add(r.n); b.setAttribute('aria-checked', no.has(r.n) ? 'false' : 'true'); buzz(5); sum(); }; ul.append(b); }
+  const go = Y.onclick; Y.onclick = () => { if (Date.now() - at > 350) go(); }; $('ask').querySelector('.askc>div').after(ul); sum(); // the second half of a double tap changes nothing here
 }
 // the day chart's own words, above the bars
 function dayHead(day, amt) { $('dNowV').textContent = amt; $('dNowL').textContent = day; }
@@ -4536,7 +4567,7 @@ const moveRows = app => bookRows.Transfers.rows.map(({ v }) => ({ d: serialISO(v
 // pay, spending, house, card payments and finance charges of a month (null when the workbook's rows are not here)
 function moneyIn(mon, pend = true) {
   const app = pend ? waiting() : [], pays = payRows(app); if (!pays || !bookRows.Transfers || !snap) return null;
-  const inM = x => (x.d || '').slice(0, 7) === mon, P = pays.filter(x => inM(x) && /^(received|expected)$/i.test(x.st || '')); if (P.some(x => x.x == null)) return null;
+  const inM = x => (x.d || '').slice(0, 7) === mon, P = pays.filter(x => inM(x) && /^(received|expected)$/i.test(x.st || '')); if (P.some(x => x.x == null && (pend || /^received$/i.test(x.st)))) return null;
   const T = moveRows(app).filter(inM), of = f => sumOf(T.filter(f), x => x.x), sp = pend ? monthByCat(mon).spent : (snap.months || {})[mon] || {};
   return { rec: sumOf(P.filter(x => /^received$/i.test(x.st)), x => x.x), exp: sumOf(P.filter(x => /^expected$/i.test(x.st)), x => x.x), spent: sumOf(Object.values(sp), x => x), house: of(x => lcs(x.t) === 'house contribution'), cards: of(x => lcs(x.p) === 'debt payment'), fin: of(x => lcs(x.p) === 'finance charge'), rows: P.length + T.length + Object.keys(sp).length };
 }
@@ -4565,12 +4596,56 @@ function liveBills() { const L = billsNow(); if (L) for (const b of forms.bills)
 // past months and the year: refresh the totals kept from the file with the rows in it
 function freshHead() {
   if (!head || !bookRows) return;
-  for (const x of head.months || []) { const k = moneyIn(x.mon, false); if (!k || !k.rows) continue;
+  for (const x of head.months || []) { const k = moneyIn(x.mon, false); if (!k || !k.rows && !cut.mons.has(x.mon)) continue;
     for (const [a, v] of [['pay', k.rec], ['spent', k.spent], ['house', k.house], ['fin', k.fin], ['cards', k.cards]]) { const d = cents(v - (x[a] || 0)); if (!d) continue; x[a] = v; if (head.year && head.year[a] != null) head.year[a] = cents(head.year[a] + d); }
     x.left = cents((x.pay || 0) - (x.spent || 0) - (x.house || 0) - (x.fin || 0)); }
   if (head.year) head.year.left = cents((head.year.pay || 0) - (head.year.spent || 0) - (head.year.house || 0) - (head.year.fin || 0));
 }
-freshHead();
+// ---------- the workbook as it will be after your next save ----------
+// acc, snap, bookRows and head feed every total. wb keeps them as read from the file; the pages get them without the rows you deleted or
+// replaced and with the cells you changed, so a delete or an edit counts at once and not only after the next save.
+let wb = null, cut = { led: [], trs: [], inc: [], mons: new Set(), rows: 0 };
+function keepBook() { wb = { acc, snap, rows: bookRows, head }; trimBook(); }
+function trimBook() {
+  if (!wb) return; trimN++; ({ acc, snap, head } = wb); bookRows = wb.rows; cut = { led: [], trs: [], inc: [], mons: new Set(), rows: 0 };
+  const D = Object.values(dels), C = Object.values(cells).filter(c => c.key && bookRows && bookRows[c.sheet]); if (!bookRows || !D.length && !C.length) return;
+  const nz = x => typeof x === 'number' ? Math.round(x * 100) / 100 : String(x ?? '').trim(), is = (o, key) => Object.entries(key).every(([c, w]) => nz(o.v[c]) === nz(w)), num = x => typeof x === 'number' ? x : 0;
+  const a = acc && { ...acc, ledger: [...acc.ledger], transfers: [...acc.transfers], income: [...acc.income], upcoming: [...(acc.upcoming || [])], pled: [...(acc.pled || [])], ptr: [...(acc.ptr || [])] }, R = { ...bookRows, pays: bookRows.pays && [...bookRows.pays] };
+  const sn = snap && snap.items && { ...snap, items: [...snap.items], months: Object.fromEntries(Object.entries(snap.months || {}).map(([k, v]) => [k, { ...v }])) }, PP = new Set(a && a.people || []);
+  const off = (L, f) => { const i = L.findIndex(f); if (i >= 0) L.splice(i, 1); return i >= 0; }, mon = (d, c, v) => { if (!sn) return; const m = sn.months[d.slice(0, 7)] = sn.months[d.slice(0, 7)] || {}; m[c] = cents((m[c] || 0) + v); if (!m[c] && !sn.items.some(i => i[0].slice(0, 7) === d.slice(0, 7) && (i[2] || 'No category') === c)) delete m[c]; };
+  // one row out of the sums (k = -1) or into them (k = 1)
+  const F = {
+    Ledger(v, row, k) {
+      const d = serialISO(v.A), x = v.H; if (!d || typeof x !== 'number') return; cut.mons.add(d.slice(0, 7)); const my = cents(x - num(v.I)), ac = a && a.payMap[v.G];
+      if (ac && (k > 0 ? a.ledger.push({ d, a: ac, x }) : off(a.ledger, o => o.d === d && o.x === x && o.a === ac))) cut.led.push({ d, a: ac, x: k * x });
+      if (a) { a.pled = a.pled.filter(o => o.row !== row); if (k > 0 && (PP.has(v.J) || PP.has(v.G) || !v.J && num(v.I) && d > '2026-11-30')) a.pled.push({ d, desc: v.F || '', g: v.G || '', j: v.J || '', i: num(v.I), m: my, row }); }
+      if (!sn) return; if (k > 0) { sn.items.push([d, v.F || '', v.C || '', my, v.E || '', v.G || '', v.D || '', v.N == null ? '' : String(v.N)]); mon(d, v.C || 'No category', my); return; }
+      let best = -1; sn.items.forEach((i, n) => { if (i[0] === d && i[1] === (v.F || '') && i[5] === (v.G || '') && i[6] === (v.D || '') && (best < 0 || Math.abs(i[3] - my) < Math.abs(sn.items[best][3] - my))) best = n; });
+      if (best >= 0) { const [i] = sn.items.splice(best, 1); mon(d, i[2] || 'No category', -i[3]); }
+    },
+    Transfers(v, row, k) {
+      const d = serialISO(v.A), x = v.E, f = v.C || '', t = v.D || ''; if (!d || typeof x !== 'number' || !a) return; cut.mons.add(d.slice(0, 7));
+      if (k > 0 ? a.transfers.push({ d, f, t, x }) : off(a.transfers, o => o.d === d && o.f === f && o.t === t && o.x === x)) cut.trs.push({ d, f, t, x: k * x });
+      a.ptr = a.ptr.filter(o => o.row !== row); if (k > 0 && LEND_P.includes(v.F) && (PP.has(f) || PP.has(t))) a.ptr.push({ d, c: f, t, x, f: v.F, note: v.G || '', row });
+    },
+    Income(v, row, k, e) {
+      const d = serialISO(v.A), got = typeof v.G === 'number', dep = typeof v.F === 'number' ? serialISO(v.F) : null; if (d) cut.mons.add(d.slice(0, 7));
+      if (a && got && dep && (k > 0 ? a.income.push({ d: dep, x: v.G }) : off(a.income, o => o.d === dep && o.x === v.G))) cut.inc.push({ d: dep, x: k * v.G });
+      if (a && d && !got && !/received/i.test(String(v.D || ''))) { if (k > 0) a.upcoming.push({ d, src: v.C || '', status: v.D || '', x: e, note: v.X || '' }); else off(a.upcoming, o => o.d === d && o.src === (v.C || '')); }
+      if (!R.pays || !d) return; if (k > 0) { R.pays.push({ d, s: v.C, st: v.D, open: !got, x: got ? v.G : e, e }); return; }
+      const i = R.pays.findIndex(p => p.d === d && p.s === v.C && p.open === !got && (!got || p.x === v.G)); return i < 0 ? null : R.pays.splice(i, 1)[0];
+    },
+  };
+  for (const n of ['Ledger', 'Transfers', 'Income', 'OT Log']) {
+    const T = bookRows[n], now = new Map(); if (!T) continue; // row number -> its cells after the save, null when the row goes
+    for (const d of D) if (d.sheet === n) { let P = T.rows.filter(o => !now.has(o.r) && is(o, d.key)); if (d.also && P.some(o => is(o, d.also))) P = P.filter(o => is(o, d.also)); const o = P.find(o => o.r === d.row) || P[P.length - 1]; if (o) now.set(o.r, d.revert ? { ...o.v, D: 'Expected', F: null, G: null } : null); }
+    for (const c of C) if (c.sheet === n) { const [, col, r0] = /^([A-Z]+)(\d+)$/.exec(c.ref) || [], M = T.rows.filter(o => is(o, c.key.vals)), o = M.find(o => o.r === +r0) || M.length === 1 && M[0]; if (!o || o.f && o.f.includes(col) || now.get(o.r) === null) continue; now.set(o.r, { ...(now.get(o.r) || o.v), [col]: c.v && c.v.date ? isoSerial(c.v.date) : c.v }); }
+    if (!now.size) continue; cut.rows += now.size; R[n] = { ...T, rows: T.rows.flatMap(o => !now.has(o.r) ? [o] : now.get(o.r) ? [{ ...o, v: now.get(o.r) }] : []) };
+    if (F[n]) for (const o of T.rows) if (now.has(o.r)) { const was = F[n](o.v, o.r, -1), v = now.get(o.r); if (v) F[n](v, o.r, 1, was ? 'e' in was ? was.e : was.x : null); }
+  }
+  if (a) acc = a; if (sn) snap = sn; bookRows = R; if (head) { head = JSON.parse(JSON.stringify(head)); freshHead(); }
+}
+freshHead(); keepBook();
 // the next 31 days of cash: what is in the four cash accounts, plus expected pay, minus bills and planned spending
 function cashAhead() {
   const L = billsNow(), pays = L && payRows(waiting()); if (!pays || !acc || !acc.accounts.length) return null;
@@ -4838,7 +4913,7 @@ function liftUp(b, r) { liftOff(); const c = b.cloneNode(true); c.classList.remo
 // ---------- questions: a sheet at the bottom, next to the thumb; it waits for an answer ----------
 let askUp = false;
 function ask(title, note, verb, fn, bad = true, field = null) {
-  if (askUp) return; const I = $('askI'); I.hidden = field === null; I.value = field === null ? '' : String(field); askUp = true; openLayer('ask'); buzz(8); const A = $('ask'), S = $('askS'), y = $('askY'), from = document.activeElement;
+  if (askUp) return; $('askY').disabled = false; for (const l of $('ask').querySelectorAll('.askl')) l.remove(); const I = $('askI'); I.hidden = field === null; I.value = field === null ? '' : String(field); askUp = true; openLayer('ask'); buzz(8); const A = $('ask'), S = $('askS'), y = $('askY'), from = document.activeElement;
   $('askT').textContent = title; $('askP').textContent = note || ''; $('askP').hidden = !note; y.textContent = verb; y.classList.toggle('bad', bad); ask.from = from;
   y.onclick = () => { let did = false; const go = () => { if (did) return; did = true; fn(I.value); }; window.addEventListener('popstate', () => setTimeout(go, 0), { once: true }); setTimeout(go, 400); closeAsk(); };
   S.hidden = A.hidden = false; void A.offsetWidth; S.classList.add('on'); A.classList.add('on'); (I.hidden ? $('askN') : I).focus({ preventScroll: true }); if (!I.hidden) I.select();
@@ -4846,7 +4921,7 @@ function ask(title, note, verb, fn, bad = true, field = null) {
 function hideAsk() { if (!askUp) return; askUp = false; $('ask').classList.remove('on'); $('askS').classList.remove('on'); setTimeout(() => { if (!askUp) $('ask').hidden = $('askS').hidden = true; }, 240); if (ask.from && ask.from.isConnected) ask.from.focus({ preventScroll: true }); }
 function closeAsk() { if (!askUp) return; closeTop('ask'); hideAsk(); }
 $('askN').onclick = $('askS').onclick = closeAsk;
-$('ask').addEventListener('keydown', ev => { if (ev.key === 'Escape') closeAsk(); if (ev.key === 'Enter' && ev.target === $('askI')) { ev.preventDefault(); $('askY').click(); } if (ev.key === 'Tab' && $('askI').hidden) { ev.preventDefault(); (document.activeElement === $('askN') ? $('askY') : $('askN')).focus(); } });
+$('ask').addEventListener('keydown', ev => { if (ev.key === 'Escape') closeAsk(); if (ev.key === 'Enter' && ev.target === $('askI')) { ev.preventDefault(); $('askY').click(); } if (ev.key === 'Tab' && $('askI').hidden) { ev.preventDefault(); const L = [...$('ask').querySelectorAll('button:not(:disabled)')]; L[(L.indexOf(document.activeElement) + (ev.shiftKey ? L.length - 1 : 1)) % L.length].focus(); } });
 // ---------- slow buttons say what they are doing, in place, and can't be tapped twice ----------
 function busy(b, word) {
   if (b.dataset.busy) return () => { }; const kids = [...b.childNodes]; b.dataset.busy = '1'; b.setAttribute('aria-busy', 'true'); b.disabled = true; b.replaceChildren(el('i', 'spin'), document.createTextNode(word));
@@ -5205,7 +5280,7 @@ function rowActs(d, right, left) {
 function rowClear(sheet, o, cols, name, iso) {
   const ks = [...cols].filter(c => !o['f' + c]), was = ks.map(c => cells[cellKey(sheet, c + o.row)]);
   for (const c of ks) setCell(sheet, c + o.row, null, `${sheet} ${c}${o.row} cleared`, o[c] && c === iso ? { date: o[c] } : o[c]);
-  toast(`Removed ${name}. It clears from the workbook on your next save.`, () => { ks.forEach((c, i) => { const k = cellKey(sheet, c + o.row); if (was[i]) cells[k] = was[i]; else delete cells[k]; }); LS.set('xlog.cells', cells); refresh(); toast('Kept.'); });
+  toast(`Removed ${name}. It clears from the workbook on your next save.`, () => { ks.forEach((c, i) => { const k = cellKey(sheet, c + o.row); if (was[i]) cells[k] = was[i]; else delete cells[k]; }); saveCells(); refresh(); toast('Kept.'); });
 }
 function logBill(nm, amt, from, debt) {
   const D = debt && debtList().find(d => d.name === debt.name); if (D) return logPayment(D); const lo = nm.toLowerCase(), h = past().find(r => r.n && r.n.toLowerCase() === lo); openAdd();

@@ -1,5 +1,5 @@
 // Keeps the app working with no internet: every file is stored on the phone at install.
-const VERSION = 'expense-log-v43';
+const VERSION = 'expense-log-v44';
 const OCR = 'expense-log-ocr-7.0.0'; // receipt reader files: big, so kept across app updates
 const FILES = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'fonts/InterVariable.woff2', 'cards.json'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(VERSION).then(c => c.addAll(FILES)).then(() => self.skipWaiting())); });
