@@ -1352,6 +1352,8 @@ header .back{padding:0 17px 0 13px!important;gap:6px}
 .csw>.csa em,.csw>.csb em{font-style:normal}.csw>.csa svg,.csw>.csb svg{width:24px;height:24px;margin:0 2px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;transition:transform .16s var(--ease)}
 .csw.swr>.csa,.csw.swl>.csb{opacity:1;visibility:visible}
 .csw.arm>.csb{background:#0B57F0}.csw.arm>.csa{background:#56607E}.csw.arm>.csa svg,.csw.arm>.csb svg{transform:scale(1.16)}
+.csw>.qt{width:100%;height:100%;touch-action:pan-y;z-index:1}.qgrid>.csw{border-radius:22px;display:flex}.qgrid>.csw>.csa,.qgrid>.csw>.csb{white-space:nowrap}.qgrid>.csw:not(.had)>.csa{background:#6B46DC}.qgrid>.csw.arm:not(.had)>.csa{background:#7A55EE}
+.qmore{margin-top:12px}.qgrid[hidden]+.qnone2[hidden]+.qall[hidden]+.qmore{margin-top:0}.qhint{margin:12px 4px 0;font-size:15px;line-height:20px;color:var(--mute)}
 .dsw>.csa,.dsw>.csb{padding:0 22px;font-size:15px;line-height:20px}
 .cdh{margin:-2px 4px 12px!important;font-size:15px;line-height:20px;color:var(--mute)}
 /* ================= say it ================= */
@@ -1418,7 +1420,7 @@ details.pp summary{gap:12px;min-height:64px}details.pp .pn{flex:1;min-width:0}de
 <body>
 <div id="scroll"><main>
 <header><button type="button" class="back" id="back" hidden><span aria-hidden="true">‹</span><span id="backL">Back</span></button><span class="ttlS" id="ttlS" aria-hidden="true"></span><div class="hmon" id="hmon" hidden><button type="button" id="hPrev" aria-label="Previous month"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h1 id="hMonT"></h1><button type="button" id="hNext" aria-label="Next month"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div><div class="hacts" id="hactsH" hidden><button type="button" class="hbtn" id="hSeek" aria-label="Search" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button><button type="button" class="hbtn" id="hFbtn" aria-label="Filter"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18l-7 8v6l-4 2v-8z"/></svg><b class="fcount" hidden></b></button></div><div class="hacts" id="hactsM"><button type="button" class="hbtn bell" id="bell" aria-label="Needs attention" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span class="badge" id="bellN" hidden>0</span></button><button type="button" class="hbtn gear" id="tSet" role="tab" aria-selected="false" aria-label="Settings and help"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.9 1.2V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-2.9-1.2l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.7 1.7 0 0 0 3.1 14H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.2-2.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1A1.7 1.7 0 0 0 10 3.1V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 2.9 1.2l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0 1.2 2.9h.1a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div></header>
-<div class="ttlb"><h1 id="ttl" data-v="v4.3.2">Home</h1><span class="vsub" id="vsub">v4.3.2</span></div>
+<div class="ttlb"><h1 id="ttl" data-v="v4.4.0">Home</h1><span class="vsub" id="vsub">v4.4.0</span></div>
 
 <section id="pHome">
   <div class="card nudge" id="nudge" hidden style="margin:0 0 14px"><div><h3 id="nudgeT"></h3><p class="note" id="nudgeP"></p></div><button class="btn alt" type="button" id="nudgeGo">Save now</button></div>
@@ -1429,7 +1431,7 @@ details.pp summary{gap:12px;min-height:64px}details.pp .pn{flex:1;min-width:0}de
     <div class="qty"><button type="button" class="qtype" id="qType"><span>Type or say it: <b>lunch 185</b></span></button><button type="button" class="qmic" id="qMic" aria-label="Say what you spent"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3"/></svg></button></div>
     <div class="qdays" id="qDays" role="group" aria-label="Day to log for"></div><p class="qfor" id="qFor" hidden></p>
     <div class="qtabs" id="qTabs" role="group" aria-label="Kind of day"></div><div class="qgrid" id="qGrid"></div><p class="qnone2" id="qClear" hidden></p><button type="button" class="qall" id="qAll" hidden></button>
-    <div class="qone" id="qOne"></div><div class="qdone" id="qDone" role="group" aria-label="Logged already" hidden></div><p class="note" id="qNone" hidden style="margin:12px 2px 0">Log the same thing on three days and it shows up here as a one-tap button.</p></div>
+    <div class="qgrid qmore" id="qOne"></div><p class="qhint" id="qHint" hidden>Swipe a button left to change it first, right to log it for the day before.</p><div class="qdone" id="qDone" role="group" aria-label="Logged already" hidden></div><p class="note" id="qNone" hidden style="margin:12px 2px 0">Log the same thing on three days and it shows up here as a one-tap button.</p></div>
   <div class="hp" id="hmPay" hidden><button type="button" class="hpo" id="hpOpen"><span class="hpt">Payoff plan<i aria-hidden="true">›</i></span><b id="hpV"></b><small id="hpD"></small><span class="hpb"><i id="hpF"></i></span><em id="hpP"></em></button><div class="hpn"><div><b id="hpN"></b><small id="hpW"></small></div><button type="button" id="hpB">Log payment</button></div></div>
   <div class="hsync" id="hmSync"><span id="hmSyncT" role="status"></span><button type="button" id="hmSyncB">Save now</button></div>
   <div id="hmAccBox"><div class="hh"><h3>Accounts</h3><button type="button" id="hmAccAll">See all</button></div><div class="hts" id="hmAcc"></div></div>
@@ -1542,10 +1544,11 @@ details.pp summary{gap:12px;min-height:64px}details.pp .pn{flex:1;min-width:0}de
   <div class="menu"><h4>Help and about</h4><div class="mlist"><button type="button" class="mrow" data-go="help"><span class="mi" style="--mc:#2F7BF6"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.7M12 17v.01"/></svg></span><span class="mt">How to use the app<small data-subt="help"></small></span><span class="chev" aria-hidden="true">›</span></button><button type="button" class="mrow" data-go="news"><span class="mi" style="--mc:#E08A00"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.5 5.5L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-.5z"/></svg></span><span class="mt">What’s new<small data-subt="news"></small></span><span class="chev" aria-hidden="true">›</span></button><button type="button" class="mrow" data-go="priv"><span class="mi" style="--mc:#1F9D63"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg></span><span class="mt">Your privacy<small data-subt="priv"></small></span><span class="chev" aria-hidden="true">›</span></button><button type="button" class="mrow" id="setUpd"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.5-5.8M20 4v4h-4"/></svg></span><span class="mt">Check for updates<small id="setUpdS"></small></span></button></div></div>
   <div class="card help" id="helpCard" data-sub="help"><h3>How to use the app</h3>
     <h4>Log something</h4><ul><li><b>Quick log</b> on Home learns what you log again and again. Tap one to log it, or <b>Log all</b> for the whole day. If the price changes each time, it asks for the amount.</li><li>The seven days above it show what you missed: no green dot means nothing logged. Tap a day to log for it.</li><li><b>Type or say it</b> takes several at once, such as “lunch 185, coffee 160 yesterday, toll”. To talk instead, tap the microphone. Check the list, then Save.</li><li><b>Swipe a card</b> in Accounts or Payoff: left logs an expense or a payment, right does the other. Tapping the card has the same buttons.</li><li><b>Avatars</b> in Accounts, next to Lend and loan, gives each person a face, an animal or a photo.</li><li>For anything else tap <b>+</b>: type the amount, tap what it was, then Save. <b>Save, next</b> keeps the form open for another one.</li><li>How you paid and Need or Want start as they were the last time. Tap them to change.</li><li><b>Press and hold</b> a Quick log button or an entry for more choices, such as change it first, log it again or delete.</li><li><b>Scan</b> reads a receipt photo. <b>Paste</b> reads a bank or e-wallet message.</li><li><b>Transfer</b> is for money moved between accounts and for card payments. <b>Pay</b> is for money coming in. <b>OT</b> logs overtime.</li></ul>
-    <h4>Swipe instead of tapping</h4><ul><li>On <b>+</b>: swipe the <b>Paid with</b> card to change how you paid, <b>Need</b> to make it <b>Want</b>, the date to go a day back, and the amount to take off the last digit.</li><li>In <b>Accounts</b>, open a card and swipe it to see the next one. Tap <b>Add picture</b> to use a picture of your own card.</li><li>In <b>History</b>, swipe the month’s totals to change month. On the calendar, swipe for the month before.</li><li>In <b>Bills</b>, swipe a bill left to log its payment, right to remove it. Steps in your plan are removed the same way.</li></ul><h4>Fix or repeat an entry</h4><ul><li>In <b>History</b>, tap an entry to change it. Swipe right to delete it, left to log it again today.</li><li>To see the rows in your Excel file, tap the filter button, then <b>In workbook</b>. Tap a row to change it.</li></ul>
+    <h4>Swipe instead of tapping</h4><ul><li>On <b>Home</b>: swipe a <b>Quick log</b> button left to change it before saving, or right to log it for the day before.</li><li>On <b>+</b>: swipe the <b>Paid with</b> card to change how you paid, <b>Need</b> to make it <b>Want</b>, the date to go a day back, and the amount to take off the last digit.</li><li>In <b>Accounts</b>, open a card and swipe it to see the next one. Tap <b>Add picture</b> to use a picture of your own card.</li><li>In <b>History</b>, swipe the month’s totals to change month. On the calendar, swipe for the month before.</li><li>In <b>Bills</b>, swipe a bill left to log its payment, right to remove it. Steps in your plan are removed the same way.</li></ul><h4>Fix or repeat an entry</h4><ul><li>In <b>History</b>, tap an entry to change it. Swipe right to delete it, left to log it again today.</li><li>To see the rows in your Excel file, tap the filter button, then <b>In workbook</b>. Tap a row to change it.</li></ul>
     <h4>Save to your workbook</h4><ul><li><b>Home</b> shows how many changes are not in your Excel file yet.</li><li>Tap Save now, then Save to Google Drive. The app gets the latest copy, adds your entries and saves it back.</li><li>Before you edit in Excel, tap Unlock to edit. Close Excel before you save from the phone.</li></ul>
     <h4>See where you stand</h4><ul><li><b>Home</b> shows what is safe to spend. The solid line is your spending, the dashed line is your budget. Slide a finger along it to see any day, or tap it for the charts.</li><li><b>Accounts</b> is what you have and owe now. Tap one to see what moved, log an expense from it, or pay it.</li><li><b>Payoff</b> is your plan to be debt-free: what is still owed, when it ends, and what the next payment is. Slide to see what paying more a month does.</li><li>Turn on <b>When one is paid off, add its payment to the next</b> to compare paying the highest interest first with the smallest balance first.</li><li>The bell lists only what needs action, such as a bill due or a category over budget.</li></ul></div>
   <div class="card help" id="newsCard" data-sub="news"><h3>What’s new</h3>
+    <h4>4.4.0</h4><ul><li>Swipe a Quick log button on Home. Left opens it filled in, so you can change it first; once it is logged, left logs one more. Right logs it for the day before.</li><li>All your Quick log buttons show in two columns now. None are hidden off the side.</li><li>Your workbook can run oldest first or newest first. Entries of the same day show the newest one first either way.</li></ul>
     <h4>4.3.2</h4><ul><li>For your home screen widget: each save to Google Drive also saves a small summary with your safe to spend, next payments and last days of spending. It goes to your own Drive only, beside your backup.</li><li>A quick double tap on <b>Log all</b> no longer unticks an entry in the list that opens.</li></ul>
     <h4>4.3.1</h4><ul><li>Deleting or changing an entry counts at once in Accounts, Payoff, budgets and safe to spend. Before, they only followed after your next save.</li><li><b>Log all</b> on Home shows the list first. Untick what did not happen, then log the rest.</li><li>Quick log buttons stay in place after a tap, so a second tap can’t log the next one by mistake.</li><li>An entry you change or delete in Excel stays that way. The app no longer adds the old one again on the next save.</li></ul>
     <h4>4.3.0</h4><ul><li>A new look, with a light and a dark theme that can follow your phone. Pick it, and a colourful or a plain background, in Settings.</li><li>Your accounts look like your real cards, and Cash is a peso card. Tap a card and swipe to see the next one. You can use your own picture of a card.</li><li>People have avatars. Tap <b>Avatars</b> in Accounts to give each one a face, an animal or a photo. Split with is now a row of faces to tap.</li><li>Swipe a card in Accounts or Payoff: left to log or pay, right for the other one.</li><li>Tap the microphone on Home and say it: “lunch one eighty five”.</li><li><b>Paid with</b> guesses better how you paid, and shows it as a card. Swipe it to change it.</li><li>Need and Want are one button, the calendar is bigger, and there is more room around icons and buttons.</li><li>A late bill says so once, in plain words.</li></ul>
@@ -2461,13 +2464,16 @@ function renderSelects() {
 function seeChip(id) { const box = $(id), on = box.querySelector('[aria-pressed=true]'); if (!on || !box.clientWidth) return; const a = on.offsetLeft - box.offsetLeft; if (a < box.scrollLeft || a + on.offsetWidth > box.scrollLeft + box.clientWidth) box.scrollLeft = Math.max(0, a - 24); }
 // ---------- habits: what you log again and again is offered as one tap ----------
 let pastC = [], pastK = '', trimN = 0;
+// does this list of days run oldest first? Then the later row of a day is the newer one
+const runsUp = ds => { const L = ds.filter(Boolean); return L.length > 1 && L[0] < L[L.length - 1]; };
 // every expense this phone knows about, newest first: entries here, and rows from the workbook as last loaded
 function past() {
   const ex = entries().filter(e => kindOf(e) === 'exp'), k = ex.length + '|' + ex.reduce((a, e) => Math.max(a, e.updated || 0, e.created || 0), 0) + '|' + ((snap && snap.at) || 0) + '|' + trimN + today(); if (k === pastK) return pastC;
   const out = [], both = {};
   for (const e of ex) { out.push({ d: e.date, n: e.desc, c: e.cat, s: e.sub, need: e.need, pay: e.pay, x: e.total, at: e.created || 0, sp: !!e.share, id: e.id }); if (e.exported) { const q = e.date + '|' + e.desc; both[q] = (both[q] || 0) + 1; } }
-  for (const i of (snap && snap.items) || []) { const q = i[0] + '|' + i[1]; if (both[q] > 0) { both[q]--; continue; } out.push({ d: i[0], n: i[1], c: i[2], s: i[6], need: i[4], pay: i[5], x: i[3], at: 0, sp: false }); }
-  const t = today(); pastK = k; return pastC = out.filter(r => r.d && r.d <= t && r.pay !== 'Estimate').sort((a, b) => b.d.localeCompare(a.d) || b.at - a.at);
+  const S = (snap && snap.items) || [], up = runsUp(S.map(i => i[0]));
+  S.forEach((i, j) => { const q = i[0] + '|' + i[1]; if (both[q] > 0) { both[q]--; return; } out.push({ d: i[0], n: i[1], c: i[2], s: i[6], need: i[4], pay: i[5], x: i[3], at: 0, sp: false, o: up ? j : -j }); });
+  const t = today(); pastK = k; return pastC = out.filter(r => r.d && r.d <= t && r.pay !== 'Estimate').sort((a, b) => b.d.localeCompare(a.d) || b.at - a.at || (b.o || 0) - (a.o || 0));
 }
 const whole = r => r.n && r.x > 0 && lists.cats.includes(r.c) && lists.subs.includes(r.s) && lists.pays.includes(r.pay) && lists.needs.includes(r.need);
 // the usual price: the last two agree, or at least half of the last six do. Otherwise it changes each time, so the app asks
@@ -2498,7 +2504,7 @@ function logMany(rs, d) {
 // ---------- Quick log on Home: pick a day, tap what happened ----------
 let qDay = today(), qSet = null, qEdit = false;
 let qMine = [], qPast = [];
-function qTile(r, fav) {
+function qTile(r, fav, small) {
   const mineToday = qMine.find(e => e.desc === r.n), on = !!mineToday || qPast.some(p => p.n === r.n), b = el('button', 'qt' + (on && !qEdit ? ' did' : '')); b.type = 'button'; b.dataset.n = r.n; if (on && qFresh.has(r.n)) b.classList.add('pop'); b.style.setProperty('--c', catLook(r.c)[1]); b.style.setProperty('--i', gly(catLook(r.c)[1]));
   const t = el('span', 'qn'); t.append(el('b', '', r.n), el('small', '', on && !qEdit ? 'Logged' : r.ask ? 'Amount?' : peso0(r.x))); if (!(on && !qEdit) && r.pay) { const q = el('span', 'qp', r.pay.replace(/\s*\(.*?\)\s*$/, '') || r.pay), k = el('i'); k.style.background = payColor(r.pay) || 'var(--mute)'; q.prepend(k); t.lastChild.append(q); } b.append(svgOf(qEdit ? 'dots' : on ? 'check' : subIcon(r.c, r.s)), t); if (qEdit) b.append(el('i', 'qx', '✕'));
   b.setAttribute('aria-label', qEdit ? `Take ${r.n} off Quick log` : on ? `${r.n}, logged. Open it` : r.ask ? `${r.n}: type the amount` : `Log ${r.n}, ${peso(r.x)}, paid with ${r.pay}`);
@@ -2509,7 +2515,15 @@ function qTile(r, fav) {
     if (r.ask) { const d = qDay; openAdd(); pickPast({ ...r, x: '' }); st.date = d; renderChips(); renderStep(); return; }
     justLogged([r.n]); logMany([r], qDay);
   };
-  return b;
+  if (qEdit || small) return b; const box = el('div'), p = dayBefore(r); box.swMin = 88; if (p.had) box.className = 'had';
+  cardSwipe(box, b, [on ? 'One more' : 'Change', on ? 'loop' : 'pen', () => fillFirst(r, qDay)], [p.w, p.had ? 'check' : 'clock', p.go], 'xlog.qsHint'); box.append(b); return box;
+}
+// open Add with everything filled in; the amount stays empty when it changes each time
+function fillFirst(r, d) { openAdd(); pickPast(r.ask ? { ...r, x: '' } : r); st.date = d; renderChips(); renderStep(); }
+// the same thing for the day before the one you are looking at
+function dayBefore(r) {
+  const d = shift(qDay, -1), y = d === shift(today(), -1), w = y ? 'Yesterday' : dt(d).toLocaleDateString('en-PH', { weekday: 'long' }), had = past().some(p => p.d === d && p.n === r.n);
+  return { w, had, go: () => { if (had) toast(`${r.n} is already logged for ${y ? 'yesterday' : w}.`); else if (r.ask) fillFirst(r, d); else logMany([r], d); } };
 }
 function renderQuick() {
   const t = today(), box = $('hmQ'); box.hidden = !lists.cats.length; if (box.hidden) return; if (qDay > t || qDay < shift(t, -6)) qDay = t; qMine = entries().filter(e => kindOf(e) === 'exp' && e.date === qDay); qPast = past().filter(p => p.d === qDay);
@@ -2521,7 +2535,7 @@ function renderQuick() {
   $('qGrid').hidden = !open.length; $('qGrid').replaceChildren(...open.map(x => qTile(x.last))); $('qClear').hidden = !(s && !open.length); if (s && !open.length) $('qClear').replaceChildren(svgOf('check'), `${s.t} is all logged`);
   const todo = s ? s.items.filter(x => s.core.has(x.n) && !x.last.ask && !past().some(p => p.d === qDay && p.n === x.n)).map(x => x.last) : []; const hold = !!s && !qEdit && s.items.some(x => qFresh.has(x.n)); $('qAll').hidden = todo.length < 2 && !hold || qEdit; $('qAll').style.visibility = todo.length < 2 ? 'hidden' : ''; $('qAll').textContent = `Log all ${todo.length} · ${peso0(todo.reduce((a, r) => a + r.x, 0))}`; $('qAll').onclick = () => askMany(todo, qDay);
   const fv = favs.filter(f => !(s && s.items.some(x => x.n === f.desc))).map(f => [{ n: f.desc, x: f.total, c: f.cat, s: f.sub, need: f.need, pay: f.pay, split: f.split, share: f.share }, f]), one = h.one.filter(x => !favs.some(f => f.desc === x.n)).map(x => [x.last]);
-  const rest = [...fv, ...one], left = rest.filter(a => !isDone(a[0].n)), did = [...done, ...rest.filter(a => isDone(a[0].n))]; $('qOne').hidden = !left.length; $('qOne').replaceChildren(...left.map(a => qTile(...a))); $('qDone').hidden = !did.length; $('qDone').replaceChildren(...did.map(a => qTile(...a)));
+  const rest = [...fv, ...one], left = rest.filter(a => !isDone(a[0].n)), did = [...done, ...rest.filter(a => isDone(a[0].n))]; $('qOne').hidden = !left.length; $('qOne').replaceChildren(...left.map(a => qTile(...a))); $('qHint').hidden = qEdit || !!LS.get('xlog.qsHint', 0) || !(open.length + left.length); $('qDone').hidden = !did.length; $('qDone').replaceChildren(...did.map(a => qTile(a[0], a[1], true)));
   $('qEditB').hidden = !(sets.length + fv.length + one.length); $('qEditB').textContent = qEdit ? 'Done' : 'Edit'; $('qNone').hidden = !!(sets.length + fv.length + one.length);
   $('qFor').textContent = qDay === t ? '' : 'Logging for ' + dt(qDay).toLocaleDateString('en-PH', { weekday: 'long', day: 'numeric', month: 'short' }); $('qFor').hidden = qDay === t;
 }
@@ -4025,7 +4039,7 @@ async function planExport() {
   const notes = [];
   if (!n) notes.push(pl.gone.length ? 'Nothing else to save.' : pl.already.length ? `Everything logged here is already in ${bookName}.` : 'Nothing logged yet.');
   if (n && pl.already.length) notes.push(`${pl.already.length} already in this file, skipped.`);
-  if (early) notes.push(`${early === 1 ? '1 row is' : early + ' rows are'} dated before the newest row, so ${early === 1 ? 'it goes' : 'they go'} in at ${early === 1 ? 'its' : 'their'} date, not at the top.`);
+  if (early) notes.push(`${early === 1 ? '1 row is' : early + ' rows are'} dated before the newest row, so ${early === 1 ? 'it goes' : 'they go'} in at ${early === 1 ? 'its' : 'their'} date.`);
   if (pl.delMissing.length) notes.push(`${pl.delMissing.length === 1 ? '1 deleted entry is' : pl.delMissing.length + ' deleted entries are'} not in this file, so there's nothing to remove for ${pl.delMissing.length === 1 ? 'it' : 'them'}.`);
   if (pl.noOt.length) notes.push(`${pl.noOt.length} OT ${pl.noOt.length === 1 ? 'entry' : 'entries'} can't go in: this file has no OT Log sheet.`);
   if (notes.length) box.append(el('p', 'note', notes.join(' ')));
@@ -4900,7 +4914,7 @@ sheetKit($('fSheet'), $('scrim'), () => closeFilter(true), [...$('fSheet').query
 // ---------- rows you swipe ----------
 // right = what the row does on the right (delete); left = log again, or nothing. The list closes up while the row leaves.
 function rowSwipe(box, h, mv, right, left, stay) {
-  let x0 = 0, y0 = 0, dx = 0, base = 0, mode = null, id = null, armed = false, tr = null, gone = false; const W = () => box.clientWidth, xAt = x => ({ transform: `translateX(${x}px)` });
+  let x0 = 0, y0 = 0, dx = 0, base = 0, mode = null, id = null, armed = false, tr = null, gone = false; const W = () => box.clientWidth, far = () => box.swMin || W() * .35, xAt = x => ({ transform: `translateX(${x}px)` });
   const face = () => { box.classList.toggle('swr', dx > 0); box.classList.toggle('swl', dx < 0); }, rest = () => { mv.style.transform = ''; box.classList.remove('sw', 'swr', 'swl', 'arm'); };
   const back = v => { mv.style.transform = ''; box.classList.remove('arm'); if (calm()) return rest(); glide(mv, dx, 0, v, xAt, null, .6, .3, rest); };
   h.addEventListener('pointerdown', ev => { if (gone || box.open || ev.pointerType === 'mouse' && ev.button !== 0) return; id = ev.pointerId; delete h.dataset.swiped; x0 = ev.clientX; y0 = ev.clientY; mode = null; armed = false; tr = track(); tr.add(x0, ev.timeStamp); base = 0; if (runs.has(mv)) { base = dx = stopRun(mv); mv.style.transform = `translateX(${dx}px)`; mode = 'x'; try { h.setPointerCapture(id); } catch (e) {} } });
@@ -4908,11 +4922,11 @@ function rowSwipe(box, h, mv, right, left, stay) {
     if (ev.pointerId !== id) return; const mx = ev.clientX - x0, my = ev.clientY - y0;
     if (mode === null) { if (Math.abs(mx) > 8 && Math.abs(mx) > Math.abs(my) * 1.2) { mode = 'x'; x0 += Math.sign(mx) * 8; try { h.setPointerCapture(id); } catch (e) {} box.classList.add('sw'); } else if (Math.abs(my) > 10) mode = 'y'; }
     if (mode !== 'x') return; tr.add(ev.clientX, ev.timeStamp); dx = base + ev.clientX - x0; if (dx < 0 && !left || dx > 0 && !right) dx = Math.sign(dx) * rubber(Math.abs(dx), 60); mv.style.transform = `translateX(${dx}px)`; face();
-    const a = Math.abs(dx) > W() * .35 && (dx > 0 ? !!right : !!left); if (a !== armed) { armed = a; if (a) buzz(8); } box.classList.toggle('arm', a);
+    const a = Math.abs(dx) > far() && (dx > 0 ? !!right : !!left); if (a !== armed) { armed = a; if (a) buzz(8); } box.classList.toggle('arm', a);
   });
   const end = ev => {
     if (ev.pointerId !== id) return; id = null; if (mode !== 'x') return; mode = null; afterSwipe(); h.dataset.swiped = '1'; setTimeout(() => delete h.dataset.swiped, 400); if (stay !== 'act') LS.set('xlog.swHint', 1);
-    const v = ev.type === 'pointercancel' ? 0 : tr.speed(ev.timeStamp), go = ev.type !== 'pointercancel' && Math.abs(dx) > 40 && Math.abs(dx + flick(v, .99)) > W() * .35 && !(v * dx < 0 && Math.abs(v) > .25);
+    const v = ev.type === 'pointercancel' ? 0 : tr.speed(ev.timeStamp), go = ev.type !== 'pointercancel' && Math.abs(dx) > 40 && Math.abs(dx + flick(v, .99)) > far() && !(v * dx < 0 && Math.abs(v) > .25);
     if (stay === 'act' && go && (dx > 0 ? right : left)) { const f = dx > 0 ? right : left; back(v * 1000); buzz(15); f(); return; }
     if (go && dx > 0 && right) {
       gone = true; buzz(15); box.classList.add('arm'); const w = W(); if (calm()) { right(); gone = false; rest(); return; }
@@ -4993,9 +5007,9 @@ function entryMenu(e) {
   return [`${k === 'exp' ? e.desc : k === 'tr' ? 'To ' + e.to : k === 'ot' ? e.dayType : e.source}${k === 'ot' ? '' : ' · ' + peso(e.total)}`, L];
 }
 function tileMenu(r, mineToday, hide) {
-  const d = qDay, y = shift(today(), -1), L = []; if (mineToday) L.push(['Open the entry', 'pen', () => loadForm(mineToday)]);
-  L.push([mineToday ? 'Log one more' : 'Change before saving', mineToday ? 'loop' : 'pen', () => { openAdd(); pickPast(r.ask ? { ...r, x: '' } : r); st.date = d; renderChips(); renderStep(); }]);
-  if (d === today() && !r.ask && !past().some(p => p.d === y && p.n === r.n)) L.push(['Log it for yesterday', 'clock', () => logMany([r], y)]);
+  const L = []; if (mineToday) L.push(['Open the entry', 'pen', () => loadForm(mineToday)]);
+  L.push([mineToday ? 'Log one more' : 'Change before saving', mineToday ? 'loop' : 'pen', () => fillFirst(r, qDay)]);
+  const p = dayBefore(r); if (!p.had) L.push([`Log it for ${p.w === 'Yesterday' ? 'yesterday' : p.w}`, 'clock', p.go]);
   L.push(['Change the price', 'pen', () => priceAsk(r)]); L.push(['Take off Quick log', 'trash', hide]); return [r.n + (r.ask ? '' : ' · ' + peso0(r.x)), L];
 }
 // ---------- one account: balance, this month, what moved ----------
@@ -5003,12 +5017,13 @@ let acUp = false;
 const payFor = n => lists.pays.find(p => p !== 'Estimate' && ((acc.payMap || {})[p] || p) === n);
 function moves(n) {
   const map = acc.payMap || {}, on = p => (map[p] || p) === n, out = [], L = bookRows && bookRows.Ledger;
-  if (L) for (const r of L.rows) { const v = r.v; if (v.A && v.H && on(v.G)) out.push({ d: serialISO(v.A), n: v.F || '(no description)', c: v.D || v.C, k: v.C, x: -v.H }); }
-  if (!L && snap && snap.items) for (const i of snap.items) if (on(i[5])) out.push({ d: i[0], n: i[1], c: i[6] || i[2], k: i[2], x: -i[3] });
+  const up = runsUp(L ? L.rows.map(r => serialISO(r.v.A)) : (snap && snap.items || []).map(i => i[0])), o = (j, base) => base + (up ? j : -j) / 1e6;
+  if (L) for (const r of L.rows) { const v = r.v; if (v.A && v.H && on(v.G)) out.push({ d: serialISO(v.A), n: v.F || '(no description)', c: v.D || v.C, k: v.C, x: -v.H, o: o(r.r, 3) }); }
+  if (!L && snap && snap.items) snap.items.forEach((i, j) => { if (on(i[5])) out.push({ d: i[0], n: i[1], c: i[6] || i[2], k: i[2], x: -i[3], o: o(j, 3) }); });
   for (const e of entries()) if (kindOf(e) === 'exp' && !e.exported && on(e.pay)) out.push({ d: e.date, n: e.desc, c: e.sub, k: e.cat, x: -e.total, at: e.created });
-  for (const t of flow.trs) if (t.f === n || t.t === n) out.push({ d: t.d, n: t.t === n ? (debtNames().includes(n) ? 'Payment' : 'From ' + t.f) : 'To ' + t.t, c: 'Transfer', x: t.t === n ? t.x : -t.x });
+  flow.trs.forEach((t, j) => { if (t.f === n || t.t === n) out.push({ d: t.d, n: t.t === n ? (debtNames().includes(n) ? 'Payment' : 'From ' + t.f) : 'To ' + t.t, c: 'Transfer', x: t.t === n ? t.x : -t.x, o: o(j, 2) }); });
   if (n === acc.payAcct) for (const p of [...acc.income.map(x => ({ d: x.d, x: x.x })), ...entries().filter(e => kindOf(e) === 'pay' && !e.exported).map(e => ({ d: e.deposited, x: e.total }))]) out.push({ d: p.d, n: 'Pay', c: 'Money in', x: p.x });
-  const t = today(); return out.filter(x => x.d && x.d <= t && x.x).sort((a, b) => b.d.localeCompare(a.d) || (b.at || 0) - (a.at || 0));
+  const t = today(); return out.filter(x => x.d && x.d <= t && x.x).sort((a, b) => b.d.localeCompare(a.d) || (b.at || 0) - (a.at || 0) || (b.o || 0) - (a.o || 0));
 }
 let acNow = '';
 function acctCard(n) {
@@ -5124,8 +5139,8 @@ $('split').addEventListener('change', () => renderSplit()); $('half').addEventLi
 
 // ================= round 14 =================
 // ---------- swipe a card: left logs, right does the other thing. A tap on the card has the same buttons ----------
-function cardSwipe(box, b, left, right) {
-  const lab = (o, c) => { const s = el('span', c), w = el('em', '', o[0]); s.append(svgOf(o[1]), w); s.setAttribute('aria-hidden', 'true'); return s; }, run = o => o && (() => { LS.set('xlog.cdHint', 1); o[2](); });
+function cardSwipe(box, b, left, right, seen = 'xlog.cdHint') {
+  const lab = (o, c) => { const s = el('span', c), w = el('em', '', o[0]); s.append(svgOf(o[1]), w); s.setAttribute('aria-hidden', 'true'); return s; }, run = o => o && (() => { LS.set(seen, 1); o[2](); });
   if (!left && !right) return; box.classList.add('csw'); if (right) box.prepend(lab(right, 'swdel csa')); if (left) box.prepend(lab(left, 'swdup csb')); rowSwipe(box, b, b, run(right), run(left), 'act');
   b.addEventListener('click', ev => { if (b.dataset.swiped) { ev.preventDefault(); ev.stopImmediatePropagation(); delete b.dataset.swiped; } }, true);
 }
