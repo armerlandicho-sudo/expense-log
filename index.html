@@ -1415,20 +1415,29 @@ details.pp summary{gap:12px;min-height:64px}details.pp .pn{flex:1;min-width:0}de
 
 [hidden]{display:none!important}
 /* what folds away: one chevron, down when shut and up when open */
-.qfb svg,.dhb svg{flex:none;width:22px;height:22px;fill:none;stroke:var(--mute);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;transition:transform .24s var(--ease)}[aria-expanded=true]>svg{transform:rotate(180deg)}
+.qfb svg,.dhb svg{flex:none;width:22px;height:22px;fill:none;stroke:var(--mute);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;transition:transform .24s var(--ease)}:is(.qfb,.dhb)[aria-expanded=true]>svg{transform:rotate(180deg)}
 .qk>.qty{margin-top:22px}.qfh{align-items:center;margin-top:14px;margin-bottom:0}.qfh h3{flex:1;min-width:0}.hh .qfb{display:flex;align-items:center;gap:6px;width:100%;min-height:48px;margin:0;padding:0;font:inherit;letter-spacing:inherit;color:var(--ink);text-align:left;touch-action:manipulation}
 .qfb em{margin-left:auto;font-style:normal;font-size:16px;line-height:21px;font-weight:500;letter-spacing:0;color:var(--mute);font-variant-numeric:tabular-nums}.qfold{display:flow-root}.qfold[hidden]{display:none}.qfold>.qdays{margin-top:2px}.fgo{overflow:clip}
 .hfold{display:flex;align-items:center;gap:18px;margin:10px 4px 0}.hfold[hidden]{display:none}.hfold span{flex:1;font-size:15px;line-height:20px;color:var(--mute);font-variant-numeric:tabular-nums}.hfold button{all:unset;box-sizing:border-box;min-height:44px;min-width:44px;display:grid;place-items:center;font-size:16px;line-height:21px;font-weight:550;color:var(--link);cursor:pointer;touch-action:manipulation}.hfold button:disabled{color:var(--g1);cursor:default}
 #list>h2.dh,[data-look=light] #list>h2.dh{position:relative;top:auto;z-index:auto;margin:0;padding:0}#list>h2.dh:first-of-type{margin-top:0}#list>ul[hidden]+h2.dh::before,#list>.bk[hidden]+h2.dh::before{content:"";position:absolute;top:0;left:4px;right:4px;border-top:.5px solid var(--line)}#list>:not([hidden])+h2.dh:not(:first-child){margin-top:8px}
 .dhb{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:8px;width:100%;min-height:56px;padding:7px 4px;cursor:pointer;touch-action:manipulation}.dhb span{flex:1;min-width:0}.dhb b,.dhb small{display:block}.dhb b{font-size:17px;line-height:22px;font-weight:650;color:var(--ink)}.dhb small{font-size:15px;line-height:20px;font-weight:450;color:var(--mute)}.dhb em{white-space:nowrap;font-style:normal;font-size:16px;line-height:21px;font-weight:500;color:var(--mute);font-variant-numeric:tabular-nums}
 .hh .qfb:focus-visible,.dhb:focus-visible,.hfold button:focus-visible{outline:2px solid var(--sky);outline-offset:2px;border-radius:12px}
+/* the bell: red counts what needs doing; an orange dot is only news, and it can be cleared */
+.hbtn.bell.dot::after{content:"";position:absolute;top:7px;left:26px;width:10px;height:10px;border-radius:50%;background:var(--amber);box-shadow:0 0 0 2px var(--bg)}
+.gk{margin-top:12px}.gk[hidden]{display:none}.gkh{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px}.gkh h4{margin:0;font-size:15px;line-height:20px;font-weight:600;color:var(--mute)}
+.gkh button{all:unset;box-sizing:border-box;min-width:44px;min-height:44px;display:grid;place-items:center;font-size:16px;line-height:21px;font-weight:550;color:var(--link);cursor:pointer;touch-action:manipulation}.gkh button[hidden]{display:none}
+.gkr{position:relative;margin:0 -8px}.gkr.sw{overflow:hidden}.gkr+.gkr>.gki::before{content:"";position:absolute;top:0;left:8px;right:8px;border-top:.5px solid var(--line)}.gki{position:relative;z-index:1;display:flex;align-items:center;gap:4px;padding:0 8px;touch-action:pan-y;-webkit-user-select:none;user-select:none}.gkr.sw>.gki{background:var(--rsw);border-radius:14px}.gkr.sw>.gki::before{display:none}.gki .arow{flex:1;width:auto;min-width:0}
+.panel .gk .arow .at::before{background:var(--amber)}[data-look=light] .hbtn.bell.dot::after,[data-look=light] .panel .gk .arow .at::before{background:#E86A00}.panel .gk .arow small{color:var(--mute)}
+.gkx{all:unset;box-sizing:border-box;flex:none;width:44px;height:44px;margin-right:-10px;display:grid;place-items:center;color:var(--mute);cursor:pointer;touch-action:manipulation}.gkx svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+.gkr>.swdel,.gkr>.swdup{border-radius:14px;background:#3B4258;color:#fff;opacity:0;visibility:hidden}.gkr.swr>.swdel,.gkr.swl>.swdup{opacity:1;visibility:visible}.gkr.arm>.swdel,.gkr.arm>.swdup{background:#0B57F0}
+.gkh button:focus-visible,.gkx:focus-visible{outline:2px solid var(--sky);outline-offset:-2px;border-radius:12px}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition-property:opacity,color,background-color!important;animation:none!important;scroll-behavior:auto!important}body button:active,.held,.lift.on,.tl2:active .ti,.ctx{transform:none!important}}
 </style>
 </head>
 <body>
 <div id="scroll"><main>
 <header><button type="button" class="back" id="back" hidden><span aria-hidden="true">‹</span><span id="backL">Back</span></button><span class="ttlS" id="ttlS" aria-hidden="true"></span><div class="hmon" id="hmon" hidden><button type="button" id="hPrev" aria-label="Previous month"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h1 id="hMonT"></h1><button type="button" id="hNext" aria-label="Next month"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div><div class="hacts" id="hactsH" hidden><button type="button" class="hbtn" id="hSeek" aria-label="Search" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button><button type="button" class="hbtn" id="hFbtn" aria-label="Filter"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18l-7 8v6l-4 2v-8z"/></svg><b class="fcount" hidden></b></button></div><div class="hacts" id="hactsM"><button type="button" class="hbtn bell" id="bell" aria-label="Needs attention" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span class="badge" id="bellN" hidden>0</span></button><button type="button" class="hbtn gear" id="tSet" role="tab" aria-selected="false" aria-label="Settings and help"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.9 1.2V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-2.9-1.2l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.7 1.7 0 0 0 3.1 14H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.2-2.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1A1.7 1.7 0 0 0 10 3.1V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 2.9 1.2l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0 1.2 2.9h.1a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div></header>
-<div class="ttlb"><h1 id="ttl" data-v="v4.5.0">Home</h1><span class="vsub" id="vsub">v4.5.0</span></div>
+<div class="ttlb"><h1 id="ttl" data-v="v4.6.0">Home</h1><span class="vsub" id="vsub">v4.6.0</span></div>
 
 <section id="pHome">
   <div class="card nudge" id="nudge" hidden style="margin:0 0 14px"><div><h3 id="nudgeT"></h3><p class="note" id="nudgeP"></p></div><button class="btn alt" type="button" id="nudgeGo">Save now</button></div>
@@ -1487,7 +1496,7 @@ details.pp summary{gap:12px;min-height:64px}details.pp .pn{flex:1;min-width:0}de
   <div id="debtCard"><div class="hh"><h3>Cards and loans</h3></div><ul class="wcs" id="debtList"></ul></div>
   <div class="card" id="pplCard" hidden><div class="pph"><h3>Lend and loan</h3><button type="button" id="pplEdit">Avatars</button></div><div id="pplList"></div><p class="note" id="pplNote" style="margin:10px 0 0"></p></div>
   <div class="menu"><h4>Check your numbers</h4><div class="mlist"><button type="button" class="mrow" data-go="bank"><span class="mi" style="--mc:#2F7BF6"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10h18M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 21h18M12 3l9 5H3z"/></svg></span><span class="mt">Check against your bank<small data-subt="bank"></small></span><span class="chev" aria-hidden="true">›</span></button><button type="button" class="mrow" data-go="stmt"><span class="mi" style="--mc:#7A5AF0"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg></span><span class="mt">Card statement check<small data-subt="stmt"></small></span><span class="chev" aria-hidden="true">›</span></button><button type="button" class="mrow" data-go="chk"><span class="mi" style="--mc:#E08A00"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg></span><span class="mt">Checks to review<small data-subt="chk"></small></span><span class="chev" aria-hidden="true">›</span></button></div></div>
-  <div class="card" id="bankCard" data-sub="bank" hidden><h3>Check against your bank</h3><p class="note">Type what your bank or e-wallet app shows. The difference updates as you log.</p><div id="bankList"></div></div>
+  <div class="card" id="bankCard" data-sub="bank" hidden><h3>Check against your bank</h3><p class="note">Type what your bank or e-wallet app shows today. It is checked for that day, so what you log later doesn’t count as a mismatch.</p><div id="bankList"></div></div>
   <div class="card" id="stmtCard" data-sub="stmt" hidden><h3>Card statement check</h3><p class="note">Type the statement date and ending balance from each card or loan statement.</p><div id="stmtList"></div></div>
   <div class="card" id="chkCard" data-sub="chk" hidden><h3>Checks to review</h3><p class="note" id="chkNote"></p><div id="chkList"></div></div>
   <p class="note" id="accNote" style="margin:12px 4px 0"></p><button class="btn" type="button" data-load id="accLoad" style="margin-top:12px" hidden>Load my workbook</button>
@@ -1557,8 +1566,9 @@ details.pp summary{gap:12px;min-height:64px}details.pp .pn{flex:1;min-width:0}de
     <h4>Log something</h4><ul><li><b>Quick log</b> on Home learns what you log again and again. Tap its name to open it, and again to put it away. Tap a button to log it, or <b>Log all</b> for the whole day. If the price changes each time, it asks for the amount.</li><li>The seven days above it show what you missed: no green dot means nothing logged. Tap a day to log for it.</li><li><b>Type or say it</b> takes several at once, such as “lunch 185, coffee 160 yesterday, toll”. To talk instead, tap the microphone. Check the list, then Save.</li><li><b>Swipe a card</b> in Accounts or Payoff: left logs an expense or a payment, right does the other. Tapping the card has the same buttons.</li><li><b>Avatars</b> in Accounts, next to Lend and loan, gives each person a face, an animal or a photo.</li><li>For anything else tap <b>+</b>: type the amount, tap what it was, then Save. <b>Save, next</b> keeps the form open for another one.</li><li>How you paid and Need or Want start as they were the last time. Tap them to change.</li><li><b>Press and hold</b> a Quick log button or an entry for more choices, such as change it first, log it again or delete.</li><li><b>Scan</b> reads a receipt photo. <b>Paste</b> reads a bank or e-wallet message.</li><li><b>Transfer</b> is for money moved between accounts and for card payments. <b>Pay</b> is for money coming in. <b>OT</b> logs overtime.</li></ul>
     <h4>Swipe instead of tapping</h4><ul><li>On <b>Home</b>: open <b>Quick log</b>, then swipe a button left to change it before saving, or right to log it for the day before.</li><li>On <b>+</b>: swipe the <b>Paid with</b> card to change how you paid, <b>Need</b> to make it <b>Want</b>, the date to go a day back, and the amount to take off the last digit.</li><li>In <b>Accounts</b>, open a card and swipe it to see the next one. Tap <b>Add picture</b> to use a picture of your own card.</li><li>In <b>History</b>, swipe the month’s totals to change month. On the calendar, swipe for the month before.</li><li>In <b>Bills</b>, swipe a bill left to log its payment, right to remove it. Steps in your plan are removed the same way.</li></ul><h4>Fix or repeat an entry</h4><ul><li><b>History</b> opens on the latest day. Tap another date to see that day, or <b>Show all</b> and <b>Collapse all</b> for the whole list.</li><li>In <b>History</b>, tap an entry to change it. Swipe right to delete it, left to log it again today.</li><li>To see the rows in your Excel file, tap the filter button, then <b>In workbook</b>. Tap a row to change it.</li></ul>
     <h4>Save to your workbook</h4><ul><li><b>Home</b> shows how many changes are not in your Excel file yet.</li><li>Tap Save now, then Save to Google Drive. The app gets the latest copy, adds your entries and saves it back.</li><li>Before you edit in Excel, tap Unlock to edit. Close Excel before you save from the phone.</li></ul>
-    <h4>See where you stand</h4><ul><li><b>Home</b> shows what is safe to spend. The solid line is your spending, the dashed line is your budget. Slide a finger along it to see any day, or tap it for the charts.</li><li><b>Accounts</b> is what you have and owe now. Tap one to see what moved, log an expense from it, or pay it.</li><li><b>Payoff</b> is your plan to be debt-free: what is still owed, when it ends, and what the next payment is. Slide to see what paying more a month does.</li><li>Turn on <b>When one is paid off, add its payment to the next</b> to compare paying the highest interest first with the smallest balance first.</li><li>The bell lists only what needs action, such as a bill due or a category over budget.</li></ul></div>
+    <h4>See where you stand</h4><ul><li>The <b>bell</b> counts what needs doing: a payment due, a balance that doesn’t match your bank, an account below zero, late pay, and entries not saved for three days. Each one leaves by itself once it is done. Going over a budget is listed under <b>Good to know</b>: tap its ✕ or swipe it away.</li><li><b>Home</b> shows what is safe to spend. The solid line is your spending, the dashed line is your budget. Slide a finger along it to see any day, or tap it for the charts.</li><li><b>Accounts</b> is what you have and owe now. Tap one to see what moved, log an expense from it, or pay it.</li><li><b>Payoff</b> is your plan to be debt-free: what is still owed, when it ends, and what the next payment is. Slide to see what paying more a month does.</li><li>Turn on <b>When one is paid off, add its payment to the next</b> to compare paying the highest interest first with the smallest balance first.</li><li>The bell lists only what needs action, such as a bill due or a category over budget.</li></ul></div>
   <div class="card help" id="newsCard" data-sub="news"><h3>What’s new</h3>
+    <h4>4.6.0</h4><ul><li>The red number on the bell now counts only what needs doing. Those stay until they are done, then leave by themselves.</li><li>Going over a budget is under <b>Good to know</b>. Tap ✕, swipe it away, or use <b>Clear all</b>. It comes back only if you go much further over, or go over again in a new month.</li><li>New on the bell: pay that is late, and entries not saved for three days.</li><li>The bank check compares with the day you typed the balance, so a new expense no longer looks like a mismatch.</li></ul>
     <h4>4.5.0</h4><ul><li>Quick log on Home stays folded until you tap its name. It folds again the next time you open the app.</li><li>History shows the latest day. The other days wait under their date, with the number of entries and the total. <b>Show all</b> and <b>Collapse all</b> are at the top.</li></ul>
     <h4>4.4.0</h4><ul><li>Swipe a Quick log button on Home. Left opens it filled in, so you can change it first; once it is logged, left logs one more. Right logs it for the day before.</li><li>All your Quick log buttons show in two columns now. None are hidden off the side.</li><li>Your workbook can run oldest first or newest first. Entries of the same day show the newest one first either way.</li></ul>
     <h4>4.3.2</h4><ul><li>For your home screen widget: each save to Google Drive also saves a small summary with your safe to spend, next payments and last days of spending. It goes to your own Drive only, beside your backup.</li><li>A quick double tap on <b>Log all</b> no longer unticks an entry in the list that opens.</li></ul>
@@ -1578,7 +1588,7 @@ details.pp summary{gap:12px;min-height:64px}details.pp .pn{flex:1;min-width:0}de
 </main></div>
 <div class="scrim" id="scrim" hidden></div>
 <div class="sheet" id="fSheet" hidden role="dialog" aria-labelledby="fT"><div class="grab"></div><div class="shh"><button type="button" class="lnk" id="fReset">Reset</button><h3 id="fT">Filter</h3><button type="button" class="lnk b" id="fDone">Done</button></div><div class="shb" id="fBody"></div><button type="button" class="btn" id="fApply">Show results</button></div>
-<div class="panel" id="attn" hidden role="dialog" aria-labelledby="attnT"><div class="ph"><h3 id="attnT">Needs attention</h3><span id="attnN"></span></div><div id="attnList"></div><p class="pempty" id="attnNone">Nothing needs your attention right now.</p></div>
+<div class="panel" id="attn" hidden role="dialog" aria-labelledby="attnT"><div class="ph"><h3 id="attnT">Needs attention</h3><span id="attnN"></span></div><div id="attnList"></div><p class="pempty" id="attnNone">Nothing needs your attention right now.</p><div class="gk" id="gk" hidden role="group" aria-labelledby="gkT"><div class="gkh"><h4 id="gkT">Good to know</h4><button type="button" id="gkAll">Clear all</button></div><div id="gkList"></div></div></div>
 <div class="lock" id="lock" hidden role="dialog" aria-modal="true" aria-labelledby="lockT">
   <div class="lk"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><h2 id="lockT">Enter your PIN</h2><p id="lockMsg"></p><div class="pins" id="pins"><i></i><i></i><i></i><i></i></div></div>
   <div class="pad" id="pad"><button type="button">1</button><button type="button">2</button><button type="button">3</button><button type="button">4</button><button type="button">5</button><button type="button">6</button><button type="button">7</button><button type="button">8</button><button type="button">9</button><button type="button" id="lockCancel" class="txt">Cancel</button><button type="button">0</button><button type="button" id="lockDel" class="txt" aria-label="Delete">⌫</button></div>
@@ -2292,7 +2302,7 @@ const isObj = v => !!v && typeof v === 'object' && !Array.isArray(v), isArr = Ar
   'xlog.lists': isObj, 'xlog.aside': isArr, 'xlog.hist': isObj, 'xlog.v2.cache': isObj, 'xlog.v2.outbox': isArr, 'xlog.favs': isArr, 'xlog.cells': isObj, 'xlog.dels': isObj, 'xlog.gdrive': isObj, 'xlog.plan27': isObj, 'xlog.draft': isObj,
   'xlog.tiles': v => isArr(v) && v.every(x => typeof x === 'string'), 'xlog.qhide': isArr, 'xlog.snap': v => isObj(v) && isObj(v.months) && (v.items == null || isArr(v.items)),
   'xlog.acc': v => isObj(v) && isArr(v.accounts) && isArr(v.debts), 'xlog.head': v => isObj(v) && isArr(v.months), 'xlog.forms': v => isObj(v) && ['bills', 'debts', 'plan', 'checks'].every(k => isArr(v[k])),
-  'xlog.rows': v => isObj(v) && ['Ledger', 'Transfers', 'Income', 'OT Log'].every(k => v[k] == null || isArr(v[k].rows)), 'xlog.lock': v => isObj(v) && typeof v.h === 'string' && typeof v.salt === 'string', 'xlog.lockTry': isArr, 'xlog.faces': isObj,
+  'xlog.rows': v => isObj(v) && ['Ledger', 'Transfers', 'Income', 'OT Log'].every(k => v[k] == null || isArr(v[k].rows)), 'xlog.lock': v => isObj(v) && typeof v.h === 'string' && typeof v.salt === 'string', 'xlog.lockTry': isArr, 'xlog.attn': isObj, 'xlog.bankAt': isObj, 'xlog.faces': isObj,
   'xlog.lastBackup': v => typeof v === 'string' && /^\d{4}-\d\d-\d\d$/.test(v), 'xlog.lastBackupAt': v => typeof v === 'number', 'xlog.extra': v => typeof v === 'number', 'xlog.wr': v => typeof v === 'string',
 };
 const LS = { get(k, d) { try { const v = localStorage.getItem(k), x = v ? JSON.parse(v) : null; return x == null || SHAPE[k] && !SHAPE[k](x) ? d : x; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } } };
@@ -2385,7 +2395,7 @@ function chip(text, on, fn, extra) { const b = el('button', 'chip', text); b.typ
 // ---------- category icons: picked by words in the category's name, so any workbook works ----------
 const ctxOf = new WeakMap(); // what press and hold offers
 const cardPic = {}, cardRaw = {}; // account name -> your picture of its card, once loaded
-const ICON = { fold: '<path d="M6 9.5l6 6 6-6"/>',
+const ICON = { clr: '<path d="M7 7l10 10M17 7L7 17"/>', fold: '<path d="M6 9.5l6 6 6-6"/>',
   user: '<circle cx="12" cy="8" r="4"/><path d="M4.500 20a7.500 7.500 0 0 1 15 0"/>',
   pic: '<rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="8.500" cy="10" r="1.500"/><path d="M4 17l5-4 3 2 4-4 5 5"/>',
   food: '<path d="M4.500 3v6M7 3v7a2.500 2.500 0 0 1-5 0V3M4.500 12.500V21"/><path d="M17 21v-7h-3V7c0-2.500 1.500-4 3-4zM17 3v11"/>',
@@ -3404,17 +3414,56 @@ function computeAttn() {
   if (forms && forms.bills) for (const b of forms.bills) { const nm = cv('Bills', 'B' + b.row, b.B), amt = cv('Bills', 'C' + b.row, b.C); if (!blank(nm) && billCrit(b)) out.push({ t: `${nm}${typeof amt === 'number' ? ' ' + peso(amt) : ''}`, s: dueWord(b.next), tab: 'plan', sub: 'bills' }); }
   for (const d of debtState) if (d.crit) out.push({ t: `${d.name} ${peso(d.rem)}`, s: dueWord(d.due), tab: 'acc' });
   for (const [n, v] of negAcc) out.push({ t: `${n} is below zero`, s: peso(v) + ': an entry may be missing', tab: 'acc' });
-  for (const b of bankState) out.push({ t: `${b.name} doesn't match your bank`, s: `off by ${peso(Math.abs(b.diff))}`, tab: 'acc', sub: 'bank' });
-  const mon = t.slice(0, 7), bud = monthByCat(mon), budgets = lists.budgets || {};
-  for (const [c, b] of Object.entries(budgetFor(today().slice(0, 7)))) { const sp = bud.spent[c] || 0; if (b && sp > b) out.push({ t: `${c} over budget`, s: `${peso(sp - b)} over ${peso(b)}`, tab: 'sum', sub: 'bud' }); }
+  for (const b of bankState) out.push({ t: `${b.name} doesn't match your bank`, s: `Off by ${peso(Math.abs(b.diff))}`, tab: 'acc', sub: 'bank' });
+  for (const u of latePay()) out.push({ t: `${u.src}${u.x != null ? ' ' + peso(u.x) : ''}`, s: `Expected ${short(u.d)}, not logged yet`, run: () => logPay(u) });
+  const R = unsaved(); if (R) out.push({ t: `${R.n} ${R.n === 1 ? 'entry' : 'entries'} not in your workbook`, s: `Only on this phone since ${short(R.from)}`, tab: 'exp' });
+  const mon = t.slice(0, 7), bud = monthByCat(mon), base = lists.budgets || {}, A = attnMark();
+  for (const [c, b] of Object.entries(budgetFor(mon))) { const sp = bud.spent[c] || 0; if (b && sp > b && !(sp < A.c[c] + (base[c] || Math.abs(b)) * .5)) out.push({ t: `${c} over budget`, s: `${peso(sp - b)} over ${peso(b)}`, tab: 'sum', sub: 'bud', info: c, x: sp }); }
   return out;
 }
-function renderAttn() {
-  const items = computeAttn();
-  $('bellN').hidden = !items.length; $('bellN').textContent = items.length; $('attnN').textContent = items.length ? items.length + (items.length === 1 ? ' item' : ' items') : ''; $('attnNone').hidden = !!items.length;
-  $('attnList').replaceChildren(...items.map(x => { const b = el('button', 'arow'); b.type = 'button'; const tx = el('span', 'at', x.t); tx.append(el('small', '', x.s)); b.append(tx, el('span', 'chev', '›')); b.onclick = () => { closePanel(true); setTimeout(() => { if (curTab !== x.tab) goTab(x.tab); if (x.sub) openSub(x.sub); }, 60); }; return b; }));
+// pay that was due in the last five weeks and is neither logged here nor received in the workbook; it often lands a few days early or late
+function latePay() {
+  const t = today(), L = (acc && acc.upcoming || []).filter(u => u.src && u.d < t && u.d >= shift(t, -35)); if (!L.length) return L;
+  const got = entries().filter(e => kindOf(e) === 'pay').map(e => [e.source, e.date, e.deposited]).concat((bookRows && bookRows.Income && bookRows.Income.rows || []).filter(({ v }) => typeof v.G === 'number').map(({ v }) => [v.C, serialISO(v.A), serialISO(v.F)]));
+  const near = (d, u) => !!d && Math.abs(dt(d) - dt(u)) <= 5.5 * 864e5; return L.filter(u => !got.some(g => lcs(g[0]) === lcs(u.src) && (near(g[1], u.d) || near(g[2], u.d))));
 }
-function openPanel() { if (!$('attn').hidden) return; openLayer('panel'); $('attn').style.top = (document.querySelector('header').getBoundingClientRect().bottom + 6) + 'px'; $('attn').hidden = $('scrim').hidden = false; requestAnimationFrame(() => { $('attn').classList.add('on'); $('scrim').classList.add('on'); }); $('bell').setAttribute('aria-expanded', 'true'); buzz(5); }
+function logPay(u) { openAdd('pay'); st.src = u.src; st.payday = u.d; $('payday').value = u.d; $('amt').value = u.x || ''; amtPreview(); renderChips(); renderStep(); }
+// a card or loan with no bill of its own: the day it is due, today, tomorrow or already past, until its payment is logged
+function debtDay(d, trs) {
+  const t = today(); if (!d.due) return null; let k = 0; if (d.due < t) while (addMon(d.due, k + 1) <= t) k++;
+  const need = (d.monthly || .01) - .005, paid = from => trs.reduce((s, x) => x.t === d.name && x.d > from && x.d <= t ? s + x.x : s, 0) >= need;
+  const D = addMon(d.due, k); if (!(D <= t && D < (d.paymentsFrom || '')) && !paid(shift(addMon(d.due, k - 1), 7))) return D <= shift(t, 1) ? D : null;
+  const N = addMon(d.due, k + 1); return N <= shift(t, 1) && !paid(shift(D, 7)) ? N : null;
+}
+// what was cleared or seen this month. A cleared one comes back when half the budget more is spent, or next month
+const attnMark = () => { const mon = today().slice(0, 7), A = LS.get('xlog.attn', {}); return A.mon === mon && isObj(A.c) && isObj(A.s) ? A : { mon, c: {}, s: {} }; };
+let attnInfo = [];
+function attnRow(x, h) {
+  const b = el('button', 'arow'); b.type = 'button'; const tx = el('span', 'at', x.t); tx.append(el('small', '', x.s)); b.append(tx); if (!x.info) b.append(el('span', 'chev', '›'));
+  b.onclick = () => { if (h && h.dataset.swiped) return; closePanel(true); setTimeout(() => { if (x.run) return x.run(); if (curTab !== x.tab) goTab(x.tab); if (x.sub) openSub(x.sub); }, 60); }; return b;
+}
+function infoRow(x) {
+  const box = el('div', 'gkr'), mv = el('div', 'gki'), c = el('button', 'gkx'), go = () => attnClear([x]), key = () => attnClear([x], true); c.type = 'button'; c.setAttribute('aria-label', 'Clear: ' + x.t); c.append(svgOf('clr'));
+  c.onclick = () => { if (mv.dataset.swiped) return; attnHold(); foldMove(box, false, c.matches(':focus-visible') ? key : go); };
+  mv.append(attnRow(x, mv), c); box.append(el('span', 'swdel', 'Clear'), el('span', 'swdup', 'Clear'), mv); for (const l of box.querySelectorAll('.swdel,.swdup')) l.setAttribute('aria-hidden', 'true'); rowSwipe(box, mv, mv, go, go, 'away'); return box;
+}
+// the next one slides up under the finger: for a moment the list takes no taps, so a quick second tap clears nothing else
+function attnHold() { const g = $('gkList'); g.inert = true; clearTimeout(attnHold.t); attnHold.t = setTimeout(() => { g.inert = false; }, 450); }
+function attnClear(L, key) {
+  const was = LS.get('xlog.attn', {}), A = JSON.parse(JSON.stringify(attnMark())); for (const x of L) { A.c[x.info] = x.x; delete A.s[x.info]; }
+  if (!LS.set('xlog.attn', A)) { renderAttn(); return toast('Not cleared: this phone is out of space for the app.'); }
+  renderAttn(); const n = $('gkList').querySelector('.gkx'); if (key) $('gkList').inert = false; if (key && !$('attn').hidden) (n || $('bell')).focus({ preventScroll: true });
+  toast('Cleared. Still in Budget.', () => { LS.set('xlog.attn', was); renderAttn(); });
+}
+$('gkAll').onclick = () => { const L = attnInfo, key = $('gkAll').matches(':focus-visible'); attnHold(); foldMove($('gk'), false, () => attnClear(L, key)); };
+function renderAttn() {
+  const all = computeAttn(), act = all.filter(x => !x.info), n = act.length, A = attnMark(); attnInfo = all.filter(x => x.info); const dot = !n && attnInfo.some(x => !A.s[x.info]);
+  $('bellN').hidden = !n; $('bellN').textContent = n; $('attnN').textContent = n ? n + (n === 1 ? ' item' : ' items') : ''; $('attnNone').hidden = !!n;
+  $('bell').classList.toggle('dot', dot); $('bell').setAttribute('aria-label', 'Needs attention' + (n ? ': ' + $('attnN').textContent : dot ? ': something good to know' : ''));
+  $('attnList').replaceChildren(...act.map(x => attnRow(x))); $('gk').hidden = !attnInfo.length; $('gkAll').hidden = attnInfo.length < 2; $('gkList').replaceChildren(...attnInfo.map(infoRow));
+}
+function attnSeen() { const A = attnMark(), L = attnInfo.filter(x => !A.s[x.info]); if (L.length) { for (const x of L) A.s[x.info] = 1; LS.set('xlog.attn', A); renderAttn(); } }
+function openPanel() { if (!$('attn').hidden) return; openLayer('panel'); attnSeen(); $('attn').style.top = (document.querySelector('header').getBoundingClientRect().bottom + 6) + 'px'; $('attn').hidden = $('scrim').hidden = false; requestAnimationFrame(() => { $('attn').classList.add('on'); $('scrim').classList.add('on'); }); $('bell').setAttribute('aria-expanded', 'true'); buzz(5); }
 function closePanel(viaUi) {
   if ($('attn').hidden) return;
   if (viaUi && layers[layers.length - 1] === 'panel') { layers.pop(); ignorePop++; history.back(); }
@@ -3500,14 +3549,14 @@ function renderAcc() {
     acDelta[dbt.name] = delta; const li = el('li'), bits = [];
     const bill = forms && forms.bills && forms.bills.find(b => String(b.F || '').trim() === dbt.name && !blank(b.B));
     const paidCycle = bill && /paid/i.test(String(bill.status || ''));
-    const crit = !bill && rem > 0 && dbt.due && dbt.due >= t && dbt.due <= shift(t, 2);
+    const day = !bill && rem > 0 ? debtDay(dbt, trs) : null, crit = !!day;
     if (paidCycle) bits.push('Paid this month' + (bill.next ? ' · next ' + short(bill.next) : '')); else if (bill && billCrit(bill)) { li.classList.add('crit'); bits.unshift(dueWord(bill.next)); } else if (rem > 0 && dbt.due && dbt.due >= t && !crit) bits.push('Due ' + short(dbt.due));
-    if (crit) { li.classList.add('crit'); bits.unshift(dueWord(dbt.due)); }
-    debtState.push({ name: dbt.name, rem, due: dbt.due, crit });
+    if (crit) { li.classList.add('crit'); bits.unshift(dueWord(day)); }
+    debtState.push({ name: dbt.name, rem, due: day || dbt.due, crit });
     const w = el('div', 'csx'), cd = bankCard(dbt.name, rem > 0 ? peso(rem) : 'Paid off', '', ''); w.append(cd); li.append(w); if (bits.length) li.append(el('small', 'cdn', bits[0].split(' · ')[0])); cardActs(w, cd, dbt.name, rem); return li;
   }));
   $('accCard').hidden = !acc.accounts.length; $('debtCard').hidden = !acc.debts.length;
-  lastBal = balOf; renderBank(balOf); renderStmt(led, trs); renderIncoming(); renderGoals();
+  lastBal = balOf; const past = (x, d) => inR(x.d, acc.start) && x.d > d; renderBank(balOf, (n, d) => r2(cs(trs, x => x.t === n && past(x, d)) + (n === acc.payAcct ? cs(inc, x => past(x, d)) : 0) - cs(trs, x => x.f === n && past(x, d)) - cs(led, x => x.a === n && past(x, d)))); renderStmt(led, trs); renderIncoming(); renderGoals();
   money2('accTot', r2(tot)); money2('debtTot', r2(dtot)); $('hvo').hidden = !(tot > 0 || dtot > 0); $('hvo').children[0].style.flex = Math.max(0, tot) + ' 1 0'; $('hvo').children[1].style.flex = Math.max(0, dtot) + ' 1 0'; $('hvo').children[1].hidden = !(dtot > 0); renderHeadAcc(r2(tot), r2(dtot));
   const n = app.filter(e => kindOf(e) !== 'ot').length;
   $('accNote').textContent = `Counted like your Accounts sheet: from ${short(acc.start)}, up to today. Uses ${acc.file} (loaded ${short(isoOf(new Date(acc.at)))})${n ? ` plus ${n} ${n === 1 ? 'entry' : 'entries'} not yet in it` : ''}${cut.rows ? `, with ${cut.rows} ${cut.rows === 1 ? 'row' : 'rows'} you deleted or changed` : ''}. Entries dated in the future count on their date.`;
@@ -3536,19 +3585,23 @@ function editor(top, sub, pending, build, onSave, onRemove) {
   body.append(acts); d.append(sm, body); return d;
 }
 const numOrNull = v => { const n = num(v); return n == null ? null : n; };
-function renderBank(balOf) {
+const bankSeen = () => LS.get('xlog.bankAt', {});
+function renderBank(balOf, since) {
   const rows = forms && forms.bank || [];
   bankState = [];
-  $('bankCard').hidden = !rows.length || !acc; if (!rows.length || !acc) return;
+  $('bankCard').hidden = !rows.length || !acc; if (!rows.length || !acc) return; const B = bankSeen(), was = JSON.stringify(B);
   $('bankList').replaceChildren(...rows.map(b => {
     const ref = 'H' + b.row, h = cv('Accounts', ref, b.h), app = balOf[b.name];
-    const diff = h == null || app == null ? null : Math.round((h - app) * 100) / 100;
-    const sub = h == null ? 'Not checked yet' : diff === 0 ? 'Matches the sheet ✓' : `Bank ${diff > 0 ? 'has ' + peso(diff) + ' more' : 'has ' + peso(-diff) + ' less'} than the sheet: something is missing or extra`;
+    let diff = null, ok = ''; if (h == null || app == null) delete B[b.name]; else {
+      const k = isObj(B[b.name]) && B[b.name].h === h ? B[b.name] : B[b.name] = { h, d: today(), ok: '' }, now = cents(h - app), then = cents(now + since(b.name, k.d));
+      if (!k.ok && (!now || !then)) k.ok = today(); ok = k.ok; diff = ok ? 0 : then; if (ok && !now) ok = '';
+    }
+    const sub = h == null ? 'Not checked yet' : ok ? `Matched ${short(ok)} ✓` : !diff ? 'Matches the sheet ✓' : `Bank ${diff > 0 ? 'has ' + peso(diff) + ' more' : 'has ' + peso(-diff) + ' less'} than the sheet: something is missing or extra`;
     if (diff) bankState.push({ name: b.name, diff });
     const ed = editor([b.name, h == null ? '' : peso(h)], sub, isPend('Accounts', ref), body => { const x = inp('number', h ?? '', 'Balance in your bank app'); body.append(field('Bank / app balance', x)); return () => x.value; },
-      v => { const n = v.trim() === '' ? null : numOrNull(v); if (v.trim() !== '' && n == null) return 'Type a number.'; setCell('Accounts', ref, n, `${b.name} bank balance (Accounts ${ref})`, b.h); });
+      v => { const n = v.trim() === '' ? null : numOrNull(v); if (v.trim() !== '' && n == null) return 'Type a number.'; const K = bankSeen(); delete K[b.name]; LS.set('xlog.bankAt', K); setCell('Accounts', ref, n, `${b.name} bank balance (Accounts ${ref})`, b.h); });
     if (diff) ed.classList.add('crit'); return ed;
-  }));
+  })); if (JSON.stringify(B) !== was) LS.set('xlog.bankAt', B);
 }
 function renderStmt(led, trs) {
   const rows = forms && forms.stmt || [];
@@ -3923,7 +3976,7 @@ function updateMenus() {
   for (const r of document.querySelectorAll('.mrow[data-go]')) {
     const k = r.dataset.go, c = document.querySelector(`[data-sub="${k}"]`); hide(r, c.hidden);
     let x = ''; try { x = txt[k](c) || ''; } catch (e) { } say(r.querySelector('small'), x);
-    const nc = c.querySelectorAll('.crit, li.over').length; let bd = r.querySelector('.cnt'); if (!bd) { bd = el('span', 'cnt'); r.insertBefore(bd, r.querySelector('.chev')); } say(bd, nc ? String(nc) : ''); hide(bd, !nc);
+    const nc = c.querySelectorAll('.crit').length; let bd = r.querySelector('.cnt'); if (!bd) { bd = el('span', 'cnt'); r.insertBefore(bd, r.querySelector('.chev')); } say(bd, nc ? String(nc) : ''); hide(bd, !nc);
   }
   for (const m of document.querySelectorAll('.menu')) hide(m, ![...m.querySelectorAll('.mrow')].some(r => !r.hidden));
 }
@@ -3995,15 +4048,12 @@ function setStatus() {
   d.className = 'dot'; $('sync').textContent = 'Saved on this phone' + (lb ? ` · last backup ${short(lb)}` : ' · no backup yet') + '.';
   $('setup').hidden = lists.cats.length > 0;
   // reminder: entries that are in neither the workbook nor a backup, the oldest over 3 days old
-  const bAt = LS.get('xlog.lastBackupAt', lb ? dt(lb).getTime() : 0);
-  const risky = entries().filter(e => !e.exported && Math.max(e.created || 0, e.updated || 0) > bAt);
-  const oldest = Math.min(...risky.map(e => e.created || Date.now()));
-  const show = risky.length > 0 && Date.now() - oldest > 3 * 864e5;
-  $('nudge').hidden = !show;
-  if (show) {
-    $('nudgeT').textContent = `${risky.length} not in your workbook`;
-    $('nudgeP').textContent = `Only on this phone since ${short(isoOf(new Date(oldest)))}`;
-  }
+  const R = unsaved(); $('nudge').hidden = !R;
+  if (R) { $('nudgeT').textContent = `${R.n} not in your workbook`; $('nudgeP').textContent = `Only on this phone since ${short(R.from)}`; }
+}
+function unsaved() {
+  const lb = LS.get('xlog.lastBackup', null), bAt = LS.get('xlog.lastBackupAt', lb ? dt(lb).getTime() : 0), L = entries().filter(e => !e.exported && Math.max(e.created || 0, e.updated || 0) > bAt), old = Math.min(...L.map(e => e.created || Date.now()));
+  return L.length && Date.now() - old > 3 * 864e5 ? { n: L.length, from: isoOf(new Date(old)) } : null;
 }
 $('nudgeGo').onclick = () => goTab('exp');
 // ---------- export ----------
@@ -4975,14 +5025,14 @@ function rowSwipe(box, h, mv, right, left, stay) {
     const a = Math.abs(dx) > far() && (dx > 0 ? !!right : !!left); if (a !== armed) { armed = a; if (a) buzz(8); } box.classList.toggle('arm', a);
   });
   const end = ev => {
-    if (ev.pointerId !== id) return; id = null; if (mode !== 'x') return; mode = null; afterSwipe(); h.dataset.swiped = '1'; setTimeout(() => delete h.dataset.swiped, 400); if (stay !== 'act') LS.set('xlog.swHint', 1);
+    if (ev.pointerId !== id) return; id = null; if (mode !== 'x') return; mode = null; afterSwipe(); h.dataset.swiped = '1'; setTimeout(() => delete h.dataset.swiped, 400); const away = stay === 'away'; if (stay !== 'act' && !away) LS.set('xlog.swHint', 1);
     const v = ev.type === 'pointercancel' ? 0 : tr.speed(ev.timeStamp), go = ev.type !== 'pointercancel' && Math.abs(dx) > 40 && Math.abs(dx + flick(v, .99)) > far() && !(v * dx < 0 && Math.abs(v) > .25);
     if (stay === 'act' && go && (dx > 0 ? right : left)) { const f = dx > 0 ? right : left; back(v * 1000); buzz(15); f(); return; }
-    if (go && dx > 0 && right) {
-      gone = true; buzz(15); box.classList.add('arm'); const w = W(); if (calm()) { right(); gone = false; rest(); return; }
-      mv.style.transform = `translateX(${w}px)`; glide(mv, dx, w, Math.max(v * 1000, 900), xAt, null, 6, .26, null);
-      if (!stay || !stay()) { const hh = box.offsetHeight; box.style.overflow = 'hidden'; box.animate([{ height: hh + 'px' }, { height: hh + 'px', offset: .3 }, { height: '0px' }], { duration: 230, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'forwards' }); }
-      setTimeout(() => { right(); if (box.isConnected) { gone = false; for (const a of box.getAnimations()) a.cancel(); box.style.overflow = ''; rest(); } }, 220);
+    if (go && (dx > 0 ? right : away && left)) {
+      const fn = dx > 0 ? right : left, way = Math.sign(dx); gone = true; buzz(15); box.classList.add('arm'); const w = W() * way; if (calm()) { fn(); gone = false; rest(); return; }
+      mv.style.transform = `translateX(${w}px)`; glide(mv, dx, w, way * Math.max(way * v * 1000, 900), xAt, null, 6, .26, null);
+      if (!stay || away || !stay()) { const hh = box.offsetHeight; box.style.overflow = 'hidden'; box.animate([{ height: hh + 'px' }, { height: hh + 'px', offset: .3 }, { height: '0px' }], { duration: 230, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'forwards' }); }
+      setTimeout(() => { fn(); if (box.isConnected) { gone = false; for (const a of box.getAnimations()) a.cancel(); box.style.overflow = ''; rest(); } }, 220);
     } else if (go && dx < 0 && left) { back(v * 1000); buzz(15); left(); } else back(v * 1000);
   };
   h.addEventListener('pointerup', end); h.addEventListener('pointercancel', end);
