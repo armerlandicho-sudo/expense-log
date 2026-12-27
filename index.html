@@ -1414,24 +1414,34 @@ details.pp summary{gap:12px;min-height:64px}details.pp .pn{flex:1;min-width:0}de
 .fce button{font-size:22px}.fc.fem{font-size:calc(var(--d)*.54)}
 
 [hidden]{display:none!important}
+/* what folds away: one chevron, down when shut and up when open */
+.qfb svg,.dhb svg{flex:none;width:22px;height:22px;fill:none;stroke:var(--mute);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;transition:transform .24s var(--ease)}[aria-expanded=true]>svg{transform:rotate(180deg)}
+.qk>.qty{margin-top:22px}.qfh{align-items:center;margin-top:14px;margin-bottom:0}.qfh h3{flex:1;min-width:0}.hh .qfb{display:flex;align-items:center;gap:6px;width:100%;min-height:48px;margin:0;padding:0;font:inherit;letter-spacing:inherit;color:var(--ink);text-align:left;touch-action:manipulation}
+.qfb em{margin-left:auto;font-style:normal;font-size:16px;line-height:21px;font-weight:500;letter-spacing:0;color:var(--mute);font-variant-numeric:tabular-nums}.qfold{display:flow-root}.qfold[hidden]{display:none}.qfold>.qdays{margin-top:2px}.fgo{overflow:clip}
+.hfold{display:flex;align-items:center;gap:18px;margin:10px 4px 0}.hfold[hidden]{display:none}.hfold span{flex:1;font-size:15px;line-height:20px;color:var(--mute);font-variant-numeric:tabular-nums}.hfold button{all:unset;box-sizing:border-box;min-height:44px;min-width:44px;display:grid;place-items:center;font-size:16px;line-height:21px;font-weight:550;color:var(--link);cursor:pointer;touch-action:manipulation}.hfold button:disabled{color:var(--g1);cursor:default}
+#list>h2.dh,[data-look=light] #list>h2.dh{position:relative;top:auto;z-index:auto;margin:0;padding:0}#list>h2.dh:first-of-type{margin-top:0}#list>ul[hidden]+h2.dh::before,#list>.bk[hidden]+h2.dh::before{content:"";position:absolute;top:0;left:4px;right:4px;border-top:.5px solid var(--line)}#list>:not([hidden])+h2.dh:not(:first-child){margin-top:8px}
+.dhb{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:8px;width:100%;min-height:56px;padding:7px 4px;cursor:pointer;touch-action:manipulation}.dhb span{flex:1;min-width:0}.dhb b,.dhb small{display:block}.dhb b{font-size:17px;line-height:22px;font-weight:650;color:var(--ink)}.dhb small{font-size:15px;line-height:20px;font-weight:450;color:var(--mute)}.dhb em{white-space:nowrap;font-style:normal;font-size:16px;line-height:21px;font-weight:500;color:var(--mute);font-variant-numeric:tabular-nums}
+.hh .qfb:focus-visible,.dhb:focus-visible,.hfold button:focus-visible{outline:2px solid var(--sky);outline-offset:2px;border-radius:12px}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition-property:opacity,color,background-color!important;animation:none!important;scroll-behavior:auto!important}body button:active,.held,.lift.on,.tl2:active .ti,.ctx{transform:none!important}}
 </style>
 </head>
 <body>
 <div id="scroll"><main>
 <header><button type="button" class="back" id="back" hidden><span aria-hidden="true">‹</span><span id="backL">Back</span></button><span class="ttlS" id="ttlS" aria-hidden="true"></span><div class="hmon" id="hmon" hidden><button type="button" id="hPrev" aria-label="Previous month"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h1 id="hMonT"></h1><button type="button" id="hNext" aria-label="Next month"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div><div class="hacts" id="hactsH" hidden><button type="button" class="hbtn" id="hSeek" aria-label="Search" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button><button type="button" class="hbtn" id="hFbtn" aria-label="Filter"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18l-7 8v6l-4 2v-8z"/></svg><b class="fcount" hidden></b></button></div><div class="hacts" id="hactsM"><button type="button" class="hbtn bell" id="bell" aria-label="Needs attention" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span class="badge" id="bellN" hidden>0</span></button><button type="button" class="hbtn gear" id="tSet" role="tab" aria-selected="false" aria-label="Settings and help"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.9 1.2V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-2.9-1.2l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.7 1.7 0 0 0 3.1 14H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.2-2.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1A1.7 1.7 0 0 0 10 3.1V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 2.9 1.2l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0 1.2 2.9h.1a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div></header>
-<div class="ttlb"><h1 id="ttl" data-v="v4.4.0">Home</h1><span class="vsub" id="vsub">v4.4.0</span></div>
+<div class="ttlb"><h1 id="ttl" data-v="v4.5.0">Home</h1><span class="vsub" id="vsub">v4.5.0</span></div>
 
 <section id="pHome">
   <div class="card nudge" id="nudge" hidden style="margin:0 0 14px"><div><h3 id="nudgeT"></h3><p class="note" id="nudgeP"></p></div><button class="btn alt" type="button" id="nudgeGo">Save now</button></div>
   <div class="card" id="setup" hidden style="margin:0 0 14px"><h3>First, load your workbook</h3><p class="note">This copies your categories, payment methods, people and transport presets from its Lists sheet. Do it once; nothing leaves your phone.</p><button class="btn" type="button" id="goSetup">Load my workbook</button><button class="btn alt" type="button" id="goRestore" style="margin-top:8px">New phone? Restore a backup</button></div>
   <button type="button" class="hhero" id="hmHero"><span class="hhl"><span id="hmL"></span><em id="hmPace"></em></span><b id="hmV"></b><small id="hmD"></small><div id="hmBox"><span class="hch" id="hmChart"></span><div class="hbar"><i id="hmFill"></i><span id="hmNow" aria-hidden="true"></span></div><div class="hends"><span id="hmSp"></span><span id="hmOf"></span></div></div></button>
   <div class="hsync" id="hmNoPay" hidden><span id="hmNoPayT"></span><button type="button" id="hmNoPayB">Log pay</button></div>
-  <div class="qk" id="hmQ" hidden><div class="hh"><h3>Quick log</h3><button type="button" id="qEditB">Edit</button></div>
+  <div class="qk" id="hmQ" hidden>
     <div class="qty"><button type="button" class="qtype" id="qType"><span>Type or say it: <b>lunch 185</b></span></button><button type="button" class="qmic" id="qMic" aria-label="Say what you spent"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3"/></svg></button></div>
+    <div class="hh qfh"><h3><button type="button" class="qfb" id="qFoldB" aria-expanded="false" aria-controls="qFold"><span>Quick log</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg><em id="qFoldN"></em></button></h3><button type="button" id="qEditB" hidden>Edit</button></div>
+    <div class="qfold" id="qFold" hidden>
     <div class="qdays" id="qDays" role="group" aria-label="Day to log for"></div><p class="qfor" id="qFor" hidden></p>
     <div class="qtabs" id="qTabs" role="group" aria-label="Kind of day"></div><div class="qgrid" id="qGrid"></div><p class="qnone2" id="qClear" hidden></p><button type="button" class="qall" id="qAll" hidden></button>
-    <div class="qgrid qmore" id="qOne"></div><p class="qhint" id="qHint" hidden>Swipe a button left to change it first, right to log it for the day before.</p><div class="qdone" id="qDone" role="group" aria-label="Logged already" hidden></div><p class="note" id="qNone" hidden style="margin:12px 2px 0">Log the same thing on three days and it shows up here as a one-tap button.</p></div>
+    <div class="qgrid qmore" id="qOne"></div><p class="qhint" id="qHint" hidden>Swipe a button left to change it first, right to log it for the day before.</p><div class="qdone" id="qDone" role="group" aria-label="Logged already" hidden></div><p class="note" id="qNone" hidden style="margin:12px 2px 0">Log the same thing on three days and it shows up here as a one-tap button.</p></div></div>
   <div class="hp" id="hmPay" hidden><button type="button" class="hpo" id="hpOpen"><span class="hpt">Payoff plan<i aria-hidden="true">›</i></span><b id="hpV"></b><small id="hpD"></small><span class="hpb"><i id="hpF"></i></span><em id="hpP"></em></button><div class="hpn"><div><b id="hpN"></b><small id="hpW"></small></div><button type="button" id="hpB">Log payment</button></div></div>
   <div class="hsync" id="hmSync"><span id="hmSyncT" role="status"></span><button type="button" id="hmSyncB">Save now</button></div>
   <div id="hmAccBox"><div class="hh"><h3>Accounts</h3><button type="button" id="hmAccAll">See all</button></div><div class="hts" id="hmAcc"></div></div>
@@ -1446,6 +1456,7 @@ details.pp summary{gap:12px;min-height:64px}details.pp .pn{flex:1;min-width:0}de
   <button type="button" class="three" id="hTot" aria-label="Open this month's totals"><div><span>In</span><b id="hIn">₱0</b></div><div><span>Out</span><b id="hOut">₱0</b></div><div><span>Left</span><b id="hLeft">₱0</b></div></button>
   <div class="fchips" id="hFchips"></div>
   <div class="hint" id="swHint" hidden><span>Press and hold an entry for choices. Or swipe right to delete it, left to log it again today.</span><button type="button" id="swHintX">Got it</button></div>
+  <div class="hfold" id="hFold" hidden><span id="hFoldT"></span><button type="button" id="hShow">Show all</button><button type="button" id="hHide">Collapse all</button></div>
   <div id="list"></div>
 </section>
 
@@ -1543,11 +1554,12 @@ details.pp summary{gap:12px;min-height:64px}details.pp .pn{flex:1;min-width:0}de
   <div class="menu"><h4>This phone</h4><div class="mlist"><button type="button" class="mrow" id="setInst" hidden><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11M8 10l4 4 4-4"/><rect x="5" y="17" width="14" height="4" rx="1.5"/></svg></span><span class="mt">Install the app<small id="setInstS">Put it on your home screen</small></span><span class="chev" aria-hidden="true">›</span></button><button type="button" class="mrow" id="setVib" role="switch" aria-checked="true"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="4" width="8" height="16" rx="2"/><path d="M4 9v6M20 9v6"/></svg></span><span class="mt">Vibrate<small id="setVibS">When you save or swipe</small></span><span class="tog" aria-hidden="true"></span></button></div></div>
   <div class="menu"><h4>Help and about</h4><div class="mlist"><button type="button" class="mrow" data-go="help"><span class="mi" style="--mc:#2F7BF6"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.7M12 17v.01"/></svg></span><span class="mt">How to use the app<small data-subt="help"></small></span><span class="chev" aria-hidden="true">›</span></button><button type="button" class="mrow" data-go="news"><span class="mi" style="--mc:#E08A00"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.5 5.5L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-.5z"/></svg></span><span class="mt">What’s new<small data-subt="news"></small></span><span class="chev" aria-hidden="true">›</span></button><button type="button" class="mrow" data-go="priv"><span class="mi" style="--mc:#1F9D63"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg></span><span class="mt">Your privacy<small data-subt="priv"></small></span><span class="chev" aria-hidden="true">›</span></button><button type="button" class="mrow" id="setUpd"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.5-5.8M20 4v4h-4"/></svg></span><span class="mt">Check for updates<small id="setUpdS"></small></span></button></div></div>
   <div class="card help" id="helpCard" data-sub="help"><h3>How to use the app</h3>
-    <h4>Log something</h4><ul><li><b>Quick log</b> on Home learns what you log again and again. Tap one to log it, or <b>Log all</b> for the whole day. If the price changes each time, it asks for the amount.</li><li>The seven days above it show what you missed: no green dot means nothing logged. Tap a day to log for it.</li><li><b>Type or say it</b> takes several at once, such as “lunch 185, coffee 160 yesterday, toll”. To talk instead, tap the microphone. Check the list, then Save.</li><li><b>Swipe a card</b> in Accounts or Payoff: left logs an expense or a payment, right does the other. Tapping the card has the same buttons.</li><li><b>Avatars</b> in Accounts, next to Lend and loan, gives each person a face, an animal or a photo.</li><li>For anything else tap <b>+</b>: type the amount, tap what it was, then Save. <b>Save, next</b> keeps the form open for another one.</li><li>How you paid and Need or Want start as they were the last time. Tap them to change.</li><li><b>Press and hold</b> a Quick log button or an entry for more choices, such as change it first, log it again or delete.</li><li><b>Scan</b> reads a receipt photo. <b>Paste</b> reads a bank or e-wallet message.</li><li><b>Transfer</b> is for money moved between accounts and for card payments. <b>Pay</b> is for money coming in. <b>OT</b> logs overtime.</li></ul>
-    <h4>Swipe instead of tapping</h4><ul><li>On <b>Home</b>: swipe a <b>Quick log</b> button left to change it before saving, or right to log it for the day before.</li><li>On <b>+</b>: swipe the <b>Paid with</b> card to change how you paid, <b>Need</b> to make it <b>Want</b>, the date to go a day back, and the amount to take off the last digit.</li><li>In <b>Accounts</b>, open a card and swipe it to see the next one. Tap <b>Add picture</b> to use a picture of your own card.</li><li>In <b>History</b>, swipe the month’s totals to change month. On the calendar, swipe for the month before.</li><li>In <b>Bills</b>, swipe a bill left to log its payment, right to remove it. Steps in your plan are removed the same way.</li></ul><h4>Fix or repeat an entry</h4><ul><li>In <b>History</b>, tap an entry to change it. Swipe right to delete it, left to log it again today.</li><li>To see the rows in your Excel file, tap the filter button, then <b>In workbook</b>. Tap a row to change it.</li></ul>
+    <h4>Log something</h4><ul><li><b>Quick log</b> on Home learns what you log again and again. Tap its name to open it, and again to put it away. Tap a button to log it, or <b>Log all</b> for the whole day. If the price changes each time, it asks for the amount.</li><li>The seven days above it show what you missed: no green dot means nothing logged. Tap a day to log for it.</li><li><b>Type or say it</b> takes several at once, such as “lunch 185, coffee 160 yesterday, toll”. To talk instead, tap the microphone. Check the list, then Save.</li><li><b>Swipe a card</b> in Accounts or Payoff: left logs an expense or a payment, right does the other. Tapping the card has the same buttons.</li><li><b>Avatars</b> in Accounts, next to Lend and loan, gives each person a face, an animal or a photo.</li><li>For anything else tap <b>+</b>: type the amount, tap what it was, then Save. <b>Save, next</b> keeps the form open for another one.</li><li>How you paid and Need or Want start as they were the last time. Tap them to change.</li><li><b>Press and hold</b> a Quick log button or an entry for more choices, such as change it first, log it again or delete.</li><li><b>Scan</b> reads a receipt photo. <b>Paste</b> reads a bank or e-wallet message.</li><li><b>Transfer</b> is for money moved between accounts and for card payments. <b>Pay</b> is for money coming in. <b>OT</b> logs overtime.</li></ul>
+    <h4>Swipe instead of tapping</h4><ul><li>On <b>Home</b>: open <b>Quick log</b>, then swipe a button left to change it before saving, or right to log it for the day before.</li><li>On <b>+</b>: swipe the <b>Paid with</b> card to change how you paid, <b>Need</b> to make it <b>Want</b>, the date to go a day back, and the amount to take off the last digit.</li><li>In <b>Accounts</b>, open a card and swipe it to see the next one. Tap <b>Add picture</b> to use a picture of your own card.</li><li>In <b>History</b>, swipe the month’s totals to change month. On the calendar, swipe for the month before.</li><li>In <b>Bills</b>, swipe a bill left to log its payment, right to remove it. Steps in your plan are removed the same way.</li></ul><h4>Fix or repeat an entry</h4><ul><li><b>History</b> opens on the latest day. Tap another date to see that day, or <b>Show all</b> and <b>Collapse all</b> for the whole list.</li><li>In <b>History</b>, tap an entry to change it. Swipe right to delete it, left to log it again today.</li><li>To see the rows in your Excel file, tap the filter button, then <b>In workbook</b>. Tap a row to change it.</li></ul>
     <h4>Save to your workbook</h4><ul><li><b>Home</b> shows how many changes are not in your Excel file yet.</li><li>Tap Save now, then Save to Google Drive. The app gets the latest copy, adds your entries and saves it back.</li><li>Before you edit in Excel, tap Unlock to edit. Close Excel before you save from the phone.</li></ul>
     <h4>See where you stand</h4><ul><li><b>Home</b> shows what is safe to spend. The solid line is your spending, the dashed line is your budget. Slide a finger along it to see any day, or tap it for the charts.</li><li><b>Accounts</b> is what you have and owe now. Tap one to see what moved, log an expense from it, or pay it.</li><li><b>Payoff</b> is your plan to be debt-free: what is still owed, when it ends, and what the next payment is. Slide to see what paying more a month does.</li><li>Turn on <b>When one is paid off, add its payment to the next</b> to compare paying the highest interest first with the smallest balance first.</li><li>The bell lists only what needs action, such as a bill due or a category over budget.</li></ul></div>
   <div class="card help" id="newsCard" data-sub="news"><h3>What’s new</h3>
+    <h4>4.5.0</h4><ul><li>Quick log on Home stays folded until you tap its name. It folds again the next time you open the app.</li><li>History shows the latest day. The other days wait under their date, with the number of entries and the total. <b>Show all</b> and <b>Collapse all</b> are at the top.</li></ul>
     <h4>4.4.0</h4><ul><li>Swipe a Quick log button on Home. Left opens it filled in, so you can change it first; once it is logged, left logs one more. Right logs it for the day before.</li><li>All your Quick log buttons show in two columns now. None are hidden off the side.</li><li>Your workbook can run oldest first or newest first. Entries of the same day show the newest one first either way.</li></ul>
     <h4>4.3.2</h4><ul><li>For your home screen widget: each save to Google Drive also saves a small summary with your safe to spend, next payments and last days of spending. It goes to your own Drive only, beside your backup.</li><li>A quick double tap on <b>Log all</b> no longer unticks an entry in the list that opens.</li></ul>
     <h4>4.3.1</h4><ul><li>Deleting or changing an entry counts at once in Accounts, Payoff, budgets and safe to spend. Before, they only followed after your next save.</li><li><b>Log all</b> on Home shows the list first. Untick what did not happen, then log the rest.</li><li>Quick log buttons stay in place after a tap, so a second tap can’t log the next one by mistake.</li><li>An entry you change or delete in Excel stays that way. The app no longer adds the old one again on the next save.</li></ul>
@@ -2373,7 +2385,7 @@ function chip(text, on, fn, extra) { const b = el('button', 'chip', text); b.typ
 // ---------- category icons: picked by words in the category's name, so any workbook works ----------
 const ctxOf = new WeakMap(); // what press and hold offers
 const cardPic = {}, cardRaw = {}; // account name -> your picture of its card, once loaded
-const ICON = {
+const ICON = { fold: '<path d="M6 9.5l6 6 6-6"/>',
   user: '<circle cx="12" cy="8" r="4"/><path d="M4.500 20a7.500 7.500 0 0 1 15 0"/>',
   pic: '<rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="8.500" cy="10" r="1.500"/><path d="M4 17l5-4 3 2 4-4 5 5"/>',
   food: '<path d="M4.500 3v6M7 3v7a2.500 2.500 0 0 1-5 0V3M4.500 12.500V21"/><path d="M17 21v-7h-3V7c0-2.500 1.500-4 3-4zM17 3v11"/>',
@@ -2501,6 +2513,43 @@ function logMany(rs, d) {
   const sum = done.reduce((a, r) => a + r.total, 0), late = done.every(r => r.date === done[0].date) && done[0].date !== today() ? ' for ' + short(done[0].date) : '';
   toast((done.length === 1 ? `Saved ${done[0].desc} ${peso(sum)}` : `Saved ${done.length} entries, ${peso(sum)}`) + late, () => { for (const r of done) { delete cache[r.id]; } persist(); refresh(); toast('Removed'); }); return true;
 }
+// ---------- parts that fold away ----------
+// opens or shuts a part: quick, straight, no bounce; a second tap halfway turns it round from where it is
+const foldRun = new WeakMap();
+const foldH = x => x.hidden ? 0 : x.getBoundingClientRect().height;
+function foldMove(x, on, then, h0 = foldH(x)) {
+  const was = foldRun.get(x); if (was) was.cancel(); x.hidden = false;
+  const full = x.getBoundingClientRect().height, h1 = on ? full : 0, at = h => h ? { height: h + 'px', opacity: Math.min(1, h / (full || 1)) } : { height: '0px', opacity: 0, paddingTop: '0px', paddingBottom: '0px' };
+  const end = () => { foldRun.delete(x); x.classList.remove('fgo'); if (!on) x.hidden = true; if (then) then(); };
+  if (calm() || document.hidden || !x.animate || Math.abs(h1 - h0) < 1) { end(); if (on && x.animate) x.animate({ opacity: [0, 1] }, 150); return; }
+  x.classList.add('fgo'); const a = x.animate([at(h0), at(h1)], { duration: 240, easing: 'cubic-bezier(.2,.8,.2,1)' }); foldRun.set(x, a); a.onfinish = end;
+}
+// Quick log waits under its heading until it is needed: shut when the app opens, and again after five minutes away
+let qOpen = false, qAway = 0;
+function foldQuick(on) {
+  if (on === qOpen) return; const h = foldH($('qFold')); qOpen = on; if (!on) { qDay = today(); qSet = null; qEdit = false; drawFold(); } else renderQuick(); foldMove($('qFold'), on, on ? null : renderQuick, h);
+}
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) qAway = Date.now(); else if (qOpen && qAway && Date.now() - qAway > 3e5) { qOpen = false; qDay = today(); qSet = null; qEdit = false; renderQuick(); }
+});
+// days in History: the latest one is open, the rest wait under their date. A search or a filter shows what it found
+let hAll = null, hKey = null, hKs = []; const hDay = new Map();
+const hFound = () => !!($('q').value.trim() || fH.cats.length || fH.pays.length || fH.need || fH.status || fH.min !== '' || fH.max !== '' || fH.kind);
+const dayOpen = d => hDay.has(d) ? hDay.get(d) : hAll != null ? hAll : hFound();
+function foldKeys(ks) {
+  const key = [hMon, hSrc, $('q').value.trim(), JSON.stringify(fH)].join('|'), t = today(); if (key !== hKey) { hKey = key; hAll = null; hDay.clear(); }
+  const d = ks.find(k => k && k <= t) ?? ks[0]; if (hAll == null && d != null && !hDay.has(d)) hDay.set(d, true); hKs = ks; foldBar();
+}
+function foldBar() {
+  $('hFold').hidden = hKs.length < 2; $('hFoldT').textContent = hKs.length + ' days'; $('hShow').disabled = hKs.every(dayOpen); $('hHide').disabled = !hKs.some(dayOpen);
+}
+function foldAll(on) { hAll = on; hDay.clear(); renderHist(true); if (!calm() && $('list').animate) $('list').animate({ opacity: [.4, 1] }, { duration: 180, easing: 'ease-out' }); }
+$('hShow').onclick = () => foldAll(true); $('hHide').onclick = () => foldAll(false);
+function foldDay(d, name, n, sum, body, fill) {
+  const h = el('h2', 'dh'), b = el('button', 'dhb'), on = dayOpen(d), full = () => { if (!body.firstChild) fill(body); }; b.type = 'button';
+  const w = el('span'); w.append(el('b', '', name), el('small', '', n + (n === 1 ? ' entry' : ' entries'))); b.append(w, el('em', '', sum), svgOf('fold')); b.setAttribute('aria-expanded', String(on)); body.hidden = !on; if (on) full(); h.append(b);
+  b.onclick = () => { const o = !dayOpen(d); hDay.set(d, o); b.setAttribute('aria-expanded', String(o)); if (o) full(); foldMove(body, o); foldBar(); }; return [h, body];
+}
 // ---------- Quick log on Home: pick a day, tap what happened ----------
 let qDay = today(), qSet = null, qEdit = false;
 let qMine = [], qPast = [];
@@ -2536,9 +2585,15 @@ function renderQuick() {
   const todo = s ? s.items.filter(x => s.core.has(x.n) && !x.last.ask && !past().some(p => p.d === qDay && p.n === x.n)).map(x => x.last) : []; const hold = !!s && !qEdit && s.items.some(x => qFresh.has(x.n)); $('qAll').hidden = todo.length < 2 && !hold || qEdit; $('qAll').style.visibility = todo.length < 2 ? 'hidden' : ''; $('qAll').textContent = `Log all ${todo.length} · ${peso0(todo.reduce((a, r) => a + r.x, 0))}`; $('qAll').onclick = () => askMany(todo, qDay);
   const fv = favs.filter(f => !(s && s.items.some(x => x.n === f.desc))).map(f => [{ n: f.desc, x: f.total, c: f.cat, s: f.sub, need: f.need, pay: f.pay, split: f.split, share: f.share }, f]), one = h.one.filter(x => !favs.some(f => f.desc === x.n)).map(x => [x.last]);
   const rest = [...fv, ...one], left = rest.filter(a => !isDone(a[0].n)), did = [...done, ...rest.filter(a => isDone(a[0].n))]; $('qOne').hidden = !left.length; $('qOne').replaceChildren(...left.map(a => qTile(...a))); $('qHint').hidden = qEdit || !!LS.get('xlog.qsHint', 0) || !(open.length + left.length); $('qDone').hidden = !did.length; $('qDone').replaceChildren(...did.map(a => qTile(a[0], a[1], true)));
-  $('qEditB').hidden = !(sets.length + fv.length + one.length); $('qEditB').textContent = qEdit ? 'Done' : 'Edit'; $('qNone').hidden = !!(sets.length + fv.length + one.length);
+  $('qEditB').textContent = qEdit ? 'Done' : 'Edit'; $('qNone').hidden = !!(sets.length + fv.length + one.length); drawFold.any = !!(sets.length + fv.length + one.length); drawFold.n = open.length + left.length; drawFold();
   $('qFor').textContent = qDay === t ? '' : 'Logging for ' + dt(qDay).toLocaleDateString('en-PH', { weekday: 'long', day: 'numeric', month: 'short' }); $('qFor').hidden = qDay === t;
 }
+// the heading: a chevron, and how many buttons wait inside. With nothing learned yet there is nothing to fold
+function drawFold() {
+  const on = qOpen || !drawFold.any, b = $('qFoldB'); b.setAttribute('aria-expanded', String(on)); b.disabled = !drawFold.any; b.querySelector('svg').style.display = drawFold.any ? '' : 'none';
+  $('qFoldN').textContent = on ? '' : drawFold.n ? drawFold.n + ' ready' : 'All logged'; $('qEditB').hidden = !on || !drawFold.any; if (!foldRun.has($('qFold'))) $('qFold').hidden = !on;
+}
+$('qFoldB').onclick = () => foldQuick(!qOpen);
 $('qEditB').onclick = () => { qEdit = !qEdit; renderQuick(); }; $('qType').onclick = () => openWrite();
 // ---------- the tiles in Add: your most used subcategories, one tap for both category and subcategory ----------
 const ckey = (c, s) => c + '|' + s;
@@ -3692,16 +3747,14 @@ function renderHist(typing) {
   const box = $('list'); box.replaceChildren();
   if (!shown.length) box.append(el('p', 'empty', q ? `No entries match “${$('q').value.trim()}”.` : !all.length ? 'Nothing logged yet. Saved entries show here by day.' : fActive(fH) ? 'Nothing matches this filter.' : 'Nothing logged in this month on this phone.'));
   const days = {}; for (const e of shown) (days[e.date] = days[e.date] || []).push(e);
-  drawLots(box, Object.keys(days).sort().reverse(), d => {
-    const h = el('h2', 'dh'); h.append(el('span', '', dayLbl(d)));
-    const sp = days[d].reduce((s, e) => s + mine(e), 0); h.append(el('span', '', sp ? peso(sp) : ''));
-    const ul = el('ul');
-    for (const e of days[d].sort((x, y) => (y.created || 0) - (x.created || 0))) {
+  const ks = Object.keys(days).sort().reverse(); foldKeys(ks);
+  drawLots(box, ks, d => {
+    const sp = days[d].reduce((s, e) => s + mine(e), 0);
+    return foldDay(d, dayLbl(d), days[d].length, sp ? peso(sp) : '', el('ul'), ul => { for (const e of days[d].sort((x, y) => (y.created || 0) - (x.created || 0))) {
       const li = el('li'), btn = entryRow(e);
       btn.onclick = () => { if (btn.dataset.swiped) { delete btn.dataset.swiped; return; } loadForm(e); }; li.append(el('span', 'swdel', 'Delete'), el('span', 'swdup', 'Log again today'), btn); swipe(li, btn, e); ul.append(li);
-    }
-    return [h, ul];
-  }, d => days[d].length, [hMon, q, JSON.stringify(fH)].join());
+    } });
+  }, d => dayOpen(d) ? days[d].length : 1, [hMon, q, JSON.stringify(fH)].join());
   if (typing !== true) { renderAcc(); renderAttn(); pendUI(pend); }
 }
 $('budMore').onclick = () => { budAll = !budAll; renderHist(); };
@@ -3729,13 +3782,9 @@ function renderBook() {
   const box = $('list'), all = bookList(), q = ($('q').value || '').trim().toLowerCase();
   const cur = (cfg, row, col) => cv(cfg.sheet, col + row.r, row.v[col]);
   const shown = all.filter(x => (histAll() || (x.d || '').slice(0, 7) === hMon) && words(q).every(w => Object.values(x.row.v).some(v => v != null && String(v).toLowerCase().includes(w)))).sort((a, b) => (b.d || '').localeCompare(a.d || '') || b.row.r - a.row.r);
-  if (!bookRows) { box.replaceChildren(el('p', 'empty', 'Load your workbook to see and edit its rows here.')); return; }
-  const cap = 120, list = shown.slice(0, cap), groups = [];
-  let lastD, card = null;
-  for (const x of list) {
-    if (!card || x.d !== lastD) { const h = el('h2', 'dh'); h.append(el('span', '', x.d ? dayLbl(x.d) : 'No date'), el('span', '', '')); card = el('div', 'card bk'); groups.push(h, card); lastD = x.d; }
-    card.append(bookEditor(x));
-  }
+  if (!bookRows) { foldKeys([]); box.replaceChildren(el('p', 'empty', 'Load your workbook to see and edit its rows here.')); return; }
+  const cap = 120, list = shown.slice(0, cap), groups = [], days = new Map(); for (const x of list) { const k = x.d || ''; if (!days.has(k)) days.set(k, []); days.get(k).push(x); }
+  foldKeys([...days.keys()]); for (const [d, xs] of days) groups.push(...foldDay(d, d ? dayLbl(d) : 'No date', xs.length, '', el('div', 'card bk'), c => c.append(...xs.map(bookEditor))));
   box.replaceChildren(...groups, ...(shown.length > cap ? [el('p', 'note', `Showing the newest ${cap} of ${shown.length}. Use the month arrows or search to find others.`)] : []), ...(!shown.length ? [el('p', 'empty', q ? `No workbook rows match “${$('q').value.trim()}”.` : 'No workbook rows here.')] : []),
     el('p', 'note', `From ${bookRows.file} (loaded ${short(isoOf(new Date(bookRows.at)))}). Edits go into the workbook on your next save, in the same row. Cells worked out by formulas stay as they are. The app’s totals count them already.`));
 }
@@ -3813,6 +3862,7 @@ const titleOf = w => w === 'home' ? dt(today()).toLocaleDateString('en-PH', { mo
 function tab(w) {
   if (w !== 'home' && curTab === 'home') setTimeout(qLeave, 0);
   const was = curTab, y0 = $('scroll').scrollTop, way = deepPage(w) && !deepPage(was) ? 1 : deepPage(was) && !deepPage(w) ? -1 : 0; if (way === 1) keepY = { [was]: y0 };
+  if (w === 'hist' && was !== 'hist') hKey = null;
   curTab = w; document.body.dataset.tab = w; qDay = today(); qEdit = false; if (sub) showSub(null); $('ttl').textContent = titleOf(w);
   for (const [id, k] of [['tHome', 'home'], ['tHist', 'hist'], ['tAcc', 'acc'], ['tPlan', 'plan'], ['tSet', 'set']]) $(id).setAttribute('aria-selected', w === k || k === 'home' && (w === 'sum' || w === 'exp') ? 'true' : 'false');
   for (const [id, k] of [['pHome', 'home'], ['pHist', 'hist'], ['pSum', 'sum'], ['pAcc', 'acc'], ['pPlan', 'plan'], ['pExp', 'exp'], ['pSet', 'set']]) $(id).hidden = w !== k;
