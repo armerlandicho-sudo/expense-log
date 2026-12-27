@@ -1437,7 +1437,7 @@ details.pp summary{gap:12px;min-height:64px}details.pp .pn{flex:1;min-width:0}de
 <body>
 <div id="scroll"><main>
 <header><button type="button" class="back" id="back" hidden><span aria-hidden="true">‹</span><span id="backL">Back</span></button><span class="ttlS" id="ttlS" aria-hidden="true"></span><div class="hmon" id="hmon" hidden><button type="button" id="hPrev" aria-label="Previous month"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h1 id="hMonT"></h1><button type="button" id="hNext" aria-label="Next month"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div><div class="hacts" id="hactsH" hidden><button type="button" class="hbtn" id="hSeek" aria-label="Search" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button><button type="button" class="hbtn" id="hFbtn" aria-label="Filter"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18l-7 8v6l-4 2v-8z"/></svg><b class="fcount" hidden></b></button></div><div class="hacts" id="hactsM"><button type="button" class="hbtn bell" id="bell" aria-label="Needs attention" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span class="badge" id="bellN" hidden>0</span></button><button type="button" class="hbtn gear" id="tSet" role="tab" aria-selected="false" aria-label="Settings and help"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.9 1.2V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-2.9-1.2l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.7 1.7 0 0 0 3.1 14H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.2-2.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1A1.7 1.7 0 0 0 10 3.1V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 2.9 1.2l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0 1.2 2.9h.1a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div></header>
-<div class="ttlb"><h1 id="ttl" data-v="v4.6.0">Home</h1><span class="vsub" id="vsub">v4.6.0</span></div>
+<div class="ttlb"><h1 id="ttl" data-v="v4.6.1">Home</h1><span class="vsub" id="vsub">v4.6.1</span></div>
 
 <section id="pHome">
   <div class="card nudge" id="nudge" hidden style="margin:0 0 14px"><div><h3 id="nudgeT"></h3><p class="note" id="nudgeP"></p></div><button class="btn alt" type="button" id="nudgeGo">Save now</button></div>
@@ -1525,7 +1525,7 @@ details.pp summary{gap:12px;min-height:64px}details.pp .pn{flex:1;min-width:0}de
   <div id="localWrap">
   <div class="card">
     <h3>1. Pick your workbook</h3>
-    <p class="note" id="step1N">Your newest Expense_2026 file. Only your new rows go in; nothing else in it changes.</p>
+    <p class="note" id="step1N">Your newest Expense file. Only your new rows go in; nothing else in it changes.</p>
     <div class="file"><button class="btn alt" type="button" tabindex="-1">Choose .xlsx file</button><input id="file" type="file" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" aria-label="Choose workbook"></div>
     <p class="note" id="fileInfo" style="margin:10px 0 0"></p>
   </div>
@@ -1568,6 +1568,7 @@ details.pp summary{gap:12px;min-height:64px}details.pp .pn{flex:1;min-width:0}de
     <h4>Save to your workbook</h4><ul><li><b>Home</b> shows how many changes are not in your Excel file yet.</li><li>Tap Save now, then Save to Google Drive. The app gets the latest copy, adds your entries and saves it back.</li><li>Before you edit in Excel, tap Unlock to edit. Close Excel before you save from the phone.</li></ul>
     <h4>See where you stand</h4><ul><li>The <b>bell</b> counts what needs doing: a payment due, a balance that doesn’t match your bank, an account below zero, late pay, and entries not saved for three days. Each one leaves by itself once it is done. Going over a budget is listed under <b>Good to know</b>: tap its ✕ or swipe it away.</li><li><b>Home</b> shows what is safe to spend. The solid line is your spending, the dashed line is your budget. Slide a finger along it to see any day, or tap it for the charts.</li><li><b>Accounts</b> is what you have and owe now. Tap one to see what moved, log an expense from it, or pay it.</li><li><b>Payoff</b> is your plan to be debt-free: what is still owed, when it ends, and what the next payment is. Slide to see what paying more a month does.</li><li>Turn on <b>When one is paid off, add its payment to the next</b> to compare paying the highest interest first with the smallest balance first.</li><li>The bell lists only what needs action, such as a bill due or a category over budget.</li></ul></div>
   <div class="card help" id="newsCard" data-sub="news"><h3>What’s new</h3>
+    <h4>4.6.1</h4><ul><li>Ready for a new year’s workbook. Choose it under <b>Use a different workbook</b>: what you saved last year is not added again, and Quick log and past months stay.</li></ul>
     <h4>4.6.0</h4><ul><li>The red number on the bell now counts only what needs doing. Those stay until they are done, then leave by themselves.</li><li>Going over a budget is under <b>Good to know</b>. Tap ✕, swipe it away, or use <b>Clear all</b>. It comes back only if you go much further over, or go over again in a new month.</li><li>New on the bell: pay that is late, and entries not saved for three days.</li><li>The bank check compares with the day you typed the balance, so a new expense no longer looks like a mismatch.</li></ul>
     <h4>4.5.0</h4><ul><li>Quick log on Home stays folded until you tap its name. It folds again the next time you open the app.</li><li>History shows the latest day. The other days wait under their date, with the number of entries and the total. <b>Show all</b> and <b>Collapse all</b> are at the top.</li></ul>
     <h4>4.4.0</h4><ul><li>Swipe a Quick log button on Home. Left opens it filled in, so you can change it first; once it is logged, left logs one more. Right logs it for the day before.</li><li>All your Quick log buttons show in two columns now. None are hidden off the side.</li><li>Your workbook can run oldest first or newest first. Entries of the same day show the newest one first either way.</li></ul>
@@ -2301,7 +2302,7 @@ const num = v => { const n = parseFloat(String(v).replace(/,/g, '').replace(/[^0
 const isObj = v => !!v && typeof v === 'object' && !Array.isArray(v), isArr = Array.isArray, SHAPE = {
   'xlog.lists': isObj, 'xlog.aside': isArr, 'xlog.hist': isObj, 'xlog.v2.cache': isObj, 'xlog.v2.outbox': isArr, 'xlog.favs': isArr, 'xlog.cells': isObj, 'xlog.dels': isObj, 'xlog.gdrive': isObj, 'xlog.plan27': isObj, 'xlog.draft': isObj,
   'xlog.tiles': v => isArr(v) && v.every(x => typeof x === 'string'), 'xlog.qhide': isArr, 'xlog.snap': v => isObj(v) && isObj(v.months) && (v.items == null || isArr(v.items)),
-  'xlog.acc': v => isObj(v) && isArr(v.accounts) && isArr(v.debts), 'xlog.head': v => isObj(v) && isArr(v.months), 'xlog.forms': v => isObj(v) && ['bills', 'debts', 'plan', 'checks'].every(k => isArr(v[k])),
+  'xlog.acc': v => isObj(v) && isArr(v.accounts) && isArr(v.debts), 'xlog.head': v => isObj(v) && isArr(v.months), 'xlog.lasty': v => isObj(v) && isArr(v.items) && isArr(v.months) && typeof v.before === 'string', 'xlog.forms': v => isObj(v) && ['bills', 'debts', 'plan', 'checks'].every(k => isArr(v[k])),
   'xlog.rows': v => isObj(v) && ['Ledger', 'Transfers', 'Income', 'OT Log'].every(k => v[k] == null || isArr(v[k].rows)), 'xlog.lock': v => isObj(v) && typeof v.h === 'string' && typeof v.salt === 'string', 'xlog.lockTry': isArr, 'xlog.attn': isObj, 'xlog.bankAt': isObj, 'xlog.faces': isObj,
   'xlog.lastBackup': v => typeof v === 'string' && /^\d{4}-\d\d-\d\d$/.test(v), 'xlog.lastBackupAt': v => typeof v === 'number', 'xlog.extra': v => typeof v === 'number', 'xlog.wr': v => typeof v === 'string',
 };
@@ -3338,7 +3339,7 @@ function renderHeadSum(mon, spentLive) {
     const side = [cards ? `${peso(cards)} paid to cards and loans` : '', mr && mr.saved ? `${peso(mr.saved)} saved` : ''].filter(Boolean);
     if (side.length) rows.push(kvRow('Also moved', side.join(' · '), 'side'));
     $('monList').replaceChildren(...rows);
-    $('monN').textContent = 'Left = pay received − spent − house − finance charges, the same as your 2026 in review sheet. Card payments and savings are shown, not subtracted.' + (src ? ` From ${src}, plus entries not yet in it.` : '');
+    $('monN').textContent = 'Left = pay received − spent − house − finance charges, the same as the year in review sheet. Card payments and savings are shown, not subtracted.' + (src ? ` From ${src}, plus entries not yet in it.` : '');
   }
   // year (its own page)
   const yr = head && head.year, ms = head ? head.months : [];
@@ -3724,7 +3725,9 @@ $('planAdd').onclick = () => {
 };
 let bookRows = LS.get('xlog.rows', null);
 async function takeRows(b) { try { const o = { file: bookName, at: Date.now() }; for (const n of ['Ledger', 'Transfers', 'Income', 'OT Log']) o[n] = await XL.readRows(b, n); o.pays = (await XL.readTable(b, 'Income')).rows.filter(x => x.date).map(x => ({ d: x.date, s: x.C, st: x.D, open: typeof x.G !== 'number', x: typeof x.G === 'number' ? x.G : typeof x.E === 'number' ? x.E : null, e: typeof x.E === 'number' ? x.E : null })); bookRows = o; } catch (er) { bookRows = null; } LS.set('xlog.rows', bookRows); freshHead(); LS.set('xlog.head', head); keepBook(); }
-async function takeHead(b) { try { head = { ...(await XL.readHeadline(b)), file: bookName, at: Date.now() }; } catch (er) { head = null; } LS.set('xlog.head', head); }
+// the year sheet is named after its year
+const yearSheet = b => { const n = Object.keys(b.sheets).find(k => /^\d{4} in review$/.test(k)); return n ? { ...b, sheets: { ...b.sheets, '2026 in review': b.sheets[n] } } : b; };
+async function takeHead(b) { try { head = { ...(await XL.readHeadline(yearSheet(b))), file: bookName, at: Date.now() }; } catch (er) { head = null; } LS.set('xlog.head', head); }
 async function takeForms(b) {
   try { const fm = await XL.readForms(b); forms = { ...fm, file: bookName, at: Date.now() }; } catch (er) { forms = null; }
   LS.set('xlog.forms', forms);
@@ -3733,6 +3736,15 @@ async function takeAcc(b) {
   try { const a = await XL.readAccounts(b); acc = a ? { ...a, file: bookName, at: Date.now() } : null; } catch (er) { acc = null; }
   LS.set('xlog.acc', acc); setTimeout(cardFill, 0);
 }
+// The rows of the file before a new year's one stay on this phone, a year back. They are only shown, never saved to the new file
+let lastY = LS.get('xlog.lasty', null);
+async function keepLast(bk) {
+  let s = ''; try { s = (await XL.readAccounts(bk)).start || ''; } catch (e) {}
+  if (s && snap && snap.items && snap.file && acc && acc.start && acc.start < s && appName(snap.file) !== appName(bookName)) lastY = { file: snap.file, before: s, items: snap.items.filter(i => i[0] < s && i[0] >= +s.slice(0, 4) - 1 + s.slice(4)), months: ((head && head.months) || []).filter(x => x.mon < s.slice(0, 7)) };
+  else if (lastY && !(s >= lastY.before)) lastY = null;
+  LS.set('xlog.lasty', lastY);
+}
+const withLast = led => { if (lastY) led.items = [...lastY.items.map(([date, desc, cat, my, need, pay, sub, rem]) => ({ date, desc, cat, my, total: my, share: 0, need, pay, sub, rem })), ...led.items]; return led; };
 function takeSnap(led) {
   const months = {};
   for (const it of led.items) {
@@ -4064,7 +4076,7 @@ async function loadBook(buf, fname, fromDrive) {
   $('fileInfo').textContent = 'Reading ' + f.name + '…'; $('step2').hidden = true; book = null; pl = null; $('expInfo').textContent = ''; bookFromDrive = !!fromDrive;
   try {
     srcBuf = buf; book = await XL.open(JSZip, srcBuf.slice(0)); bookName = f.name.replace(/\s*\(\d+\)(?=\.xlsx$)/i, ''); // drop Chrome's " (3)" copy number so the file keeps its real name
-    const nl = await XL.readLists(book), led = await XL.readLedger(book);
+    await keepLast(book); const nl = await XL.readLists(book), led = withLast(await XL.readLedger(book));
     const nh = {}, cs = {};
     for (const it of led.items) if (it.desc && it.cat) { nh[it.desc] = { cat: it.cat, sub: it.sub, need: it.need, pay: it.pay }; if (it.sub) { cs[it.cat] = cs[it.cat] || {}; cs[it.cat][it.sub] = (cs[it.cat][it.sub] || 0) + 1; } }
     nl.catSubs = Object.fromEntries(Object.entries(cs).map(([c, o]) => [c, Object.keys(o).sort((a, b) => o[b] - o[a])]));
@@ -4093,8 +4105,10 @@ function cellPlan() {
 }
 // An entry already saved to this workbook that is not there any more was changed or deleted in the workbook itself. It is not added again; the Save page says so.
 const inThis = e => typeof e.exported === 'string' && appName(e.exported) === appName(bookName);
+// already saved in another file and dated before this one starts counting (Accounts, counted from): it belongs to last year's file
+const lastYears = e => typeof e.exported === 'string' && !inThis(e) && !!(acc && acc.start) && (e.date || '') < acc.start;
 async function planFor(bk, skip) {
-  const p = await XL.plan(bk, entries(), lists, skip), ok = e => !inThis(e); p.gone = [...p.exp, ...p.tr, ...p.payAdd, ...p.payUpd.map(u => u.e), ...p.ot].filter(inThis);
+  const p = await XL.plan(bk, entries(), lists, skip), ok = e => !inThis(e) && !lastYears(e); p.gone = [...p.exp, ...p.tr, ...p.payAdd, ...p.payUpd.map(u => u.e), ...p.ot].filter(inThis);
   for (const k of ['exp', 'tr', 'payAdd', 'ot']) p[k] = p[k].filter(ok); p.payUpd = p.payUpd.filter(u => ok(u.e)); return p;
 }
 // after a save: an entry whose workbook row you changed in History › In workbook gets the same change
@@ -4107,8 +4121,8 @@ function twinUp() {
 }
 async function planExport() {
   if (!book) return;
-  let rd = null;
-  try { rd = await resolveDels(book); pl = await planFor(book, rd.skip); pl.delFound = rd.found; pl.delMissing = rd.missing; } catch (er) { $('fileInfo').textContent = 'Could not check the file. ' + plainErr(er); return; }
+  let rd = null; const bk = book;
+  try { rd = await resolveDels(bk); const p = await planFor(bk, rd.skip); if (bk !== book) return; pl = p; pl.delFound = rd.found; pl.delMissing = rd.missing; } catch (er) { if (bk !== book) return; $('fileInfo').textContent = 'Could not check the file. ' + plainErr(er); return; }
   for (const e of pl.already) if (!e.exported && cache[e.id]) put({ ...cache[e.id], exported: bookName });
   { const old = pl.already.filter(e => e.exported && !inThis(e) && cache[e.id]); for (const e of old) cache[e.id] = { ...cache[e.id], exported: bookName }; if (old.length) persist(); } // seen in this workbook
   const box = $('plan'); box.replaceChildren();
@@ -4204,7 +4218,7 @@ async function finishExport(b, how) {
   if (!parts.length) parts.push('nothing changed');
   const where = how === 'drive' || how === 'drivenew' ? `Saved to Google Drive.` : how === 'share' ? `Shared ${bookName}` : how === 'fallback' ? `Chrome on this phone can't share Excel files, so ${bookName} was saved to Downloads instead (the Share button is now hidden). Move it over your old copy. Then delete it from Downloads, or Chrome will add (1), (2)… to the next one` : `Saved ${bookName} to Downloads`;
   $('expInfo').textContent = $('gdMsg').textContent = how === 'drive' || how === 'drivenew' ? `${where} ${parts.join('; ').replace(/^./, c => c.toUpperCase())}.` : `${where}. ${parts.join('; ').replace(/^./, c => c.toUpperCase())}.${how === 'share' ? ' Save it in place of your old copy.' : how === 'download' ? ' Put it in place of your old copy.' : ''} Excel updates every total when it opens it.`;
-  srcBuf = await blob.arrayBuffer(); book = await XL.open(JSZip, srcBuf.slice(0)); takeSnap(await XL.readLedger(book)); await takeAcc(book); await takeForms(book); await takeHead(book); await takeRows(book); renderHist(); await planExport();
+  srcBuf = await blob.arrayBuffer(); book = await XL.open(JSZip, srcBuf.slice(0)); takeSnap(withLast(await XL.readLedger(book))); await takeAcc(book); await takeForms(book); await takeHead(book); await takeRows(book); renderHist(); await planExport();
 }
 function resetShare() { $('expShare').textContent = 'Share to another app'; $('expShare').classList.add('alt'); }
 async function doExport(share) {
@@ -4315,7 +4329,7 @@ function renderDrive() {
       'For a new workbook version, bring it here with Use a different workbook. It replaces this file’s content, so there is still only one.',
       'Edit it in Excel, not Google Sheets. Google Sheets changes the formatting when it saves.'].map(t => el('li', '', t)));
   }
-  $('step1N').textContent = on && !linked ? 'Choose your newest Expense_2026 file. You only do this once.' : 'Choose your newest Expense_2026 file. Only your new rows go in; nothing else in it changes.';
+  $('step1N').textContent = on && !linked ? 'Choose your newest Expense file. You only do this once.' : 'Choose your newest Expense file. Only your new rows go in; nothing else in it changes.';
   $('step2N').hidden = !on || linked;
   $('expDrive').hidden = !on || linked;
   $('exp').classList.toggle('alt', on && !linked);
@@ -4326,7 +4340,10 @@ let chg = null;
 $('gdChg').onchange = async () => {
   const f = $('gdChg').files[0]; $('gdChg').value = ''; if (!f) return;
   const name = appName(f.name);
-  try { const buf = await f.arrayBuffer(); const bk = await XL.open(JSZip, buf.slice(0)); const led = await XL.readLedger(bk); chg = { buf, name };
+  try { const buf = await f.arrayBuffer(); const bk = await XL.open(JSZip, buf.slice(0)); const led = await XL.readLedger(bk); let s = ''; try { s = (await XL.readAccounts(bk)).start || ''; } catch (e) {}
+    const late = s && acc && acc.start && acc.start < s ? entries().filter(e => !e.exported && (e.date || '') < s).length + Object.keys(cells).length + Object.keys(dels).length : 0;
+    if (late) { chg = null; $('gdChgBox').hidden = true; gdSay(`${late === 1 ? '1 change is' : late + ' changes are'} not saved to ${gd.name} yet. Save first, then choose the new file again.`); return; }
+    chg = { buf, name };
     $('gdChgInfo').textContent = `${name}, latest entry ${led.lastDate ? dayLbl(led.lastDate) : 'none'}. Use it as your workbook? It replaces ${gd.name} in Google Drive. Entries already in it won’t be added twice.`;
     $('gdChgBox').hidden = false; $('gdChgBox').scrollIntoView({ behavior: 'smooth', block: 'center' }); }
   catch (e) { chg = null; $('gdChgBox').hidden = true; gdSay('That file could not be read as a workbook. Pick the .xlsx again.'); }
@@ -4803,7 +4820,8 @@ function safeNow() {
   return out(cents(b.safe - spent), { pay: b.pay, billsLeft: b.billsLeft, spent });
 }// money in a month, the same sums as the "Money in" card: pay received, your share spent, house and finance charges
 function monthMoney(mon, spent) {
-  const r2 = n => Math.round(n * 100) / 100, k = moneyIn(mon), mr = head && head.months.find(x => x.mon === mon); if (k) return { pay: k.rec, house: k.house, fin: k.fin, cards: k.cards, left: r2(k.rec - spent - k.house - k.fin) };
+  const r2 = n => Math.round(n * 100) / 100, o = lastY && mon < lastY.before.slice(0, 7) && lastY.months.find(x => x.mon === mon); if (o) return { pay: o.pay || 0, house: o.house || 0, fin: o.fin || 0, cards: o.cards || 0, left: r2((o.pay || 0) - spent - (o.house || 0) - (o.fin || 0)) };
+  const k = moneyIn(mon), mr = head && head.months.find(x => x.mon === mon); if (k) return { pay: k.rec, house: k.house, fin: k.fin, cards: k.cards, left: r2(k.rec - spent - k.house - k.fin) };
   const pay = r2((mr ? mr.pay || 0 : 0) + appPayIn(mon)), house = mr ? mr.house || 0 : 0, fin = mr ? mr.fin || 0 : 0;
   return { pay, house, fin, cards: mr ? mr.cards : 0, left: r2(pay - spent - house - fin) };
 }
