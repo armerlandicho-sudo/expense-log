@@ -700,7 +700,7 @@ main{padding-bottom:44px}
 .nw2{position:relative;display:grid;grid-template-rows:1fr 1fr;border-radius:14px;overflow:hidden;background:var(--deep)}.nw2 button{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:7px;min-height:32px;padding:0 11px;font-size:15px;color:var(--dim);cursor:pointer;transition:background .12s,color .12s}.nw2 svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.nw2 .n[aria-pressed=true]{background:#D8F5E6;color:#0A4A33;font-weight:700}.nw2 .w[aria-pressed=true]{background:#FFE0EE;color:#7A1645;font-weight:700}
 .leaf{all:unset;box-sizing:border-box;display:flex;flex-direction:column;border-radius:13px;overflow:hidden;background:#fff;color:#14161A;text-align:center;cursor:pointer;min-height:62px}.leaf small{background:#6A7080;color:#fff;font-size:12px;line-height:20px;font-weight:600}.leaf.off small{background:#FFD84D;color:#3A2E00}.leaf b{flex:1;display:grid;place-items:center;font-size:22px;font-weight:700;font-variant-numeric:tabular-nums}
 .purp{all:unset;box-sizing:border-box;border-radius:14px;background:var(--deep);padding:9px 14px;cursor:pointer}.purp small,.purp b{display:block}.purp small{font-size:12px;line-height:16px;color:var(--dim)}.purp b{font-size:16px;line-height:21px;font-weight:600}
-.ftc{display:grid;grid-template-columns:minmax(0,1fr) 44px minmax(0,1fr);gap:8px;align-items:center;margin-top:16px}.ftc .swap{min-width:0;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:var(--key);color:var(--ink);display:grid;place-items:center}.ftc .swap svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#finHint{margin:10px 4px 0;font-size:13px;line-height:18px}.ftc{display:grid;grid-template-columns:minmax(0,1fr) 44px minmax(0,1fr);gap:8px;align-items:center;margin-top:16px}.ftc .swap{min-width:0;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:var(--key);color:var(--ink);display:grid;place-items:center}.ftc .swap svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 #more{margin-top:8px}#more summary{min-height:42px;color:var(--mute);font-size:15px}#nameBox{margin-top:4px}#cName{margin-top:10px}
 #newActs{display:flex;gap:10px}#newActs #save{flex:1;min-width:0}#newActs #saveNx{flex:none;width:auto;padding:0 18px;margin:0}.addsh .amt em.ok{color:var(--mint)}
 .addsh .amt input{color:var(--ink)}
@@ -1437,7 +1437,7 @@ details.pp summary{gap:12px;min-height:64px}details.pp .pn{flex:1;min-width:0}de
 <body>
 <div id="scroll"><main>
 <header><button type="button" class="back" id="back" hidden><span aria-hidden="true">‹</span><span id="backL">Back</span></button><span class="ttlS" id="ttlS" aria-hidden="true"></span><div class="hmon" id="hmon" hidden><button type="button" id="hPrev" aria-label="Previous month"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h1 id="hMonT"></h1><button type="button" id="hNext" aria-label="Next month"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div><div class="hacts" id="hactsH" hidden><button type="button" class="hbtn" id="hSeek" aria-label="Search" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button><button type="button" class="hbtn" id="hFbtn" aria-label="Filter"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18l-7 8v6l-4 2v-8z"/></svg><b class="fcount" hidden></b></button></div><div class="hacts" id="hactsM"><button type="button" class="hbtn bell" id="bell" aria-label="Needs attention" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span class="badge" id="bellN" hidden>0</span></button><button type="button" class="hbtn gear" id="tSet" role="tab" aria-selected="false" aria-label="Settings and help"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.9 1.2V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-2.9-1.2l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.7 1.7 0 0 0 3.1 14H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.2-2.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1A1.7 1.7 0 0 0 10 3.1V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 2.9 1.2l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0 1.2 2.9h.1a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div></header>
-<div class="ttlb"><h1 id="ttl" data-v="v4.6.1">Home</h1><span class="vsub" id="vsub">v4.6.1</span></div>
+<div class="ttlb"><h1 id="ttl" data-v="v4.6.2">Home</h1><span class="vsub" id="vsub">v4.6.2</span></div>
 
 <section id="pHome">
   <div class="card nudge" id="nudge" hidden style="margin:0 0 14px"><div><h3 id="nudgeT"></h3><p class="note" id="nudgeP"></p></div><button class="btn alt" type="button" id="nudgeGo">Save now</button></div>
@@ -1568,6 +1568,7 @@ details.pp summary{gap:12px;min-height:64px}details.pp .pn{flex:1;min-width:0}de
     <h4>Save to your workbook</h4><ul><li><b>Home</b> shows how many changes are not in your Excel file yet.</li><li>Tap Save now, then Save to Google Drive. The app gets the latest copy, adds your entries and saves it back.</li><li>Before you edit in Excel, tap Unlock to edit. Close Excel before you save from the phone.</li></ul>
     <h4>See where you stand</h4><ul><li>The <b>bell</b> counts what needs doing: a payment due, a balance that doesn’t match your bank, an account below zero, late pay, and entries not saved for three days. Each one leaves by itself once it is done. Going over a budget is listed under <b>Good to know</b>: tap its ✕ or swipe it away.</li><li><b>Home</b> shows what is safe to spend. The solid line is your spending, the dashed line is your budget. Slide a finger along it to see any day, or tap it for the charts.</li><li><b>Accounts</b> is what you have and owe now. Tap one to see what moved, log an expense from it, or pay it.</li><li><b>Payoff</b> is your plan to be debt-free: what is still owed, when it ends, and what the next payment is. Slide to see what paying more a month does.</li><li>Turn on <b>When one is paid off, add its payment to the next</b> to compare paying the highest interest first with the smallest balance first.</li><li>The bell lists only what needs action, such as a bill due or a category over budget.</li></ul></div>
   <div class="card help" id="newsCard" data-sub="news"><h3>What’s new</h3>
+    <h4>4.6.2</h4><ul><li>A finance charge goes in the right way round by itself: the card in <b>From</b>, the charge in <b>To</b>.</li><li>A new due date shows everywhere at once, not only after the next save.</li></ul>
     <h4>4.6.1</h4><ul><li>Ready for a new year’s workbook. Choose it under <b>Use a different workbook</b>: what you saved last year is not added again, and Quick log and past months stay.</li></ul>
     <h4>4.6.0</h4><ul><li>The red number on the bell now counts only what needs doing. Those stay until they are done, then leave by themselves.</li><li>Going over a budget is under <b>Good to know</b>. Tap ✕, swipe it away, or use <b>Clear all</b>. It comes back only if you go much further over, or go over again in a new month.</li><li>New on the bell: pay that is late, and entries not saved for three days.</li><li>The bank check compares with the day you typed the balance, so a new expense no longer looks like a mismatch.</li></ul>
     <h4>4.5.0</h4><ul><li>Quick log on Home stays folded until you tap its name. It folds again the next time you open the app.</li><li>History shows the latest day. The other days wait under their date, with the number of entries and the total. <b>Show all</b> and <b>Collapse all</b> are at the top.</li></ul>
@@ -1613,6 +1614,7 @@ details.pp summary{gap:12px;min-height:64px}details.pp .pn{flex:1;min-width:0}de
     <div id="fTr" hidden>
       <div class="again" id="cTrPre" role="group" aria-label="Transfers you did before"></div>
       <div class="ftc"><button type="button" class="pc big" id="fromB"></button><button type="button" class="swap" id="swap" aria-label="Swap From and To"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h15M15 4l4 4-4 4M20 16H5M9 12l-4 4 4 4"/></svg></button><button type="button" class="pc big" id="toB"></button></div>
+      <p class="note" id="finHint" role="status" hidden></p>
       <select id="from" hidden aria-hidden="true"></select><select id="to" hidden aria-hidden="true"></select>
     </div>
     <div id="fPay" hidden>
@@ -2804,7 +2806,7 @@ function renderChips() {
   cardFace($('payB'), st.pay, 'Paid with'); $('payB').hidden = $('cNeed').hidden = kind !== 'exp'; leafFace($('dayB'), st.date || t);
   needTile(); renderSplit();
   $('purpB').hidden = kind !== 'tr'; $('purpB').replaceChildren(el('small', '', 'What for'), el('b', '', st.purpose || 'Optional'));
-  cardFace($('fromB'), $('from').value, 'From'); cardFace($('toB'), $('to').value, 'To');
+  cardFace($('fromB'), $('from').value, 'From'); cardFace($('toB'), $('to').value, 'To'); finSay();
   if (kind === 'exp') renderAgain();
   if (kind === 'tr') $('cTrPre').replaceChildren(...trPresets().map(o => { const b = el('button', '', `${o.f} → ${o.t}`); b.type = 'button'; if (o.x || o.p) b.append(el('small', '', o.x ? peso0(o.x) : o.p)); b.setAttribute('aria-label', [`From ${o.f} to ${o.t}`, o.p, o.x ? peso(o.x) : ''].filter(Boolean).join(', ')); b.setAttribute('aria-pressed', $('from').value === o.f && $('to').value === o.t && st.purpose === o.p ? 'true' : 'false'); b.onclick = () => { $('from').value = o.f; $('to').value = o.t; st.purpose = o.p; if (o.x && !amtVal($('amt').value)) { $('amt').value = o.x; amtPreview(); } buzz(5); renderChips(); renderStep(); }; return b; }));
   if (kind === 'ot') renderOtPre();
@@ -2828,9 +2830,24 @@ function renderChips() {
 }
 $('payB').onclick = () => openPick('pay', st.pay, p => { st.pay = p; st.payOwn = true; renderChips(); renderStep(); });
 $('dayB').onclick = () => openPick('day', st.date, d => { st.date = d; renderChips(); renderStep(); });
-$('purpB').onclick = () => openPick('purp', st.purpose, p => { st.purpose = p; renderChips(); });
+// a finance charge adds to what a card owes: the card goes in From, the charge in To, whichever was picked first. The swap button still turns it round, for a charge the bank gives back
+const finOf = L => L.find(p => /^finance charge$/i.test(p)) || '';
+function finSay() {
+  const P = finOf(lists.parties), D = debtNames(), f = $('from').value, t = $('to').value, s = kind !== 'tr' || !P ? '' : t === P && D.includes(f) ? 'This adds to what you owe.' : f === P && D.includes(t) ? 'This lowers what you owe. Use it only for a charge given back.' : '';
+  const h = $('finHint'); h.hidden = !s; if (h.textContent !== s) h.textContent = s;
+}
+function finSide(id, was) {
+  const P = finOf(lists.parties), W = finOf(lists.purposes), D = debtNames(), f = $('from').value, t = $('to').value; if (!P) return;
+  if (id !== 'purp' && st.finAuto && f !== P && t !== P && !D.includes(t)) { st.purpose = ''; st.finAuto = false; return; }
+  const hit = id === 'purp' ? !!W && st.purpose === W && f !== P : $(id).value === P || !!W && st.purpose === W && id === 'to' && D.includes(t) && f !== P; if (!hit) return;
+  const own = editing || st.frOwn, last = () => (trPast().find(r => r.t === P && D.includes(r.f)) || {}).f || '';
+  if (id === 'purp' && own && f && t) return;
+  const c = D.includes(t) ? t : f && f !== P && (D.includes(f) || own || !D.length) ? f : D.includes(was) ? was : last();
+  $('from').value = c; $('to').value = P; if (W && st.purpose !== W) { st.purpose = W; st.finAuto = true; }
+}
+$('purpB').onclick = () => openPick('purp', st.purpose, p => { st.purpose = p; st.finAuto = false; finSide('purp'); renderChips(); renderStep(); });
 for (const id of ['from', 'to']) $(id + 'B').onclick = () => openPick(id, $(id).value, p => {
-  $(id).value = p; if ($('from').value === $('to').value) $(id === 'from' ? 'to' : 'from').value = ''; const f = $('from').value, to = $('to').value; if (f && to && !st.purpose) { const l = entries().filter(e => kindOf(e) === 'tr' && e.from === f && e.to === to && e.purpose).sort((a, b) => (b.created || 0) - (a.created || 0))[0]; st.purpose = l ? l.purpose : debtNames().includes(to) ? payPurpose() : ''; } renderChips(); renderStep(); });
+  const was = $(id).value; $(id).value = p; if (id === 'from') st.frOwn = true; if ($('from').value === $('to').value) $(id === 'from' ? 'to' : 'from').value = ''; finSide(id, was); const f = $('from').value, to = $('to').value; if (f && to && !st.purpose) { const l = entries().filter(e => kindOf(e) === 'tr' && e.from === f && e.to === to && e.purpose).sort((a, b) => (b.created || 0) - (a.created || 0))[0]; st.purpose = l ? l.purpose : debtNames().includes(to) ? payPurpose() : ''; } renderChips(); renderStep(); });
 $('favAdd').onclick = () => {
   if (kind !== 'exp') return; const [e, msg, bad] = readForm(); if (!e) { showErr(msg, bad); return; }
   if (favs.some(f => f.desc === e.desc && f.total === e.total && f.pay === e.pay)) { toast('Already on Quick log'); return; }
@@ -2961,7 +2978,7 @@ $('scanFile').onchange = async () => {
 
 function clearForm(keepCtx) {
   editing = null; $('f').reset();
-  st.need = ''; st.purpose = ''; st.step = kind === 'ot' ? 'more' : 'num'; st.payOwn = st.needOwn = false; st.auto = ''; smsShow(false);
+  st.need = ''; st.purpose = ''; st.frOwn = st.finAuto = false; st.step = kind === 'ot' ? 'more' : 'num'; st.payOwn = st.needOwn = false; st.auto = ''; smsShow(false);
   if (!keepCtx) { st.pay = ''; st.date = today(); st.src = ''; st.payday = nearestPayday(); st.dep = today(); }
   st.dayType = dayTypes()[0]; st.otPay = '';
   $('more').open = false; showErr(''); LS.set('xlog.draft', null);
@@ -3543,7 +3560,7 @@ function renderAcc() {
     return li;
   }));
   let dtot = 0; debtState = []; negAcc = acc.accounts.filter(a => balOf[a.name] < 0).map(a => [a.name, balOf[a.name]]);
-  $('debtList').replaceChildren(...acc.debts.map(dbt => {
+  $('debtList').replaceChildren(...acc.debts.map(debtNow).map(dbt => {
     const ch = dbt.chargesFrom ? sum(led, x => x.a === dbt.name && inR(x.d, dbt.chargesFrom)) : [0, 0];
     const out = sum(trs, x => x.f === dbt.name && inR(x.d, dbt.paymentsFrom)), paid = sum(trs, x => x.t === dbt.name && inR(x.d, dbt.paymentsFrom));
     const rem = r2(Math.max(dbt.opening + ch[0] + out[0] - paid[0], 0)), delta = r2(ch[1] + out[1] - paid[1] + (dbt.chargesFrom ? cs(cut.led, x => x.a === dbt.name && inR(x.d, dbt.chargesFrom)) : 0) + cs(cut.trs, x => x.f === dbt.name && inR(x.d, dbt.paymentsFrom)) - cs(cut.trs, x => x.t === dbt.name && inR(x.d, dbt.paymentsFrom))); dtot += rem;
@@ -4729,7 +4746,7 @@ function billsNow() {
   if (!forms || !forms.hasBills || !forms.bills || !bookRows || !bookRows.Transfers || !bookRows.Ledger) return null;
   const t = today(), [y, m] = t.split('-').map(Number), app = waiting(), at = (k, D) => isoOf(new Date(y, m - 1 + k, Math.min(D, new Date(y, m + k, 0).getDate())));
   const paid = moveRows(app).filter(x => !blank(x.f)).concat(bookRows.Ledger.rows.map(({ v }) => ({ d: serialISO(v.A), t: v.F, x: typeof v.H === 'number' ? v.H : 0 })), app.filter(e => kindOf(e) === 'exp').map(e => ({ d: e.date, t: e.desc, x: e.total }))).filter(x => x.d && x.d <= t);
-  const L = forms.bills.map(b => { const v = c => cv('Bills', c + b.row, b[c]), own = c => b['f' + c] && !cells[cellKey('Bills', c + b.row)], F = v('F'), debt = acc && acc.debts.find(d => lcs(d.name) === lcs(F));
+  const L = forms.bills.map(b => { const v = c => cv('Bills', c + b.row, b[c]), own = c => b['f' + c] && !cells[cellKey('Bills', c + b.row)], F = v('F'), debt = acc && acc.debts.map(debtNow).find(d => lcs(d.name) === lcs(F));
     const D = own('D') && debt ? (debt.due ? +debt.due.slice(8) : 0) : Math.floor(Number(v('D')) || 0), C = own('C') && debt ? debt.monthly : Number(v('C')) || 0;
     return { row: b.row, E: v('E'), F: lcs(F), C, G: !blank(v('B')) && D >= 1 ? at(0, D) : '', P: D >= 1 ? at(1, D) : '', S: D >= 1 ? at(-1, Math.min(D, +at(0, D).slice(8))) : '' }; });
   const max = a => a.reduce((p, q) => q > p ? q : p, ''), min = a => a.reduce((p, q) => q < p ? q : p, '9999');
@@ -4745,6 +4762,11 @@ function billsNow() {
   return L;
 }
 // bill labels and reminders use today's date and what is paid by now
+// a card or loan with the due date and monthly payment typed here, also while they wait for the next save
+function debtNow(d) {
+  const f = forms && forms.debts && forms.debts.find(x => x.name === d.name); if (!f) return d; const o = { ...d }, e = 'E' + f.row, m = 'F' + f.row;
+  if (isPend('Accounts', e)) { const v = cv('Accounts', e); o.due = v && v.date || null; } if (isPend('Accounts', m)) { const v = cv('Accounts', m); o.monthly = typeof v === 'number' ? v : 0; } return o;
+}
 function liveBills() { const L = billsNow(); if (L) for (const b of forms.bills) { const q = L.find(x => x.row === b.row); if (q) { b.status = q.status; b.next = q.next || null; } } }
 // past months and the year: refresh the totals kept from the file with the rows in it
 function freshHead() {
@@ -5154,7 +5176,7 @@ function acctFill(n) {
   acNow = n; $('acT').textContent = n; $('acPic').hidden = !cardPic[n]; $('acPic').setAttribute('aria-label', 'Change the picture of ' + n); $('acPic').onclick = () => cardEdit(n); for (const c of $('acB').querySelectorAll('.acf')) { const on = c.dataset.n === n; c.classList.toggle('on', on); c.querySelector('.wcx').tabIndex = on ? 0 : -1; }
   const btn = (t, ic, fn) => { const b = el('button', '', t); b.type = 'button'; b.prepend(svgOf(ic)); b.onclick = fn; return b; }, acts = el('div', 'aca');
   if (pay) acts.append(btn('Log expense', 'pen', () => { closeAcct(); openAdd(); st.pay = pay; st.payOwn = true; renderChips(); renderStep(); }));
-  acts.append(debt ? btn('Log payment', 'cash', () => { closeAcct(); logPayment(debt); }) : btn('Move money', 'swap', () => { closeAcct(); openAdd('tr'); $('from').value = n; if ($('from').selectedIndex < 0) $('from').value = ''; renderChips(); renderStep(); }));
+  acts.append(debt ? btn('Log payment', 'cash', () => { closeAcct(); logPayment(debt); }) : btn('Move money', 'swap', () => { closeAcct(); openAdd('tr'); $('from').value = n; st.frOwn = true; if ($('from').selectedIndex < 0) $('from').value = ''; renderChips(); renderStep(); }));
   if (debt) acts.append(btn('Payoff plan', 'flag', () => goTab('plan')));
   const q = (l, x) => { const d = el('div'); d.append(el('span', '', l), el('b', '', peso0(x))); return d; }, two = el('div', 'acm'); two.append(q(debt ? 'Used this month' : 'In this month', debt ? debt.chg : s(x => x.x > 0)), q(debt ? 'Paid this month' : 'Out this month', debt ? debt.paid : s(x => x.x < 0)));
   const bits = []; if (debt) { if (debt.left > 0 && debt.due) bits.push(`${peso0(debt.left)} to pay. ${dueTxt(debt)}.`); if (debt.rate && debt.rem) bits.push(`About ${peso0(debt.rem * debt.rate)} interest a month.`); } const del = acDelta[n]; if (del) bits.push(`${del > 0 ? '+' : '−'}${peso(Math.abs(del))} of this is not in your workbook yet.`);
@@ -5266,7 +5288,7 @@ function cardSwipe(box, b, left, right, seen = 'xlog.cdHint') {
 function cardActs(box, b, n, owe, long) {
   const p = payFor(n), log = p && [long ? 'Log expense' : 'Log', 'pen', () => { openAdd(); st.pay = p; st.payOwn = true; renderChips(); renderStep(); }];
   if (owe !== undefined) { const d = [long ? 'Log payment' : 'Pay', 'cash', () => { const x = debtList().find(q => q.name === n); if (x) logPayment(x); }]; cardSwipe(box, b, owe > 0 ? d : log, owe > 0 ? log : null); return; }
-  const mv = ['Move', 'swap', () => { openAdd('tr'); $('from').value = n; if ($('from').selectedIndex < 0) $('from').value = ''; renderChips(); renderStep(); }]; cardSwipe(box, b, log || mv, log ? mv : null);
+  const mv = ['Move', 'swap', () => { openAdd('tr'); $('from').value = n; st.frOwn = true; if ($('from').selectedIndex < 0) $('from').value = ''; renderChips(); renderStep(); }]; cardSwipe(box, b, log || mv, log ? mv : null);
 }
 // ---------- say it: the browser turns speech into text, the app reads that like anything you type ----------
 const SRec = window.SpeechRecognition || window.webkitSpeechRecognition, N1 = { zero: 0, one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12, thirteen: 13, fourteen: 14, fifteen: 15, sixteen: 16, seventeen: 17, eighteen: 18, nineteen: 19, twenty: 20, thirty: 30, forty: 40, fifty: 50, sixty: 60, seventy: 70, eighty: 80, ninety: 90 };
