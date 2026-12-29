@@ -1453,6 +1453,14 @@ details.pp summary{gap:12px;min-height:64px}details.pp .pn{flex:1;min-width:0}de
 /* the eye: hides what is owed on cards and loans */
 .trio>div[hidden]{display:none!important}.eyr{display:flex;align-items:center;justify-content:space-between;gap:12px}.eye,.hh .eye{all:unset;box-sizing:border-box;flex:none;width:44px;height:44px;display:grid;place-items:center;border-radius:50%;color:var(--hm,var(--mute));cursor:pointer;margin:-10px -6px -10px 0;-webkit-tap-highlight-color:transparent;transition:transform .12s,background .12s}.eye:active{transform:scale(.9);background:rgba(var(--w),.12)}.eye:focus-visible{outline:2px solid var(--sky)}.eye svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .hh:has(.eye){align-items:center}.acf .eye{position:absolute;right:12px;bottom:12px;margin:0;color:inherit}
+/* need or want: a full dot is a need, a ring is a want */
+:root{--need:#5EA0FF;--want:#FFB02E;--rbg:#1D2027}[data-look=light]{--need:#1F63F0;--want:#D96A00;--rbg:#fff}
+.ndt{box-sizing:border-box;display:inline-block;flex:none;width:10px;height:10px;border-radius:50%;background:var(--need)}.ndt.w{background:var(--rbg);border:3px solid var(--want)}.ico:has(>.ndt){position:relative}.ico>.ndt{position:absolute;right:-4px;bottom:-4px;width:13px;height:13px;box-shadow:0 0 0 2.5px var(--rbg)}.nwi{margin-right:8px;vertical-align:0}
+.nwkey{display:none;align-items:center;justify-content:center;gap:8px;margin:18px 0 0;font-size:15px;line-height:20px;color:var(--hm,var(--g1))}.nwkey .ndt+span+.ndt{margin-left:14px}#list:has(.ndt)~.nwkey{display:flex}
+.hbtn[hidden],.eye[hidden]{display:none!important}.pkh .eye{margin:0}
+/* a line you can tap to change */
+.tapr{cursor:pointer;min-height:44px;-webkit-tap-highlight-color:transparent;transition:opacity .12s}.tapr:active{opacity:.55}.tapr:focus-visible{outline:2px solid var(--sky);outline-offset:2px;border-radius:10px}#dItems li.tapr,#dayList li.tapr,.kv li.tapr{align-items:center}
+.pkb.box .ed{border:0;margin:0;padding:0}.pkb.box .ed>summary::after,.pkb.box .ed .swin::after{display:none!important}.pkb.box .acts .btn:only-child{grid-column:1/-1}.eyr+.kv,.eyr+.safe,.eyr+#stmtList{margin-top:12px}.pkb.box .note{margin:16px 2px 0}.pfold{margin:6px 0 2px}.pfold>summary{min-height:44px;display:flex;align-items:center;color:var(--sky);font-size:16px;font-weight:600;cursor:pointer;list-style:none}.pfold>summary::-webkit-details-marker{display:none}
 /* the receipt: the Save button grows into it, a glow runs once round the edge */
 .rcS{position:fixed;inset:0;z-index:20;background:rgba(4,5,8,.56);opacity:0;pointer-events:none;transition:opacity .2s linear}.rcS.on{opacity:1;pointer-events:auto}[data-look=light] .rcS{background:rgba(255,246,240,.7)}[data-look=light] .rc{box-shadow:0 14px 44px rgba(190,100,50,.22)}
 .rc{--rb:#0D0B0E;--rt:#fff;--rs:#CFC9D4;--rw:rgba(255,255,255,.08);position:fixed;z-index:21;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));max-width:440px;margin:0 auto;border-radius:36px;overflow:hidden;isolation:isolate;background:var(--rb);color:var(--rt);opacity:0;pointer-events:none;will-change:opacity,clip-path}[data-look=light] .rc{--rb:#fff;--rt:#0E1226;--rs:#474D66;--rw:#F6F1EC}.rc.on{opacity:1;pointer-events:auto}
@@ -1463,8 +1471,8 @@ details.pp summary{gap:12px;min-height:64px}details.pp .pn{flex:1;min-width:0}de
 </head>
 <body>
 <div id="scroll"><main>
-<header><button type="button" class="back" id="back" hidden><span aria-hidden="true">‹</span><span id="backL">Back</span></button><span class="ttlS" id="ttlS" aria-hidden="true"></span><div class="hmon" id="hmon" hidden><button type="button" id="hPrev" aria-label="Previous month"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h1 id="hMonT"></h1><button type="button" id="hNext" aria-label="Next month"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div><div class="hacts" id="hactsH" hidden><button type="button" class="hbtn" id="hSeek" aria-label="Search" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button><button type="button" class="hbtn" id="hFbtn" aria-label="Filter"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18l-7 8v6l-4 2v-8z"/></svg><b class="fcount" hidden></b></button></div><div class="hacts" id="hactsM"><button type="button" class="hbtn bell" id="bell" aria-label="Needs attention" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span class="badge" id="bellN" hidden>0</span></button><button type="button" class="hbtn gear" id="tSet" role="tab" aria-selected="false" aria-label="Settings and help"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.9 1.2V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-2.9-1.2l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.7 1.7 0 0 0 3.1 14H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.2-2.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1A1.7 1.7 0 0 0 10 3.1V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 2.9 1.2l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0 1.2 2.9h.1a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div></header>
-<div class="ttlb"><h1 id="ttl" data-v="v4.9.0">Home</h1><span class="vsub" id="vsub">v4.9.0</span></div>
+<header><button type="button" class="back" id="back" hidden><span aria-hidden="true">‹</span><span id="backL">Back</span></button><span class="ttlS" id="ttlS" aria-hidden="true"></span><div class="hmon" id="hmon" hidden><button type="button" id="hPrev" aria-label="Previous month"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h1 id="hMonT"></h1><button type="button" id="hNext" aria-label="Next month"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div><div class="hacts" id="hactsH" hidden><button type="button" class="hbtn" id="hSeek" aria-label="Search" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button><button type="button" class="hbtn" id="hFbtn" aria-label="Filter"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18l-7 8v6l-4 2v-8z"/></svg><b class="fcount" hidden></b></button></div><div class="hacts" id="hactsM"><button type="button" class="hbtn" id="hSumB" aria-label="Summary"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-7M12 20V4M19 20v-10"/></svg></button><button type="button" class="hbtn bell" id="bell" aria-label="Needs attention" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span class="badge" id="bellN" hidden>0</span></button><button type="button" class="hbtn gear" id="tSet" role="tab" aria-selected="false" aria-label="Settings and help"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.9 1.2V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-2.9-1.2l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.7 1.7 0 0 0 3.1 14H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.2-2.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1A1.7 1.7 0 0 0 10 3.1V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 2.9 1.2l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0 1.2 2.9h.1a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div></header>
+<div class="ttlb"><h1 id="ttl" data-v="v4.10.0">Home</h1><span class="vsub" id="vsub">v4.10.0</span></div>
 
 <section id="pHome">
   <div class="card nudge" id="nudge" hidden style="margin:0 0 14px"><div><h3 id="nudgeT"></h3><p class="note" id="nudgeP"></p></div><button class="btn alt" type="button" id="nudgeGo">Save now</button></div>
@@ -1493,7 +1501,7 @@ details.pp summary{gap:12px;min-height:64px}details.pp .pn{flex:1;min-width:0}de
   <div class="fchips" id="hFchips"></div>
   <div class="hint" id="swHint" hidden><span>Press and hold an entry for choices. Or swipe right to delete it, left to log it again today.</span><button type="button" id="swHintX">Got it</button></div>
   <div class="hfold" id="hFold" hidden><span id="hFoldT"></span><button type="button" id="hShow">Show all</button><button type="button" id="hHide">Collapse all</button></div>
-  <div id="list"></div>
+  <div id="list"></div><p class="nwkey"><i class="ndt" aria-hidden="true"></i><span>Need</span><i class="ndt w" aria-hidden="true"></i><span>Want</span></p>
 </section>
 
 <section id="pSum" hidden>
@@ -1524,7 +1532,7 @@ details.pp summary{gap:12px;min-height:64px}details.pp .pn{flex:1;min-width:0}de
   <div class="card" id="pplCard" hidden><div class="pph"><h3>Lend and loan</h3><button type="button" id="pplEdit">Avatars</button></div><div id="pplList"></div><p class="note" id="pplNote" style="margin:10px 0 0"></p></div>
   <div class="menu"><h4>Check your numbers</h4><div class="mlist"><button type="button" class="mrow" data-go="bank"><span class="mi" style="--mc:#2F7BF6"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10h18M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 21h18M12 3l9 5H3z"/></svg></span><span class="mt">Check against your bank<small data-subt="bank"></small></span><span class="chev" aria-hidden="true">›</span></button><button type="button" class="mrow" data-go="stmt"><span class="mi" style="--mc:#7A5AF0"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg></span><span class="mt">Card statement check<small data-subt="stmt"></small></span><span class="chev" aria-hidden="true">›</span></button><button type="button" class="mrow" data-go="chk"><span class="mi" style="--mc:#E08A00"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg></span><span class="mt">Checks to review<small data-subt="chk"></small></span><span class="chev" aria-hidden="true">›</span></button></div></div>
   <div class="card" id="bankCard" data-sub="bank" hidden><h3>Check against your bank</h3><p class="note">Type what your bank or e-wallet app shows today. It is checked for that day, so what you log later doesn’t count as a mismatch.</p><div id="bankList"></div></div>
-  <div class="card" id="stmtCard" data-sub="stmt" hidden><h3>Card statement check</h3><p class="note">Type the statement date and ending balance from each card or loan statement.</p><div id="stmtList"></div></div>
+  <div class="card" id="stmtCard" data-sub="stmt" hidden><h3>Card statement check</h3><div class="eyr"><p class="note">Type the statement date and ending balance from each card or loan statement.</p><button type="button" class="eye"></button></div><div id="stmtList"></div></div>
   <div class="card" id="chkCard" data-sub="chk" hidden><h3>Checks to review</h3><p class="note" id="chkNote"></p><div id="chkList"></div></div>
   <p class="note" id="accNote" style="margin:12px 4px 0"></p><button class="btn" type="button" data-load id="accLoad" style="margin-top:12px" hidden>Load my workbook</button>
 </section>
@@ -1539,11 +1547,11 @@ details.pp summary{gap:12px;min-height:64px}details.pp .pn{flex:1;min-width:0}de
   <div class="menu"><h4>From your workbook</h4><div class="mlist"><button type="button" class="mrow" data-go="pos"><span class="mi" style="--mc:#7A5AF0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19l5-6 4 3 7-9"/><path d="M4 4v15h16"/></svg></span><span class="mt">Debt outlook<small data-subt="pos"></small></span><span class="chev" aria-hidden="true">›</span></button></div></div>
   <div class="menu"><h4>Saving</h4><div class="mlist"><button type="button" class="mrow" data-go="goals"><span class="mi" style="--mc:#E08A00"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg></span><span class="mt">Savings goals<small data-subt="goals"></small></span><span class="chev" aria-hidden="true">›</span></button><button type="button" class="mrow" data-go="nw"><span class="mi" style="--mc:#1F9D63"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16"/><path d="M6 16l4-5 3 3 5-7"/></svg></span><span class="mt">Net worth<small data-subt="nw"></small></span><span class="chev" aria-hidden="true">›</span></button></div></div>
   <div class="card" id="goalCard" data-sub="goals"><h3>Savings goals</h3><div id="goalList"></div><button class="add" type="button" id="goalAdd">+ Add a goal</button><p class="note" id="goalNote" style="margin:10px 0 0">A goal can follow an account’s balance (like a savings account) or an amount you type. Saved in backups.</p></div>
-  <div class="card" id="nwCard" data-sub="nw"><h3>Net worth</h3><div class="safe"><div><span class="tl">Now: accounts minus debt</span><b id="nwNow"></b></div><div class="r"><span class="tl">vs last month</span><b id="nwChg"></b></div></div><ul class="kv" id="nwList"></ul><p class="note" id="nwNote"></p></div>
+  <div class="card" id="nwCard" data-sub="nw"><h3>Net worth</h3><div class="eyr"><span class="note">What you have, minus what you owe</span><button type="button" class="eye"></button></div><div class="safe"><div><span class="tl">Now: accounts minus debt</span><b id="nwNow"></b></div><div class="r"><span class="tl">vs last month</span><b id="nwChg"></b></div></div><ul class="kv" id="nwList"></ul><p class="note" id="nwNote"></p></div>
   <div class="card" id="billCard" data-sub="bills" hidden><h3>Bills</h3><div id="billList"></div><button class="add" type="button" id="billAdd">+ Add a bill</button></div>
   <div class="card" id="dueCard" data-sub="due" hidden><h3>Card and loan due dates</h3><div id="dueList"></div></div>
-  <div class="card" id="incCard" data-sub="inc" hidden><h3>Pay coming in</h3><ul class="bud inc" id="incList"></ul><p class="note" id="incNote" style="margin:12px 0 0"></p></div>
-  <div class="card" id="posCard" data-sub="pos" hidden><h3>Debt outlook</h3><ul class="kv" id="posList"></ul><p class="note" id="posN"></p></div>
+  <div class="card" id="incCard" data-sub="inc" hidden><h3>Pay coming in</h3><div id="incList"></div><p class="note" id="incNote" style="margin:12px 0 0"></p></div>
+  <div class="card" id="posCard" data-sub="pos" hidden><h3>Debt outlook</h3><div class="eyr"><span class="note">What you owe and when it ends</span><button type="button" class="eye"></button></div><ul class="kv" id="posList"></ul><p class="note" id="posN"></p></div>
 </section>
 
 <section id="pExp" hidden>
@@ -1591,11 +1599,11 @@ details.pp summary{gap:12px;min-height:64px}details.pp .pn{flex:1;min-width:0}de
   <div class="menu"><h4>Help and about</h4><div class="mlist"><button type="button" class="mrow" data-go="help"><span class="mi" style="--mc:#2F7BF6"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.7M12 17v.01"/></svg></span><span class="mt">How to use the app<small data-subt="help"></small></span><span class="chev" aria-hidden="true">›</span></button><button type="button" class="mrow" data-go="news"><span class="mi" style="--mc:#E08A00"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.5 5.5L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-.5z"/></svg></span><span class="mt">What’s new<small data-subt="news"></small></span><span class="chev" aria-hidden="true">›</span></button><button type="button" class="mrow" data-go="priv"><span class="mi" style="--mc:#1F9D63"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg></span><span class="mt">Your privacy<small data-subt="priv"></small></span><span class="chev" aria-hidden="true">›</span></button><button type="button" class="mrow" id="setUpd"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.5-5.8M20 4v4h-4"/></svg></span><span class="mt">Check for updates<small id="setUpdS"></small></span></button></div></div>
   <div class="card help" id="helpCard" data-sub="help"><h3>How to use the app</h3>
     <h4>Log something</h4><ul><li><b>Quick log</b> on Home learns what you log again and again. Tap its name to open it, and again to put it away. Tap a button to log it, or <b>Log all</b> for the whole day. If the price changes each time, it asks for the amount.</li><li>The seven days above it show what you missed: no green dot means nothing logged. Tap a day to log for it.</li><li><b>Type or say it</b> takes several at once, such as “lunch 185, coffee 160 yesterday, toll”. To talk instead, tap the microphone. Check the list, then Save.</li><li><b>Swipe a card</b> in Accounts or Payoff: left logs an expense or a payment, right does the other. Tapping the card has the same buttons.</li><li><b>Avatars</b> in Accounts, next to Lend and loan, gives each person a face, an animal or a photo.</li><li>For anything else tap <b>+</b>: type the amount, tap what it was, then Save. <b>Save, next</b> keeps the form open for another one.</li><li>How you paid and Need or Want start as they were the last time. Tap them to change.</li><li><b>Press and hold</b> a Quick log button or an entry for more choices, such as change it first, log it again or delete.</li><li><b>Scan</b> reads a receipt photo. <b>Paste</b> reads a bank or e-wallet message.</li><li><b>Transfer</b> is for money moved between accounts and for card payments. <b>Pay</b> is for money coming in. <b>OT</b> logs overtime.</li></ul>
-    <h4>Swipe instead of tapping</h4><ul><li>On <b>Home</b>: open <b>Quick log</b>, then swipe a button left to change it before saving, or right to log it for the day before.</li><li>On <b>+</b>: swipe the <b>Paid with</b> card to change how you paid, <b>Need</b> to make it <b>Want</b>, the date to go a day back, and the amount to take off the last digit.</li><li>In <b>Accounts</b>, open a card and swipe it to see the next one. Tap <b>Add picture</b> to use a picture of your own card.</li><li>In <b>History</b>, swipe the month’s totals to change month. On the calendar, swipe for the month before.</li><li>In <b>Bills</b>, swipe a bill left to log its payment, right to remove it. Steps in your plan are removed the same way.</li></ul><h4>Fix or repeat an entry</h4><ul><li><b>History</b> opens on the latest day. Tap another date to see that day, or <b>Show all</b> and <b>Collapse all</b> for the whole list.</li><li>In <b>History</b>, tap an entry to change it. Swipe right to delete it, left to log it again today.</li><li>To see the rows in your Excel file, tap the filter button, then <b>In workbook</b>. Tap a row to change it.</li></ul>
+    <h4>Swipe instead of tapping</h4><ul><li>On <b>Home</b>: open <b>Quick log</b>, then swipe a button left to change it before saving, or right to log it for the day before.</li><li>On <b>+</b>: swipe the <b>Paid with</b> card to change how you paid, <b>Need</b> to make it <b>Want</b>, the date to go a day back, and the amount to take off the last digit.</li><li>In <b>Accounts</b>, open a card and swipe it to see the next one. Tap <b>Add picture</b> to use a picture of your own card.</li><li>In <b>History</b>, swipe the month’s totals to change month. On the calendar, swipe for the month before.</li><li>In <b>Bills</b>, swipe a bill left to log its payment, right to remove it. Steps in your plan are removed the same way.</li></ul><h4>Fix or repeat an entry</h4><ul><li><b>History</b> opens on the latest day. Tap another date to see that day, or <b>Show all</b> and <b>Collapse all</b> for the whole list.</li><li>In <b>History</b>, tap an entry to change it. Swipe right to delete it, left to log it again today.</li><li>The dot on an entry says what it was: a full dot is a <b>need</b>, a ring is a <b>want</b>.</li><li>Lines inside an account, in <b>Summary</b> and under a person open the same way. Tap a <b>budget</b> to change it. In <b>Payoff</b>, tap a pay under <b>Pay coming in</b> to change its date or amount.</li><li>What Excel works out by itself stays locked here and says so.</li><li>To see the rows in your Excel file, tap the filter button, then <b>In workbook</b>. Tap a row to change it.</li></ul>
     <h4>Save to your workbook</h4><ul><li><b>Home</b> shows how many changes are not in your Excel file yet.</li><li>Tap Save now, then Save to Google Drive. The app gets the latest copy, adds your entries and saves it back.</li><li>Before you edit in Excel, tap Unlock to edit. Close Excel before you save from the phone.</li></ul>
     <h4>See where you stand</h4><ul><li>The <b>bell</b> counts what needs doing: a payment due, a balance that doesn’t match your bank, an account below zero, late pay, and entries not saved for three days. Each one leaves by itself once it is done. Going over a budget is listed under <b>Good to know</b>: tap its ✕ or swipe it away.</li><li><b>Home</b> shows what is safe to spend. The solid line is your spending, the dashed line is your budget. Slide a finger along it to see any day, or tap it for the charts.</li><li><b>Accounts</b> is what you have and owe now. Tap one to see what moved, log an expense from it, or pay it.</li><li><b>Payoff</b> is your plan to be debt-free: what is still owed, when it ends, and what the next payment is. Slide to see what paying more a month does.</li><li>Turn on <b>When one is paid off, add its payment to the next</b> to compare paying the highest interest first with the smallest balance first.</li><li>The bell lists only what needs action, such as a bill due or a category over budget.</li></ul></div>
   <div class="card help" id="newsCard" data-sub="news"><h3>What’s new</h3>
-    <h4>4.9.0</h4><ul><li>What you owe on cards and loans can be hidden, and starts hidden as ₱****. Your own accounts still show your cash. Tap the eye on Accounts or Payoff to show it, and again to hide it. The app remembers your choice.</li><li>The card stack is gone. Your cards show side by side again.</li></ul><h4>4.8.0</h4><ul><li>Eight gradient backgrounds, light and dark. Pick one in Settings, Background. Blue and Plain are still there.</li><li>Home is shorter: what is left, a box to type in, the next payment and the last three entries. Tap the main number for charts and budgets.</li><li>Your cards start in a stack. Tap to spread them, swipe sideways for the next one.</li><li>A payment to a card or loan ends in a receipt.</li><li>Type a bill under another name and the app asks if it is that bill.</li></ul><h4>4.7.0</h4><ul><li>Log a card or loan payment that is in your payoff plan, and the app asks if it is the planned step. Tap yes and the step is marked done, so it isn’t counted twice.</li><li>Delete that payment and its step comes back.</li><li>The number pad answers the moment you touch a key, also when you type fast with two thumbs.</li></ul>
+    <h4>4.10.0</h4><ul><li>A dot on every expense: full for a need, a ring for a want.</li><li>Summary is one tap from Home, beside the bell.</li><li>More can be changed here: pay coming in, budgets, the interest of a card or loan, card bills, and any line inside an account, in Summary or under a person.</li><li>The eye is on every page that hides what you owe, also when you pick a card.</li></ul><h4>4.9.0</h4><ul><li>What you owe on cards and loans can be hidden, and starts hidden as ₱****. Your own accounts still show your cash. Tap the eye on Accounts or Payoff to show it, and again to hide it. The app remembers your choice.</li><li>The card stack is gone. Your cards show side by side again.</li></ul><h4>4.8.0</h4><ul><li>Eight gradient backgrounds, light and dark. Pick one in Settings, Background. Blue and Plain are still there.</li><li>Home is shorter: what is left, a box to type in, the next payment and the last three entries. Tap the main number for charts and budgets.</li><li>Your cards start in a stack. Tap to spread them, swipe sideways for the next one.</li><li>A payment to a card or loan ends in a receipt.</li><li>Type a bill under another name and the app asks if it is that bill.</li></ul><h4>4.7.0</h4><ul><li>Log a card or loan payment that is in your payoff plan, and the app asks if it is the planned step. Tap yes and the step is marked done, so it isn’t counted twice.</li><li>Delete that payment and its step comes back.</li><li>The number pad answers the moment you touch a key, also when you type fast with two thumbs.</li></ul>
     <h4>4.6.3</h4><ul><li>A step in your payoff plan counts until you remove it, also after its date, the same as in Excel.</li><li>Removing a step now works when its amount is worked out in Excel. The “(no name)” line is gone.</li><li><b>Debt outlook</b> shows the same debt-free month as the top of <b>Payoff plan</b>.</li><li>A card bill shows its due day and amount as they are now.</li></ul>
     <h4>4.6.2</h4><ul><li>A finance charge goes in the right way round by itself: the card in <b>From</b>, the charge in <b>To</b>.</li><li>A new due date shows everywhere at once, not only after the next save.</li></ul>
     <h4>4.6.1</h4><ul><li>Ready for a new year’s workbook. Choose it under <b>Use a different workbook</b>: what you saved last year is not added again, and Quick log and past months stay.</li></ul>
@@ -1688,7 +1696,7 @@ details.pp summary{gap:12px;min-height:64px}details.pp .pn{flex:1;min-width:0}de
   <div class="afoot"><button class="btn" id="wrSave" type="button">Save</button></div>
 </div></div>
 <div class="scrim pk" id="pkScrim" hidden></div>
-<div class="pick" id="pick" hidden role="dialog" aria-modal="true" aria-labelledby="pkT"><div class="pkh"><button type="button" class="aib" id="pkX" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><h3 id="pkT"></h3><span></span></div><div class="pkb" id="pkBody"></div></div>
+<div class="pick" id="pick" hidden role="dialog" aria-modal="true" aria-labelledby="pkT"><div class="pkh"><button type="button" class="aib" id="pkX" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><h3 id="pkT"></h3><button type="button" class="eye" id="pkEye" hidden></button></div><div class="pkb" id="pkBody"></div></div>
 <div class="scrim pk" id="acScrim" hidden></div>
 <div class="pick" id="acSh" hidden role="dialog" aria-modal="true" aria-labelledby="acT"><div class="pkh"><button type="button" class="aib" id="acX" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><h3 id="acT"></h3><button type="button" class="aib" id="acPic" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="8.500" cy="10" r="1.500"/><path d="M4 17l5-4 3 2 4-4 5 5"/></svg></button></div><div class="acb" id="acB"></div></div>
 <div class="rcS" id="rcS"></div><div class="rc" id="rc" role="dialog" aria-modal="true" aria-labelledby="rcT" inert><i aria-hidden="true"></i><div><svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="28" fill="#1C8F4F"/><path d="M17 29l8 8 15-17" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg><h3 id="rcT">Payment logged</h3><strong id="rcV"></strong><dl id="rcL"></dl><button type="button" id="rcOk">Done</button><button type="button" id="rcUndo">Undo</button></div></div><div class="askS" id="askS" hidden></div><div class="ask" id="ask" role="alertdialog" aria-modal="true" aria-labelledby="askT" aria-describedby="askP" hidden><div class="askc"><div><h3 id="askT"></h3><p id="askP"></p><input id="askI" inputmode="decimal" autocomplete="off" aria-label="Price" hidden></div><button type="button" id="askY"></button></div><button type="button" id="askN">Cancel</button></div>
@@ -2471,6 +2479,10 @@ function svgOf(name) { const v = document.createElementNS('http://www.w3.org/200
 // one or two words under the icon: the part before "&" or "/", unless two categories would then look the same
 const catShort = c => { const f = n => n.split(/\s*[&\/,]\s*/)[0].trim().replace(/^transportation$/i, 'Transport'), s = f(c); return lists.cats.filter(x => f(x) === s).length > 1 ? c : s; };
 function icoEl(name, color) { const s = el('span', 'ico'); s.style.setProperty('--c', color); s.style.setProperty('--i', lite() ? gly(color) : inkOn(color)); s.append(svgOf(name)); return s; }
+// need or want, as a dot: on the icon where there is one, else before the name
+function needDot(host, n, first) { if (n === 'Need' || n === 'Want') { const i = el('i', 'ndt' + (n === 'Want' ? ' w' : '') + (first ? ' nwi' : '')); i.setAttribute('role', 'img'); i.setAttribute('aria-label', n); first ? host.prepend(i) : host.append(i); } return host; }
+// a line that opens what is behind it
+function tapRow(x, fn) { x.classList.add('tapr'); x.tabIndex = 0; x.setAttribute('role', 'button'); x.onclick = ev => { ev.stopPropagation(); fn(); }; x.onkeydown = ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); fn(); } }; return x; }
 // one entry as a row: icon, name, how it was paid, amount (Home and History)
 function entryRow(e) {
   const k = kindOf(e), b = el('button', 'er'), t = el('span', 'et'); b.type = 'button';
@@ -2478,7 +2490,7 @@ function entryRow(e) {
   const meta = k === 'exp' ? [e.pay, e.desc === e.sub ? e.cat : e.sub, e.split ? (e.pay === e.split ? 'paid by ' : 'split with ') + e.split : '', e.remarks]
     : k === 'tr' ? ['From ' + e.from, e.purpose, e.notes] : k === 'ot' ? [`${e.tin}–${e.tout}`, 'paid ' + short(e.payday)] : ['Pay arrived ' + short(e.deposited), e.notes];
   t.append(el('b', '', k === 'exp' ? e.desc : k === 'tr' ? 'To ' + e.to : k === 'ot' ? e.dayType : e.source), metaEl('small', meta, k === 'exp' ? e.pay : null));
-  const who = k === 'tr' ? [e.to, e.from].find(isPerson) : ''; b.append(who ? faceEl(who, 42) : icoEl(...look), t, el('span', 'ev' + (k === 'tr' || k === 'ot' ? ' q' : ''), k === 'ot' ? `${Number(e.total).toFixed(2)} hrs` : (k === 'pay' ? '+' : '') + peso(e.total)));
+  const who = k === 'tr' ? [e.to, e.from].find(isPerson) : ''; b.append(who ? faceEl(who, 42) : needDot(icoEl(...look), k === 'exp' ? e.need : ''), t, el('span', 'ev' + (k === 'tr' || k === 'ot' ? ' q' : ''), k === 'ot' ? `${Number(e.total).toFixed(2)} hrs` : (k === 'pay' ? '+' : '') + peso(e.total)));
   if (k !== 'ot') quiet(b.lastChild); ctxOf.set(b, () => entryMenu(e)); return b;
 }
 const nearestPayday = () => { const t = dt(today()); const c = []; for (let k = -1; k <= 1; k++) for (const d of [13, 28]) c.push(new Date(t.getFullYear(), t.getMonth() + k, d)); c.sort((a, b) => Math.abs(a - t) - Math.abs(b - t)); return isoOf(c[0]); };
@@ -2895,9 +2907,9 @@ function openPick(type, cur, cb) {
       draw(); sec.append(h, row); return sec; }));
   } else if (type === 'pay' || type === 'from' || type === 'to') {
     const use = {}; for (const r of past().slice(0, 200)) use[r.pay] = (use[r.pay] || 0) + 1; const L = type === 'pay' ? lists.pays.filter(p => p !== 'Estimate') : lists.parties, mainP = type === 'pay' ? L.filter(p => !isPerson(p) && (payColor(p) || use[p])) : L.filter(p => payColor(p) || acc && [...acc.accounts, ...acc.debts].some(a => a.name === p)), rest = L.filter(p => !mainP.includes(p));
-    const card = p => { const b = el('button', 'pc big'), c = fillOf(payColor(p) || '#5B6270'); b.type = 'button'; b.style.setProperty('--c', c); b.style.setProperty('--i', inkOn(c)); const bal = acc && acc.accounts.some(a => a.name === ((acc.payMap || {})[p] || p)) ? lastBal[(acc.payMap || {})[p] || p] : null; b.append(el('small', '', bal != null ? peso0(bal) : debtNames().includes(cardAcc(p)) ? (d => d && d.rem > 0 ? peso0(d.rem) + ' owed' : 'Nothing owed')(debtList().find(d => d.name === cardAcc(p))) : ''), el('b', '', p)); if (lists.pays.filter(x => cardAcc(x) === cardAcc(p)).length > 1) b.classList.add('nm'); { const q = b.querySelector('small'); if (/ owed$/.test(q.textContent)) { q.textContent = q.textContent.slice(0, -5); q.append(el('i', 'ow', ' owed')); } } b.setAttribute('aria-pressed', p === cur ? 'true' : 'false'); b.onclick = () => done(p); b.prepend(cardMark(p)); return cardPaint(b, p); };
+    const card = p => { const b = el('button', 'pc big'), c = fillOf(payColor(p) || '#5B6270'); b.type = 'button'; b.style.setProperty('--c', c); b.style.setProperty('--i', inkOn(c)); const bal = acc && acc.accounts.some(a => a.name === ((acc.payMap || {})[p] || p)) ? lastBal[(acc.payMap || {})[p] || p] : null; b.append(el('small', '', bal != null ? peso0(bal) : debtNames().includes(cardAcc(p)) ? (d => d && d.rem > 0 ? mk(peso0(d.rem)) + ' owed' : 'Nothing owed')(debtList().find(d => d.name === cardAcc(p))) : ''), el('b', '', p)); if (lists.pays.filter(x => cardAcc(x) === cardAcc(p)).length > 1) b.classList.add('nm'); { const q = b.querySelector('small'); if (/ owed$/.test(q.textContent)) { q.textContent = q.textContent.slice(0, -5); q.append(el('i', 'ow', ' owed')); q.dataset.ow = (debtList().find(d => d.name === cardAcc(p)) || {}).rem || 0; } } b.setAttribute('aria-pressed', p === cur ? 'true' : 'false'); b.onclick = () => done(p); b.prepend(cardMark(p)); return cardPaint(b, p); };
     const g1 = el('div', 'pkg'), g2 = el('div', 'pkr'); g1.append(...mainP.map(card)); g2.append(...rest.map(p => { const b = el('button', '', p); if (isPerson(p)) b.prepend(faceEl(p, 30)); b.type = 'button'; b.setAttribute('aria-pressed', p === cur ? 'true' : 'false'); b.onclick = () => done(p); return b; })); B.replaceChildren(...[mainP.length ? g1 : null, rest.length && mainP.length ? el('p', 'note', type === 'pay' ? 'Someone else paid' : 'People and others') : null, rest.length ? g2 : null].filter(Boolean));
-  } else if (type === 'who') { faceSheet(B, cur);
+  } else if (type === 'who') { faceSheet(B, cur); } else if (type === 'box') { $('pkT').textContent = cur.t; B.replaceChildren(...cur.x);
   } else if (type === 'day') {
     let mon = (cur && cur < t ? cur : t).slice(0, 7); const box = el('div', 'pcal'), ttl = el('b'), arrow = (lbl, p, d) => { const b = el('button', 'aib'); b.type = 'button'; b.setAttribute('aria-label', lbl); b.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${p}"/></svg>`; b.onclick = () => { buzz(5); turn(d); }; return b; };
     const nx = arrow('Next month', 'M9 5l7 7-7 7', 1), hd = el('div', 'pkm'), can = d => d < 0 || mon < t.slice(0, 7), turn = d => { if (can(d)) { mon = d < 0 ? shift(mon + '-01', -1).slice(0, 7) : shift(mon + '-28', 7).slice(0, 7); draw(); } }, draw = () => {
@@ -2907,7 +2919,7 @@ function openPick(type, cur, cb) {
     hd.append(arrow('Month before', 'M15 5l-7 7 7 7', -1), ttl, nx); draw(); sideSwipe(box, () => box.firstElementChild, can, turn);
     const l = el('label', 'pko', 'Another date'), i = inp('date', cur); i.onchange = () => { if (i.value) done(i.value); }; l.append(i); B.replaceChildren(hd, box, el('p', 'note', 'A dot means you logged something that day.'), l);
   } else { const g = el('div', 'pkr'); g.append(...['', ...lists.purposes].map(p => { const b = el('button', '', p || 'Nothing special'); b.type = 'button'; b.setAttribute('aria-pressed', p === (cur || '') ? 'true' : 'false'); b.onclick = () => done(p); return b; })); B.replaceChildren(g); }
-  pkUp = true; openLayer('pick'); $('addSh').inert = $('wrSh').inert = true; clearTimeout(openPick.t); $('pick').hidden = $('pkScrim').hidden = false; B.scrollTop = 0; void $('pick').offsetWidth; $('pick').classList.add('on'); $('pkScrim').classList.add('on');
+  $('pkEye').hidden = !B.querySelector('[data-ow]'); pkUp = true; openLayer('pick'); $('addSh').inert = $('wrSh').inert = true; clearTimeout(openPick.t); $('pick').hidden = $('pkScrim').hidden = false; B.scrollTop = 0; void $('pick').offsetWidth; $('pick').classList.add('on'); $('pkScrim').classList.add('on');
   const on = B.querySelector('[aria-pressed=true]'); if (type === 'cat' && on) B.scrollTop = Math.max(0, on.closest('.pks').offsetTop - B.offsetTop - 60);
 }
 function hidePick() { if (!pkUp) return; pkUp = false; $('pick').classList.remove('on'); $('pkScrim').classList.remove('on'); $('addSh').inert = $('wrSh').inert = false; if (!addUp && !wrUp && !acUp) $('scroll').inert = $('dock').inert = false; clearTimeout(openPick.t); openPick.t = setTimeout(() => { $('pick').hidden = $('pkScrim').hidden = true; }, 300); if (addUp && st.step === 'num') $('amt').focus({ preventScroll: true }); }
@@ -3143,8 +3155,8 @@ function stripOf(box, list, val, onPick) {
 }
 function dayItems(mon) {
   const days = {}, put = (d, it) => (days[d] = days[d] || []).push(it);
-  if (snap && snap.items) for (const [d, desc, cat, v, need, pay] of snap.items) if (d.slice(0, 7) === mon) put(d, { desc, cat, v, need: need || '', pay: pay || '', app: 0 });
-  for (const e of entries()) if (kindOf(e) === 'exp' && !e.exported && e.date && e.date.slice(0, 7) === mon) put(e.date, { desc: e.desc, cat: e.cat, v: mine(e), need: e.need || '', pay: e.pay || '', app: 1 });
+  if (snap && snap.items) for (const [d, desc, cat, v, need, pay] of snap.items) if (d.slice(0, 7) === mon) put(d, { desc, cat, v, need: need || '', pay: pay || '', app: 0, q: { k: 'exp', at: { d, n: desc || '', p: pay || '', my: v } } });
+  for (const e of entries()) if (kindOf(e) === 'exp' && !e.exported && e.date && e.date.slice(0, 7) === mon) put(e.date, { desc: e.desc, cat: e.cat, v: mine(e), need: e.need || '', pay: e.pay || '', app: 1, q: { id: e.id } });
   if (fActive(fS)) for (const d of Object.keys(days)) { days[d] = days[d].filter(x => fMatch(fS, x)); if (!days[d].length) delete days[d]; }
   return days;
 }
@@ -3205,7 +3217,7 @@ function renderSum() {
     $('dLbl').textContent = dt(sd).toLocaleDateString('en-PH', { weekday: 'long', day: 'numeric', month: 'short' });
     const v = tot(sd); $('dTot').textContent = v ? peso(v) + ' spent' : 'No spending';
     $('dPrev').disabled = +sd.slice(8) <= 1; $('dNext').disabled = +sd.slice(8) >= last;
-    $('dItems').replaceChildren(...(days[sd] || []).slice().sort((a, b) => b.v - a.v).map(x => { const li = el('li'), a = el('span', 'n', x.desc || '(no description)'); if (x.cat || x.pay) a.append(metaEl('small', [x.cat, x.pay], x.pay)); li.append(a, el('span', x.app ? 'iv app' : 'iv', peso(x.v))); return li; }));
+    $('dItems').replaceChildren(...(days[sd] || []).slice().sort((a, b) => b.v - a.v).map(x => { const li = el('li'), a = el('span', 'n', x.desc || '(no description)'); if (x.cat || x.pay) a.append(metaEl('small', [x.cat, x.pay], x.pay)); needDot(a, x.need, true); li.append(a, el('span', x.app ? 'iv app' : 'iv', peso(x.v))); return tapRow(li, () => openItem(x.q)); }));
   }
   $('axis').replaceChildren(...[1, 8, 15, 22, nDays].map(k => el('span', '', String(k))));
   // each day, newest first
@@ -3216,7 +3228,7 @@ function renderSum() {
     r.append(sm);
     if (its.length) {
       const ul = el('ul');
-      for (const x of its.sort((a, b) => b.v - a.v)) { const li = el('li'); const a = el('span', 'n', x.desc || '(no description)'); if (x.cat || x.pay) a.append(metaEl('small', [x.cat, x.pay], x.pay)); li.append(a, el('span', x.app ? 'iv app' : 'iv', peso(x.v))); ul.append(li); }
+      for (const x of its.sort((a, b) => b.v - a.v)) { const li = el('li'); const a = el('span', 'n', x.desc || '(no description)'); if (x.cat || x.pay) a.append(metaEl('small', [x.cat, x.pay], x.pay)); needDot(a, x.need, true); li.append(a, el('span', x.app ? 'iv app' : 'iv', peso(x.v))); ul.append(tapRow(li, () => openItem(x.q))); }
       r.append(ul);
     } else sm.classList.add('nil');
     rows.push(r);
@@ -3230,16 +3242,16 @@ function renderSum() {
 }
 // days driven to work: office parking (LKG) in Description or Remarks; a plain "Parking" ₱200 with no place noted counts as likely
 function carDays() {
-  const out = {}, add = (d, desc, sub, rem, v, app) => {
+  const out = {}, add = (d, desc, sub, rem, v, app, q) => {
     if (!d || !(/parking/i.test(sub || '') || /^parking/i.test(desc || ''))) return;
     const txt = `${desc} ${rem}`, lkg = /\blkg\b/i.test(txt);
     const plain = !lkg && String(desc).trim().toLowerCase() === 'parking' && Math.round(v) === 200 && !String(rem).replace(/from old tracker\.?|old note:[^.]*\.?|paid by \w+\.?/gi, '').trim();
     if (!lkg && !plain) return;
     const known = plain && /from old tracker/i.test(rem); // the old-tracker plain Parking 200 rows (May) were confirmed office parking
-    const o = out[d] || (out[d] = { v: 0, sure: false, app: false }); o.v += v; o.sure = o.sure || lkg || known; o.app = o.app || app;
+    const o = out[d] || (out[d] = { v: 0, sure: false, app: false, q }); o.v += v; o.sure = o.sure || lkg || known; o.app = o.app || app;
   };
-  if (snap && snap.items) for (const it of snap.items) add(it[0], it[1], it[6], it[7], it[3], false);
-  for (const e of entries()) if (kindOf(e) === 'exp' && !e.exported) add(e.date, e.desc || '', e.sub || '', e.remarks || e.notes || '', mine(e), true);
+  if (snap && snap.items) for (const it of snap.items) add(it[0], it[1], it[6], it[7], it[3], false, { k: 'exp', at: { d: it[0], n: it[1] || '', p: it[5] || '', my: it[3] } });
+  for (const e of entries()) if (kindOf(e) === 'exp' && !e.exported) add(e.date, e.desc || '', e.sub || '', e.remarks || e.notes || '', mine(e), true, { id: e.id });
   return out;
 }
 function renderCar(mon) {
@@ -3250,7 +3262,7 @@ function renderCar(mon) {
   $('carP').textContent = peso(inMon.reduce((a, d) => a + cd[d].v, 0));
   const likely = inMon.filter(d => !cd[d].sure).length;
   $('carCard').dataset.st = `${inMon.length} day${inMon.length === 1 ? '' : 's'} in ${mname}` + (likely ? ` · ${likely} to confirm` : '');
-  $('carList').replaceChildren(...(inMon.length ? inMon.map(d => { const o = cd[d], li = el('li', o.sure ? '' : 'est'), a = el('span', '', dt(d).toLocaleDateString('en-PH', { weekday: 'short', day: 'numeric', month: 'short' })); a.append(el('small', '', o.sure ? 'Office parking (LKG)' : 'Parking ₱200, no place noted: likely office')); li.append(a, el('span', 'v', peso(o.v))); return li; }) : [el('li', 'mute', 'No drive-to-work days this month')]));
+  $('carList').replaceChildren(...(inMon.length ? inMon.map(d => { const o = cd[d], li = el('li', o.sure ? '' : 'est'), a = el('span', '', dt(d).toLocaleDateString('en-PH', { weekday: 'short', day: 'numeric', month: 'short' })); a.append(el('small', '', o.sure ? 'Office parking (LKG)' : 'Parking ₱200, no place noted: likely office')); li.append(a, el('span', 'v', peso(o.v))); return tapRow(li, () => openItem(o.q)); }) : [el('li', 'mute', 'No drive-to-work days this month')]));
   const by = {}; for (const d of ks) by[d.slice(0, 7)] = (by[d.slice(0, 7)] || 0) + 1;
   const yr = mon.slice(0, 4), months = Object.keys(by).filter(k => k.slice(0, 4) === yr).sort();
   $('carYr').replaceChildren(...months.map(k => kvRow(dt(k + '-01').toLocaleDateString('en-PH', { month: 'long' }), `${by[k]} day${by[k] === 1 ? '' : 's'}`)), kvRow(`${yr} so far`, `${months.reduce((a, k) => a + by[k], 0)} days`, 'tot'));
@@ -3285,15 +3297,30 @@ let budAll = false;
 const planOf = o => { const p = Object.assign({ goals: [], fixed: [], rollover: false, nw: {} }, o); if (!isArr(p.goals)) p.goals = []; p.goals = p.goals.filter(isObj); if (!isArr(p.fixed)) p.fixed = []; if (!isObj(p.nw)) p.nw = {}; return p; };
 let plan27 = planOf(LS.get('xlog.plan27', {})), lastBal = {};
 const save27 = () => LS.set('xlog.plan27', plan27);
+// the budgets, with the ones changed here on top (Lists column B, in the order of the categories)
+function budBase() { const o = { ...(lists.budgets || {}) }; for (const c of Object.values(cells)) if (c.sheet === 'Lists' && c.cat) { if (c.v) o[c.cat] = c.v; else delete o[c.cat]; } return o; }
+function openBud(c) {
+  const i = (lists.cats || []).indexOf(c); if (i < 0) { toast('This category is not in the Lists sheet of your workbook.'); return; }
+  const ref = 'B' + (5 + i), was = (lists.budgets || {})[c] ?? null, now = budBase()[c] ?? null;
+  openBox('Budget', editor([c, now ? peso0(now) + ' a month' : 'No budget yet'], '', isPend('Lists', ref), body => { const x = inp('number', now ?? '', 'Amount a month'); body.append(field('Budget a month', x)); return () => x.value; }, v => {
+    const n = v.trim() === '' ? null : numOrNull(v); if (v.trim() !== '' && (n == null || n < 0)) return 'Type a number.';
+    setCell('Lists', ref, n || null, `${c} budget amount a month`, was); const k = cellKey('Lists', ref); if (cells[k]) { cells[k].cat = c; saveCells(); } refresh(); return '';
+  }), 'It counts for every month. Leave it empty for no budget.');
+}
+// another order of categories in a newly loaded file: a budget still waiting goes with its category
+function budMove() {
+  const L = Object.entries(cells).filter(([, c]) => c.sheet === 'Lists' && c.cat && 'B' + (5 + lists.cats.indexOf(c.cat)) !== c.ref); if (!L.length) return; for (const [k] of L) delete cells[k];
+  for (const [, c] of L) { const i = lists.cats.indexOf(c.cat); if (i >= 0) cells[cellKey('Lists', 'B' + (5 + i))] = { ...c, ref: 'B' + (5 + i) }; } LS.set('xlog.cells', cells);
+}
 function budgetFor(mon) {
-  const base = lists.budgets || {}; if (!plan27.rollover) return base;
+  const base = budBase(); if (!plan27.rollover) return base;
   const prev = shift(mon + '-01', -1).slice(0, 7), ps = monthByCat(prev).spent, out = {}; if (!Object.keys(ps).length) return base;
   for (const [c, b] of Object.entries(base)) out[c] = Math.round((b + (b - (ps[c] || 0))) * 100) / 100;
   return out;
 }
 function renderBudSet() {
   $('rollOn').checked = !!plan27.rollover;
-  $('fixChips').replaceChildren(...Object.keys(lists.budgets || {}).concat((lists.cats || []).filter(c => !(c in (lists.budgets || {})))).map(c => { const b = el('button', 'chip', c); b.type = 'button'; b.setAttribute('aria-pressed', plan27.fixed.includes(c) ? 'true' : 'false'); b.onclick = () => { plan27.fixed = plan27.fixed.includes(c) ? plan27.fixed.filter(x => x !== c) : [...plan27.fixed, c]; save27(); renderSum(); }; return b; }));
+  $('fixChips').replaceChildren(...Object.keys(budBase()).concat((lists.cats || []).filter(c => !(c in budBase()))).map(c => { const b = el('button', 'chip', c); b.type = 'button'; b.setAttribute('aria-pressed', plan27.fixed.includes(c) ? 'true' : 'false'); b.onclick = () => { plan27.fixed = plan27.fixed.includes(c) ? plan27.fixed.filter(x => x !== c) : [...plan27.fixed, c]; save27(); renderSum(); }; return b; }));
 }
 $('rollOn').onchange = () => { plan27.rollover = $('rollOn').checked; save27(); renderHist(); };
 function goalSaved(g) { return g.acct && g.acct in lastBal ? lastBal[g.acct] : (g.saved || 0); }
@@ -3347,7 +3374,7 @@ function renderBudget(mon, bud) {
       const over = s > b, m = el('div', 'meter'), i = el('i'); i.style.width = Math.min(100, Math.round(s / b * 100)) + '%'; m.append(i);
       row.append(el('span', '', c), el('span', 'left', over ? `${peso0(s - b)} over` : `${peso0(b - s)} left`));
       li.append(m, el('div', 'of', `${peso0(s)} spent of ${peso0(b)}`)); if (over) li.classList.add('over');
-    } else { row.append(el('span', '', c), el('span', 'left', peso0(s))); li.append(el('div', 'of', 'No budget set')); }
+    } else { row.append(el('span', '', c), el('span', 'left', peso0(s))); li.append(el('div', 'of', 'No budget set')); } if (Object.values(cells).some(x => x.sheet === 'Lists' && x.cat === c)) li.append(el('div', 'of', 'New budget, not in workbook yet')); tapRow(li, () => openBud(c));
     return li;
   }));
   $('budMore').hidden = cats.length <= 5 || sub === 'bud'; $('budMore').textContent = budAll ? 'Show less' : `Show all ${cats.length}`;
@@ -3359,7 +3386,7 @@ let debtState = [], bankState = [], negAcc = [];
 // ---------- the eye: what is owed on cards and loans shows as stars until it is tapped; kept on this phone ----------
 let hidC = LS.get('xlog.hidC', 1) !== 0; const DOTS = '₱****', mk = s => hidC ? DOTS : s, mk2 = (id, n) => { if (!hidC) return money2(id, n); const e = typeof id === 'string' ? $(id) : id; e.textContent = DOTS; return e; };
 function eyeLook(b) { b.replaceChildren(svgOf(hidC ? 'eyeoff' : 'eye')); b.setAttribute('aria-label', hidC ? 'Show what you owe' : 'Hide what you owe'); return b; }
-function eyeTap() { hidC = !hidC; LS.set('xlog.hidC', hidC ? 1 : 0); buzz(6); document.querySelectorAll('.eye').forEach(eyeLook); refresh(); renderPayoff(); if (acUp) acctShow(acNow, true); }
+function eyeTap() { hidC = !hidC; LS.set('xlog.hidC', hidC ? 1 : 0); buzz(6); document.querySelectorAll('.eye').forEach(eyeLook); document.querySelectorAll('#pkBody [data-ow]').forEach(q => q.replaceChildren(mk(peso0(+q.dataset.ow)), el('i', 'ow', ' owed'))); refresh(); renderPayoff(); if (acUp) acctShow(acNow, true); }
 document.querySelectorAll('.eye').forEach(b => { eyeLook(b).onclick = eyeTap; });
 const kvRow = (k, v, cls) => { const li = el('li', cls || ''); li.append(el('span', '', k), el('span', 'v', v)); return li; };
 function headNote() { return head ? `From ${head.file} as Excel last calculated it (loaded ${short(isoOf(new Date(head.at)))})` : ''; }
@@ -3446,17 +3473,42 @@ function renderIncoming() {
   $('incCard').hidden = !rows.length; if (!rows.length) return;
   const days = d => Math.round((dt(d) - dt(t)) / 864e5), when = d => { const n = days(d); return n === 0 ? 'today' : n === 1 ? 'tomorrow' : n < 0 ? `${-n} days late` : `in ${n} days`; };
   let tot = 0;
+  const used = new Set();
   $('incList').replaceChildren(...rows.map(u => {
-    const li = el('li'), r = el('div', 'row'); li.append(icoEl('cash', hue('#7FE08A'))); if (u.x) tot += u.x;
-    r.append(el('span', '', `${u.src}${u.note ? ' · ' + u.note : ''}`), el('span', 'iamt', u.x != null ? '+' + peso(u.x) : 'amount not set')); li.append(r);
+    if (u.x) tot += u.x; const o = bookRows && bookRows.Income && bookRows.Income.rows.find(o => !used.has(o.r) && typeof o.v.G !== 'number' && !/received/i.test(String(o.v.D || '')) && serialISO(o.v.A) === u.d && lcs(o.v.C) === lcs(u.src)), row = o && wb.rows.Income.rows.find(x => x.r === o.r); if (o) used.add(o.r);
     const ot = app.filter(e => kindOf(e) === 'ot' && e.payday === u.d), hrs = ot.reduce((a, e) => a + (e.total || 0), 0);
-    li.append(el('div', 'of', `${short(u.d)} · ${when(u.d)}` + (ot.length && /salary/i.test(u.src) ? ` · plus ${hrs.toFixed(2)} OT hrs logged here, added after your next save` : '')));
-    if (days(u.d) < 0) li.classList.add('late');
-    return li;
+    const ed = payEditor(u, row, `${short(u.d)} · ${when(u.d)}` + (u.note ? ' · ' + u.note : '') + (ot.length && /salary/i.test(u.src) ? ` · plus ${hrs.toFixed(2)} OT hrs logged here, added after your next save` : ''));
+    if (days(u.d) < 0) ed.classList.add('crit'); ed.classList.add('ic'); ed.querySelector('summary').prepend(icoEl('cash', hue('#7FE08A')));
+    return rowActs(ed, row ? () => payRemove(u, row) : null, () => logPay(u), 'It arrived');
   }));
   const nx = rows.find(u => u.d >= t) || rows[0];
   $('incCard').dataset.st = `${peso(tot)} expected` + (nx ? ` · next ${short(nx.d)}` : '');
-  $('incNote').textContent = `From Income rows not marked Received in ${acc.file}. Log the Pay when it arrives and it drops off.`;
+  $('incNote').textContent = `From Income rows not marked Received in ${acc.file}. Tap one to change it. When it arrives, swipe it left or tap It arrived.`;
+}
+// the expected amount as it is in the file, and whether the file works it out by itself
+const payX = row => { const p = (wb.rows.pays || []).find(p => p.open && String(p.st || '') === String(row.v.D || '') && p.d === serialISO(row.v.A) && lcs(p.s) === lcs(row.v.C)); return p && typeof p.e === 'number' ? p.e : null; };
+const PAYP = [...'JKNOPQRSTUW'], payFx = row => wb.rows.payF ? wb.rows.payF.includes(row.r) : PAYP.some(c => typeof row.v[c] === 'number');
+function payEditor(u, row, sub) {
+  const pend = row ? rowEdits('Income', row.r) : [], T = row && wb.rows.Income, fx = row && payFx(row), parts = row ? PAYP.filter(c => c in row.v && !row.f.includes(c)) : [], IN = {};
+  const d = editor([u.src, u.x != null ? '+' + peso(u.x) : 'amount not set'], sub, pend.length > 0, body => {
+    if (!row) { body.append(el('p', 'note', 'Load your workbook again to change this one.')); return () => null; }
+    const put = (c, label, x, off) => { x.disabled = !!off; if (!off) IN[c] = x; body.append(field(label, x)); };
+    put('A', 'Pay date', inp('date', u.d), row.f.includes('A')); put('C', 'From', sel([...new Set([...(lists.sources || []), u.src])], u.src), row.f.includes('C'));
+    put('E', fx ? 'Expected amount (worked out in the workbook)' : 'Expected amount', inp('number', u.x ?? '', 'How much you expect'), fx); put('X', 'Notes', inp('text', u.note || ''), !('X' in row.v) || row.f.includes('X'));
+    if (fx && parts.length) { const w = el('details', 'pfold'); w.append(el('summary', '', 'Change what it is made of'), el('p', 'note', 'Excel adds these up. The new total shows here after you save, open the file in Excel once, and load it again.'), ...parts.map(c => { const v = cv('Income', c + row.r, row.v[c]), x = inp('number', typeof v === 'number' ? v : ''); IN[c] = x; return field(T.head[c] || c, x); })); body.append(w); }
+    return () => IN;
+  }, get => {
+    if (!get) return 'Load your workbook again first.'; const nv = {};
+    for (const [c, x] of Object.entries(get)) { const raw = x.value.trim(); if (c === 'A') { if (!raw) return 'The date can’t be blank.'; nv.A = { date: raw }; } else if (c === 'C' || c === 'X') nv[c] = raw || null; else { const n = raw === '' ? null : numOrNull(raw); if (raw !== '' && (n == null || n < 0)) return 'Type the amount as a number.'; nv[c] = n; } }
+    if ('C' in nv && !nv.C) return 'Pick where the pay is from.'; rowCells(BK.pay, T, row, nv); return '';
+  });
+  if (row) { const b = (l, fn) => { const x = el('button', 'btn alt', l); x.type = 'button'; x.onclick = fn; d.querySelector('.acts').append(x); }; b('Remove', () => { closeTop('ed'); shut(d); payRemove(u, row); }); if (pend.length) b('Undo my edits', () => { for (const k of pend) delete cells[k]; saveCells(); closeTop('ed'); shut(d); refresh(); toast('Edits removed.'); }); }
+  return d;
+}
+function payRemove(u, row) {
+  const id = `b:Income:${row.r}`, was = rowEdits('Income', row.r).map(k => [k, cells[k]]); for (const [k] of was) delete cells[k];
+  dels[id] = { sheet: 'Income', row: row.r, key: { A: row.v.A, C: row.v.C }, label: `${short(serialISO(row.v.A))} · ${row.v.C || 'Pay'}` }; saveDels(); saveCells(); refresh(); buzz(15);
+  toast(`Removed ${u.src}, ${short(u.d)}. It leaves the workbook on your next save.`, () => { delete dels[id]; for (const [k, c] of was) cells[k] = c; saveDels(); saveCells(); refresh(); toast('Kept.'); });
 }
 const dueWord = d => { const t = today(); return d < t ? 'Overdue since ' + short(d) : d === t ? 'Due today' : d === shift(t, 1) ? 'Due tomorrow' : 'Due ' + short(d); };
 const billCrit = b => !!(b.next && !/paid/i.test(String(b.status || '')) && b.next <= shift(today(), 1));
@@ -3469,7 +3521,7 @@ function computeAttn() {
   for (const b of bankState) out.push({ t: `${b.name} doesn't match your bank`, s: `Off by ${peso(Math.abs(b.diff))}`, tab: 'acc', sub: 'bank' });
   for (const u of latePay()) out.push({ t: `${u.src}${u.x != null ? ' ' + peso(u.x) : ''}`, s: `Expected ${short(u.d)}, not logged yet`, run: () => logPay(u) });
   const R = unsaved(); if (R) out.push({ t: `${R.n} ${R.n === 1 ? 'entry' : 'entries'} not in your workbook`, s: `Only on this phone since ${short(R.from)}`, tab: 'exp' });
-  const mon = t.slice(0, 7), bud = monthByCat(mon), base = lists.budgets || {}, A = attnMark();
+  const mon = t.slice(0, 7), bud = monthByCat(mon), base = budBase(), A = attnMark();
   for (const [c, b] of Object.entries(budgetFor(mon))) { const sp = bud.spent[c] || 0; if (b && sp > b && !(sp < A.c[c] + (base[c] || Math.abs(b)) * .5)) out.push({ t: `${c} over budget`, s: `${peso(sp - b)} over ${peso(b)}`, tab: 'sum', sub: 'bud', info: c, x: sp }); }
   return out;
 }
@@ -3530,18 +3582,18 @@ const LEND_P = ['Lend', 'Loan', 'Lend Payment', 'Loan Payment', 'Settle up'];
 function peopleBal() {
   if (!acc || !acc.people) return null;
   const P = acc.people, PP = new Set(P), app = entries().filter(e => !e.exported);
-  const led = [...acc.pled.map(x => ({ ...x, app: 0 })), ...app.filter(e => kindOf(e) === 'exp').map(e => ({ d: e.date, desc: e.desc, g: e.pay || '', j: e.split || '', i: Number(e.share) || 0, m: e.total - (Number(e.share) || 0), app: 1 }))];
-  const trs = [...acc.ptr.map(x => ({ ...x, app: 0 })), ...app.filter(e => kindOf(e) === 'tr' && LEND_P.includes(e.purpose)).map(e => ({ d: e.date, c: e.from, t: e.to, x: e.total, f: e.purpose, note: e.notes || '', app: 1 }))];
+  const led = [...acc.pled.map(x => ({ ...x, app: 0 })), ...app.filter(e => kindOf(e) === 'exp').map(e => ({ d: e.date, desc: e.desc, g: e.pay || '', j: e.split || '', i: Number(e.share) || 0, m: e.total - (Number(e.share) || 0), app: 1, id: e.id }))];
+  const trs = [...acc.ptr.map(x => ({ ...x, app: 0 })), ...app.filter(e => kindOf(e) === 'tr' && LEND_P.includes(e.purpose)).map(e => ({ d: e.date, c: e.from, t: e.to, x: e.total, f: e.purpose, note: e.notes || '', app: 1, id: e.id }))];
   const out = P.map(name => ({ name, net: 0, items: [] }));
   const by = Object.fromEntries(out.map(o => [o.name, o]));
-  const add = (o, d, what, v, app) => { if (!v) return; o.net += v; o.items.push({ d, what, v, app }); };
+  const add = (o, d, what, v, app, q) => { if (!v) return; o.net += v; o.items.push({ d, what, v, app, q }); }, qOf = (k, x) => x.id ? { id: x.id } : { k, r: x.row };
   for (const x of led) {
-    if (PP.has(x.j) && x.g !== x.j) add(by[x.j], x.d, `${x.desc} · their share`, x.i, x.app);
-    if (PP.has(x.g) && !(!x.j && x.d && x.d <= '2026-11-30')) add(by[x.g], x.d, `${x.desc} · they paid, your share`, -x.m, x.app);
+    if (PP.has(x.j) && x.g !== x.j) add(by[x.j], x.d, `${x.desc} · their share`, x.i, x.app, qOf('exp', x));
+    if (PP.has(x.g) && !(!x.j && x.d && x.d <= '2026-11-30')) add(by[x.g], x.d, `${x.desc} · they paid, your share`, -x.m, x.app, qOf('exp', x));
   }
   for (const x of trs) {
-    if (PP.has(x.t)) add(by[x.t], x.d, `You sent them · ${x.f}${x.note ? ' · ' + x.note : ''}`, x.x, x.app);
-    if (PP.has(x.c)) add(by[x.c], x.d, `They sent you · ${x.f}${x.note ? ' · ' + x.note : ''}`, -x.x, x.app);
+    if (PP.has(x.t)) add(by[x.t], x.d, `You sent them · ${x.f}${x.note ? ' · ' + x.note : ''}`, x.x, x.app, qOf('tr', x));
+    if (PP.has(x.c)) add(by[x.c], x.d, `They sent you · ${x.f}${x.note ? ' · ' + x.note : ''}`, -x.x, x.app, qOf('tr', x));
   }
   for (const o of out) { o.net = Math.round(o.net * 100) / 100; o.items.sort((a, b) => (b.d || '').localeCompare(a.d || '')); }
   const noName = Math.round(led.filter(x => !x.j && x.i && x.d > '2026-11-30').reduce((t, x) => t + x.i, 0) * 100) / 100;
@@ -3557,7 +3609,7 @@ function renderPeople() {
     const sm = el('summary'); const nm = el('span', 'pn'); sm.append(faceEl(p.name, 44)); nm.append(el('b', '', p.name), el('small', '', p.net > 0 ? 'owes you' : 'you owe them'));
     sm.append(nm, el('span', 'pv' + (p.net > 0 ? ' in' : ''), peso(Math.abs(p.net)))); d.append(sm);
     const ul = el('ul', 'kv'); let run = p.net; const shown = p.items.slice(0, 40);
-    ul.append(...shown.map(it => kvRow(`${it.d ? short(it.d) : 'No date'} · ${it.what}${it.app ? ' (not in your workbook yet)' : ''}`, (it.v > 0 ? '+' : '−') + peso(Math.abs(it.v)).replace('−', ''))));
+    ul.append(...shown.map(it => tapRow(kvRow(`${it.d ? short(it.d) : 'No date'} · ${it.what}${it.app ? ' (not in your workbook yet)' : ''}`, (it.v > 0 ? '+' : '−') + peso(Math.abs(it.v)).replace('−', '')), () => openItem(it.q))));
     if (p.items.length > shown.length) ul.append(kvRow(`${p.items.length - shown.length} older entries`, ''));
     const av = el('button', 'btn alt fca', 'Change avatar'); av.type = 'button'; av.onclick = () => openFaces(p.name); d.append(ul, el('p', 'note', '+ adds to what they owe you, − to what you owe them.'), av); return d;
   });
@@ -3622,7 +3674,7 @@ function setCell(sheet, ref, v, label, wbv) {
   if (same(v, wbv)) delete cells[k]; else cells[k] = { sheet, ref, v, label, at: Date.now() };
   saveCells(); refresh();
 }
-const showV = (v, label) => v == null || v === '' ? 'blank' : v.date ? short(v.date) : typeof v === 'number' ? (/amount|balance|payment|total|share|net|basic|deduct|tax|reimburse|addition|tardi|hdmf|philhealth|sss/i.test(label || '') ? peso(v) : String(v)) : String(v);
+const showV = (v, label) => v == null || v === '' ? 'blank' : v.date ? short(v.date) : typeof v === 'number' && /interest a month/.test(label || '') ? Math.round(v * 1e6) / 1e4 + '%' : typeof v === 'number' ? (/amount|balance|payment|total|share|net|basic|deduct|tax|reimburse|addition|tardi|hdmf|philhealth|sss/i.test(label || '') ? peso(v) : String(v)) : String(v);
 function field(label, input) { const l = el('label'); l.append(document.createTextNode(label), input); return l; }
 function inp(type, value, ph) { const x = el('input'); x.type = type; if (type === 'number') { x.inputMode = 'decimal'; x.step = 'any'; } x.value = value ?? ''; if (ph) x.placeholder = ph; return x; }
 function sel(options, value) { const x = el('select'); opts(x, [{ items: options.map(o => Array.isArray(o) ? o : [o, o]) }]); x.value = value ?? ''; if (x.selectedIndex < 0 && value) { const o = document.createElement('option'); o.value = o.textContent = value; x.append(o); x.value = value; } return x; }
@@ -3699,12 +3751,12 @@ function renderPlan() { renderGoals(); renderPayoff();
   // due dates
   $('dueList').replaceChildren(...f.debts.map(d => {
     const due = cv('Accounts', 'E' + d.row, d.due ? { date: d.due } : null), mo = cv('Accounts', 'F' + d.row, d.monthly);
-    const pend = isPend('Accounts', 'E' + d.row) || isPend('Accounts', 'F' + d.row);
+    const pend = [...'EFG'].some(c => isPend('Accounts', c + d.row));
     const ed = editor([d.name, typeof mo === 'number' && mo ? peso0(mo) + ' a month' : ''], dueSub(d, due).replace(/^./, x => x.toUpperCase()), pend,
-      body => { const x = inp('date', due && due.date || ''), y = inp('number', mo ?? '', 'Monthly payment'); body.append(field('Next due date', x), field('Monthly payment', y)); return () => [x.value, y.value]; },
-      ([dv, mv]) => { const n = mv.trim() === '' ? null : numOrNull(mv); if (mv.trim() !== '' && n == null) return 'Type a number.';
+      body => { const x = inp('date', due && due.date || ''), y = inp('number', mo ?? '', 'Monthly payment'); const g = cv('Accounts', 'G' + d.row, d.rate), r = inp('number', typeof g === 'number' ? Math.round(g * 1e6) / 1e4 : '', 'For example 3'); body.append(field('Next due date', x), field('Monthly payment', y), field('Interest a month (%)', r)); return () => [x.value, y.value, r.value]; },
+      ([dv, mv, rv]) => { const q = rv.trim() === '' ? null : numOrNull(rv); if (rv.trim() !== '' && (q == null || q < 0 || q > 100)) return 'Interest is a percentage a month, such as 3.'; const n = mv.trim() === '' ? null : numOrNull(mv); if (mv.trim() !== '' && n == null) return 'Type a number.';
         setCell('Accounts', 'E' + d.row, dv ? { date: dv } : null, `${d.name} due date (Accounts E${d.row})`, d.due ? { date: d.due } : null);
-        setCell('Accounts', 'F' + d.row, n, `${d.name} monthly payment (Accounts F${d.row})`, d.monthly); });
+        setCell('Accounts', 'F' + d.row, n, `${d.name} monthly payment (Accounts F${d.row})`, d.monthly); const r = q == null ? null : Math.round(q * 1e4) / 1e6; setCell('Accounts', 'G' + d.row, r, `${d.name} interest a month (Accounts G${d.row})`, typeof d.rate === 'number' && r != null && Math.abs(d.rate - r) < 1e-6 ? r : typeof d.rate === 'number' ? d.rate : null); });
     ed.classList.add('ic'); ed.querySelector('summary').prepend(icoEl(accIcon(d.name, true), payColor(d.name) || hue('#8B909C'))); return rowActs(ed, null, () => { const x = debtList().find(y => y.name === d.name); if (x) logPayment(x); });
   }));
   // payoff plan
@@ -3725,10 +3777,13 @@ function renderPlan() { renderGoals(); renderPayoff();
       v => { const n = v.trim() === '' ? null : numOrNull(v); if (v.trim() !== '' && n == null) return 'Type a number.'; setCell('Checks', 'E' + c.row, n, `Checks row ${c.row} reviewed count (E${c.row})`, c.reviewed); });
   }));
 }
+const now0 = d => { const x = cv('Accounts', 'E' + d.row, d.due ? { date: d.due } : null); return x && x.date || ''; };
+const billDebt = b => { const n = lcs(cv('Bills', 'F' + b.row, b.F)); return n ? (forms.debts || []).find(d => lcs(d.name) === n) : null; };
 function billForm(body, b, bv, parties) {
+  const db = billDebt(b), dOk = db && now0(db);
   const name = inp('text', bv(b, 'B') ?? ''), amt = inp('number', typeof bv(b, 'C') === 'number' ? bv(b, 'C') : ''), now = billLive(b), day = inp('number', now.D ?? ''), from = sel([['—', ''], ...parties], bv(b, 'E') || ''), match = inp('text', bv(b, 'F') ?? '', 'Transfers To name or Ledger description'), note = inp('text', bv(b, 'L') ?? '');
-  if (b.fC) { amt.disabled = true; amt.value = typeof now.C === 'number' ? now.C : ''; } if (b.fD) { day.disabled = true; }
-  body.append(field('Bill', name), field(b.fC ? 'Amount (worked out in the workbook)' : 'Amount', amt), field(b.fD ? 'Due day (worked out in the workbook)' : 'Due day (1-31)', day), field('Pays from', from), field('Match', match), field('Notes', note));
+  if (b.fC) { amt.disabled = !db; amt.value = typeof now.C === 'number' ? now.C : ''; } if (b.fD) { day.disabled = !dOk; }
+  body.append(field('Bill', name), field(b.fC ? db ? `Amount (the monthly payment of ${db.name})` : 'Amount (worked out in the workbook)' : 'Amount', amt), field(b.fD ? dOk ? `Due day (1-31, moves the due date of ${db.name})` : 'Due day (worked out in the workbook)' : 'Due day (1-31)', day), field('Pays from', from), field('Match', match), field('Notes', note));
   return () => ({ B: name.value.trim(), C: amt.value, D: day.value, E: from.value, F: match.value.trim(), L: note.value.trim() });
 }
 function saveBill(b, v) {
@@ -3736,6 +3791,10 @@ function saveBill(b, v) {
   const c = b.fC ? null : (v.C.trim() === '' ? null : numOrNull(v.C)), d = b.fD ? null : (v.D.trim() === '' ? null : numOrNull(v.D));
   if (!b.fC && v.C.trim() !== '' && c == null) return 'Type the amount as a number.';
   if (!b.fD && d != null && (d < 1 || d > 31 || d % 1)) return 'Due day is a whole number from 1 to 31.';
+  const db = billDebt(b), was = billLive(b);
+  if (db && b.fC && !blank(v.C.trim()) && numOrNull(v.C) == null) return 'Type the amount as a number.';
+  if (db && b.fD && now0(db)) { const n = numOrNull(v.D); if (n == null || n < 1 || n > 31 || n % 1) return 'Due day is a whole number from 1 to 31.'; if (n !== was.D) { const o = now0(db), y = +o.slice(0, 4), m = +o.slice(5, 7); setCell('Accounts', 'E' + db.row, { date: isoOf(new Date(y, m - 1, Math.min(n, new Date(y, m, 0).getDate()))) }, `${db.name} due date (Accounts E${db.row})`, db.due ? { date: db.due } : null); } }
+  if (db && b.fC) { const n = v.C.trim() === '' ? null : numOrNull(v.C); if (n !== (was.C ?? null)) setCell('Accounts', 'F' + db.row, n, `${db.name} monthly payment (Accounts F${db.row})`, db.monthly); }
   const lbl = `Bills row ${b.row} (${v.B})`;
   setCell('Bills', 'B' + b.row, v.B, lbl + ' name', b.B);
   if (!b.fC) setCell('Bills', 'C' + b.row, c, lbl + ' amount', b.C);
@@ -3772,7 +3831,7 @@ $('planAdd').onclick = () => {
   const d = editor(['New step', ''], `Goes in row ${r}`, false, body => planForm(body, o, (x, c) => cv('Payoff plan', c + x.row, x[c])), v => savePlan(o, v)); d.open = true; $('planList').append(d);
 };
 let bookRows = LS.get('xlog.rows', null);
-async function takeRows(b) { try { const o = { file: bookName, at: Date.now() }; for (const n of ['Ledger', 'Transfers', 'Income', 'OT Log']) o[n] = await XL.readRows(b, n); o.pays = (await XL.readTable(b, 'Income')).rows.filter(x => x.date).map(x => ({ d: x.date, s: x.C, st: x.D, open: typeof x.G !== 'number', x: typeof x.G === 'number' ? x.G : typeof x.E === 'number' ? x.E : null, e: typeof x.E === 'number' ? x.E : null })); bookRows = o; } catch (er) { bookRows = null; } LS.set('xlog.rows', bookRows); freshHead(); LS.set('xlog.head', head); keepBook(); }
+async function takeRows(b) { try { const o = { file: bookName, at: Date.now() }; for (const n of ['Ledger', 'Transfers', 'Income', 'OT Log']) o[n] = await XL.readRows(b, n); o.pays = (await XL.readTable(b, 'Income')).rows.filter(x => x.date).map(x => ({ d: x.date, s: x.C, st: x.D, open: typeof x.G !== 'number', x: typeof x.G === 'number' ? x.G : typeof x.E === 'number' ? x.E : null, e: typeof x.E === 'number' ? x.E : null })); o.payF = [...await XL.formulaRefs(b, 'Income', o.Income.rows.map(x => 'E' + x.r))].map(x => +x.slice(1)); bookRows = o; } catch (er) { bookRows = null; } LS.set('xlog.rows', bookRows); freshHead(); LS.set('xlog.head', head); keepBook(); }
 // the year sheet is named after its year
 const yearSheet = b => { const n = Object.keys(b.sheets).find(k => /^\d{4} in review$/.test(k)); return n ? { ...b, sheets: { ...b.sheets, '2026 in review': b.sheets[n] } } : b; };
 async function takeHead(b) { try { head = { ...(await XL.readHeadline(yearSheet(b))), file: bookName, at: Date.now() }; } catch (er) { head = null; } LS.set('xlog.head', head); }
@@ -3901,10 +3960,37 @@ function renderBook() {
   box.replaceChildren(...groups, ...(shown.length > cap ? [el('p', 'note', `Showing the newest ${cap} of ${shown.length}. Use the month arrows or search to find others.`)] : []), ...(!shown.length ? [el('p', 'empty', q ? `No workbook rows match “${$('q').value.trim()}”.` : 'No workbook rows here.')] : []),
     el('p', 'note', `From ${bookRows.file} (loaded ${short(isoOf(new Date(bookRows.at)))}). Edits go into the workbook on your next save, in the same row. Cells worked out by formulas stay as they are. The app’s totals count them already.`));
 }
+// ---------- a line on any page: the entry opens to be changed, a row typed in Excel opens as a workbook row ----------
+const rowSee = { exp: v => ({ d: serialISO(v.A), n: v.F || '', p: v.G || '', x: v.H, my: cents((v.H || 0) - (v.I || 0)) }), tr: v => ({ d: serialISO(v.A), f: v.C || '', t: v.D || '', x: v.E }), pay: v => ({ dep: serialISO(v.F), x: v.G }) };
+const entSee = { exp: e => ({ d: e.date, n: e.desc || '', p: e.pay || '', x: Number(e.total), my: cents(mine(e)) }), tr: e => ({ d: e.date, f: e.from || '', t: e.to || '', x: Number(e.total) }), pay: e => ({ dep: e.deposited, x: Number(e.total) }) };
+const sameAs = (a, q) => Object.entries(q).every(([k, v]) => typeof v === 'number' ? typeof a[k] === 'number' && cents(a[k]) === cents(v) : a[k] === v);
+// a sheet with one editor in it; saving or closing the editor closes the sheet
+function openBox(title, d, note) {
+  if (pkUp) return; d.open = true; d.addEventListener('toggle', () => { if (!d.open) closePick(); }); openPick('box', { t: title, x: [d, ...(note ? [el('p', 'note', note)] : [])] }, () => {}); if (pkUp) $('scroll').inert = $('dock').inert = true;
+}
+function openRow(k, r) {
+  const cfg = BK[k], t = wb && wb.rows && wb.rows[cfg.sheet], row = t && t.rows.find(o => o.r === r); if (!row) { toast('Load your workbook again to change this one.'); return; }
+  openBox('Workbook row', bookEditor({ k, cfg, t, row, d: serialISO(row.v.A) }), 'This row was typed in Excel. Your change goes into the same row on your next save.');
+}
+function openItem(q) {
+  if (q.id) { if (cache[q.id]) loadForm(cache[q.id]); return; }
+  const T = bookRows && bookRows[BK[q.k].sheet], o = T && T.rows.find(o => q.r ? o.r === q.r : sameAs(rowSee[q.k](o.v), q.at)), at = o ? rowSee[q.k](o.v) : q.at, e = at && entries().find(e => kindOf(e) === q.k && sameAs(entSee[q.k](e), at));
+  if (e) loadForm(e); else if (o) openRow(q.k, o.r); else toast(lastY && at && (at.d || at.dep) < lastY.before ? `That one is in last year’s file, ${lastY.file}. Change it in Excel.` : 'Load your workbook again to change this one.');
+}
 function swipeRow(box, h, mv, act) {
   rowSwipe(box, h, mv, act, null, () => true);
   h.addEventListener('click', ev => { if (h.dataset.swiped) { ev.preventDefault(); delete h.dataset.swiped; } }, true);
 }
+function rowCells(cfg, t, row, nv) {
+  const key = { row: row.r, vals: Object.fromEntries(cfg.key.map(c => [c, row.v[c]])) };
+  for (const [col, v2] of Object.entries(nv)) {
+    const pE = cfg.sheet === 'Income' && col === 'E', wbv = pE ? payX(row) : cfg.types[col] === 'date' && typeof row.v[col] === 'number' ? { date: serialISO(row.v[col]) } : cfg.types[col] === 'time' && typeof row.v[col] === 'number' ? Math.round(row.v[col] * 1e6) / 1e6 : row.v[col] ?? null;
+    setCell(cfg.sheet, col + row.r, v2, `${cfg.sheet} row ${row.r} (${cfg.title(row.v)}) ${pE ? 'expected amount' : (t.head[col] || col).toLowerCase()}`, wbv);
+    const k = cellKey(cfg.sheet, col + row.r); if (cells[k]) cells[k].key = key;
+  }
+  saveCells(); refresh();
+}
+const rowEdits = (sheet, r) => Object.keys(cells).filter(k => cells[k].sheet === sheet && +cells[k].ref.replace(/^[A-Z]+/, '') === r);
 function bookEditor(x) {
   const { cfg, t, row } = x, val = col => cv(cfg.sheet, col + row.r, row.v[col]), v = Object.fromEntries(Object.keys(row.v).map(c => [c, val(c)]));
   const pending = Object.keys(row.v).some(c => isPend(cfg.sheet, c + row.r)), a = cfg.amt(v);
@@ -3932,13 +4018,7 @@ function bookEditor(x) {
       else nv[col] = raw || null;
     }
     if (!nv.A && 'A' in nv) return 'The date can’t be blank.';
-    const key = { row: row.r, vals: Object.fromEntries(cfg.key.map(c => [c, row.v[c]])) };
-    for (const [col, v2] of Object.entries(nv)) {
-      const wbv = cfg.types[col] === 'date' && typeof row.v[col] === 'number' ? { date: serialISO(row.v[col]) } : cfg.types[col] === 'time' && typeof row.v[col] === 'number' ? Math.round(row.v[col] * 1e6) / 1e6 : row.v[col] ?? null;
-      setCell(cfg.sheet, col + row.r, v2, `${cfg.sheet} row ${row.r} (${cfg.title(row.v)}) ${(t.head[col] || col).toLowerCase()}`, wbv);
-      const k = cellKey(cfg.sheet, col + row.r); if (cells[k]) cells[k].key = key;
-    }
-    saveCells(); return '';
+    rowCells(cfg, t, row, nv); return '';
   });
   const pd = d.querySelector('.pend'); if (pd) pd.textContent = 'edited, not saved yet';
   // delete the whole row on the next export (and the matching app entry, so it isn't added back)
@@ -3967,6 +4047,7 @@ function bookEditor(x) {
   acts.append(db);
   if (pending) { const und = el('button', 'btn alt', 'Undo my edits'); und.type = 'button'; und.onclick = () => { for (const c of Object.keys(row.v)) delete cells[cellKey(cfg.sheet, c + row.r)]; saveCells(); closeTop('ed'); shut(d); refresh(); toast('Edits removed.'); }; d.querySelector('.acts').append(und); }
   if (x.k === 'tr') { const t0 = d.querySelector('summary .row > span'); if (t0 && t0.firstChild && t0.firstChild.nodeType === 3) t0.firstChild.replaceWith(partyEl(v.C || '?', v.D || '?')); }
+  if (x.k === 'exp') needDot(d.querySelector('summary .row > span'), v.E, true);
   return d;
 }
 
@@ -3979,7 +4060,7 @@ function tab(w) {
   curTab = w; document.body.dataset.tab = w; qDay = today(); qEdit = false; if (sub) showSub(null); $('ttl').textContent = titleOf(w);
   for (const [id, k] of [['tHome', 'home'], ['tHist', 'hist'], ['tAcc', 'acc'], ['tPlan', 'plan'], ['tSet', 'set']]) $(id).setAttribute('aria-selected', w === k || k === 'home' && (w === 'sum' || w === 'exp') ? 'true' : 'false');
   for (const [id, k] of [['pHome', 'home'], ['pHist', 'hist'], ['pSum', 'sum'], ['pAcc', 'acc'], ['pPlan', 'plan'], ['pExp', 'exp'], ['pSet', 'set']]) $(id).hidden = w !== k;
-  const h = w === 'hist'; $('hmon').hidden = $('hactsH').hidden = !h; $('hactsM').hidden = document.querySelector('.ttlb').hidden = h; drawBack(); renderSub();
+  $('hSumB').hidden = w !== 'home'; const h = w === 'hist'; $('hmon').hidden = $('hactsH').hidden = !h; $('hactsM').hidden = document.querySelector('.ttlb').hidden = h; drawBack(); renderSub();
   if (h) renderHist(); if (w === 'home') renderHome(); if (w === 'sum') renderSum(); if (w === 'acc') renderAcc(); if (w === 'plan') renderPlan();
   if (w === 'exp' && book) planExport();
   $('scroll').scrollTop = way === -1 ? keepY[w] || 0 : 0; if (way === -1) keepY = {}; if (way) slidePage(way); const ti = ['home', 'hist', 'acc', 'plan'].indexOf(w === 'sum' || w === 'exp' ? 'home' : w); $('tSel').classList.toggle('off', ti < 0); if (ti >= 0) $('tSel').style.setProperty('--i', ti); drawTop(); updateMenus();
@@ -4062,7 +4143,7 @@ window.addEventListener('popstate', () => {
   else if (top === 'tab') tab('home');
 });
 document.addEventListener('toggle', e => {
-  const d = e.target; if (!(d instanceof HTMLDetailsElement) || !d.classList.contains('ed')) return;
+  const d = e.target; if (!(d instanceof HTMLDetailsElement) || !d.classList.contains('ed') || d.closest('.pkb')) return;
   if (d.open) openLayer('ed');
   else if (closingByNav.has(d)) closingByNav.delete(d);
   else closeTop('ed');
@@ -4128,7 +4209,7 @@ async function loadBook(buf, fname, fromDrive) {
     const nh = {}, cs = {};
     for (const it of led.items) if (it.desc && it.cat) { nh[it.desc] = { cat: it.cat, sub: it.sub, need: it.need, pay: it.pay }; if (it.sub) { cs[it.cat] = cs[it.cat] || {}; cs[it.cat][it.sub] = (cs[it.cat][it.sub] || 0) + 1; } }
     nl.catSubs = Object.fromEntries(Object.entries(cs).map(([c, o]) => [c, Object.keys(o).sort((a, b) => o[b] - o[a])]));
-    nl.dayTypes = await XL.readDayTypes(book); lists = Object.assign({}, DEFAULT_LISTS, nl); hist = nh; takeSnap(led); await takeAcc(book); await takeForms(book); await takeHead(book); await takeRows(book); renderHist(); LS.set('xlog.lists', lists); LS.set('xlog.hist', hist);
+    nl.dayTypes = await XL.readDayTypes(book); lists = Object.assign({}, DEFAULT_LISTS, nl); budMove(); hist = nh; takeSnap(led); await takeAcc(book); await takeForms(book); await takeHead(book); await takeRows(book); renderHist(); LS.set('xlog.lists', lists); LS.set('xlog.hist', hist);
         if (!editing) render(); setStatus();
     $('fileInfo').textContent = `${fromDrive ? 'Loaded from Google Drive: ' : ''}${bookName} is ready. Latest Ledger entry: ${led.lastDate ? dayLbl(led.lastDate) : 'none'}. Your dropdowns now match its Lists sheet.`;
     await planExport(); renderDrive(); return true;
@@ -4140,7 +4221,9 @@ function cellPlan() {
   const wbOf = c => {
     const m = /^([A-Z]+)(\d+)$/.exec(c.ref), col = m[1], r = +m[2];
     if (c.sheet === 'Accounts' && col === 'H') return ((f.bank || []).find(x => x.row === r) || {}).h;
-    if (c.sheet === 'Accounts') { const d = (f.debts || []).find(x => x.row === r) || {}; return col === 'E' ? (d.due ? { date: d.due } : null) : d.monthly; }
+    if (c.sheet === 'Accounts') { const d = (f.debts || []).find(x => x.row === r) || {}; return col === 'E' ? (d.due ? { date: d.due } : null) : col === 'G' ? d.rate : d.monthly; }
+    if (c.sheet === 'Lists') return (lists.budgets || {})[c.cat];
+    if (c.sheet === 'Income' && col === 'E' && wb && wb.rows && wb.rows.Income) { const o = wb.rows.Income.rows.find(x => x.r === r); return o ? payX(o) : null; }
     if (c.sheet === 'Checks' && col === 'E') return ((f.checks || []).find(x => x.row === r) || {}).reviewed;
     if (c.sheet === 'Checks') { const s = (f.stmt || []).find(x => x.row === r) || {}; return col === 'B' ? (s.date ? { date: s.date } : null) : s.bal; }
     if (c.sheet === 'Bills') return ((f.bills || []).find(x => x.row === r) || {})[col];
@@ -4155,8 +4238,15 @@ function cellPlan() {
 const inThis = e => typeof e.exported === 'string' && appName(e.exported) === appName(bookName);
 // already saved in another file and dated before this one starts counting (Accounts, counted from): it belongs to last year's file
 const lastYears = e => typeof e.exported === 'string' && !inThis(e) && !!(acc && acc.start) && (e.date || '') < acc.start;
+// An expected pay whose date or name was changed here still has the old ones in the file. A pay logged for it is looked up under those, so its row is filled and not added twice.
+function payMoved() {
+  const M = new Map(); for (const c of Object.values(cells)) if (c.sheet === 'Income' && c.key && /^[AC]\d/.test(c.ref) && !M.has(c.key.row)) { const { row, vals } = c.key, at = l => cells[cellKey('Income', l + row)], a = at('A'), n = at('C'), d = serialISO(vals.A), s = String(vals.C ?? ''); M.set(row, { d, s, nd: a && a.v && a.v.date || d, ns: n ? String(n.v ?? '') : s }); }
+  return [...M.values()];
+}
 async function planFor(bk, skip) {
-  const p = await XL.plan(bk, entries(), lists, skip), ok = e => !inThis(e) && !lastYears(e); p.gone = [...p.exp, ...p.tr, ...p.payAdd, ...p.payUpd.map(u => u.e), ...p.ot].filter(inThis);
+  const M = payMoved(), back = new Map(), now = (d, s) => !!(bookRows && bookRows.Income && bookRows.Income.rows.some(o => serialISO(o.v.A) === d && lcs(o.v.C) === lcs(s)));
+  const E = !M.length ? entries() : entries().map(e => { if (kindOf(e) !== 'pay' || e.exported) return e; const q = M.find(q => q.nd === e.date && lcs(q.ns) === lcs(e.source)), old = !q && M.find(q => q.d === e.date && lcs(q.s) === lcs(e.source)) && !now(e.date, e.source); if (!q && !old) return e; const o = q ? { ...e, date: q.d, source: q.s } : { ...e, source: e.source + ' \u0001' }; back.set(o, e); return o; });
+  const p = await XL.plan(bk, E, lists, skip), ok = e => !inThis(e) && !lastYears(e); if (back.size) { const f = e => back.get(e) || e; for (const k of ['payAdd', 'already']) p[k] = p[k].map(f); for (const u of p.payUpd) u.e = f(u.e); } p.gone = [...p.exp, ...p.tr, ...p.payAdd, ...p.payUpd.map(u => u.e), ...p.ot].filter(inThis);
   for (const k of ['exp', 'tr', 'payAdd', 'ot']) p[k] = p[k].filter(ok); p.payUpd = p.payUpd.filter(u => ok(u.e)); return p;
 }
 // after a save: an entry whose workbook row you changed in History › In workbook gets the same change
@@ -4253,6 +4343,7 @@ const exportSig = () => bookName + '|' + entries().filter(e => !e.exported).map(
 async function finishExport(b, how) {
   const { p, res, groups, skipped = [], blob } = b; prepared = null; resetShare();
   for (const e of [...p.exp, ...p.tr, ...p.payAdd, ...p.ot, ...p.payUpd.map(u => u.e)]) if (cache[e.id]) put({ ...cache[e.id], exported: bookName });
+  { const B = Object.values(cells).filter(c => c.sheet === 'Lists' && c.cat && !skipped.some(k => k.sheet === 'Lists' && k.ref === c.ref)); if (B.length) { lists.budgets = { ...(lists.budgets || {}) }; for (const c of B) if (c.v) lists.budgets[c.cat] = c.v; else delete lists.budgets[c.cat]; LS.set('xlog.lists', lists); } }
   twinUp(); const nCells = Object.keys(groups).reduce((t, k) => t + groups[k].length, 0) - skipped.length; cells = {}; saveCells();
   const parts = [], addP = (n, r) => { if (r && r.added.length) parts.push(`added ${n} ${r.added.length === 1 ? 'row' : 'rows'} ${r.added.join(', ')}`); };
   addP('Ledger', res.Ledger); addP('Transfers', res.Transfers); addP('OT Log', res['OT Log']);
@@ -4675,7 +4766,7 @@ function debtList() {
     const mo = f ? cv('Accounts', 'F' + f.row, f.monthly) : d.monthly, dc = f ? cv('Accounts', 'E' + f.row, f.due ? { date: f.due } : null) : d.due ? { date: d.due } : null;
     let due = dc && dc.date || (bill && bill.next) || null; const paidBill = bill && /paid/i.test(String(bill.status || '')); if (due && due < t && (!bill || paidBill || bill.next && bill.next >= t)) while (due < t) due = addMon(due, 1);
     const since = due ? addMon(due, -1) : m0, cyc = sum(flow.trs, x => x.t === d.name && x.d > since && x.d <= t), pay = Math.min(typeof mo === 'number' ? mo : 0, rem);
-    return { name: d.name, rem, mo: typeof mo === 'number' ? mo : 0, rate: f && typeof f.rate === 'number' ? f.rate : d.rate || 0, row: f && f.row, wbMo: f ? f.monthly : null, due: rem > 0 ? due : null, left: r2c(Math.max(0, pay - cyc)), cyc, from: bill && cv('Bills', 'E' + bill.row, bill.E) || acc.payAcct || '',
+    return { name: d.name, rem, mo: typeof mo === 'number' ? mo : 0, rate: f && isPend('Accounts', 'G' + f.row) ? cv('Accounts', 'G' + f.row) || 0 : f && typeof f.rate === 'number' ? f.rate : d.rate || 0, row: f && f.row, wbMo: f ? f.monthly : null, due: rem > 0 ? due : null, left: r2c(Math.max(0, pay - cyc)), cyc, from: bill && cv('Bills', 'E' + bill.row, bill.E) || acc.payAcct || '',
       paid: sum(flow.trs, x => x.t === d.name && x.d >= m0 && x.d <= t && !names.includes(x.f)), chg: sum(flow.led, x => x.a === d.name && x.d >= m0 && x.d <= t) + sum(flow.trs, x => x.f === d.name && x.d >= m0 && x.d <= t && !names.includes(x.t)) };
   });
 }
@@ -4909,6 +5000,7 @@ function trimBook() {
       a.ptr = a.ptr.filter(o => o.row !== row); if (k > 0 && LEND_P.includes(v.F) && (PP.has(f) || PP.has(t))) a.ptr.push({ d, c: f, t, x, f: v.F, note: v.G || '', row });
     },
     Income(v, row, k, e) {
+      if (k > 0 && 'E' in v) e = v.E; // the expected amount typed here
       const d = serialISO(v.A), got = typeof v.G === 'number', dep = typeof v.F === 'number' ? serialISO(v.F) : null; if (d) cut.mons.add(d.slice(0, 7));
       if (a && got && dep && (k > 0 ? a.income.push({ d: dep, x: v.G }) : off(a.income, o => o.d === dep && o.x === v.G))) cut.inc.push({ d: dep, x: k * v.G });
       if (a && d && !got && !/received/i.test(String(v.D || ''))) { if (k > 0) a.upcoming.push({ d, src: v.C || '', status: v.D || '', x: e, note: v.X || '' }); else off(a.upcoming, o => o.d === d && o.src === (v.C || '')); }
@@ -4980,7 +5072,7 @@ function renderHome() {
   $('hmLast').replaceChildren(...(last.length ? last.map(e => { const b = entryRow(e); b.onclick = () => loadForm(e); return b; }) : [el('p', 'empty', 'Nothing logged yet. Tap + to add your first entry.')]));
 }
 function openSum(f, mon) { fS = { ...fNew(), ...(f || {}) }; sumMon = mon || today().slice(0, 7); sumDay = sumMon === today().slice(0, 7) && !f ? today() : null; goTab('sum'); }
-$('hmHero').onclick = $('hmSum').onclick = () => openSum(); $('hmHist').onclick = () => goTab('hist'); $('hmAccAll').onclick = () => goTab('acc'); $('hmSyncB').onclick = () => goTab('exp');
+$('hmHero').onclick = $('hmSum').onclick = $('hSumB').onclick = () => openSum(); $('hmHist').onclick = () => goTab('hist'); $('hmAccAll').onclick = () => goTab('acc'); $('hmSyncB').onclick = () => goTab('exp');
 $('hmNoPayB').onclick = () => openAdd('pay'); $('hmBudAll').onclick = () => { openSum(); openSub('bud'); };
 // ---------- search ----------
 let qT; $('q').addEventListener('input', () => { clearTimeout(qT); qT = setTimeout(() => renderHist(true), 170); });
@@ -5263,11 +5355,11 @@ const payFor = n => lists.pays.find(p => p !== 'Estimate' && ((acc.payMap || {})
 function moves(n) {
   const map = acc.payMap || {}, on = p => (map[p] || p) === n, out = [], L = bookRows && bookRows.Ledger;
   const up = runsUp(L ? L.rows.map(r => serialISO(r.v.A)) : (snap && snap.items || []).map(i => i[0])), o = (j, base) => base + (up ? j : -j) / 1e6;
-  if (L) for (const r of L.rows) { const v = r.v; if (v.A && v.H && on(v.G)) out.push({ d: serialISO(v.A), n: v.F || '(no description)', c: v.D || v.C, k: v.C, x: -v.H, o: o(r.r, 3) }); }
-  if (!L && snap && snap.items) snap.items.forEach((i, j) => { if (on(i[5])) out.push({ d: i[0], n: i[1], c: i[6] || i[2], k: i[2], x: -i[3], o: o(j, 3) }); });
-  for (const e of entries()) if (kindOf(e) === 'exp' && !e.exported && on(e.pay)) out.push({ d: e.date, n: e.desc, c: e.sub, k: e.cat, x: -e.total, at: e.created });
-  flow.trs.forEach((t, j) => { if (t.f === n || t.t === n) out.push({ d: t.d, n: t.t === n ? (debtNames().includes(n) ? 'Payment' : 'From ' + t.f) : 'To ' + t.t, c: 'Transfer', x: t.t === n ? t.x : -t.x, o: o(j, 2) }); });
-  if (n === acc.payAcct) for (const p of [...acc.income.map(x => ({ d: x.d, x: x.x })), ...entries().filter(e => kindOf(e) === 'pay' && !e.exported).map(e => ({ d: e.deposited, x: e.total }))]) out.push({ d: p.d, n: 'Pay', c: 'Money in', x: p.x });
+  if (L) for (const r of L.rows) { const v = r.v; if (v.A && v.H && on(v.G)) out.push({ d: serialISO(v.A), n: v.F || '(no description)', c: v.D || v.C, k: v.C, x: -v.H, o: o(r.r, 3), nd: v.E, q: { k: 'exp', r: r.r } }); }
+  if (!L && snap && snap.items) snap.items.forEach((i, j) => { if (on(i[5])) out.push({ d: i[0], n: i[1], c: i[6] || i[2], k: i[2], x: -i[3], o: o(j, 3), nd: i[4], q: { k: 'exp', at: { d: i[0], n: i[1] || '', p: i[5] || '', my: i[3] } } }); });
+  for (const e of entries()) if (kindOf(e) === 'exp' && !e.exported && on(e.pay)) out.push({ d: e.date, n: e.desc, c: e.sub, k: e.cat, x: -e.total, at: e.created, nd: e.need, q: { id: e.id } });
+  flow.trs.forEach((t, j) => { if (t.f === n || t.t === n) out.push({ d: t.d, n: t.t === n ? (debtNames().includes(n) ? 'Payment' : 'From ' + t.f) : 'To ' + t.t, c: 'Transfer', x: t.t === n ? t.x : -t.x, o: o(j, 2), q: { k: 'tr', at: { d: t.d, f: t.f || '', t: t.t || '', x: t.x } } }); });
+  if (n === acc.payAcct) for (const p of [...acc.income.map(x => ({ d: x.d, x: x.x })), ...entries().filter(e => kindOf(e) === 'pay' && !e.exported).map(e => ({ d: e.deposited, x: e.total }))]) out.push({ d: p.d, n: 'Pay', c: 'Money in', x: p.x, q: { k: 'pay', at: { dep: p.d, x: p.x } } });
   const t = today(); return out.filter(x => x.d && x.d <= t && x.x).sort((a, b) => b.d.localeCompare(a.d) || (b.at || 0) - (a.at || 0) || (b.o || 0) - (a.o || 0));
 }
 let acNow = '';
@@ -5285,7 +5377,7 @@ function acctFill(n) {
   if (debt) acts.append(btn('Payoff plan', 'flag', () => goTab('plan')));
   const q = (l, x) => { const d = el('div'); d.append(el('span', '', l), el('b', '', peso0(x))); return d; }, two = el('div', 'acm'); two.append(q(debt ? 'Used this month' : 'In this month', debt ? debt.chg : s(x => x.x > 0)), q(debt ? 'Paid this month' : 'Out this month', debt ? debt.paid : s(x => x.x < 0)));
   const bits = []; if (debt) { if (debt.left > 0 && debt.due) bits.push(`${peso0(debt.left)} to pay. ${dueTxt(debt)}.`); if (debt.rate && debt.rem) bits.push(`About ${mk(peso0(debt.rem * debt.rate))} interest a month.`); } const del = acDelta[n]; if (del) bits.push(`${del > 0 ? '+' : '−'}${peso(Math.abs(del))} of this is not in your workbook yet.`);
-  const list = el('div', all.length ? 'acl' : ''); list.append(...(all.length ? all.slice(0, 25).map(x => { const r = el('div', 'acr'), t = el('span'), up = x.x > 0; r.append(icoEl(...(x.k ? [subIcon(x.k, x.c), catLook(x.k)[1]] : x.c === 'Money in' ? ['cash', hue('#7FE08A')] : ['swap', hue('#B4BAC2')]))); t.append(el('b', '', x.n), el('small', '', [short(x.d), x.c].filter(Boolean).join(' · '))); r.append(t, el('em', up ? 'up' : '', (up ? '+' : '') + peso(Math.abs(x.x)))); quiet(r.lastChild); return r; }) : [el('p', 'acn', 'Nothing here yet.')]));
+  const list = el('div', all.length ? 'acl' : ''); list.append(...(all.length ? all.slice(0, 25).map(x => { const r = el('div', 'acr'), t = el('span'), up = x.x > 0; r.append(needDot(icoEl(...(x.k ? [subIcon(x.k, x.c), catLook(x.k)[1]] : x.c === 'Money in' ? ['cash', hue('#7FE08A')] : ['swap', hue('#B4BAC2')])), x.nd)); tapRow(r, () => { closeAcct(); openItem(x.q); }); t.append(el('b', '', x.n), el('small', '', [short(x.d), x.c].filter(Boolean).join(' · '))); r.append(t, el('em', up ? 'up' : '', (up ? '+' : '') + peso(Math.abs(x.x)))); quiet(r.lastChild); return r; }) : [el('p', 'acn', 'Nothing here yet.')]));
   return [acts, two, ...(bits.length ? [el('p', 'acn', bits.join(' '))] : []), el('h4', '', 'Latest'), list];
 }
 function acctShow(n, redo) {
@@ -5560,9 +5652,9 @@ sideSwipe($('amtBox'), () => $('amtBox').firstElementChild, () => !!$('amt').val
 // History: the month's totals and its name
 for (const h of ['hTot', 'hmon']) sideSwipe($(h), () => $(h === 'hTot' ? 'hTot' : 'hMonT'), d => !$(d > 0 ? 'hNext' : 'hPrev').disabled, d => { $(d > 0 ? 'hNext' : 'hPrev').onclick(); slidePage(d); }, true);
 // Bills, due dates and plan steps: right takes it off (with Undo), left logs the payment
-function rowActs(d, right, left) {
-  const sm = d.querySelector('summary'), a = el('span', 'swdel', 'Remove'), b = el('span', 'swdup', 'Log payment'); d.classList.add('rsw'); if (right) d.prepend(a); if (left) d.prepend(b); rowSwipe(d, sm, sm, right, left);
-  sm.addEventListener('click', ev => { if (sm.dataset.swiped) { ev.preventDefault(); delete sm.dataset.swiped; } }, true); if (left) { const p = el('button', 'btn alt lgp', 'Log payment'); p.type = 'button'; p.onclick = left; d.querySelector('.body').prepend(p); } return d;
+function rowActs(d, right, left, word = 'Log payment') {
+  const sm = d.querySelector('summary'), a = el('span', 'swdel', 'Remove'), b = el('span', 'swdup', word); d.classList.add('rsw'); if (right) d.prepend(a); if (left) d.prepend(b); rowSwipe(d, sm, sm, right, left);
+  sm.addEventListener('click', ev => { if (sm.dataset.swiped) { ev.preventDefault(); delete sm.dataset.swiped; } }, true); if (left) { const p = el('button', 'btn alt lgp', word); p.type = 'button'; p.onclick = left; d.querySelector('.body').prepend(p); } return d;
 }
 function rowClear(sheet, o, cols, name, iso) {
   const ks = [...cols].filter(c => !o['f' + c]), was = ks.map(c => cells[cellKey(sheet, c + o.row)]);
