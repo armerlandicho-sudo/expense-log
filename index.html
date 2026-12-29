@@ -1437,7 +1437,7 @@ details.pp summary{gap:12px;min-height:64px}details.pp .pn{flex:1;min-width:0}de
 <body>
 <div id="scroll"><main>
 <header><button type="button" class="back" id="back" hidden><span aria-hidden="true">‹</span><span id="backL">Back</span></button><span class="ttlS" id="ttlS" aria-hidden="true"></span><div class="hmon" id="hmon" hidden><button type="button" id="hPrev" aria-label="Previous month"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h1 id="hMonT"></h1><button type="button" id="hNext" aria-label="Next month"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div><div class="hacts" id="hactsH" hidden><button type="button" class="hbtn" id="hSeek" aria-label="Search" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button><button type="button" class="hbtn" id="hFbtn" aria-label="Filter"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18l-7 8v6l-4 2v-8z"/></svg><b class="fcount" hidden></b></button></div><div class="hacts" id="hactsM"><button type="button" class="hbtn bell" id="bell" aria-label="Needs attention" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span class="badge" id="bellN" hidden>0</span></button><button type="button" class="hbtn gear" id="tSet" role="tab" aria-selected="false" aria-label="Settings and help"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.9 1.2V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-2.9-1.2l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.7 1.7 0 0 0 3.1 14H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.2-2.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1A1.7 1.7 0 0 0 10 3.1V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 2.9 1.2l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0 1.2 2.9h.1a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div></header>
-<div class="ttlb"><h1 id="ttl" data-v="v4.6.2">Home</h1><span class="vsub" id="vsub">v4.6.2</span></div>
+<div class="ttlb"><h1 id="ttl" data-v="v4.6.3">Home</h1><span class="vsub" id="vsub">v4.6.3</span></div>
 
 <section id="pHome">
   <div class="card nudge" id="nudge" hidden style="margin:0 0 14px"><div><h3 id="nudgeT"></h3><p class="note" id="nudgeP"></p></div><button class="btn alt" type="button" id="nudgeGo">Save now</button></div>
@@ -1507,7 +1507,7 @@ details.pp summary{gap:12px;min-height:64px}details.pp .pn{flex:1;min-width:0}de
   <div class="po" id="poTop" hidden><span class="pl">Still owed</span><b class="pv" id="poV"></b><p class="pd" id="poD"></p><p class="pmv" id="poMv" hidden></p><div id="poChart"></div><div class="pms" id="poMs"></div><p class="pnx" id="poNx"></p></div>
   <div class="card try" id="poMore" hidden><h3>Pay more, finish sooner</h3><p id="poTip"></p><div class="px"><b id="poXv"></b><span id="poXl"></span></div><input type="range" id="poX" min="0" max="5000" step="500" value="0" aria-label="Extra to pay each month"><div class="poR" id="poR" aria-hidden="true"></div><p id="poXt" class="vh" role="status"></p><button type="button" class="psw" id="poRoll" role="switch" aria-checked="false"><span>When one is paid off, add its payment to the next</span><i aria-hidden="true"></i></button><div class="por" id="poOr" hidden><p>Pay off first</p><div class="pog" id="poOg" role="group" aria-label="Pay off first"></div></div><button type="button" class="btn" id="poSet" hidden></button></div>
   <div id="poCardsBox" hidden><div class="hh"><h3>Cards and loans</h3></div><div class="dcs" id="poCards"></div></div>
-  <div class="card steps" id="planCard" hidden><h3>Your steps</h3><p class="note" style="margin:0 0 12px">Money you expect, and what is still owed after each one. Tap a step to change it.</p><div id="poSum"></div><div id="planList"></div><button class="add" type="button" id="planAdd">+ Add a step</button></div>
+  <div class="card steps" id="planCard" hidden><h3>Your steps</h3><p class="note" style="margin:0 0 12px">Money you expect, and what is still owed after each one. Tap a step to change it. A step counts until you remove it, so remove it once it is done.</p><div id="poSum"></div><div id="planList"></div><button class="add" type="button" id="planAdd">+ Add a step</button></div>
   <div class="menu"><h4>Pay and bills</h4><div class="mlist"><button type="button" class="mrow" data-go="inc"><span class="mi" style="--mc:#1F9D63"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V6M6 12l6-6 6 6"/><path d="M4 21h16"/></svg></span><span class="mt">Pay coming in<small data-subt="inc"></small></span><span class="chev" aria-hidden="true">›</span></button><button type="button" class="mrow" data-go="bills"><span class="mi" style="--mc:#C4527E"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg></span><span class="mt">Bills<small data-subt="bills"></small></span><span class="chev" aria-hidden="true">›</span></button><button type="button" class="mrow" data-go="due"><span class="mi" style="--mc:#E08A00"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16" rx="2.5"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4M12 13v3l2 1"/></svg></span><span class="mt">Card and loan due dates<small data-subt="due"></small></span><span class="chev" aria-hidden="true">›</span></button></div></div>
   <div class="menu"><h4>From your workbook</h4><div class="mlist"><button type="button" class="mrow" data-go="pos"><span class="mi" style="--mc:#7A5AF0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19l5-6 4 3 7-9"/><path d="M4 4v15h16"/></svg></span><span class="mt">Debt outlook<small data-subt="pos"></small></span><span class="chev" aria-hidden="true">›</span></button></div></div>
   <div class="menu"><h4>Saving</h4><div class="mlist"><button type="button" class="mrow" data-go="goals"><span class="mi" style="--mc:#E08A00"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg></span><span class="mt">Savings goals<small data-subt="goals"></small></span><span class="chev" aria-hidden="true">›</span></button><button type="button" class="mrow" data-go="nw"><span class="mi" style="--mc:#1F9D63"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16"/><path d="M6 16l4-5 3 3 5-7"/></svg></span><span class="mt">Net worth<small data-subt="nw"></small></span><span class="chev" aria-hidden="true">›</span></button></div></div>
@@ -1568,6 +1568,7 @@ details.pp summary{gap:12px;min-height:64px}details.pp .pn{flex:1;min-width:0}de
     <h4>Save to your workbook</h4><ul><li><b>Home</b> shows how many changes are not in your Excel file yet.</li><li>Tap Save now, then Save to Google Drive. The app gets the latest copy, adds your entries and saves it back.</li><li>Before you edit in Excel, tap Unlock to edit. Close Excel before you save from the phone.</li></ul>
     <h4>See where you stand</h4><ul><li>The <b>bell</b> counts what needs doing: a payment due, a balance that doesn’t match your bank, an account below zero, late pay, and entries not saved for three days. Each one leaves by itself once it is done. Going over a budget is listed under <b>Good to know</b>: tap its ✕ or swipe it away.</li><li><b>Home</b> shows what is safe to spend. The solid line is your spending, the dashed line is your budget. Slide a finger along it to see any day, or tap it for the charts.</li><li><b>Accounts</b> is what you have and owe now. Tap one to see what moved, log an expense from it, or pay it.</li><li><b>Payoff</b> is your plan to be debt-free: what is still owed, when it ends, and what the next payment is. Slide to see what paying more a month does.</li><li>Turn on <b>When one is paid off, add its payment to the next</b> to compare paying the highest interest first with the smallest balance first.</li><li>The bell lists only what needs action, such as a bill due or a category over budget.</li></ul></div>
   <div class="card help" id="newsCard" data-sub="news"><h3>What’s new</h3>
+    <h4>4.6.3</h4><ul><li>A step in your payoff plan counts until you remove it, also after its date, the same as in Excel.</li><li>Removing a step now works when its amount is worked out in Excel. The “(no name)” line is gone.</li><li><b>Debt outlook</b> shows the same debt-free month as the top of <b>Payoff plan</b>.</li><li>A card bill shows its due day and amount as they are now.</li></ul>
     <h4>4.6.2</h4><ul><li>A finance charge goes in the right way round by itself: the card in <b>From</b>, the charge in <b>To</b>.</li><li>A new due date shows everywhere at once, not only after the next save.</li></ul>
     <h4>4.6.1</h4><ul><li>Ready for a new year’s workbook. Choose it under <b>Use a different workbook</b>: what you saved last year is not added again, and Quick log and past months stay.</li></ul>
     <h4>4.6.0</h4><ul><li>The red number on the bell now counts only what needs doing. Those stay until they are done, then leave by themselves.</li><li>Going over a budget is under <b>Good to know</b>. Tap ✕, swipe it away, or use <b>Clear all</b>. It comes back only if you go much further over, or go over again in a new month.</li><li>New on the bell: pay that is late, and entries not saved for three days.</li><li>The bank check compares with the day you typed the balance, so a new expense no longer looks like a mismatch.</li></ul>
@@ -3389,12 +3390,10 @@ function renderHeadSum(mon, spentLive) {
   }
 }
 function renderHeadAcc(tot, dtot) {
-  const pos = head && head.pos, net = Math.round((tot - dtot) * 100) / 100;
+  const ds = openDebts(), sim = ds.length ? payoffSim(ds, 0) : null, net = Math.round((tot - dtot) * 100) / 100;
   money2('netTot', net); renderNW(net);
   const r = [];
-  if (pos && pos.debtFree) r.push(kvRow('Debt-free by', dt(pos.debtFree).toLocaleDateString('en-PH', { month: 'long', year: 'numeric' }), 'tot'));
-  if (pos && pos.monthly != null) r.push(kvRow('Planned payments a month', peso(pos.monthly)));
-  if (pos && pos.interest != null) r.push(kvRow('Estimated interest a month', peso(pos.interest)));
+  if (sim) r.push(kvRow('Debt-free by', sim.ok ? monYr(sim.date) : 'Not yet', 'tot'), kvRow('Planned payments a month', peso(ds.reduce((a, d) => a + d.mo, 0))), kvRow('Estimated interest a month', peso(r2c(ds.reduce((a, d) => a + d.rem * d.rate, 0)))));
   const c = cashAhead() || (head && head.cash); let low = null;
   if (c && c.rows.length) {
     const fut = c.rows.filter(x => x.d >= today()); if (fut.length) { low = fut.reduce((a, x) => x.cash < a.cash ? x : a, fut[0]); r.push(kvRow(`Lowest cash ahead, ${short(low.d)}`, peso(low.cash), low.cash < 0 ? 'neg' : ''));
@@ -3402,8 +3401,8 @@ function renderHeadAcc(tot, dtot) {
   }
   $('posCard').hidden = !r.length;
   $('posList').replaceChildren(...r);
-  $('posCard').dataset.st = pos && pos.debtFree ? `Debt-free by ${dt(pos.debtFree).toLocaleDateString('en-PH', { month: 'short', year: 'numeric' })}` : '';
-  $('posN').textContent = head ? `From ${head.file} (${short(isoOf(new Date(head.at)))}): Accounts and Bills sheets.` : '';
+  $('posCard').dataset.st = sim && sim.ok ? `Debt-free by ${dt(sim.date).toLocaleDateString('en-PH', { month: 'short', year: 'numeric' })}` : '';
+  $('posN').textContent = 'Worked out from what you owe today, your monthly payments and your bills.';
 }
 function renderIncoming() {
   const t = today(), up = (acc && acc.upcoming || []).filter(u => u.d >= shift(t, -7));
@@ -3429,7 +3428,7 @@ const billCrit = b => !!(b.next && !/paid/i.test(String(b.status || '')) && b.ne
 function computeAttn() {
   liveBills();
   const out = [], t = today();
-  if (forms && forms.bills) for (const b of forms.bills) { const nm = cv('Bills', 'B' + b.row, b.B), amt = cv('Bills', 'C' + b.row, b.C); if (!blank(nm) && billCrit(b)) out.push({ t: `${nm}${typeof amt === 'number' ? ' ' + peso(amt) : ''}`, s: dueWord(b.next), tab: 'plan', sub: 'bills' }); }
+  if (forms && forms.bills) for (const b of forms.bills) { const nm = cv('Bills', 'B' + b.row, b.B), amt = billLive(b).C; if (!blank(nm) && billCrit(b)) out.push({ t: `${nm}${typeof amt === 'number' ? ' ' + peso(amt) : ''}`, s: dueWord(b.next), tab: 'plan', sub: 'bills' }); }
   for (const d of debtState) if (d.crit) out.push({ t: `${d.name} ${peso(d.rem)}`, s: dueWord(d.due), tab: 'acc' });
   for (const [n, v] of negAcc) out.push({ t: `${n} is below zero`, s: peso(v) + ': an entry may be missing', tab: 'acc' });
   for (const b of bankState) out.push({ t: `${b.name} doesn't match your bank`, s: `Off by ${peso(Math.abs(b.diff))}`, tab: 'acc', sub: 'bank' });
@@ -3655,8 +3654,8 @@ function renderPlan() { renderGoals(); renderPayoff();
   const bv = (b, c) => cv('Bills', c + b.row, b[c]);
   const used = f.bills.filter(b => !blank(bv(b, 'B')));
   $('billList').replaceChildren(...used.map(b => {
-    const pend = [...'BCDEFL'].some(c => isPend('Bills', c + b.row)), amt = bv(b, 'C');
-    const sub = [`Due on the ${nth(bv(b, 'D'))}`, bv(b, 'E') ? 'from ' + bv(b, 'E') : '', b.status && !pend ? b.status : ''].filter(Boolean).join(' · ');
+    const pend = [...'BCDEFL'].some(c => isPend('Bills', c + b.row)), now = billLive(b), amt = now.C;
+    const sub = [`Due on the ${nth(now.D)}`, bv(b, 'E') ? 'from ' + bv(b, 'E') : '', b.status && !pend ? b.status : ''].filter(Boolean).join(' · ');
     const ed = editor([String(bv(b, 'B')), typeof amt === 'number' ? peso(amt) : ''], billCrit(b) ? [dueWord(b.next), bv(b, 'E') ? 'from ' + bv(b, 'E') : ''].filter(Boolean).join(' · ') : sub, pend, body => billForm(body, b, bv, parties),
       v => saveBill(b, v), () => { for (const c of 'BCDEFL') if (!b['f' + c]) setCell('Bills', c + b.row, null, `Bills ${c}${b.row} cleared`, b[c]); toast('Removed. It clears from the workbook on your next save.'); });
     if (billCrit(b)) ed.classList.add('crit'); const nm = String(bv(b, 'B')), db = f.debts.find(d => nm.toLowerCase().includes(d.name.toLowerCase()) || String(bv(b, 'F') || '').trim() === d.name); ed.classList.add('ic'); ed.querySelector('summary').prepend(db ? icoEl(accIcon(db.name, true), payColor(db.name) || hue('#8B909C')) : icoEl(subIcon('Utilities', nm) === 'bolt' && /music|tv|video|stream|flix|tube/i.test(nm) ? 'loop' : subIcon('Utilities', nm), catLook('Utilities')[1])); return rowActs(ed, () => rowClear('Bills', b, 'BCDEFL', nm), () => logBill(String(bv(b, 'F') || '').trim() || nm, amt, bv(b, 'E'), db));
@@ -3677,13 +3676,13 @@ function renderPlan() { renderGoals(); renderPayoff();
   const pv = (o, c) => { const w = o[c]; return cv('Payoff plan', c + o.row, c === 'D' && w ? { date: w } : w); };
   const eff = (o, c) => { const v = pv(o, c); return v && typeof v === 'object' ? v.date : v; };
   const extra = Object.values(cells).filter(c => c.sheet === 'Payoff plan' && !blank(c.v)).map(c => +c.ref.replace(/^[A-Z]+/, '')).filter(r => !f.plan.some(o => o.row === r));
-  const items = [...f.plan, ...[...new Set(extra)].map(r => ({ row: r, A: null, B: null, C: null, D: null, E: null }))].sort((a, b) => a.row - b.row).filter(o => [...'ABCDE'].some(c => !blank(eff(o, c))));
+  const items = [...f.plan, ...[...new Set(extra)].map(r => ({ row: r, A: null, B: null, C: null, D: null, E: null }))].sort((a, b) => a.row - b.row).filter(o => [...'ABCDE'].some(c => !(c === 'C' && o.fC) && !blank(eff(o, c))));
   const run = planRun(items, pv); planHead(items, run);
   $('planList').replaceChildren(...items.map(o => {
     const pend = [...'ABCDE'].some(c => isPend('Payoff plan', c + o.row)), d = pv(o, 'D'), amt = pv(o, 'C');
-    const w = run.out[o.row], past = d && d.date && d.date < today(), ed = editor([String(pv(o, 'A') || '(no name)'), typeof amt === 'number' ? (pv(o, 'B') === 'Money in' ? '+' : '−') + peso(amt) : ''], [d && d.date ? short(d.date) + (past ? ' has passed, not counted' : '') : 'no date', w ? (w.done ? w.to + ' is cleared here' : w.left > 0 ? `${peso0(w.left)} left on ${w.to}` : `${w.to} stays cleared`) : pv(o, 'E') ? 'toward ' + pv(o, 'E') : ''].filter(Boolean).join(' · '), pend,
+    const w = run.out[o.row], past = d && d.date && d.date < today(), ed = editor([String(pv(o, 'A') || '(no name)'), typeof amt === 'number' ? (pv(o, 'B') === 'Money in' ? '+' : '−') + peso(amt) : ''], [d && d.date ? short(d.date) + (past ? ' has passed' + (w ? ', still counted' : '') : '') : 'no date', w ? (w.done ? w.to + ' is cleared here' : w.left > 0 ? `${peso0(w.left)} left on ${w.to}` : `${w.to} stays cleared`) : pv(o, 'E') ? 'toward ' + pv(o, 'E') : ''].filter(Boolean).join(' · '), pend,
       body => planForm(body, o, pv), v => savePlan(o, v), () => { for (const c of 'ABCDE') if (!o['f' + c]) setCell('Payoff plan', c + o.row, null, `Payoff plan ${c}${o.row} cleared`, o[c] && c === 'D' ? { date: o[c] } : o[c]); toast('Removed. It clears from the workbook on your next save.'); });
-    ed.classList.add('pst'); ed.style.setProperty('--c', payColor(pv(o, 'E')) || '#46E3A4'); if (pv(o, 'B') !== 'Money in') ed.classList.add('outg'); if (past) ed.classList.add('past'); if (w && w.done) ed.classList.add('win'); return o.fC ? ed : rowActs(ed, () => rowClear('Payoff plan', o, 'ABCDE', String(pv(o, 'A') || 'the step'), 'D'), null);
+    ed.classList.add('pst'); ed.style.setProperty('--c', payColor(pv(o, 'E')) || '#46E3A4'); if (pv(o, 'B') !== 'Money in') ed.classList.add('outg'); if (past) ed.classList.add('past'); if (w && w.done) ed.classList.add('win'); return rowActs(ed, () => rowClear('Payoff plan', o, 'ABCDE', String(pv(o, 'A') || 'the step'), 'D'), null);
   }));
   // checks
   $('chkNote').textContent = `Counts are as of ${forms.file} when it was last saved in Excel. Mark a flag as reviewed once you've looked at it.`;
@@ -3695,8 +3694,8 @@ function renderPlan() { renderGoals(); renderPayoff();
   }));
 }
 function billForm(body, b, bv, parties) {
-  const name = inp('text', bv(b, 'B') ?? ''), amt = inp('number', typeof bv(b, 'C') === 'number' ? bv(b, 'C') : ''), day = inp('number', bv(b, 'D') ?? ''), from = sel([['—', ''], ...parties], bv(b, 'E') || ''), match = inp('text', bv(b, 'F') ?? '', 'Transfers To name or Ledger description'), note = inp('text', bv(b, 'L') ?? '');
-  if (b.fC) { amt.disabled = true; amt.value = typeof b.C === 'number' ? b.C : ''; } if (b.fD) { day.disabled = true; }
+  const name = inp('text', bv(b, 'B') ?? ''), amt = inp('number', typeof bv(b, 'C') === 'number' ? bv(b, 'C') : ''), now = billLive(b), day = inp('number', now.D ?? ''), from = sel([['—', ''], ...parties], bv(b, 'E') || ''), match = inp('text', bv(b, 'F') ?? '', 'Transfers To name or Ledger description'), note = inp('text', bv(b, 'L') ?? '');
+  if (b.fC) { amt.disabled = true; amt.value = typeof now.C === 'number' ? now.C : ''; } if (b.fD) { day.disabled = true; }
   body.append(field('Bill', name), field(b.fC ? 'Amount (worked out in the workbook)' : 'Amount', amt), field(b.fD ? 'Due day (worked out in the workbook)' : 'Due day (1-31)', day), field('Pays from', from), field('Match', match), field('Notes', note));
   return () => ({ B: name.value.trim(), C: amt.value, D: day.value, E: from.value, F: match.value.trim(), L: note.value.trim() });
 }
@@ -4707,11 +4706,11 @@ $('poX').addEventListener('input', () => { const a = $('poD').textContent; xtra 
 // the plan's own list, in order: what is still owed after each step (money in lowers it, money out raises it)
 function planRun(items, pv) {
   const left = Object.fromEntries(debtList().map(d => [d.name, d.rem])), out = {}, clear = {};
-  for (const o of items) { const to = String(pv(o, 'E') || ''), v = pv(o, 'C'); const dy = pv(o, 'D'); if (!(to in left) || typeof v !== 'number' || dy && dy.date && dy.date < today()) continue; const was = left[to]; left[to] = r2c(left[to] + (pv(o, 'B') === 'Money in' ? -v : v)); out[o.row] = { to, left: left[to], done: left[to] <= 0 && was > 0 }; if (left[to] <= 0 && was > 0) clear[to] = pv(o, 'D'); if (left[to] > 0) delete clear[to]; }
+  for (const o of items) { const to = String(pv(o, 'E') || ''), v = pv(o, 'C'); if (!(to in left) || typeof v !== 'number') continue; const was = left[to]; left[to] = r2c(left[to] + (pv(o, 'B') === 'Money in' ? -v : v)); out[o.row] = { to, left: left[to], done: left[to] <= 0 && was > 0 }; if (left[to] <= 0 && was > 0) clear[to] = pv(o, 'D'); if (left[to] > 0) delete clear[to]; }
   return { out, left, clear, used: new Set(Object.values(out).map(x => x.to)) };
 }
 function planHead(items, run) {
-  const L = [...run.used]; $('poSum').hidden = !L.length; if (!L.length) return; $('poSum').replaceChildren(...L.map(n => { const d = debtList().find(x => x.name === n), v = run.left[n], p = el('div', 'ps'), bar = el('span', 'em'), i = el('i'); p.style.setProperty('--c', payColor(n) || '#46E3A4'); i.style.width = (d && d.rem > 0 ? Math.max(0, Math.min(100, (1 - Math.max(0, v) / d.rem) * 100)) : 100) + '%'; bar.append(i); const c = run.clear[n]; p.append(el('b', '', v <= 0 ? `${n} is cleared${c && c.date ? ' by ' + short(c.date) : ''}` : `${peso0(v)} left on ${n}`), el('small', '', v <= 0 ? (v < 0 ? `with ${peso0(-v)} to spare` : 'after these steps') : `after these steps, from ${peso0(d ? d.rem : 0)} now`), bar); return p; }));
+  const L = [...run.used]; $('poSum').hidden = !L.length; if (!L.length) return; $('poSum').replaceChildren(...L.map(n => { const d = debtList().find(x => x.name === n), v = run.left[n], p = el('div', 'ps'), bar = el('span', 'em'), i = el('i'); p.style.setProperty('--c', payColor(n) || '#46E3A4'); i.style.width = (d && d.rem > 0 ? Math.max(0, Math.min(100, (1 - Math.max(0, v) / d.rem) * 100)) : 100) + '%'; bar.append(i); const c = run.clear[n]; p.append(el('b', '', v <= 0 ? `${n} is cleared${c && c.date && c.date >= today() ? ' by ' + short(c.date) : ''}` : `${peso0(v)} left on ${n}`), el('small', '', v <= 0 ? (v < 0 ? `with ${peso0(-v)} to spare` : 'after these steps') : `after these steps, from ${peso0(d ? d.rem : 0)} now`), bar); return p; }));
 }
 function renderHomePay() {
   const ds = openDebts(); $('hmPay').hidden = !ds.length; if (!ds.length) return; const base = payoffSim(ds, 0), tot = ds.reduce((a, d) => a + d.rem, 0), peak = Math.max(debtOn(acc.start), tot), pc = peak ? Math.max(0, (1 - tot / peak) * 100) : 0, n = ds[0];
@@ -4741,13 +4740,18 @@ function moneyIn(mon, pend = true) {
   const T = moveRows(app).filter(inM), of = f => sumOf(T.filter(f), x => x.x), sp = pend ? monthByCat(mon).spent : (snap.months || {})[mon] || {};
   return { rec: sumOf(P.filter(x => /^received$/i.test(x.st)), x => x.x), exp: sumOf(P.filter(x => /^expected$/i.test(x.st)), x => x.x), spent: sumOf(Object.values(sp), x => x), house: of(x => lcs(x.t) === 'house contribution'), cards: of(x => lcs(x.p) === 'debt payment'), fin: of(x => lcs(x.p) === 'finance charge'), rows: P.length + T.length + Object.keys(sp).length };
 }
+// a bill's due day and amount; those the workbook takes from a card or loan follow it at once (the file keeps Excel's last figures)
+function billLive(b) {
+  const v = c => cv('Bills', c + b.row, b[c]), own = c => b['f' + c] && !isPend('Bills', c + b.row), debt = acc && acc.debts.map(debtNow).find(d => lcs(d.name) === lcs(v('F')));
+  return { D: own('D') && debt ? (debt.due ? +debt.due.slice(8) : null) : v('D'), C: own('C') && debt ? debt.monthly : v('C') };
+}
 // every bill this month: what is left to pay, its status and next due date, as the Bills table works them out
 function billsNow() {
   if (!forms || !forms.hasBills || !forms.bills || !bookRows || !bookRows.Transfers || !bookRows.Ledger) return null;
   const t = today(), [y, m] = t.split('-').map(Number), app = waiting(), at = (k, D) => isoOf(new Date(y, m - 1 + k, Math.min(D, new Date(y, m + k, 0).getDate())));
   const paid = moveRows(app).filter(x => !blank(x.f)).concat(bookRows.Ledger.rows.map(({ v }) => ({ d: serialISO(v.A), t: v.F, x: typeof v.H === 'number' ? v.H : 0 })), app.filter(e => kindOf(e) === 'exp').map(e => ({ d: e.date, t: e.desc, x: e.total }))).filter(x => x.d && x.d <= t);
-  const L = forms.bills.map(b => { const v = c => cv('Bills', c + b.row, b[c]), own = c => b['f' + c] && !cells[cellKey('Bills', c + b.row)], F = v('F'), debt = acc && acc.debts.map(debtNow).find(d => lcs(d.name) === lcs(F));
-    const D = own('D') && debt ? (debt.due ? +debt.due.slice(8) : 0) : Math.floor(Number(v('D')) || 0), C = own('C') && debt ? debt.monthly : Number(v('C')) || 0;
+  const L = forms.bills.map(b => { const v = c => cv('Bills', c + b.row, b[c]), F = v('F'), now = billLive(b);
+    const D = Math.floor(Number(now.D) || 0), C = Number(now.C) || 0;
     return { row: b.row, E: v('E'), F: lcs(F), C, G: !blank(v('B')) && D >= 1 ? at(0, D) : '', P: D >= 1 ? at(1, D) : '', S: D >= 1 ? at(-1, Math.min(D, +at(0, D).slice(8))) : '' }; });
   const max = a => a.reduce((p, q) => q > p ? q : p, ''), min = a => a.reduce((p, q) => q < p ? q : p, '9999');
   for (const b of L) {
