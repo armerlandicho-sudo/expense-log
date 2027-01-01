@@ -4,6 +4,7 @@ Each version is a commit on `main`. To see or restore one, open the commit link.
 
 | Version | Date | Commit | What changed |
 |---|---|---|---|
+| 4.15.0 | 2 Jan 2027 | see next commit | The money warning moved to the bell; "Your days" has its own page |
 | 4.14.0 | 2 Jan 2027 | see next commit | "Your days" on Payoff: office, home and off days, with the lowest point of the month |
 | 4.13.0 | 2 Jan 2027, with 4.14.0 | see next commit | Warning on Home when money runs short before a bill; accounts can be left out of "You have" |
 | 4.12.0 | not released yet | see next commit | History shows the balance left after each entry. |
