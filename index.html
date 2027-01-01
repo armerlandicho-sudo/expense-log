@@ -1475,7 +1475,7 @@ details.pp summary{gap:12px;min-height:64px}details.pp .pn{flex:1;min-width:0}de
 <body>
 <div id="scroll"><main>
 <header><button type="button" class="back" id="back" hidden><span aria-hidden="true">‹</span><span id="backL">Back</span></button><span class="ttlS" id="ttlS" aria-hidden="true"></span><div class="hmon" id="hmon" hidden><button type="button" id="hPrev" aria-label="Previous month"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h1 id="hMonT"></h1><button type="button" id="hNext" aria-label="Next month"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div><div class="hacts" id="hactsH" hidden><button type="button" class="hbtn" id="hSeek" aria-label="Search" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button><button type="button" class="hbtn" id="hFbtn" aria-label="Filter"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18l-7 8v6l-4 2v-8z"/></svg><b class="fcount" hidden></b></button></div><div class="hacts" id="hactsM"><button type="button" class="hbtn" id="hSumB" aria-label="Summary"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-7M12 20V4M19 20v-10"/></svg></button><button type="button" class="hbtn bell" id="bell" aria-label="Needs attention" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span class="badge" id="bellN" hidden>0</span></button><button type="button" class="hbtn gear" id="tSet" role="tab" aria-selected="false" aria-label="Settings and help"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.9 1.2V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-2.9-1.2l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.7 1.7 0 0 0 3.1 14H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.2-2.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1A1.7 1.7 0 0 0 10 3.1V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 2.9 1.2l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0 1.2 2.9h.1a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div></header>
-<div class="ttlb"><h1 id="ttl" data-v="v4.16.0">Home</h1><span class="vsub" id="vsub">v4.16.0</span></div>
+<div class="ttlb"><h1 id="ttl" data-v="v4.17.0">Home</h1><span class="vsub" id="vsub">v4.17.0</span></div>
 
 <section id="pHome">
   <div class="card nudge" id="nudge" hidden style="margin:0 0 14px"><div><h3 id="nudgeT"></h3><p class="note" id="nudgeP"></p></div><button class="btn alt" type="button" id="nudgeGo">Save now</button></div>
@@ -1609,6 +1609,7 @@ details.pp summary{gap:12px;min-height:64px}details.pp .pn{flex:1;min-width:0}de
     <h4>Save to your workbook</h4><ul><li><b>Home</b> shows how many changes are not in your Excel file yet.</li><li>Tap Save now, then Save to Google Drive. The app gets the latest copy, adds your entries and saves it back.</li><li>Before you edit in Excel, tap Unlock to edit. Close Excel before you save from the phone.</li></ul>
     <h4>See where you stand</h4><ul><li>The <b>bell</b> counts what needs doing: a payment due, a balance that doesn’t match your bank, an account below zero, late pay, and entries not saved for three days. Each one leaves by itself once it is done. Going over a budget is listed under <b>Good to know</b>: tap its ✕ or swipe it away.</li><li><b>Home</b> shows what is safe to spend. The solid line is your spending, the dashed line is your budget. Slide a finger along it to see any day, or tap it for the charts.</li><li><b>Accounts</b> is what you have and owe now. Tap one to see what moved, log an expense from it, or pay it.</li><li><b>Payoff</b> is your plan to be debt-free: what is still owed, when it ends, and what the next payment is. Slide to see what paying more a month does.</li><li>Turn on <b>When one is paid off, add its payment to the next</b> to compare paying the highest interest first with the smallest balance first.</li><li>The bell lists only what needs action, such as a bill due or a category over budget.</li></ul></div>
   <div class="card help" id="newsCard" data-sub="news"><h3>What’s new</h3>
+    <h4>4.17.0</h4><ul><li>Pages open faster and move more smoothly.</li><li>Safe to spend glides into its breakdown.</li></ul>
     <h4>4.16.0</h4><ul><li>Home: tap <b>See breakdown</b> to see how Safe to spend is worked out.</li></ul>
     <h4>4.15.1</h4><ul><li>Add a bill: the amount and due day can be typed again.</li></ul>
     <h4>4.15.0</h4><ul><li>The money warning is now in the bell, not on Home.</li><li><b>Your days</b> has its own page: Payoff, then Your days.</li></ul>
@@ -3363,7 +3364,7 @@ function saveGoal(i, v) {
   const g = { name: v.name, target: t, by: v.by ? v.by + '-01' : '', acct: v.acct || '', saved: v.acct ? 0 : (numOrNull(v.saved) || 0) };
   if (i == null) plan27.goals.push(g); else plan27.goals[i] = g; save27(); renderGoals(); return '';
 }
-$('goalAdd').onclick = () => { const d = editor(['New goal', ''], 'Fill in and save', false, body => goalForm(body, {}), v => saveGoal(null, v)); d.dataset.okmsg = 'Goal saved.'; d.open = true; $('goalList').prepend(d); };
+$('goalAdd').onclick = () => { const d = editor(['New goal', ''], 'Fill in and save', false, body => goalForm(body, {}), v => saveGoal(null, v)); d.dataset.okmsg = 'Goal saved.'; d.fill(); d.open = true; $('goalList').prepend(d); };
 function renderNW(net) {
   const cur = today().slice(0, 7); if (net != null) { plan27.nw[cur] = net; save27(); }
   const ks = Object.keys(plan27.nw).sort(), now = plan27.nw[cur], prevK = ks.filter(k => k < cur).pop(), prev = prevK ? plan27.nw[prevK] : null;
@@ -3701,11 +3702,13 @@ function editor(top, sub, pending, build, onSave, onRemove) {
   const d = el('details', 'ed'), sm = el('summary'), row = el('div', 'row');
   const t = el('span', '', top[0]); if (pending) t.append(el('span', 'pend', 'not in workbook yet'));
   row.append(t, el('span', '', top[1] || '')); sm.append(row); if (sub) sm.append(sub instanceof Node ? (sub.classList.add('sub'), sub) : el('div', 'sub', sub));
-  const body = el('div', 'body'), get = build(body), acts = el('div', 'acts'), sv = el('button', 'btn', 'Save'); sv.type = 'button';
-  sv.onclick = () => { const msg = onSave(get()); if (msg) { toast(msg); return; } closeTop('ed'); shut(d); toast(d.dataset.okmsg || 'Saved. It goes into the workbook on your next save.'); };
+  let get = null; const body = el('div', 'body'), acts = el('div', 'acts'), sv = el('button', 'btn', 'Save'); sv.type = 'button';
+  sv.onclick = () => { d.fill(); const msg = onSave(get()); if (msg) { toast(msg); return; } closeTop('ed'); shut(d); toast(d.dataset.okmsg || 'Saved. It goes into the workbook on your next save.'); };
   acts.append(sv);
   if (onRemove) { const rm = el('button', 'btn alt', 'Remove'); rm.type = 'button'; rm.onclick = () => ask(`Remove ${top[0]}?`, '', 'Remove', () => { onRemove(); closeTop('ed'); shut(d); }); acts.append(rm); }
-  body.append(acts); d.append(sm, body); return d;
+  body.append(acts); d.append(sm, body);
+  d.fill = () => { if (!get) { get = build(body); body.append(acts); } }; // the fields are made the first time it opens
+  sm.addEventListener('click', d.fill); d.addEventListener('toggle', () => { if (d.open) d.fill(); }); return d;
 }
 const numOrNull = v => { const n = num(v); return n == null ? null : n; };
 const bankSeen = () => LS.get('xlog.bankAt', {});
@@ -3874,7 +3877,7 @@ function savePlan(o, v) {
 }
 $('billAdd').onclick = () => {
   const bv = (b, c) => cv('Bills', c + b.row, b[c]), free = forms.bills.filter(x => blank(bv(x, 'B'))), b = free.find(x => !x.fC && !x.fD) || free[0]; if (!b) return;
-  const card = $('billList'), d = editor(['New bill', ''], 'Fill in and save', false, body => billForm(body, b, bv, lists.parties), v => saveBill(b, v)); d.open = true; card.append(d);
+  const card = $('billList'), d = editor(['New bill', ''], 'Fill in and save', false, body => billForm(body, b, bv, lists.parties), v => saveBill(b, v)); d.fill(); d.open = true; card.append(d);
 };
 $('planAdd').onclick = () => {
   const eff = (o, c) => { const v = cv('Payoff plan', c + o.row, o[c]); return v && typeof v === 'object' ? v.date : v; };
@@ -3882,7 +3885,7 @@ $('planAdd').onclick = () => {
   for (const c of Object.values(cells)) if (c.sheet === 'Payoff plan' && !blank(c.v)) usedRows.push(+c.ref.replace(/^[A-Z]+/, ''));
   const r = Math.max(4, ...usedRows) + 1; if (r > 300) { toast('The payoff plan is full (rows 5-300).'); return; }
   const o = forms.plan.find(x => x.row === r) || { row: r, A: null, B: null, C: null, D: null, E: null };
-  const d = editor(['New step', ''], `Goes in row ${r}`, false, body => planForm(body, o, (x, c) => cv('Payoff plan', c + x.row, x[c])), v => savePlan(o, v)); d.open = true; $('planList').append(d);
+  const d = editor(['New step', ''], `Goes in row ${r}`, false, body => planForm(body, o, (x, c) => cv('Payoff plan', c + x.row, x[c])), v => savePlan(o, v)); d.fill(); d.open = true; $('planList').append(d);
 };
 let bookRows = LS.get('xlog.rows', null);
 async function takeRows(b) { try { const o = { file: bookName, at: Date.now() }; for (const n of ['Ledger', 'Transfers', 'Income', 'OT Log']) o[n] = await XL.readRows(b, n); o.pays = (await XL.readTable(b, 'Income')).rows.filter(x => x.date).map(x => ({ d: x.date, s: x.C, st: x.D, open: typeof x.G !== 'number', x: typeof x.G === 'number' ? x.G : typeof x.E === 'number' ? x.E : null, e: typeof x.E === 'number' ? x.E : null })); o.payF = [...await XL.formulaRefs(b, 'Income', o.Income.rows.map(x => 'E' + x.r))].map(x => +x.slice(1)); bookRows = o; } catch (er) { bookRows = null; } LS.set('xlog.rows', bookRows); freshHead(); LS.set('xlog.head', head); keepBook(); }
@@ -4000,12 +4003,18 @@ function runBal() {
   }
   return out;
 }
+// opening History changes no data, so the pages out of sight wait until it has moved into place
+let restT = 0;
+function histRest(why) {
+  clearTimeout(restT); const go = () => { renderAcc(); renderAttn(); pendUI(pendCount()); };
+  if (why === 'nav') restT = setTimeout(() => { if (curTab === 'hist') go(); }, 450); else go();
+}
 function renderHist(typing) {
   const all = entries(), pend = pendCount();
   $('pend').textContent = pend + (pend === 1 ? ' entry' : ' entries');
   if (typing !== true) { if (!$('pSum').hidden) renderSum(); renderSub(); } renderHistTop(); $('swHint').hidden = hSrc === 'book' || !all.length || !!LS.get('xlog.swHint', 0);
   if ($('pHist').hidden) { if (typing !== true) { renderAcc(); renderAttn(); pendUI(pend); } return; }
-  if (hSrc === 'book') { renderBook(); if (typing !== true) { renderAcc(); renderAttn(); pendUI(pend); } return; }
+  if (hSrc === 'book') { renderBook(); if (typing !== true) histRest(typing); return; }
   const q = ($('q').value || '').trim().toLowerCase();
   const W = words(q), hit = e => !W.length || (F => W.every(w => F.some(v => v && String(v).toLowerCase().includes(w))))([e.desc, e.cat, e.sub, e.pay, e.remarks, e.notes, e.from, e.to, e.purpose, e.source, e.dayType, e.split, String(e.total), peso(e.total)]);
   const shown = all.filter(e => (histAll() || (e.date || '').slice(0, 7) === hMon) && hit(e) && fMatchEntry(fH, e));
@@ -4021,7 +4030,7 @@ function renderHist(typing) {
       btn.onclick = () => { if (btn.dataset.swiped) { delete btn.dataset.swiped; return; } loadForm(e); }; li.append(el('span', 'swdel', 'Delete'), el('span', 'swdup', 'Log again today'), btn); swipe(li, btn, e); ul.append(li);
     } });
   }, d => dayOpen(d) ? days[d].length : 1, [hMon, q, JSON.stringify(fH)].join());
-  if (typing !== true) { renderAcc(); renderAttn(); pendUI(pend); }
+  if (typing !== true) histRest(typing);
 }
 $('budMore').onclick = () => { budAll = !budAll; renderHist(); };
 // ---------- workbook rows: view and edit typed cells of Ledger, Transfers, Income and OT Log rows; written on export ----------
@@ -4155,7 +4164,7 @@ function tab(w) {
   for (const [id, k] of [['tHome', 'home'], ['tHist', 'hist'], ['tAcc', 'acc'], ['tPlan', 'plan'], ['tSet', 'set']]) $(id).setAttribute('aria-selected', w === k || k === 'home' && (w === 'sum' || w === 'exp') ? 'true' : 'false');
   for (const [id, k] of [['pHome', 'home'], ['pHist', 'hist'], ['pSum', 'sum'], ['pAcc', 'acc'], ['pPlan', 'plan'], ['pExp', 'exp'], ['pSet', 'set']]) $(id).hidden = w !== k;
   $('hSumB').hidden = w !== 'home'; const h = w === 'hist'; $('hmon').hidden = $('hactsH').hidden = !h; $('hactsM').hidden = document.querySelector('.ttlb').hidden = h; drawBack(); renderSub();
-  if (h) renderHist(); if (w === 'home') renderHome(); if (w === 'sum') renderSum(); if (w === 'acc') renderAcc(); if (w === 'plan') renderPlan();
+  if (h) renderHist('nav'); if (w === 'home') renderHome(); if (w === 'sum') renderSum(); if (w === 'acc') renderAcc(); if (w === 'plan') renderPlan();
   if (w === 'exp' && book) planExport();
   $('scroll').scrollTop = way === -1 ? keepY[w] || 0 : 0; if (way === -1) keepY = {}; if (way) slidePage(way); const ti = ['home', 'hist', 'acc', 'plan'].indexOf(w === 'sum' || w === 'exp' ? 'home' : w); $('tSel').classList.toggle('off', ti < 0); if (ti >= 0) $('tSel').style.setProperty('--i', ti); drawTop(); updateMenus();
 }
@@ -4179,7 +4188,16 @@ let sub = null;
 const TITLES = { hist: 'History', sum: 'Summary', acc: 'Accounts', plan: 'Payoff plan', exp: 'Workbook', set: 'Settings' };
 const SUBT = { safe: 'Safe to spend', mydays: 'Your days', bank: 'Bank check', stmt: 'Statement check', bills: 'Bills', due: 'Due dates', chk: 'Checks to review', bak: 'Backup and restore', tidy: 'Tidy up', bud: 'Budget', brk: 'Where it went', days: 'Each day', yr: 'Year so far', car: 'Drove to work', goals: 'Savings goals', nw: 'Net worth', inc: 'Pay coming in', pos: 'Debt outlook', lock: 'App lock', help: 'How to use', news: 'What’s new', priv: 'Your privacy' };
 function secOf(k) { const c = document.querySelector(`[data-sub="${k}"]`); return c && c.closest('section'); }
+// Safe to spend is one number in two places: it moves from one to the other
+function glideNum(to, r) {
+  const n = to.getBoundingClientRect(); if (calm() || !to.animate || !r.height || !n.height || r.bottom < 0 || r.top > innerHeight) return false;
+  if (slideRun) { slideRun.cancel(); slideRun = null; } const o = { duration: 260, easing: 'cubic-bezier(.2,.8,.2,1)' };
+  to.style.transformOrigin = '0 0'; to.animate([{ transform: `translate(${r.left - n.left}px,${r.top - n.top}px) scale(${r.height / n.height})` }, { transform: 'none' }], o);
+  if (to.id === 'whyV') for (const e of to.parentElement.children) if (e !== to) e.animate([{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }], o);
+  return true;
+}
 function showSub(k) {
+  const gl = k === 'safe' ? [$('hmV'), $('whyV')] : !k && sub === 'safe' ? [$('whyV'), $('hmV')] : null, gr = gl && gl[0].getBoundingClientRect();
   if (k) subY = $('scroll').scrollTop;
   for (const x of document.querySelectorAll('section.insub')) x.classList.remove('insub');
   for (const x of document.querySelectorAll('[data-sub].on')) x.classList.remove('on');
@@ -4187,7 +4205,7 @@ function showSub(k) {
   if (sub) { const c = document.querySelector(`[data-sub="${sub}"]`); c.classList.add('on'); c.closest('section').classList.add('insub'); }
   drawBack(); $('ttl').textContent = sub ? SUBT[sub] : titleOf(curTab);
   if (sub === 'bud' || (!sub && budAll)) { budAll = sub === 'bud'; renderHist(); }
-  $('scroll').scrollTop = k ? 0 : subY; slidePage(k ? 1 : -1); drawTop(); updateMenus();
+  $('scroll').scrollTop = k ? 0 : subY; if (!gl || !glideNum(gl[1], gr)) slidePage(k ? 1 : -1); drawTop(); updateMenus();
 }
 function openSub(k) { if (sub) return; openLayer('sub'); showSub(k); }
 function closeSub() { if (sub) showSub(null); }

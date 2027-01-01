@@ -4,6 +4,7 @@ Each version is a commit on `main`. To see or restore one, open the commit link.
 
 | Version | Date | Commit | What changed |
 |---|---|---|---|
+| 4.17.0 | 2 Jan 2027 | see next commit | Pages open faster; Safe to spend glides into its breakdown |
 | 4.16.0 | 2 Jan 2027 | see next commit | Safe to spend breakdown on its own page |
 | 4.15.1 | 2 Jan 2027 | see next commit | Add a bill: amount and due day can be typed |
 | 4.15.0 | 2 Jan 2027 | see next commit | The money warning moved to the bell; "Your days" has its own page |
