@@ -4,7 +4,9 @@ Each version is a commit on `main`. To see or restore one, open the commit link.
 
 | Version | Date | Commit | What changed |
 |---|---|---|---|
-| 4.12.0 | 1 Jan 2027 | see next commit | History shows the balance left after each entry. |
+| 4.14.0 | 2 Jan 2027 | see next commit | "Your days" on Payoff: office, home and off days, with the lowest point of the month |
+| 4.13.0 | 2 Jan 2027, with 4.14.0 | see next commit | Warning on Home when money runs short before a bill; accounts can be left out of "You have" |
+| 4.12.0 | not released yet | see next commit | History shows the balance left after each entry. |
 | 4.11.0 | 30 Dec 2026 | 64d51aa | An eye beside the big number on Home hides every amount on Home; amounts show at the start. |
 | 4.10.0 | 30 Dec 2026 | 9baab5a | A dot on every expense says need (full) or want (ring). A Summary button on Home. Pay coming in, budgets, interest, card bills and every line inside an account, Summary or a person can be changed. An eye on every page that hides what is owed, and the card picker hides it too. |
 | 4.9.0 | 29 Dec 2026 | see next commit | An eye hides what is owed on cards and loans, on every page; it starts hidden and remembers the choice. The card stack from 4.8.0 is gone. |
