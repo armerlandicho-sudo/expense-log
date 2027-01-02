@@ -1470,12 +1470,32 @@ details.pp summary{gap:12px;min-height:64px}details.pp .pn{flex:1;min-width:0}de
 .rc>i{position:absolute;z-index:-2;left:50%;top:50%;width:640px;height:640px;margin:-320px 0 0 -320px;opacity:0;will-change:transform,opacity;background:conic-gradient(#ff7a2e,#ffd166,#ff5f8f,#7a6bff,#39c6ff,#ff7a2e)}.rc::before{content:"";position:absolute;z-index:-1;inset:9px;border-radius:29px;background:var(--rb);box-shadow:0 0 10px 8px var(--rb)}
 .rc>div{padding:28px 24px 24px;text-align:center}.rc svg{display:block;width:56px;height:56px;margin:0 auto 10px}.rc path{stroke-dasharray:40;stroke-dashoffset:0}.rc h3{margin:0;font-size:17px;line-height:22px;font-weight:600}.rc strong{display:block;font-size:34px;line-height:41px;font-weight:760;letter-spacing:-.03em}.rc dl{margin:16px 0;padding:4px 16px;border-radius:20px;background:var(--rw);text-align:left}.rc dl div{display:flex;justify-content:space-between;gap:16px;padding:10px 0;font-size:15px;line-height:20px}.rc dt{color:var(--rs)}.rc dd{margin:0;font-weight:600;text-align:right;overflow-wrap:anywhere}
 .rc button{display:block;width:100%;min-height:50px;border:0;border-radius:25px;font-size:17px;font-weight:650;cursor:pointer;background:none;color:var(--rt)}.rc #rcOk{background:var(--rt);color:var(--rb)}.rc #rcUndo{margin-top:6px;min-height:46px;font-size:16px}.rc button:focus{outline:none}.rc button:focus-visible{outline:2px solid var(--sky);outline-offset:3px}
+
+/* top right: the save cloud, then the menu that drops the other icons down */
+#hactsM{position:relative;gap:8px;background:none!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border:0!important}
+#hactsM::before,#hactsM::after{display:none!important}
+#hactsM>.hbtn{width:46px!important;height:46px!important;justify-content:center;background:var(--glass)!important;box-shadow:inset 0 0 0 .5px var(--hair),0 4px 14px rgba(0,0,0,.14);padding:0;margin:0;border-radius:23px!important}
+#hactsM>.hbtn[hidden]{display:none}
+#hactsM>.hbtn .badge{left:auto;right:-3px;top:-3px}
+#svB .badge{background:#6A48E8;color:#fff}
+#mB.dot::after{content:"";position:absolute;top:6px;right:6px;width:10px;height:10px;border-radius:50%;background:var(--amber);box-shadow:0 0 0 2px var(--bg)}
+[data-look=light] #mB.dot::after{background:#E86A00}
+#svB .spin{margin:0}
+#svB.done svg{color:var(--sky)}
+#mPop{position:absolute;top:54px;right:0;display:flex;flex-direction:column;align-items:center;gap:4px;padding:4px 0;width:46px;border-radius:23px;background:linear-gradient(var(--glass),var(--glass)),var(--bg);box-shadow:inset 0 0 0 .5px var(--hair),0 10px 30px rgba(0,0,0,.28);transform-origin:top center;animation:mPop .18s cubic-bezier(.2,.8,.2,1)}
+#mPop[hidden]{display:none}
+#mPop .hbtn{justify-content:center;width:46px!important;height:46px!important;margin:0;padding:0}
+#mPop .hbtn[hidden]{display:none}
+#mPop .hbtn .badge{left:auto;right:1px;top:3px}
+#mPop .hbtn.bell.dot::after{left:28px}
+@keyframes mPop{from{opacity:0;transform:translateY(-8px) scale(.92)}}
+@media(prefers-reduced-motion:reduce){#mPop{animation:none}}
 </style>
 </head>
 <body>
 <div id="scroll"><main>
-<header><button type="button" class="back" id="back" hidden><span aria-hidden="true">‹</span><span id="backL">Back</span></button><span class="ttlS" id="ttlS" aria-hidden="true"></span><div class="hmon" id="hmon" hidden><button type="button" id="hPrev" aria-label="Previous month"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h1 id="hMonT"></h1><button type="button" id="hNext" aria-label="Next month"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div><div class="hacts" id="hactsH" hidden><button type="button" class="hbtn" id="hSeek" aria-label="Search" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button><button type="button" class="hbtn" id="hFbtn" aria-label="Filter"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18l-7 8v6l-4 2v-8z"/></svg><b class="fcount" hidden></b></button></div><div class="hacts" id="hactsM"><button type="button" class="hbtn" id="hSumB" aria-label="Summary"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-7M12 20V4M19 20v-10"/></svg></button><button type="button" class="hbtn bell" id="bell" aria-label="Needs attention" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span class="badge" id="bellN" hidden>0</span></button><button type="button" class="hbtn gear" id="tSet" role="tab" aria-selected="false" aria-label="Settings and help"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.9 1.2V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-2.9-1.2l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.7 1.7 0 0 0 3.1 14H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.2-2.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1A1.7 1.7 0 0 0 10 3.1V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 2.9 1.2l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0 1.2 2.9h.1a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div></header>
-<div class="ttlb"><h1 id="ttl" data-v="v4.17.0">Home</h1><span class="vsub" id="vsub">v4.17.0</span></div>
+<header><button type="button" class="back" id="back" hidden><span aria-hidden="true">‹</span><span id="backL">Back</span></button><span class="ttlS" id="ttlS" aria-hidden="true"></span><div class="hmon" id="hmon" hidden><button type="button" id="hPrev" aria-label="Previous month"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h1 id="hMonT"></h1><button type="button" id="hNext" aria-label="Next month"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div><div class="hacts" id="hactsH" hidden><button type="button" class="hbtn" id="hSeek" aria-label="Search" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button><button type="button" class="hbtn" id="hFbtn" aria-label="Filter"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18l-7 8v6l-4 2v-8z"/></svg><b class="fcount" hidden></b></button></div><div class="hacts" id="hactsM"><button type="button" class="hbtn svb" id="svB" aria-label="Save to Google Drive" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18.5a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 10a4.25 4.25 0 0 1-.5 8.5"/><path d="M12 20v-7.5M9 15l3-3 3 3"/></svg><span class="badge" id="svN">0</span></button><button type="button" class="hbtn" id="mB" aria-label="Menu" aria-haspopup="true" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h14"/></svg><span class="badge" id="mN" hidden>0</span></button><div id="mPop" hidden><button type="button" class="hbtn" id="hSumB" aria-label="Summary"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-7M12 20V4M19 20v-10"/></svg></button><button type="button" class="hbtn bell" id="bell" aria-label="Needs attention" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span class="badge" id="bellN" hidden>0</span></button><button type="button" class="hbtn gear" id="tSet" role="tab" aria-selected="false" aria-label="Settings and help"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.9 1.2V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-2.9-1.2l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.7 1.7 0 0 0 3.1 14H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.2-2.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1A1.7 1.7 0 0 0 10 3.1V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 2.9 1.2l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0 1.2 2.9h.1a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div></div></header>
+<div class="ttlb"><h1 id="ttl" data-v="v4.18.0">Home</h1><span class="vsub" id="vsub">v4.18.0</span></div>
 
 <section id="pHome">
   <div class="card nudge" id="nudge" hidden style="margin:0 0 14px"><div><h3 id="nudgeT"></h3><p class="note" id="nudgeP"></p></div><button class="btn alt" type="button" id="nudgeGo">Save now</button></div>
@@ -1609,6 +1629,7 @@ details.pp summary{gap:12px;min-height:64px}details.pp .pn{flex:1;min-width:0}de
     <h4>Save to your workbook</h4><ul><li><b>Home</b> shows how many changes are not in your Excel file yet.</li><li>Tap Save now, then Save to Google Drive. The app gets the latest copy, adds your entries and saves it back.</li><li>Before you edit in Excel, tap Unlock to edit. Close Excel before you save from the phone.</li></ul>
     <h4>See where you stand</h4><ul><li>The <b>bell</b> counts what needs doing: a payment due, a balance that doesn’t match your bank, an account below zero, late pay, and entries not saved for three days. Each one leaves by itself once it is done. Going over a budget is listed under <b>Good to know</b>: tap its ✕ or swipe it away.</li><li><b>Home</b> shows what is safe to spend. The solid line is your spending, the dashed line is your budget. Slide a finger along it to see any day, or tap it for the charts.</li><li><b>Accounts</b> is what you have and owe now. Tap one to see what moved, log an expense from it, or pay it.</li><li><b>Payoff</b> is your plan to be debt-free: what is still owed, when it ends, and what the next payment is. Slide to see what paying more a month does.</li><li>Turn on <b>When one is paid off, add its payment to the next</b> to compare paying the highest interest first with the smallest balance first.</li><li>The bell lists only what needs action, such as a bill due or a category over budget.</li></ul></div>
   <div class="card help" id="newsCard" data-sub="news"><h3>What’s new</h3>
+    <h4>4.18.0</h4><ul><li>A cloud at the top saves to Google Drive in one tap.</li><li>Charts, alerts and settings are in the menu beside it.</li></ul>
     <h4>4.17.0</h4><ul><li>Pages open faster and move more smoothly.</li><li>Safe to spend glides into its breakdown.</li></ul>
     <h4>4.16.0</h4><ul><li>Home: tap <b>See breakdown</b> to see how Safe to spend is worked out.</li></ul>
     <h4>4.15.1</h4><ul><li>Add a bill: the amount and due day can be typed again.</li></ul>
@@ -3584,7 +3605,7 @@ function renderAttn() {
   const all = computeAttn(), act = all.filter(x => !x.info), n = act.length, A = attnMark(); attnInfo = all.filter(x => x.info); const dot = !n && attnInfo.some(x => !A.s[x.info]);
   $('bellN').hidden = !n; $('bellN').textContent = n; $('attnN').textContent = n ? n + (n === 1 ? ' item' : ' items') : ''; $('attnNone').hidden = !!n;
   $('bell').classList.toggle('dot', dot); $('bell').setAttribute('aria-label', 'Needs attention' + (n ? ': ' + $('attnN').textContent : dot ? ': something good to know' : ''));
-  $('attnList').replaceChildren(...act.map(x => attnRow(x))); $('gk').hidden = !attnInfo.length; $('gkAll').hidden = attnInfo.length < 2; $('gkList').replaceChildren(...attnInfo.map(infoRow));
+  menuUp(); $('attnList').replaceChildren(...act.map(x => attnRow(x))); $('gk').hidden = !attnInfo.length; $('gkAll').hidden = attnInfo.length < 2; $('gkList').replaceChildren(...attnInfo.map(infoRow));
 }
 function attnSeen() { const A = attnMark(), L = attnInfo.filter(x => !A.s[x.info]); if (L.length) { for (const x of L) A.s[x.info] = 1; LS.set('xlog.attn', A); renderAttn(); } }
 function openPanel() { if (!$('attn').hidden) return; openLayer('panel'); attnSeen(); $('attn').style.top = (document.querySelector('header').getBoundingClientRect().bottom + 6) + 'px'; $('attn').hidden = $('scrim').hidden = false; requestAnimationFrame(() => { $('attn').classList.add('on'); $('scrim').classList.add('on'); }); $('bell').setAttribute('aria-expanded', 'true'); buzz(5); }
@@ -3928,7 +3949,7 @@ function swipe(li, btn, e) {
   rowSwipe(li, btn, btn, () => { const rec = JSON.parse(JSON.stringify(cache[e.id] || e)); if (!dropEntry(rec)) return toast(NODEL); toast('Deleted ' + (e.desc || e.source || e.dayType || (e.from ? e.from + ' → ' + e.to : 'entry')) + (rec.exported ? ' (and from the workbook on your next save)' : ''), () => { undoDrop(rec); toast('Restored'); }); }, ['exp', 'tr'].includes(kindOf(e)) ? () => logAgain(cache[e.id] || e) : null);
 }
 $('swHintX').onclick = () => { LS.set('xlog.swHint', 1); $('swHint').hidden = true; };
-function pendUI(n) { $('pendS').textContent = n ? 'waiting to go into your workbook.' : 'Nothing is waiting. Your workbook has everything you logged.'; renderHome(); }
+function pendUI(n) { $('pendS').textContent = n ? 'waiting to go into your workbook.' : 'Nothing is waiting. Your workbook has everything you logged.'; renderHome(); svUp(); }
 // small line under the title: on Home the date and what was spent today, elsewhere the version
 function renderSub() {
   const t = today(), d = curTab === 'home' ? dayItems0(t) : 0;
@@ -4252,7 +4273,7 @@ window.addEventListener('popstate', () => {
   else if (top === 'sub') closeSub();
   else if (top === 'panel') closePanel(false);
   else if (top === 'sheet') closeFilter(false);
-  else if (top === 'tab') tab('home');
+  else if (top === 'tab') tab('home'); else if (top === 'menu') hideMenu();
 });
 document.addEventListener('toggle', e => {
   const d = e.target; if (!(d instanceof HTMLDetailsElement) || !d.classList.contains('ed') || d.closest('.pkb')) return;
@@ -5175,7 +5196,7 @@ function renderWhy() {
 }
 $('hmWhy').onclick = () => openSub('safe');
 function renderHome() {
-  renderWhy();
+  renderWhy(); svUp();
   const t = today(), mon = t.slice(0, 7), [y, m] = mon.split('-').map(Number), nDays = new Date(y, m, 0).getDate(), dd = +t.slice(8), left = nDays - dd + 1;
   const spentBy = monthByCat(mon).spent, spent = Object.values(spentBy).reduce((a, b) => a + b, 0), bud = budgetFor(mon), total = Object.values(bud).reduce((a, b) => a + (b || 0), 0), s = safeNow();
   const n = s ? s.safe : total ? total - spent : null;
@@ -5831,7 +5852,29 @@ for (const b of $('lkR').children) b.onclick = () => { LS.set('xlog.look', b.dat
 lookMq.addEventListener('change', () => applyLook()); applyLook(true);
 function nth(n) { n = +n; return !n ? '?' : n + (n % 100 > 10 && n % 100 < 14 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] || 'th'); }
 function nil(ic, t, p) { const d = el('div', 'nil'), s = el('span'); s.append(svgOf(ic)); d.append(s, el('b', '', t), el('p', '', p)); return d; }
-persist(); setKind('exp'); setStatus(); renderHist(); tab('home'); drawTop(); renderLock(); drawVib();
+// ---------- top right: one tap saves to Google Drive; the menu holds charts, alerts and settings ----------
+var svDone = 0;
+function svUp() {
+  const b = $('svB'), n = pendCount(); if (b.dataset.busy) return;
+  b.hidden = !n && !svDone; $('svN').hidden = !n; $('svN').textContent = n > 99 ? '99+' : n; b.setAttribute('aria-label', `Save to Google Drive: ${n} not saved`);
+}
+function menuUp() { const a = $('bell').classList.contains('dot'), c = $('bellN'); $('mN').hidden = c.hidden; $('mN').textContent = c.textContent; $('mB').classList.toggle('dot', a); $('mB').setAttribute('aria-label', 'Menu' + (c.hidden ? '' : `: ${c.textContent} need attention`)); }
+function hideMenu() { $('mPop').hidden = true; $('mB').setAttribute('aria-expanded', 'false'); }
+function closeMenu() { if ($('mPop').hidden) return; closeTop('menu'); hideMenu(); }
+$('mB').onclick = () => { if (!$('mPop').hidden) return closeMenu(); openLayer('menu'); $('mPop').hidden = false; $('mB').setAttribute('aria-expanded', 'true'); buzz(5); };
+$('mPop').addEventListener('click', closeMenu, true);
+document.addEventListener('pointerdown', ev => { if (!$('mPop').hidden && !ev.target.closest('#mPop,#mB')) closeMenu(); }, true);
+document.addEventListener('keydown', ev => { if (ev.key === 'Escape') closeMenu(); });
+$('svB').onclick = async () => {
+  if (!pendCount()) return; if (!GD_CLIENT || !gd.id) return goTab('exp'); // first time: the file is picked on the Workbook page
+  if ($('gdSave').disabled) return; const done = busy($('svB'), ''); buzz(5); $('gdMsg').textContent = '';
+  await gdSaveTap(false); done(); $('svB').disabled = false; const m = $('gdMsg').textContent, ok = !pendCount();
+  if (ok) { svDone = 1; $('svB').querySelector('path').parentElement.innerHTML = '<path d="M5 12.5l4.5 4.5L19 7.5"/>'; $('svB').classList.add('done'); }
+  svUp(); toast(ok && /^Saved to Google Drive\./.test(m) && !/formula/.test(m) ? 'Saved to Google Drive' : m || 'Saved to Google Drive');
+  if (ok) setTimeout(() => { svDone = 0; $('svB').classList.remove('done'); $('svB').querySelector('svg').innerHTML = svCloud; svUp(); }, 1600);
+};
+const svCloud = $('svB').querySelector('svg').innerHTML;
+persist(); setKind('exp'); setStatus(); renderHist(); tab('home'); svUp(); menuUp(); drawTop(); renderLock(); drawVib();
 if (!/[?&](text|title|url)=/.test(location.search)) takeDraft();
 if (lockCfg()) showLock('unlock');
 { const sp = new URLSearchParams(location.search), shared = [sp.get('title'), sp.get('text'), sp.get('url')].filter(Boolean).join('\n'); if (shared) { history.replaceState(null, '', location.pathname); setTimeout(() => applyScan(parseMoneyText(shared), 'message'), 300); } }
